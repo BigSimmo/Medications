@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-05-10T14:38:28.196Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "olanzapine-wafer-odt",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "olanzapine-wafer-odt-tga-search-2026-05-10",
+      "drugSlug": "olanzapine-wafer-odt",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Olanzapine (wafer/ODT)",
+      "url": "https://www.tga.gov.au/search?keywords=Olanzapine%20(wafer%2FODT)",
+      "cachePath": "reports/source-cache/olanzapine-wafer-odt/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Olanzapine (wafer/ODT)",
+      "supports": [
+        "slug:olanzapine-wafer-odt"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "olanzapine-wafer-odt-pbs-search-2026-05-10",
+      "drugSlug": "olanzapine-wafer-odt",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: olanzapine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=olanzapine",
+      "cachePath": "reports/source-cache/olanzapine-wafer-odt/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS olanzapine",
+      "supports": [
+        "slug:olanzapine-wafer-odt",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "olanzapine-wafer-odt-tga-artg-177804-2026-05-10",
+      "drugSlug": "olanzapine-wafer-odt",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 177804: TOLAZE ODT olanzapine 5 mg orodispersible tablet",
+      "url": "https://www.tga.gov.au/resources/artg/177804",
+      "cachePath": "reports/source-cache/olanzapine-wafer-odt/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Tolaze ODT olanzapine ARTG 177804",
+      "supports": [
+        "slug:olanzapine-wafer-odt",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "olanzapine-wafer-odt-tga-artg-56606-2026-05-10",
+      "drugSlug": "olanzapine-wafer-odt",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 56606: ZYPREXA olanzapine 10 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/56606",
+      "cachePath": "reports/source-cache/olanzapine-wafer-odt/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Zyprexa olanzapine ARTG 56606",
+      "supports": [
+        "slug:olanzapine-wafer-odt",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "olanzapine-wafer-odt-tga-pi-artg-56606-2026-05-10",
+      "drugSlug": "olanzapine-wafer-odt",
+      "sourceType": "tga-pi",
+      "title": "ZYPREXA Australian PI linked from ARTG 56606",
+      "url": "https://www.tga.gov.au/resources/artg/56606",
+      "cachePath": "reports/source-cache/olanzapine-wafer-odt/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Zyprexa olanzapine Australian Product Information",
+      "supports": [
+        "slug:olanzapine-wafer-odt",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "oral olanzapine dosing",
+        "metabolic and sedation risk",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

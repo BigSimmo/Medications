@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "rosuvastatin",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "rosuvastatin-tga-search-2026-05-12",
+      "drugSlug": "rosuvastatin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Rosuvastatin",
+      "url": "https://www.tga.gov.au/search?keywords=Rosuvastatin",
+      "cachePath": "reports/source-cache/rosuvastatin/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Rosuvastatin",
+      "supports": [
+        "slug:rosuvastatin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "rosuvastatin-pbs-search-2026-05-12",
+      "drugSlug": "rosuvastatin",
+      "sourceType": "pbs",
+      "title": "PBS search: Rosuvastatin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Rosuvastatin",
+      "cachePath": "reports/source-cache/rosuvastatin/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Rosuvastatin",
+      "supports": [
+        "slug:rosuvastatin"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "rosuvastatin-tga-pi-crestor-rosuvastatin-2026-05-12",
+      "drugSlug": "rosuvastatin",
+      "sourceType": "tga-pi",
+      "title": "CRESTOR rosuvastatin Australian Product Information",
+      "url": "https://www.menarini.com.au/wp-content/uploads/2021/04/200630_CRESTOR_AU_PI_v4-0.pdf",
+      "cachePath": "reports/source-cache/rosuvastatin/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "rosuvastatin Crestor Australian Product Information",
+      "supports": [
+        "slug:rosuvastatin",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "lipid-lowering indications",
+        "myopathy/rhabdomyolysis risk",
+        "hepatic contraindications",
+        "pregnancy contraindications/cautions",
+        "renal dose adjustment"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "rosuvastatin-tga-cmi-crestor-rosuvastatin-2026-05-12",
+      "drugSlug": "rosuvastatin",
+      "sourceType": "tga-cmi",
+      "title": "CRESTOR rosuvastatin Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/crestor-tablets",
+      "cachePath": "reports/source-cache/rosuvastatin/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "rosuvastatin Crestor Australian CMI",
+      "supports": [
+        "slug:rosuvastatin",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "lipid-lowering indications",
+        "myopathy/rhabdomyolysis risk",
+        "hepatic contraindications",
+        "pregnancy contraindications/cautions",
+        "renal dose adjustment"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

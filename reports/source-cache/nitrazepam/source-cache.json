@@ -1,0 +1,112 @@
+{
+  "generatedAt": "2026-05-12T10:44:00.059Z",
+  "group": "sedatives-acute-calming",
+  "mode": "appraise",
+  "drugSlug": "nitrazepam",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "nitrazepam-tga-search-2026-05-12",
+      "drugSlug": "nitrazepam",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Nitrazepam",
+      "url": "https://www.tga.gov.au/search?keywords=Nitrazepam",
+      "cachePath": "reports/source-cache/nitrazepam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Nitrazepam",
+      "supports": [
+        "slug:nitrazepam"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "nitrazepam-pbs-search-2026-05-12",
+      "drugSlug": "nitrazepam",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: nitrazepam",
+      "url": "https://www.pbs.gov.au/pbs/search?term=nitrazepam",
+      "cachePath": "reports/source-cache/nitrazepam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "PBS nitrazepam",
+      "supports": [
+        "slug:nitrazepam",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "nitrazepam-tga-artg-13751-2026-05-12",
+      "drugSlug": "nitrazepam",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 13751: MOGADON nitrazepam 5 mg tablet blister pack",
+      "url": "https://www.tga.gov.au/resources/artg/13751",
+      "cachePath": "reports/source-cache/nitrazepam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Mogadon nitrazepam ARTG 13751",
+      "supports": [
+        "slug:nitrazepam",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "nitrazepam-tga-pi-artg-13751-2026-05-12",
+      "drugSlug": "nitrazepam",
+      "sourceType": "tga-pi",
+      "title": "MOGADON Australian PI linked from ARTG 13751",
+      "url": "https://www.tga.gov.au/resources/artg/13751",
+      "cachePath": "reports/source-cache/nitrazepam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Mogadon nitrazepam Australian Product Information",
+      "supports": [
+        "slug:nitrazepam",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "benzodiazepine dosing and dependence/withdrawal warnings",
+        "respiratory depression and CNS depressant interaction warnings",
+        "pregnancy/category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "nitrazepam-tga-cmi-artg-54009-2026-05-12",
+      "drugSlug": "nitrazepam",
+      "sourceType": "tga-cmi",
+      "title": "ALODORM Australian CMI linked from ARTG 54009",
+      "url": "https://www.tga.gov.au/resources/artg/54009",
+      "cachePath": "reports/source-cache/nitrazepam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Alodorm nitrazepam Australian Consumer Medicine Information",
+      "supports": [
+        "slug:nitrazepam",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information linked from ARTG entry",
+        "benzodiazepine dosing and dependence/withdrawal warnings",
+        "respiratory depression and CNS depressant interaction warnings",
+        "pregnancy/category and population cautions"
+      ],
+      "limitations": [
+        "CMI is accepted for source readiness where no public PI was identified; do not use it to override exact PI-level dosing or contraindication text without rechecking sponsor PI.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

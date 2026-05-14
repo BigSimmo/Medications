@@ -1,0 +1,112 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "semaglutide",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "semaglutide-tga-search-2026-05-13",
+      "drugSlug": "semaglutide",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Semaglutide",
+      "url": "https://www.tga.gov.au/search?keywords=Semaglutide",
+      "cachePath": "reports/source-cache/semaglutide/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Semaglutide",
+      "supports": [
+        "slug:semaglutide"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "semaglutide-pbs-search-2026-05-13",
+      "drugSlug": "semaglutide",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: semaglutide",
+      "url": "https://www.pbs.gov.au/pbs/search?term=semaglutide",
+      "cachePath": "reports/source-cache/semaglutide/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS semaglutide",
+      "supports": [
+        "slug:semaglutide",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "semaglutide-tga-artg-315107-2026-05-13",
+      "drugSlug": "semaglutide",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 315107: OZEMPIC semaglutide injection",
+      "url": "https://www.tga.gov.au/resources/artg/315107",
+      "cachePath": "reports/source-cache/semaglutide/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Ozempic semaglutide ARTG 315107",
+      "supports": [
+        "slug:semaglutide",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "semaglutide-tga-pi-artg-315107-2026-05-13",
+      "drugSlug": "semaglutide",
+      "sourceType": "tga-pi",
+      "title": "OZEMPIC Australian PI linked from ARTG 315107",
+      "url": "https://www.tga.gov.au/resources/artg/315107",
+      "cachePath": "reports/source-cache/semaglutide/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Ozempic semaglutide Product Information",
+      "supports": [
+        "slug:semaglutide",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "diabetes indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "semaglutide-tga-glp1-aspiration-alert-2026-05-13",
+      "drugSlug": "semaglutide",
+      "sourceType": "tga-safety-alert",
+      "title": "TGA Medicines Safety Update: GLP-1/GIP medicines and aspiration risk during anaesthesia or deep sedation",
+      "url": "https://www.tga.gov.au/node/499267",
+      "cachePath": "reports/source-cache/semaglutide/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "TGA GLP-1 receptor agonist aspiration warning semaglutide",
+      "supports": [
+        "slug:semaglutide",
+        "reviewed-full-entry",
+        "GLP-1 delayed gastric emptying warning",
+        "anaesthesia/deep sedation aspiration-risk counselling"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

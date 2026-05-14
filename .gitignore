@@ -1,0 +1,85 @@
+# See https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# compiled output
+dist
+tmp
+out-tsc
+*.tsbuildinfo
+.expo
+.expo-shared
+
+# dependencies
+node_modules
+.tools/
+
+# local environment and secrets
+.env
+.env.*
+!.env.example
+
+# database exports and backups
+*.sql
+!deploy/*.sql
+*.sql.gz
+*.dump
+*.backup
+database-dump.sql.gz
+data/backups/
+
+# local test/build evidence
+playwright-report/
+playwright-report-*/
+playwright-report-design/
+test-results/
+artifacts/**/playwright-report/
+artifacts/**/playwright-report-*/
+artifacts/**/playwright-report-design/
+artifacts/**/test-results/
+
+# generated review/audit reports
+reports/appraiser-coverage.*
+reports/badge-audit.*
+reports/full-drug-content-review.*
+reports/patient-context-review.*
+reports/proposed-drug-snapshot-edits.json
+reports/source-cache-manifest.json
+reports/source-review-apply.json
+reports/unresolved-source-gaps.md
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# IDE - VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# misc
+/.sass-cache
+/connect.lock
+/coverage
+/libpeerconnection.log
+npm-debug.log
+yarn-error.log
+.pnpm-debug.log
+testem.log
+/typings
+
+# System Files
+.DS_Store
+Thumbs.db
+
+.cursor/rules/nx-rules.mdc
+.github/instructions/nx.instructions.md
+
+# Replit
+.cache/
+.local/

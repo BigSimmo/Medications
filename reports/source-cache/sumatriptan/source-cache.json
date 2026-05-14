@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-05-12T03:51:10.848Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "sumatriptan",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "sumatriptan-tga-search-2026-05-12",
+      "drugSlug": "sumatriptan",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Sumatriptan",
+      "url": "https://www.tga.gov.au/search?keywords=Sumatriptan",
+      "cachePath": "reports/source-cache/sumatriptan/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Sumatriptan",
+      "supports": [
+        "slug:sumatriptan"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "sumatriptan-pbs-search-2026-05-12",
+      "drugSlug": "sumatriptan",
+      "sourceType": "pbs",
+      "title": "PBS search: Sumatriptan",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Sumatriptan",
+      "cachePath": "reports/source-cache/sumatriptan/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Sumatriptan",
+      "supports": [
+        "slug:sumatriptan"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "sumatriptan-tga-cmi-imigran-sumatriptan-tablets-2026-05-12",
+      "drugSlug": "sumatriptan",
+      "sourceType": "tga-cmi",
+      "title": "IMIGRAN sumatriptan tablets Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/imigran-tablets",
+      "cachePath": "reports/source-cache/sumatriptan/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Imigran sumatriptan tablets Australian CMI",
+      "supports": [
+        "slug:sumatriptan",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "cognitive, migraine, and movement-disorder practical counselling"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

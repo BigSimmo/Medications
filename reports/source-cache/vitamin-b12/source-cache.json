@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-05-12T04:36:49.730Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "vitamin-b12",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "vitamin-b12-tga-search-2026-05-12",
+      "drugSlug": "vitamin-b12",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Vitamin B12",
+      "url": "https://www.tga.gov.au/search?keywords=Vitamin%20B12",
+      "cachePath": "reports/source-cache/vitamin-b12/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Vitamin B12",
+      "supports": [
+        "slug:vitamin-b12"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "vitamin-b12-pbs-search-2026-05-12",
+      "drugSlug": "vitamin-b12",
+      "sourceType": "pbs",
+      "title": "PBS search: Vitamin B12",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Vitamin%20B12",
+      "cachePath": "reports/source-cache/vitamin-b12/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Vitamin B12",
+      "supports": [
+        "slug:vitamin-b12"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "vitamin-b12-tga-cmi-neo-b12-hydroxocobalamin-2026-05-12",
+      "drugSlug": "vitamin-b12",
+      "sourceType": "tga-cmi",
+      "title": "NEO-B12 hydroxocobalamin Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/neo-b12-injection",
+      "cachePath": "reports/source-cache/vitamin-b12/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Neo-B12 hydroxocobalamin Australian CMI",
+      "supports": [
+        "slug:vitamin-b12",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "deficiency treatment and toxicity cautions",
+        "Australian nutrient reference values"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "vitamin-b12-nrv-vitamin-b12-2026-05-12",
+      "drugSlug": "vitamin-b12",
+      "sourceType": "australian-guideline",
+      "title": "NHMRC/Eat For Health Nutrient Reference Values: Vitamin B12",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients",
+      "cachePath": "reports/source-cache/vitamin-b12/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Australian nutrient reference values vitamin B12 cobalamin",
+      "supports": [
+        "slug:vitamin-b12",
+        "reviewed-full-entry",
+        "Public Australian guideline or official nutrition reference",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "deficiency treatment and toxicity cautions",
+        "Australian nutrient reference values"
+      ],
+      "limitations": [
+        "Guideline/reference source is used where a stable Australian PI/CMI is not available or where the entry is an unscheduled nutrient rather than a medicine monograph.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

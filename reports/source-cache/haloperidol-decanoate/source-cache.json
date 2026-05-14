@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:38:28.196Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "haloperidol-decanoate",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "haloperidol-decanoate-tga-search-2026-05-10",
+      "drugSlug": "haloperidol-decanoate",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Haloperidol decanoate",
+      "url": "https://www.tga.gov.au/search?keywords=Haloperidol%20decanoate",
+      "cachePath": "reports/source-cache/haloperidol-decanoate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Haloperidol decanoate",
+      "supports": [
+        "slug:haloperidol-decanoate"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "haloperidol-decanoate-pbs-search-2026-05-10",
+      "drugSlug": "haloperidol-decanoate",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: haloperidol decanoate",
+      "url": "https://www.pbs.gov.au/pbs/search?term=haloperidol%20decanoate",
+      "cachePath": "reports/source-cache/haloperidol-decanoate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS haloperidol decanoate",
+      "supports": [
+        "slug:haloperidol-decanoate",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "haloperidol-decanoate-tga-artg-46901-2026-05-10",
+      "drugSlug": "haloperidol-decanoate",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 46901: HALDOL DECANOATE haloperidol decanoate injection",
+      "url": "https://www.tga.gov.au/resources/artg/46901",
+      "cachePath": "reports/source-cache/haloperidol-decanoate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Haldol Decanoate haloperidol ARTG 46901",
+      "supports": [
+        "slug:haloperidol-decanoate",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "haloperidol-decanoate-tga-pi-artg-46901-2026-05-10",
+      "drugSlug": "haloperidol-decanoate",
+      "sourceType": "tga-pi",
+      "title": "HALDOL DECANOATE Australian PI linked from ARTG 46901",
+      "url": "https://www.tga.gov.au/resources/artg/46901",
+      "cachePath": "reports/source-cache/haloperidol-decanoate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Haldol Decanoate Australian Product Information",
+      "supports": [
+        "slug:haloperidol-decanoate",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "depot conversion and maintenance dosing",
+        "QTc/EPS/NMS cautions",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:59:18.293Z",
+  "group": "mood-stabilisers-anticonvulsants",
+  "mode": "appraise",
+  "drugSlug": "oxcarbazepine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "oxcarbazepine-tga-search-2026-05-10",
+      "drugSlug": "oxcarbazepine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Oxcarbazepine",
+      "url": "https://www.tga.gov.au/search?keywords=Oxcarbazepine",
+      "cachePath": "reports/source-cache/oxcarbazepine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Oxcarbazepine",
+      "supports": [
+        "slug:oxcarbazepine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "oxcarbazepine-pbs-search-2026-05-10",
+      "drugSlug": "oxcarbazepine",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: oxcarbazepine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=oxcarbazepine",
+      "cachePath": "reports/source-cache/oxcarbazepine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS oxcarbazepine",
+      "supports": [
+        "slug:oxcarbazepine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "oxcarbazepine-tga-artg-76201-2026-05-10",
+      "drugSlug": "oxcarbazepine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 76201: TRILEPTAL oxcarbazepine 300 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/76201",
+      "cachePath": "reports/source-cache/oxcarbazepine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Trileptal oxcarbazepine ARTG 76201",
+      "supports": [
+        "slug:oxcarbazepine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "oxcarbazepine-tga-pi-artg-76201-2026-05-10",
+      "drugSlug": "oxcarbazepine",
+      "sourceType": "tga-pi",
+      "title": "TRILEPTAL Australian PI linked from ARTG 76201",
+      "url": "https://www.tga.gov.au/resources/artg/76201",
+      "cachePath": "reports/source-cache/oxcarbazepine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Trileptal oxcarbazepine Australian Product Information",
+      "supports": [
+        "slug:oxcarbazepine",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "oxcarbazepine dosing and titration",
+        "hyponatraemia and dermatological hypersensitivity warnings",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

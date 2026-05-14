@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "fludrocortisone",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "fludrocortisone-tga-search-2026-05-13",
+      "drugSlug": "fludrocortisone",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Fludrocortisone",
+      "url": "https://www.tga.gov.au/search?keywords=Fludrocortisone",
+      "cachePath": "reports/source-cache/fludrocortisone/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Fludrocortisone",
+      "supports": [
+        "slug:fludrocortisone"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "fludrocortisone-pbs-search-2026-05-13",
+      "drugSlug": "fludrocortisone",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: fludrocortisone",
+      "url": "https://www.pbs.gov.au/pbs/search?term=fludrocortisone",
+      "cachePath": "reports/source-cache/fludrocortisone/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS fludrocortisone",
+      "supports": [
+        "slug:fludrocortisone",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "fludrocortisone-tga-artg-346714-2026-05-13",
+      "drugSlug": "fludrocortisone",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 346714: FLUDROCORTISONE MEDICIANZ fludrocortisone acetate 100 microgram tablet",
+      "url": "https://www.tga.gov.au/resources/artg/346714",
+      "cachePath": "reports/source-cache/fludrocortisone/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Fludrocortisone ARTG 346714",
+      "supports": [
+        "slug:fludrocortisone",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "fludrocortisone-fludrocortisone-medsurge-cmi-2026-05-13",
+      "drugSlug": "fludrocortisone",
+      "sourceType": "tga-cmi",
+      "title": "Fludrocortisone Medsurge Australian Consumer Medicine Information",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/fludrocortisone-medsurge",
+      "cachePath": "reports/source-cache/fludrocortisone/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Fludrocortisone Medsurge Consumer Medicine Information",
+      "supports": [
+        "slug:fludrocortisone",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "corticosteroid indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "pregnancy/lactation status",
+        "infection, adrenal suppression, metabolic and psychiatric warnings",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "CMI is used where a current public PI was not identified; re-open the linked CMI and relevant ARTG page before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

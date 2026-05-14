@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-05-10T13:18:54.787Z",
+  "group": "addiction",
+  "mode": "appraise",
+  "drugSlug": "nicotine-lozenge",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "nicotine-lozenge-tga-pi-nicorette-2026-05-10",
+      "drugSlug": "nicotine-lozenge",
+      "sourceType": "tga-pi",
+      "title": "NICORETTE Lozenge Australian Product Information",
+      "url": "https://medsinfo.com.au/api/documents/Nicorette_Lozenge_PI?format=pdf",
+      "cachePath": "reports/source-cache/nicotine-lozenge/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Nicorette lozenge Australian Product Information nicotine",
+      "supports": [
+        "slug:nicotine-lozenge",
+        "reviewed-full-entry",
+        "tobacco dependence indication",
+        "2 mg and 4 mg lozenge strengths",
+        "maximum 15 lozenges/day",
+        "dissolve without chewing or swallowing",
+        "acidic drinks reduce absorption",
+        "contraindications and cautions",
+        "combination with 16-hour patch using 2 mg lozenge"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 0
+}

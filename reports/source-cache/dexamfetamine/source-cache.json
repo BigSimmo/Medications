@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T15:08:49.162Z",
+  "group": "adhd-stimulants",
+  "mode": "appraise",
+  "drugSlug": "dexamfetamine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "dexamfetamine-tga-search-2026-05-10",
+      "drugSlug": "dexamfetamine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Dexamfetamine",
+      "url": "https://www.tga.gov.au/search?keywords=Dexamfetamine",
+      "cachePath": "reports/source-cache/dexamfetamine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Dexamfetamine",
+      "supports": [
+        "slug:dexamfetamine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "dexamfetamine-pbs-search-2026-05-10",
+      "drugSlug": "dexamfetamine",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: dexamfetamine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=dexamfetamine",
+      "cachePath": "reports/source-cache/dexamfetamine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS dexamfetamine",
+      "supports": [
+        "slug:dexamfetamine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "dexamfetamine-tga-artg-19684-2026-05-10",
+      "drugSlug": "dexamfetamine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 19684: ASPEN DEXAMFETAMINE dexamfetamine sulfate 5 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/19684",
+      "cachePath": "reports/source-cache/dexamfetamine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Aspen dexamfetamine ARTG 19684",
+      "supports": [
+        "slug:dexamfetamine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "dexamfetamine-tga-pi-artg-19684-2026-05-10",
+      "drugSlug": "dexamfetamine",
+      "sourceType": "tga-pi",
+      "title": "ASPEN DEXAMFETAMINE Australian PI linked from ARTG 19684",
+      "url": "https://www.tga.gov.au/resources/artg/19684",
+      "cachePath": "reports/source-cache/dexamfetamine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Dexamfetamine Australian Product Information",
+      "supports": [
+        "slug:dexamfetamine",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "dexamfetamine dosing and Schedule 8 access",
+        "cardiovascular, psychiatric, misuse/diversion, and MAOI warnings",
+        "pregnancy and lactation cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

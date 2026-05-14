@@ -1,0 +1,134 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "levothyroxine",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "levothyroxine-tga-search-2026-05-12",
+      "drugSlug": "levothyroxine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Levothyroxine",
+      "url": "https://www.tga.gov.au/search?keywords=Levothyroxine",
+      "cachePath": "reports/source-cache/levothyroxine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Levothyroxine",
+      "supports": [
+        "slug:levothyroxine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "levothyroxine-pbs-search-2026-05-12",
+      "drugSlug": "levothyroxine",
+      "sourceType": "pbs",
+      "title": "PBS search: Levothyroxine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Levothyroxine",
+      "cachePath": "reports/source-cache/levothyroxine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Levothyroxine",
+      "supports": [
+        "slug:levothyroxine"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "levothyroxine-tga-artg-oroxine-levothyroxine-2026-05-12",
+      "drugSlug": "levothyroxine",
+      "sourceType": "tga-pi",
+      "title": "OROXINE levothyroxine ARTG product information record",
+      "url": "https://www.tga.gov.au/resources/artg/125498",
+      "cachePath": "reports/source-cache/levothyroxine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Oroxine levothyroxine ARTG Product Information",
+      "supports": [
+        "slug:levothyroxine",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "endocrine/bone indication and practical counselling"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "levothyroxine-tga-cmi-oroxine-levothyroxine-2026-05-12",
+      "drugSlug": "levothyroxine",
+      "sourceType": "tga-cmi",
+      "title": "OROXINE levothyroxine Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/oroxine-tablets",
+      "cachePath": "reports/source-cache/levothyroxine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Oroxine levothyroxine Australian CMI",
+      "supports": [
+        "slug:levothyroxine",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "endocrine/bone indication and practical counselling"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "levothyroxine-healthdirect-levothyroxine-2026-05-12",
+      "drugSlug": "levothyroxine",
+      "sourceType": "australian-guideline",
+      "title": "healthdirect medicines: levothyroxine active ingredient",
+      "url": "https://www.healthdirect.gov.au/medicines/medicinal-product/aht%2C20572/levothyroxine",
+      "cachePath": "reports/source-cache/levothyroxine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "healthdirect levothyroxine medicines",
+      "supports": [
+        "slug:levothyroxine",
+        "reviewed-full-entry",
+        "Australian medicine identity and product access",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "endocrine/bone indication and practical counselling"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

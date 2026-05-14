@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:59:18.293Z",
+  "group": "mood-stabilisers-anticonvulsants",
+  "mode": "appraise",
+  "drugSlug": "carbamazepine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "carbamazepine-tga-search-2026-05-10",
+      "drugSlug": "carbamazepine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Carbamazepine",
+      "url": "https://www.tga.gov.au/search?keywords=Carbamazepine",
+      "cachePath": "reports/source-cache/carbamazepine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Carbamazepine",
+      "supports": [
+        "slug:carbamazepine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "carbamazepine-pbs-search-2026-05-10",
+      "drugSlug": "carbamazepine",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: carbamazepine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=carbamazepine",
+      "cachePath": "reports/source-cache/carbamazepine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS carbamazepine",
+      "supports": [
+        "slug:carbamazepine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "carbamazepine-tga-artg-11062-2026-05-10",
+      "drugSlug": "carbamazepine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 11062: TEGRETOL carbamazepine 200 mg tablet bottle",
+      "url": "https://www.tga.gov.au/resources/artg/11062",
+      "cachePath": "reports/source-cache/carbamazepine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Tegretol carbamazepine ARTG 11062",
+      "supports": [
+        "slug:carbamazepine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "carbamazepine-tga-pi-artg-11062-2026-05-10",
+      "drugSlug": "carbamazepine",
+      "sourceType": "tga-pi",
+      "title": "TEGRETOL Australian PI linked from ARTG 11062",
+      "url": "https://www.tga.gov.au/resources/artg/11062",
+      "cachePath": "reports/source-cache/carbamazepine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Tegretol carbamazepine Australian Product Information",
+      "supports": [
+        "slug:carbamazepine",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "carbamazepine dosing and titration",
+        "SJS/TEN and HLA risk warnings",
+        "hepatic, haematological, pregnancy, and interaction cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

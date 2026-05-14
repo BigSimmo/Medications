@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "doxycycline",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "doxycycline-tga-search-2026-05-13",
+      "drugSlug": "doxycycline",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Doxycycline",
+      "url": "https://www.tga.gov.au/search?keywords=Doxycycline",
+      "cachePath": "reports/source-cache/doxycycline/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Doxycycline",
+      "supports": [
+        "slug:doxycycline"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "doxycycline-pbs-search-2026-05-13",
+      "drugSlug": "doxycycline",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: doxycycline",
+      "url": "https://www.pbs.gov.au/pbs/search?term=doxycycline",
+      "cachePath": "reports/source-cache/doxycycline/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS doxycycline",
+      "supports": [
+        "slug:doxycycline",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "doxycycline-tga-artg-30100-2026-05-13",
+      "drugSlug": "doxycycline",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 30100: DORYX doxycycline 100 mg capsule bottle",
+      "url": "https://www.tga.gov.au/resources/artg/30100",
+      "cachePath": "reports/source-cache/doxycycline/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Doryx doxycycline ARTG 30100",
+      "supports": [
+        "slug:doxycycline",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "doxycycline-tga-pi-artg-30100-2026-05-13",
+      "drugSlug": "doxycycline",
+      "sourceType": "tga-pi",
+      "title": "DORYX Australian PI linked from ARTG 30100",
+      "url": "https://www.tga.gov.au/resources/artg/30100",
+      "cachePath": "reports/source-cache/doxycycline/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Doxycycline Product Information",
+      "supports": [
+        "slug:doxycycline",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

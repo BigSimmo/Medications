@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-05-12T03:51:10.848Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "donepezil",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "donepezil-tga-search-2026-05-12",
+      "drugSlug": "donepezil",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Donepezil",
+      "url": "https://www.tga.gov.au/search?keywords=Donepezil",
+      "cachePath": "reports/source-cache/donepezil/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Donepezil",
+      "supports": [
+        "slug:donepezil"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "donepezil-pbs-search-2026-05-12",
+      "drugSlug": "donepezil",
+      "sourceType": "pbs",
+      "title": "PBS search: Donepezil",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Donepezil",
+      "cachePath": "reports/source-cache/donepezil/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Donepezil",
+      "supports": [
+        "slug:donepezil"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "donepezil-tga-cmi-aricept-donepezil-2026-05-12",
+      "drugSlug": "donepezil",
+      "sourceType": "tga-cmi",
+      "title": "ARICEPT donepezil Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/aricept-tablets",
+      "cachePath": "reports/source-cache/donepezil/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Aricept donepezil Australian CMI",
+      "supports": [
+        "slug:donepezil",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "cognitive, migraine, and movement-disorder practical counselling"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-05-12T03:51:10.848Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "memantine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "memantine-tga-search-2026-05-12",
+      "drugSlug": "memantine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Memantine",
+      "url": "https://www.tga.gov.au/search?keywords=Memantine",
+      "cachePath": "reports/source-cache/memantine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Memantine",
+      "supports": [
+        "slug:memantine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "memantine-pbs-search-2026-05-12",
+      "drugSlug": "memantine",
+      "sourceType": "pbs",
+      "title": "PBS search: Memantine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Memantine",
+      "cachePath": "reports/source-cache/memantine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Memantine",
+      "supports": [
+        "slug:memantine"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "memantine-tga-cmi-ebixa-memantine-2026-05-12",
+      "drugSlug": "memantine",
+      "sourceType": "tga-cmi",
+      "title": "EBIXA memantine Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/ebixa-tablets",
+      "cachePath": "reports/source-cache/memantine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Ebixa memantine Australian CMI",
+      "supports": [
+        "slug:memantine",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "cognitive, migraine, and movement-disorder practical counselling"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

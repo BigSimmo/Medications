@@ -1,0 +1,135 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "risedronate",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "risedronate-tga-search-2026-05-12",
+      "drugSlug": "risedronate",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Risedronate",
+      "url": "https://www.tga.gov.au/search?keywords=Risedronate",
+      "cachePath": "reports/source-cache/risedronate/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Risedronate",
+      "supports": [
+        "slug:risedronate"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "risedronate-pbs-search-2026-05-12",
+      "drugSlug": "risedronate",
+      "sourceType": "pbs",
+      "title": "PBS search: Risedronate",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Risedronate",
+      "cachePath": "reports/source-cache/risedronate/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Risedronate",
+      "supports": [
+        "slug:risedronate"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "risedronate-tga-pi-actonel-risedronate-2026-05-12",
+      "drugSlug": "risedronate",
+      "sourceType": "tga-pi",
+      "title": "ACTONEL risedronate Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/ttpacton.pdf",
+      "cachePath": "reports/source-cache/risedronate/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Actonel risedronate Australian Product Information",
+      "supports": [
+        "slug:risedronate",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "endocrine/bone indication and practical counselling"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "risedronate-tga-cmi-actonel-risedronate-2026-05-12",
+      "drugSlug": "risedronate",
+      "sourceType": "tga-cmi",
+      "title": "ACTONEL risedronate Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/actonel-tablets",
+      "cachePath": "reports/source-cache/risedronate/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Actonel risedronate Australian CMI",
+      "supports": [
+        "slug:risedronate",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "endocrine/bone indication and practical counselling"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "risedronate-tga-cmi-actonel-ec-risedronate-2026-05-12",
+      "drugSlug": "risedronate",
+      "sourceType": "tga-cmi",
+      "title": "ACTONEL EC risedronate Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/actonel-ec-35-mg-once-a-week-tablets",
+      "cachePath": "reports/source-cache/risedronate/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Actonel EC risedronate Australian CMI",
+      "supports": [
+        "slug:risedronate",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "endocrine/bone indication and practical counselling"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

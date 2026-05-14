@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-05-10T14:06:22.208Z",
+  "group": "antidepressants",
+  "mode": "appraise",
+  "drugSlug": "amitriptyline",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "amitriptyline-tga-search-2026-05-10",
+      "drugSlug": "amitriptyline",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Amitriptyline",
+      "url": "https://www.tga.gov.au/search?keywords=Amitriptyline",
+      "cachePath": "reports/source-cache/amitriptyline/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Amitriptyline",
+      "supports": [
+        "slug:amitriptyline"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "amitriptyline-pbs-search-2026-05-10",
+      "drugSlug": "amitriptyline",
+      "sourceType": "pbs",
+      "title": "PBS search checked: amitriptyline",
+      "url": "https://www.pbs.gov.au/pbs/search?term=amitriptyline",
+      "cachePath": "reports/source-cache/amitriptyline/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS amitriptyline",
+      "supports": [
+        "slug:amitriptyline",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "amitriptyline-tga-artg-71044-2026-05-10",
+      "drugSlug": "amitriptyline",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 71044: ENDEP amitriptyline 10 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/71044",
+      "cachePath": "reports/source-cache/amitriptyline/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Endep amitriptyline ARTG 71044",
+      "supports": [
+        "slug:amitriptyline",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "amitriptyline-tga-pi-endep-2026-05-10",
+      "drugSlug": "amitriptyline",
+      "sourceType": "tga-pi",
+      "title": "ENDEP Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/afpendep.pdf",
+      "cachePath": "reports/source-cache/amitriptyline/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Endep amitriptyline Australian Product Information",
+      "supports": [
+        "slug:amitriptyline",
+        "reviewed-full-entry",
+        "major depression indication",
+        "tablet strengths",
+        "recent myocardial infarction contraindication",
+        "MAOI and cisapride contraindications",
+        "TCA adverse effect profile and half-life"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "amitriptyline-tga-cmi-endep-2026-05-10",
+      "drugSlug": "amitriptyline",
+      "sourceType": "tga-cmi",
+      "title": "ENDEP Consumer Medicine Information",
+      "url": "https://apps.medicines.org.au/mob/item.cfm?handle=afcendep&src=Direct&type=cmi",
+      "cachePath": "reports/source-cache/amitriptyline/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Endep amitriptyline CMI",
+      "supports": [
+        "slug:amitriptyline",
+        "reviewed-full-entry",
+        "patient-facing contraindications",
+        "MAOI washout",
+        "not approved for depression in children/adolescents under 18"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

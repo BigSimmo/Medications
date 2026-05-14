@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "domperidone",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "domperidone-tga-search-2026-05-12",
+      "drugSlug": "domperidone",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Domperidone",
+      "url": "https://www.tga.gov.au/search?keywords=Domperidone",
+      "cachePath": "reports/source-cache/domperidone/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Domperidone",
+      "supports": [
+        "slug:domperidone"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "domperidone-pbs-search-2026-05-12",
+      "drugSlug": "domperidone",
+      "sourceType": "pbs",
+      "title": "PBS search: Domperidone",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Domperidone",
+      "cachePath": "reports/source-cache/domperidone/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Domperidone",
+      "supports": [
+        "slug:domperidone"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "domperidone-tga-pi-motilium-domperidone-2026-05-12",
+      "drugSlug": "domperidone",
+      "sourceType": "tga-pi",
+      "title": "MOTILIUM domperidone Australian Product Information and CMI",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/motilium-tablets",
+      "cachePath": "reports/source-cache/domperidone/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Motilium domperidone Australian Product Information",
+      "supports": [
+        "slug:domperidone",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

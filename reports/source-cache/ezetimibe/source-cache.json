@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "ezetimibe",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "ezetimibe-tga-search-2026-05-12",
+      "drugSlug": "ezetimibe",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Ezetimibe",
+      "url": "https://www.tga.gov.au/search?keywords=Ezetimibe",
+      "cachePath": "reports/source-cache/ezetimibe/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Ezetimibe",
+      "supports": [
+        "slug:ezetimibe"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "ezetimibe-pbs-search-2026-05-12",
+      "drugSlug": "ezetimibe",
+      "sourceType": "pbs",
+      "title": "PBS search: Ezetimibe",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Ezetimibe",
+      "cachePath": "reports/source-cache/ezetimibe/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Ezetimibe",
+      "supports": [
+        "slug:ezetimibe"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "ezetimibe-tga-pi-ezetrol-ezetimibe-2026-05-12",
+      "drugSlug": "ezetimibe",
+      "sourceType": "tga-pi",
+      "title": "EZETROL ezetimibe Australian Product Information",
+      "url": "https://www.tga.gov.au/sites/default/files/auspar-ezetrol-170626-pi.pdf",
+      "cachePath": "reports/source-cache/ezetimibe/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "ezetimibe Ezetrol Australian Product Information",
+      "supports": [
+        "slug:ezetimibe",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "lipid-lowering indications",
+        "myopathy/rhabdomyolysis risk",
+        "hepatic contraindications",
+        "pregnancy contraindications/cautions",
+        "renal dose adjustment"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "ezetimibe-tga-cmi-ezetrol-ezetimibe-2026-05-12",
+      "drugSlug": "ezetimibe",
+      "sourceType": "tga-cmi",
+      "title": "EZETROL ezetimibe Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/ezetrol-tablets",
+      "cachePath": "reports/source-cache/ezetimibe/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "ezetimibe Ezetrol Australian CMI",
+      "supports": [
+        "slug:ezetimibe",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "lipid-lowering indications",
+        "myopathy/rhabdomyolysis risk",
+        "hepatic contraindications",
+        "pregnancy contraindications/cautions",
+        "renal dose adjustment"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

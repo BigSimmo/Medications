@@ -1,0 +1,179 @@
+{
+  "generatedAt": "2026-05-12T05:10:09.634Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "docusate-sodium",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "docusate-sodium-tga-search-2026-05-12",
+      "drugSlug": "docusate-sodium",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Docusate sodium",
+      "url": "https://www.tga.gov.au/search?keywords=Docusate%20sodium",
+      "cachePath": "reports/source-cache/docusate-sodium/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Docusate sodium",
+      "supports": [
+        "slug:docusate-sodium"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "docusate-sodium-pbs-search-2026-05-12",
+      "drugSlug": "docusate-sodium",
+      "sourceType": "pbs",
+      "title": "PBS search: Docusate sodium",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Docusate%20sodium",
+      "cachePath": "reports/source-cache/docusate-sodium/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Docusate sodium",
+      "supports": [
+        "slug:docusate-sodium"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "docusate-sodium-tga-artg-coloxyl-docusate-2026-05-12",
+      "drugSlug": "docusate-sodium",
+      "sourceType": "tga-artg",
+      "title": "COLOXYL 50 docusate sodium ARTG public summary",
+      "url": "https://www.tga.gov.au/resources/artg/133299",
+      "cachePath": "reports/source-cache/docusate-sodium/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Coloxyl docusate sodium ARTG",
+      "supports": [
+        "slug:docusate-sodium",
+        "reviewed-full-entry",
+        "Australian ARTG identity",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "docusate-sodium-pbs-docusate-coloxyl-50-2026-05-12",
+      "drugSlug": "docusate-sodium",
+      "sourceType": "pbs",
+      "title": "PBS/RPBS docusate sodium item 4200C",
+      "url": "https://www.pbs.gov.au/medicine/item/4200C",
+      "cachePath": "reports/source-cache/docusate-sodium/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "PBS docusate sodium Coloxyl 50",
+      "supports": [
+        "slug:docusate-sodium",
+        "reviewed-full-entry",
+        "pbs-item",
+        "formulation/access",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "docusate-sodium-tga-otc-monograph-docusate-sennosides-2026-05-12",
+      "drugSlug": "docusate-sodium",
+      "sourceType": "tga-artg",
+      "title": "TGA draft OTC medicine monograph: laxatives docusate sodium and sennosides",
+      "url": "https://www.tga.gov.au/sites/default/files/consult-draft-otc-medicine-monograph-laxatives-docusate-sodium-sennosides-150430.pdf",
+      "cachePath": "reports/source-cache/docusate-sodium/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "TGA OTC monograph docusate sennosides",
+      "supports": [
+        "slug:docusate-sodium",
+        "reviewed-full-entry",
+        "Australian OTC label warnings",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Draft OTC monograph is used for label-warning context and does not replace a current product PI/CMI.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "docusate-sodium-state-health-wa-docusate-2026-05-12",
+      "drugSlug": "docusate-sodium",
+      "sourceType": "state-health",
+      "title": "Women and Newborn Health Service adult medication guideline: Docusate",
+      "url": "https://www.kemh.health.wa.gov.au/~/media/HSPs/NMHS/Hospitals/WNHS/Documents/Clinical-guidelines/Obs-Gyn-MPs/Docusate.pdf?thn=0",
+      "cachePath": "reports/source-cache/docusate-sodium/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "WA Health docusate adult medication guideline",
+      "supports": [
+        "slug:docusate-sodium",
+        "reviewed-full-entry",
+        "Australian state-health dosing and pregnancy/lactation guidance",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

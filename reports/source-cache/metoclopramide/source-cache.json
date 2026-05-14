@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "metoclopramide",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "metoclopramide-tga-search-2026-05-12",
+      "drugSlug": "metoclopramide",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Metoclopramide",
+      "url": "https://www.tga.gov.au/search?keywords=Metoclopramide",
+      "cachePath": "reports/source-cache/metoclopramide/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Metoclopramide",
+      "supports": [
+        "slug:metoclopramide"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "metoclopramide-pbs-search-2026-05-12",
+      "drugSlug": "metoclopramide",
+      "sourceType": "pbs",
+      "title": "PBS search: Metoclopramide",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Metoclopramide",
+      "cachePath": "reports/source-cache/metoclopramide/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Metoclopramide",
+      "supports": [
+        "slug:metoclopramide"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "metoclopramide-tga-pi-maxolon-metoclopramide-2026-05-12",
+      "drugSlug": "metoclopramide",
+      "sourceType": "tga-pi",
+      "title": "MAXOLON metoclopramide Australian Product Information and CMI",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/maxolon-tablets",
+      "cachePath": "reports/source-cache/metoclopramide/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Maxolon metoclopramide Australian Product Information",
+      "supports": [
+        "slug:metoclopramide",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "metoclopramide-tga-pi-maxolon-injection-metoclopramide-2026-05-12",
+      "drugSlug": "metoclopramide",
+      "sourceType": "tga-pi",
+      "title": "MAXOLON metoclopramide injection Australian Product Information and CMI",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/maxolon-ampoules",
+      "cachePath": "reports/source-cache/metoclopramide/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Maxolon injection metoclopramide Australian Product Information",
+      "supports": [
+        "slug:metoclopramide",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:38:28.196Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "ziprasidone",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "ziprasidone-tga-search-2026-05-10",
+      "drugSlug": "ziprasidone",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Ziprasidone",
+      "url": "https://www.tga.gov.au/search?keywords=Ziprasidone",
+      "cachePath": "reports/source-cache/ziprasidone/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Ziprasidone",
+      "supports": [
+        "slug:ziprasidone"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "ziprasidone-pbs-search-2026-05-10",
+      "drugSlug": "ziprasidone",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: ziprasidone",
+      "url": "https://www.pbs.gov.au/pbs/search?term=ziprasidone",
+      "cachePath": "reports/source-cache/ziprasidone/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS ziprasidone",
+      "supports": [
+        "slug:ziprasidone",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "ziprasidone-tga-artg-65528-2026-05-10",
+      "drugSlug": "ziprasidone",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 65528: ZELDOX ziprasidone 60 mg capsule",
+      "url": "https://www.tga.gov.au/resources/artg/65528",
+      "cachePath": "reports/source-cache/ziprasidone/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Zeldox ziprasidone ARTG 65528",
+      "supports": [
+        "slug:ziprasidone",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "ziprasidone-tga-pi-artg-65528-2026-05-10",
+      "drugSlug": "ziprasidone",
+      "sourceType": "tga-pi",
+      "title": "ZELDOX Australian PI linked from ARTG 65528",
+      "url": "https://www.tga.gov.au/resources/artg/65528",
+      "cachePath": "reports/source-cache/ziprasidone/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Zeldox ziprasidone Australian Product Information",
+      "supports": [
+        "slug:ziprasidone",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "QTc contraindications and monitoring",
+        "food administration requirement",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-12T10:44:00.059Z",
+  "group": "sedatives-acute-calming",
+  "mode": "appraise",
+  "drugSlug": "zolpidem",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "zolpidem-tga-search-2026-05-12",
+      "drugSlug": "zolpidem",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Zolpidem",
+      "url": "https://www.tga.gov.au/search?keywords=Zolpidem",
+      "cachePath": "reports/source-cache/zolpidem/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Zolpidem",
+      "supports": [
+        "slug:zolpidem"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "zolpidem-pbs-search-2026-05-12",
+      "drugSlug": "zolpidem",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: zolpidem",
+      "url": "https://www.pbs.gov.au/pbs/search?term=zolpidem",
+      "cachePath": "reports/source-cache/zolpidem/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "PBS zolpidem",
+      "supports": [
+        "slug:zolpidem",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "zolpidem-tga-artg-127172-2026-05-12",
+      "drugSlug": "zolpidem",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 127172: ZOLPIDEM-WGR zolpidem 10 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/127172",
+      "cachePath": "reports/source-cache/zolpidem/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Zolpidem-WGR ARTG 127172",
+      "supports": [
+        "slug:zolpidem",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "zolpidem-tga-pi-artg-127172-2026-05-12",
+      "drugSlug": "zolpidem",
+      "sourceType": "tga-pi",
+      "title": "ZOLPIDEM-WGR Australian PI linked from ARTG 127172",
+      "url": "https://www.tga.gov.au/resources/artg/127172",
+      "cachePath": "reports/source-cache/zolpidem/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Zolpidem Australian Product Information",
+      "supports": [
+        "slug:zolpidem",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "zolpidem insomnia dosing",
+        "complex sleep behaviours and next-day impairment warnings",
+        "elderly dose sensitivity and pregnancy cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

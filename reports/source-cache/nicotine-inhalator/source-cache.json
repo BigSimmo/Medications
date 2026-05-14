@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-05-10T13:18:54.787Z",
+  "group": "addiction",
+  "mode": "appraise",
+  "drugSlug": "nicotine-inhalator",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "nicotine-inhalator-tga-pi-nicorette-2026-05-10",
+      "drugSlug": "nicotine-inhalator",
+      "sourceType": "tga-pi",
+      "title": "NICORETTE Inhalator Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/pcpnicin.pdf",
+      "cachePath": "reports/source-cache/nicotine-inhalator/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Nicorette inhalator Australian Product Information nicotine",
+      "supports": [
+        "slug:nicotine-inhalator",
+        "reviewed-full-entry",
+        "15 mg cartridge buccal inhalation formulation",
+        "nicotine absorbed in the mouth",
+        "children under 12 contraindication",
+        "asthma/chronic throat disease caution",
+        "renal/hepatic impairment cautions",
+        "pregnancy and lactation cautions",
+        "CYP1A2 changes after smoking cessation"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 0
+}

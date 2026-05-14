@@ -1,0 +1,43 @@
+{
+  "candidateVersion": 1,
+  "status": "needs_review",
+  "decision": "needs_human_review",
+  "target": {
+    "mode": "create"
+  },
+  "source": {
+    "title": "Replace with source title",
+    "submittedAt": "2026-05-08T00:00:00.000Z",
+    "summary": "Briefly describe the source material and what it may improve.",
+    "references": [
+      {
+        "title": "Replace with authoritative source name",
+        "origin": "AMH / eTG / TGA / PBS / local guideline / uploaded document",
+        "retrievedAt": "2026-05-08"
+      }
+    ]
+  },
+  "appraisal": {
+    "confidence": "low",
+    "riskLevel": "medium",
+    "scores": {
+      "relevance": 0,
+      "evidence": 0,
+      "novelty": 0,
+      "safety": 0,
+      "clarity": 0,
+      "structureFit": 0,
+      "overall": 0
+    },
+    "rationale": [],
+    "risks": [
+      "Unreviewed clinical content"
+    ],
+    "requiredVerification": [
+      "Confirm source authority and date.",
+      "Check clinical claims against appropriate Australian sources.",
+      "Rewrite payload into the app structure and include a source section."
+    ],
+    "decisionReason": "Draft candidate only."
+  }
+}

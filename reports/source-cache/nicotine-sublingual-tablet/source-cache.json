@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-05-12T06:03:46.758Z",
+  "group": "addiction",
+  "mode": "appraise",
+  "drugSlug": "nicotine-sublingual-tablet",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "nicotine-sublingual-tablet-tga-search-2026-05-12",
+      "drugSlug": "nicotine-sublingual-tablet",
+      "sourceType": "tga-pi",
+      "title": "TGA search: Nicorette Microtab nicotine sublingual tablet",
+      "url": "https://www.tga.gov.au/search?keywords=Nicorette%20Microtab%20nicotine%20sublingual%20tablet",
+      "cachePath": "reports/source-cache/nicotine-sublingual-tablet/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Nicorette Microtab nicotine sublingual tablet Product Information",
+      "supports": [
+        "slug:nicotine-sublingual-tablet"
+      ],
+      "limitations": [
+        "Search URL only. Exact Australian PI/CMI source was not recorded in this batch; do not change sublingual-tablet clinical details from this record."
+      ]
+    },
+    {
+      "sourceId": "nicotine-sublingual-tablet-tga-cmi-healthdirect-nicorette-microtab-2026-05-12",
+      "drugSlug": "nicotine-sublingual-tablet",
+      "sourceType": "tga-cmi",
+      "title": "healthdirect medicine record: NICORETTE MICROTAB nicotine 2 mg sublingual tablet",
+      "url": "https://www.healthdirect.gov.au/medicines/brand/amt%2C13101000168102/nicorette-microtab",
+      "cachePath": "reports/source-cache/nicotine-sublingual-tablet/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Nicorette Microtab nicotine 2mg sublingual tablet Australian medicine information",
+      "supports": [
+        "slug:nicotine-sublingual-tablet",
+        "reviewed-full-entry",
+        "Australian ARTG-derived product identity",
+        "nicotine 2 mg sublingual tablet formulation",
+        "tobacco dependence indication",
+        "Not Scheduled status",
+        "pregnancy benefit-risk advice"
+      ],
+      "limitations": [
+        "healthdirect medicine information is used as the exact current public Australian medicine-information source because a current public Australian PI PDF was not located in the public index.",
+        "Use exact PI/CMI if it becomes publicly available before making new dose-limit, contraindication, renal/hepatic, or interaction rewrites.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

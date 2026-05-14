@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-05-10T14:06:22.208Z",
+  "group": "antidepressants",
+  "mode": "appraise",
+  "drugSlug": "fluoxetine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "fluoxetine-tga-search-2026-05-10",
+      "drugSlug": "fluoxetine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Fluoxetine",
+      "url": "https://www.tga.gov.au/search?keywords=Fluoxetine",
+      "cachePath": "reports/source-cache/fluoxetine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Fluoxetine",
+      "supports": [
+        "slug:fluoxetine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "fluoxetine-pbs-search-2026-05-10",
+      "drugSlug": "fluoxetine",
+      "sourceType": "pbs",
+      "title": "PBS search checked: fluoxetine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=fluoxetine",
+      "cachePath": "reports/source-cache/fluoxetine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS fluoxetine",
+      "supports": [
+        "slug:fluoxetine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "fluoxetine-tga-artg-64564-2026-05-10",
+      "drugSlug": "fluoxetine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 64564: FLUOXETINE SANDOZ fluoxetine 20 mg capsule",
+      "url": "https://www.tga.gov.au/resources/artg/64564",
+      "cachePath": "reports/source-cache/fluoxetine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Fluoxetine Sandoz ARTG 64564",
+      "supports": [
+        "slug:fluoxetine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "fluoxetine-tga-pi-prozac-2026-05-10",
+      "drugSlug": "fluoxetine",
+      "sourceType": "tga-pi",
+      "title": "PROZAC Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/lypproza.pdf",
+      "cachePath": "reports/source-cache/fluoxetine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Prozac fluoxetine Australian Product Information",
+      "supports": [
+        "slug:fluoxetine",
+        "reviewed-full-entry",
+        "MDD/OCD/PMDD indications",
+        "20 mg capsule formulation",
+        "long half-life and washout implications",
+        "MAOI/pimozide contraindications",
+        "CYP2D6 and serotonin syndrome cautions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "fluoxetine-tga-cmi-zactin-2026-05-10",
+      "drugSlug": "fluoxetine",
+      "sourceType": "tga-cmi",
+      "title": "ZACTIN Consumer Medicine Information",
+      "url": "https://apps.medicines.org.au/mob/item.cfm?handle=afczactc&src=Direct&type=cmi",
+      "cachePath": "reports/source-cache/fluoxetine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Zactin fluoxetine CMI",
+      "supports": [
+        "slug:fluoxetine",
+        "reviewed-full-entry",
+        "patient-facing fluoxetine safety information"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

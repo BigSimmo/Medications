@@ -1,0 +1,107 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "formoterol",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "formoterol-tga-search-2026-05-12",
+      "drugSlug": "formoterol",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Formoterol",
+      "url": "https://www.tga.gov.au/search?keywords=Formoterol",
+      "cachePath": "reports/source-cache/formoterol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Formoterol",
+      "supports": [
+        "slug:formoterol"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "formoterol-pbs-search-2026-05-12",
+      "drugSlug": "formoterol",
+      "sourceType": "pbs",
+      "title": "PBS search: Formoterol",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Formoterol",
+      "cachePath": "reports/source-cache/formoterol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Formoterol",
+      "supports": [
+        "slug:formoterol"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "formoterol-tga-pi-foradile-formoterol-2026-05-12",
+      "drugSlug": "formoterol",
+      "sourceType": "tga-pi",
+      "title": "FORADILE formoterol Australian Product Information and CMI",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/foradile-powder-for-inhalation",
+      "cachePath": "reports/source-cache/formoterol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Foradile formoterol Australian Product Information",
+      "supports": [
+        "slug:formoterol",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "acute bronchospasm limitations",
+        "inhaler technique"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "formoterol-tga-pi-oxis-formoterol-2026-05-12",
+      "drugSlug": "formoterol",
+      "sourceType": "tga-pi",
+      "title": "OXIS formoterol Australian Product Information and CMI",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/oxis-turbuhaler",
+      "cachePath": "reports/source-cache/formoterol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Oxis formoterol Australian Product Information",
+      "supports": [
+        "slug:formoterol",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "acute bronchospasm limitations",
+        "inhaler technique"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "linagliptin",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "linagliptin-tga-search-2026-05-13",
+      "drugSlug": "linagliptin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Linagliptin",
+      "url": "https://www.tga.gov.au/search?keywords=Linagliptin",
+      "cachePath": "reports/source-cache/linagliptin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Linagliptin",
+      "supports": [
+        "slug:linagliptin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "linagliptin-pbs-search-2026-05-13",
+      "drugSlug": "linagliptin",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: linagliptin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=linagliptin",
+      "cachePath": "reports/source-cache/linagliptin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS linagliptin",
+      "supports": [
+        "slug:linagliptin",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "linagliptin-tga-artg-175499-2026-05-13",
+      "drugSlug": "linagliptin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 175499: TRAJENTA linagliptin 5 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/175499",
+      "cachePath": "reports/source-cache/linagliptin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Trajenta linagliptin ARTG 175499",
+      "supports": [
+        "slug:linagliptin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "linagliptin-tga-pi-artg-175499-2026-05-13",
+      "drugSlug": "linagliptin",
+      "sourceType": "tga-pi",
+      "title": "TRAJENTA Australian PI linked from ARTG 175499",
+      "url": "https://www.tga.gov.au/resources/artg/175499",
+      "cachePath": "reports/source-cache/linagliptin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Trajenta linagliptin Product Information",
+      "supports": [
+        "slug:linagliptin",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "diabetes indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

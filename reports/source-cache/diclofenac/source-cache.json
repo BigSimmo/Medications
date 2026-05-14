@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "diclofenac",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "diclofenac-tga-search-2026-05-12",
+      "drugSlug": "diclofenac",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Diclofenac",
+      "url": "https://www.tga.gov.au/search?keywords=Diclofenac",
+      "cachePath": "reports/source-cache/diclofenac/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Diclofenac",
+      "supports": [
+        "slug:diclofenac"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "diclofenac-pbs-search-2026-05-12",
+      "drugSlug": "diclofenac",
+      "sourceType": "pbs",
+      "title": "PBS search: Diclofenac",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Diclofenac",
+      "cachePath": "reports/source-cache/diclofenac/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Diclofenac",
+      "supports": [
+        "slug:diclofenac"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "diclofenac-tga-pi-voltaren-diclofenac-2026-05-12",
+      "drugSlug": "diclofenac",
+      "sourceType": "tga-pi",
+      "title": "VOLTAREN diclofenac sodium Australian Product Information",
+      "url": "https://apps.medicines.org.au/pdf.cfm?drug=Voltaren&handle=nvpvltal",
+      "cachePath": "reports/source-cache/diclofenac/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "diclofenac Voltaren Australian Product Information",
+      "supports": [
+        "slug:diclofenac",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

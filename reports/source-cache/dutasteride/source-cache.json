@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "dutasteride",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "dutasteride-tga-search-2026-05-12",
+      "drugSlug": "dutasteride",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Dutasteride",
+      "url": "https://www.tga.gov.au/search?keywords=Dutasteride",
+      "cachePath": "reports/source-cache/dutasteride/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Dutasteride",
+      "supports": [
+        "slug:dutasteride"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "dutasteride-pbs-search-2026-05-12",
+      "drugSlug": "dutasteride",
+      "sourceType": "pbs",
+      "title": "PBS search: Dutasteride",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Dutasteride",
+      "cachePath": "reports/source-cache/dutasteride/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Dutasteride",
+      "supports": [
+        "slug:dutasteride"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "dutasteride-tga-pi-avodart-dutasteride-2026-05-12",
+      "drugSlug": "dutasteride",
+      "sourceType": "tga-pi",
+      "title": "AVODART dutasteride Australian Product Information",
+      "url": "https://au.gsk.com/media/6269/avodart_pi_012_approved.pdf",
+      "cachePath": "reports/source-cache/dutasteride/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Avodart dutasteride Australian Product Information",
+      "supports": [
+        "slug:dutasteride",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "urology indication and practical counselling"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "dutasteride-tga-cmi-avodart-dutasteride-2026-05-12",
+      "drugSlug": "dutasteride",
+      "sourceType": "tga-cmi",
+      "title": "AVODART dutasteride Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/avodart-capsules",
+      "cachePath": "reports/source-cache/dutasteride/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Avodart dutasteride Australian CMI",
+      "supports": [
+        "slug:dutasteride",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "urology indication and practical counselling"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

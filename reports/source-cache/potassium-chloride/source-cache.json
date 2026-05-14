@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-05-12T04:36:49.730Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "potassium-chloride",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "potassium-chloride-tga-search-2026-05-12",
+      "drugSlug": "potassium-chloride",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Potassium chloride",
+      "url": "https://www.tga.gov.au/search?keywords=Potassium%20chloride",
+      "cachePath": "reports/source-cache/potassium-chloride/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Potassium chloride",
+      "supports": [
+        "slug:potassium-chloride"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "potassium-chloride-pbs-search-2026-05-12",
+      "drugSlug": "potassium-chloride",
+      "sourceType": "pbs",
+      "title": "PBS search: Potassium chloride",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Potassium%20chloride",
+      "cachePath": "reports/source-cache/potassium-chloride/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Potassium chloride",
+      "supports": [
+        "slug:potassium-chloride"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "potassium-chloride-tga-cmi-slow-k-potassium-chloride-2026-05-12",
+      "drugSlug": "potassium-chloride",
+      "sourceType": "tga-cmi",
+      "title": "SLOW-K potassium chloride Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/slow-k-slow-release-tablets",
+      "cachePath": "reports/source-cache/potassium-chloride/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Slow-K potassium chloride Australian CMI",
+      "supports": [
+        "slug:potassium-chloride",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "deficiency treatment and toxicity cautions",
+        "Australian nutrient reference values"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

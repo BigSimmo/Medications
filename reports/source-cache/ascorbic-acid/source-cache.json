@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-05-12T04:36:49.730Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "ascorbic-acid",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "ascorbic-acid-tga-search-2026-05-12",
+      "drugSlug": "ascorbic-acid",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Ascorbic Acid",
+      "url": "https://www.tga.gov.au/search?keywords=Ascorbic%20Acid",
+      "cachePath": "reports/source-cache/ascorbic-acid/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Ascorbic Acid",
+      "supports": [
+        "slug:ascorbic-acid"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "ascorbic-acid-pbs-search-2026-05-12",
+      "drugSlug": "ascorbic-acid",
+      "sourceType": "pbs",
+      "title": "PBS search: Ascorbic Acid",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Ascorbic%20Acid",
+      "cachePath": "reports/source-cache/ascorbic-acid/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Ascorbic Acid",
+      "supports": [
+        "slug:ascorbic-acid"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "ascorbic-acid-nrv-vitamin-c-2026-05-12",
+      "drugSlug": "ascorbic-acid",
+      "sourceType": "australian-guideline",
+      "title": "NHMRC/Eat For Health Nutrient Reference Values: Vitamin C",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients",
+      "cachePath": "reports/source-cache/ascorbic-acid/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Australian nutrient reference values vitamin C ascorbic acid",
+      "supports": [
+        "slug:ascorbic-acid",
+        "reviewed-full-entry",
+        "Public Australian guideline or official nutrition reference",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "deficiency treatment and toxicity cautions",
+        "Australian nutrient reference values"
+      ],
+      "limitations": [
+        "Guideline/reference source is used where a stable Australian PI/CMI is not available or where the entry is an unscheduled nutrient rather than a medicine monograph.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

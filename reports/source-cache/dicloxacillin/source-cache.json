@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "dicloxacillin",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "dicloxacillin-tga-search-2026-05-13",
+      "drugSlug": "dicloxacillin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Dicloxacillin",
+      "url": "https://www.tga.gov.au/search?keywords=Dicloxacillin",
+      "cachePath": "reports/source-cache/dicloxacillin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Dicloxacillin",
+      "supports": [
+        "slug:dicloxacillin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "dicloxacillin-pbs-search-2026-05-13",
+      "drugSlug": "dicloxacillin",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: dicloxacillin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=dicloxacillin",
+      "cachePath": "reports/source-cache/dicloxacillin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS dicloxacillin",
+      "supports": [
+        "slug:dicloxacillin",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "dicloxacillin-tga-artg-289107-2026-05-13",
+      "drugSlug": "dicloxacillin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 289107: DICLOXACILLIN VIATRIS 500 mg capsule",
+      "url": "https://www.tga.gov.au/resources/artg/289107",
+      "cachePath": "reports/source-cache/dicloxacillin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Dicloxacillin Viatris ARTG 289107",
+      "supports": [
+        "slug:dicloxacillin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "dicloxacillin-tga-pi-artg-289107-2026-05-13",
+      "drugSlug": "dicloxacillin",
+      "sourceType": "tga-pi",
+      "title": "DICLOXACILLIN VIATRIS Australian PI linked from ARTG 289107",
+      "url": "https://www.tga.gov.au/resources/artg/289107",
+      "cachePath": "reports/source-cache/dicloxacillin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Dicloxacillin Product Information",
+      "supports": [
+        "slug:dicloxacillin",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "dicloxacillin-tga-artg-391292-2026-05-13",
+      "drugSlug": "dicloxacillin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 391292: ARX-DICLOXACILLIN 500 mg capsule",
+      "url": "https://www.tga.gov.au/resources/artg/391292",
+      "cachePath": "reports/source-cache/dicloxacillin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "ARX-Dicloxacillin ARTG 391292",
+      "supports": [
+        "slug:dicloxacillin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

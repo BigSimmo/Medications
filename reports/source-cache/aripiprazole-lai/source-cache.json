@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-05-10T14:38:28.196Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "aripiprazole-lai",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "aripiprazole-lai-tga-search-2026-05-10",
+      "drugSlug": "aripiprazole-lai",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Aripiprazole LAI",
+      "url": "https://www.tga.gov.au/search?keywords=Aripiprazole%20LAI",
+      "cachePath": "reports/source-cache/aripiprazole-lai/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Aripiprazole LAI",
+      "supports": [
+        "slug:aripiprazole-lai"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "aripiprazole-lai-pbs-search-2026-05-10",
+      "drugSlug": "aripiprazole-lai",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: aripiprazole maintena",
+      "url": "https://www.pbs.gov.au/pbs/search?term=aripiprazole%20maintena",
+      "cachePath": "reports/source-cache/aripiprazole-lai/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS aripiprazole maintena",
+      "supports": [
+        "slug:aripiprazole-lai",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "aripiprazole-lai-tga-artg-297644-2026-05-10",
+      "drugSlug": "aripiprazole-lai",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 297644: ABILIFY MAINTENA aripiprazole 400 mg LAI",
+      "url": "https://www.tga.gov.au/resources/artg/297644",
+      "cachePath": "reports/source-cache/aripiprazole-lai/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Abilify Maintena aripiprazole ARTG 297644",
+      "supports": [
+        "slug:aripiprazole-lai",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "aripiprazole-lai-tga-artg-410032-2026-05-10",
+      "drugSlug": "aripiprazole-lai",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 410032: ABILIFY ASIMTUFII aripiprazole LAI",
+      "url": "https://www.tga.gov.au/resources/artg/410032",
+      "cachePath": "reports/source-cache/aripiprazole-lai/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Abilify Asimtufii aripiprazole ARTG 410032",
+      "supports": [
+        "slug:aripiprazole-lai",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "aripiprazole-lai-tga-pi-artg-297644-2026-05-10",
+      "drugSlug": "aripiprazole-lai",
+      "sourceType": "tga-pi",
+      "title": "ABILIFY MAINTENA Australian PI linked from ARTG 297644",
+      "url": "https://www.tga.gov.au/resources/artg/297644",
+      "cachePath": "reports/source-cache/aripiprazole-lai/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Abilify Maintena Australian Product Information",
+      "supports": [
+        "slug:aripiprazole-lai",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "LAI initiation and oral overlap",
+        "dose adjustment with CYP2D6/CYP3A4 interactions",
+        "pregnancy and hepatic cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

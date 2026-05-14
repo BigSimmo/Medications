@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:06:22.208Z",
+  "group": "antidepressants",
+  "mode": "appraise",
+  "drugSlug": "vortioxetine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "vortioxetine-tga-search-2026-05-10",
+      "drugSlug": "vortioxetine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Vortioxetine",
+      "url": "https://www.tga.gov.au/search?keywords=Vortioxetine",
+      "cachePath": "reports/source-cache/vortioxetine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Vortioxetine",
+      "supports": [
+        "slug:vortioxetine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "vortioxetine-pbs-search-2026-05-10",
+      "drugSlug": "vortioxetine",
+      "sourceType": "pbs",
+      "title": "PBS search checked: vortioxetine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=vortioxetine",
+      "cachePath": "reports/source-cache/vortioxetine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS vortioxetine",
+      "supports": [
+        "slug:vortioxetine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "vortioxetine-tga-artg-203970-2026-05-10",
+      "drugSlug": "vortioxetine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 203970: BRINTELLIX vortioxetine 20 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/203970",
+      "cachePath": "reports/source-cache/vortioxetine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Brintellix vortioxetine ARTG 203970",
+      "supports": [
+        "slug:vortioxetine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "vortioxetine-tga-pi-brintellix-2026-05-10",
+      "drugSlug": "vortioxetine",
+      "sourceType": "tga-pi",
+      "title": "BRINTELLIX Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/lupbrint.pdf",
+      "cachePath": "reports/source-cache/vortioxetine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Brintellix vortioxetine Australian Product Information",
+      "supports": [
+        "slug:vortioxetine",
+        "reviewed-full-entry",
+        "adult MDD indication and relapse prevention",
+        "5/10/15/20 mg tablet strengths",
+        "10 mg starting dose and 20 mg maximum",
+        "elderly dose caution",
+        "CYP2D6 interaction cautions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

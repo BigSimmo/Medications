@@ -1,0 +1,143 @@
+{
+  "generatedAt": "2026-05-12T05:56:13.925Z",
+  "group": "antidepressants",
+  "mode": "appraise",
+  "drugSlug": "phenelzine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "phenelzine-tga-search-2026-05-12",
+      "drugSlug": "phenelzine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Phenelzine",
+      "url": "https://www.tga.gov.au/search?keywords=Phenelzine",
+      "cachePath": "reports/source-cache/phenelzine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Phenelzine",
+      "supports": [
+        "slug:phenelzine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "phenelzine-pbs-search-2026-05-12",
+      "drugSlug": "phenelzine",
+      "sourceType": "pbs",
+      "title": "PBS search: Phenelzine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Phenelzine",
+      "cachePath": "reports/source-cache/phenelzine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Phenelzine",
+      "supports": [
+        "slug:phenelzine"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "phenelzine-tga-artg-462329-2026-05-12",
+      "drugSlug": "phenelzine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 462329: NARDIL phenelzine 15 mg tablet bottle",
+      "url": "https://www.tga.gov.au/resources/artg/462329",
+      "cachePath": "reports/source-cache/phenelzine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Nardil phenelzine ARTG 462329",
+      "supports": [
+        "slug:phenelzine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "phenelzine-medicine-finder-nardil-pi-2026-05-12",
+      "drugSlug": "phenelzine",
+      "sourceType": "tga-pi",
+      "title": "NARDIL Australian Medicine Finder PI/CMI",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/nardil-phenelzine-tablets",
+      "cachePath": "reports/source-cache/phenelzine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Nardil phenelzine Australian Product Information",
+      "supports": [
+        "slug:phenelzine",
+        "reviewed-full-entry",
+        "MAOI antidepressant indication and dosing",
+        "hypertensive crisis and tyramine restriction warnings",
+        "serotonergic and sympathomimetic interaction contraindications",
+        "washout requirements"
+      ],
+      "limitations": [
+        "Australian Medicine Finder renders current Australian PI/CMI text; direct ARTG identity is recorded separately where available.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "phenelzine-tga-safety-nardil-discontinuation-2026-05-12",
+      "drugSlug": "phenelzine",
+      "sourceType": "tga-safety-alert",
+      "title": "TGA: Discontinuation of Nardil phenelzine",
+      "url": "https://www.tga.gov.au/sites/default/files/phenelzine-nardil-discontinuation.pdf",
+      "cachePath": "reports/source-cache/phenelzine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "TGA Nardil phenelzine discontinuation Australia",
+      "supports": [
+        "slug:phenelzine",
+        "reviewed-full-entry",
+        "Australian availability/source-gap context",
+        "Nardil supply discontinuation context"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "phenelzine-healthdirect-nardil-2026-05-12",
+      "drugSlug": "phenelzine",
+      "sourceType": "australian-guideline",
+      "title": "Healthdirect: Nardil phenelzine medicine record",
+      "url": "https://www.healthdirect.gov.au/medicines/brand/amt%2C3801011000036100/nardil",
+      "cachePath": "reports/source-cache/phenelzine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Healthdirect Nardil phenelzine",
+      "supports": [
+        "slug:phenelzine",
+        "reviewed-full-entry",
+        "Australian medicine identity and patient-facing source pointer"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "phenelzine-pbs-not-listed-checked-2026-05-12",
+      "drugSlug": "phenelzine",
+      "sourceType": "pbs",
+      "title": "PBS search checked: phenelzine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=phenelzine",
+      "cachePath": "reports/source-cache/phenelzine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "PBS phenelzine",
+      "supports": [
+        "slug:phenelzine",
+        "reviewed-full-entry",
+        "pbs-not-listed-checked"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

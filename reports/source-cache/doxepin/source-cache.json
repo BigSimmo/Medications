@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:06:22.208Z",
+  "group": "antidepressants",
+  "mode": "appraise",
+  "drugSlug": "doxepin",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "doxepin-tga-search-2026-05-10",
+      "drugSlug": "doxepin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Doxepin",
+      "url": "https://www.tga.gov.au/search?keywords=Doxepin",
+      "cachePath": "reports/source-cache/doxepin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Doxepin",
+      "supports": [
+        "slug:doxepin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "doxepin-pbs-search-2026-05-10",
+      "drugSlug": "doxepin",
+      "sourceType": "pbs",
+      "title": "PBS search checked: doxepin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=doxepin",
+      "cachePath": "reports/source-cache/doxepin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS doxepin",
+      "supports": [
+        "slug:doxepin",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "doxepin-tga-artg-308999-2026-05-10",
+      "drugSlug": "doxepin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 308999: DEPTRAN doxepin 10 mg capsule",
+      "url": "https://www.tga.gov.au/resources/artg/308999",
+      "cachePath": "reports/source-cache/doxepin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Deptran doxepin ARTG 308999",
+      "supports": [
+        "slug:doxepin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "doxepin-tga-pi-deptran-2026-05-10",
+      "drugSlug": "doxepin",
+      "sourceType": "tga-pi",
+      "title": "DEPTRAN Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/afpdeptr.pdf",
+      "cachePath": "reports/source-cache/doxepin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Deptran doxepin Australian Product Information",
+      "supports": [
+        "slug:doxepin",
+        "reviewed-full-entry",
+        "major depression indication",
+        "10/25/50/75 mg formulations",
+        "30-300 mg/day dose range",
+        "MAOI contraindication",
+        "TCA interaction warnings"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

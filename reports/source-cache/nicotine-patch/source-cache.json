@@ -1,0 +1,55 @@
+{
+  "generatedAt": "2026-05-10T13:18:54.787Z",
+  "group": "addiction",
+  "mode": "appraise",
+  "drugSlug": "nicotine-patch",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "nicotine-patch-tga-pi-nicorette-invisipatch-2026-05-10",
+      "drugSlug": "nicotine-patch",
+      "sourceType": "tga-pi",
+      "title": "NICORETTE 16hr INVISIPATCH Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/pcpinvis.pdf",
+      "cachePath": "reports/source-cache/nicotine-patch/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Nicorette Invisipatch Australian Product Information nicotine patch",
+      "supports": [
+        "slug:nicotine-patch",
+        "reviewed-full-entry",
+        "16-hour nicotine patch strengths",
+        "combination therapy with short-acting NRT",
+        "maximum short-acting NRT doses in combination",
+        "contraindications and cautions",
+        "smoking cessation interaction context"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "nicotine-patch-tga-pi-nicabate-2026-05-10",
+      "drugSlug": "nicotine-patch",
+      "sourceType": "tga-pi",
+      "title": "NICABATE Patch Australian Product Information",
+      "url": "https://apps.medicines.org.au/pdf.cfm?drug=Nicabate%20Patch&handle=gcpnicap&src=Updated+Products",
+      "cachePath": "reports/source-cache/nicotine-patch/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Nicabate Patch Australian Product Information nicotine",
+      "supports": [
+        "slug:nicotine-patch",
+        "patch formulation",
+        "dose limits",
+        "instructions for use",
+        "precautions"
+      ],
+      "limitations": [
+        "Batch source pack metadata only. Do not change clinical or regulatory content from this source without exact before/after evidence review."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 0
+}

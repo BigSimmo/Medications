@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-12T06:04:51.294Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "trifluoperazine",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "trifluoperazine-tga-search-2026-05-12",
+      "drugSlug": "trifluoperazine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Trifluoperazine",
+      "url": "https://www.tga.gov.au/search?keywords=Trifluoperazine",
+      "cachePath": "reports/source-cache/trifluoperazine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Trifluoperazine",
+      "supports": [
+        "slug:trifluoperazine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "trifluoperazine-pbs-search-2026-05-12",
+      "drugSlug": "trifluoperazine",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: trifluoperazine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=trifluoperazine",
+      "cachePath": "reports/source-cache/trifluoperazine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "PBS trifluoperazine",
+      "supports": [
+        "slug:trifluoperazine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "trifluoperazine-tga-cancellation-stelazine-71780-2026-05-12",
+      "drugSlug": "trifluoperazine",
+      "sourceType": "tga-artg",
+      "title": "TGA cancellation record: STELAZINE trifluoperazine 5 mg bottle ARTG 71780",
+      "url": "https://www.tga.gov.au/resources/cancellations-by-sponsors/stelazine-trifluoperazine-5mg-hydrochloride-tablet-bottle-cancelled-under-s301c",
+      "cachePath": "reports/source-cache/trifluoperazine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Stelazine trifluoperazine ARTG 71780 cancellation",
+      "supports": [
+        "slug:trifluoperazine",
+        "reviewed-full-entry",
+        "historical Australian ARTG identity",
+        "trifluoperazine supply/source-gap context"
+      ],
+      "limitations": [
+        "Cancelled ARTG record. Use current Australian sponsor/PI evidence if re-supply or active ARTG status changes.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "trifluoperazine-tga-cmi-stelazine-2026-05-12",
+      "drugSlug": "trifluoperazine",
+      "sourceType": "tga-cmi",
+      "title": "STELAZINE trifluoperazine Australian Consumer Medicine Information",
+      "url": "https://medsinfo.com.au/api/documents/Stelazine_CMI?format=pdf",
+      "cachePath": "reports/source-cache/trifluoperazine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Stelazine trifluoperazine Australian Consumer Medicine Information",
+      "supports": [
+        "slug:trifluoperazine",
+        "reviewed-full-entry",
+        "Australian patient-facing medicine information",
+        "trifluoperazine indication and administration context",
+        "population cautions and interaction warnings",
+        "source-reviewed status for current guide row appraisal"
+      ],
+      "limitations": [
+        "CMI is patient-facing and is not a substitute for the latest full PI where exact dose-limit or specialist prescribing detail is required.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

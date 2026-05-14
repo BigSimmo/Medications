@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "gliclazide",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "gliclazide-tga-search-2026-05-13",
+      "drugSlug": "gliclazide",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Gliclazide",
+      "url": "https://www.tga.gov.au/search?keywords=Gliclazide",
+      "cachePath": "reports/source-cache/gliclazide/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Gliclazide",
+      "supports": [
+        "slug:gliclazide"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "gliclazide-pbs-search-2026-05-13",
+      "drugSlug": "gliclazide",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: gliclazide",
+      "url": "https://www.pbs.gov.au/pbs/search?term=gliclazide",
+      "cachePath": "reports/source-cache/gliclazide/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS gliclazide",
+      "supports": [
+        "slug:gliclazide",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "gliclazide-tga-artg-316936-2026-05-13",
+      "drugSlug": "gliclazide",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 316936: PHARMACOR GLICLAMIRON gliclazide MR 60 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/316936",
+      "cachePath": "reports/source-cache/gliclazide/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Gliclazide MR ARTG 316936",
+      "supports": [
+        "slug:gliclazide",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "gliclazide-tga-pi-artg-316936-2026-05-13",
+      "drugSlug": "gliclazide",
+      "sourceType": "tga-pi",
+      "title": "GLICLAZIDE MR Australian PI linked from ARTG 316936",
+      "url": "https://www.tga.gov.au/resources/artg/316936",
+      "cachePath": "reports/source-cache/gliclazide/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Gliclazide MR Product Information",
+      "supports": [
+        "slug:gliclazide",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "diabetes indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

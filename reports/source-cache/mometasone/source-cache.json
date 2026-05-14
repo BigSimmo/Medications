@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "mometasone",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "mometasone-tga-search-2026-05-12",
+      "drugSlug": "mometasone",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Mometasone",
+      "url": "https://www.tga.gov.au/search?keywords=Mometasone",
+      "cachePath": "reports/source-cache/mometasone/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Mometasone",
+      "supports": [
+        "slug:mometasone"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "mometasone-pbs-search-2026-05-12",
+      "drugSlug": "mometasone",
+      "sourceType": "pbs",
+      "title": "PBS search: Mometasone",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Mometasone",
+      "cachePath": "reports/source-cache/mometasone/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Mometasone",
+      "supports": [
+        "slug:mometasone"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "mometasone-tga-pi-nasonex-mometasone-2026-05-12",
+      "drugSlug": "mometasone",
+      "sourceType": "tga-pi",
+      "title": "NASONEX mometasone Australian Product Information and CMI",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/nasonex-aqueous-nasal-spray-0-05-alcohol-free",
+      "cachePath": "reports/source-cache/mometasone/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Nasonex mometasone Australian Product Information",
+      "supports": [
+        "slug:mometasone",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "acute bronchospasm limitations",
+        "inhaler technique"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

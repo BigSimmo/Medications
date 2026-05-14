@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "clopidogrel",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "clopidogrel-tga-search-2026-05-13",
+      "drugSlug": "clopidogrel",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Clopidogrel",
+      "url": "https://www.tga.gov.au/search?keywords=Clopidogrel",
+      "cachePath": "reports/source-cache/clopidogrel/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Clopidogrel",
+      "supports": [
+        "slug:clopidogrel"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "clopidogrel-pbs-search-2026-05-13",
+      "drugSlug": "clopidogrel",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: clopidogrel",
+      "url": "https://www.pbs.gov.au/pbs/search?term=clopidogrel",
+      "cachePath": "reports/source-cache/clopidogrel/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS clopidogrel",
+      "supports": [
+        "slug:clopidogrel",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "clopidogrel-tga-artg-151257-2026-05-13",
+      "drugSlug": "clopidogrel",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 151257: PLAVIX clopidogrel 300 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/151257",
+      "cachePath": "reports/source-cache/clopidogrel/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Plavix clopidogrel ARTG 151257",
+      "supports": [
+        "slug:clopidogrel",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "clopidogrel-tga-pi-artg-151257-2026-05-13",
+      "drugSlug": "clopidogrel",
+      "sourceType": "tga-pi",
+      "title": "PLAVIX Australian PI linked from ARTG 151257",
+      "url": "https://www.tga.gov.au/resources/artg/151257",
+      "cachePath": "reports/source-cache/clopidogrel/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Plavix clopidogrel Product Information",
+      "supports": [
+        "slug:clopidogrel",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "antiplatelet indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "bleeding-risk and perioperative warnings",
+        "pregnancy/lactation status",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

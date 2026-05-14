@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "hydralazine",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "hydralazine-tga-search-2026-05-12",
+      "drugSlug": "hydralazine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Hydralazine",
+      "url": "https://www.tga.gov.au/search?keywords=Hydralazine",
+      "cachePath": "reports/source-cache/hydralazine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Hydralazine",
+      "supports": [
+        "slug:hydralazine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "hydralazine-pbs-search-2026-05-12",
+      "drugSlug": "hydralazine",
+      "sourceType": "pbs",
+      "title": "PBS search: Hydralazine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Hydralazine",
+      "cachePath": "reports/source-cache/hydralazine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Hydralazine",
+      "supports": [
+        "slug:hydralazine"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "hydralazine-tga-cmi-apresoline-hydralazine-2026-05-12",
+      "drugSlug": "hydralazine",
+      "sourceType": "tga-cmi",
+      "title": "APRESOLINE hydralazine Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/apresoline-powder-for-injection",
+      "cachePath": "reports/source-cache/hydralazine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "hydralazine Apresoline Australian CMI",
+      "supports": [
+        "slug:hydralazine",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "vasopressor/vasodilator indications",
+        "acute haemodynamic monitoring",
+        "extravasation/tissue injury warnings",
+        "pregnancy cautions",
+        "renal/hepatic cautions",
+        "ICU/theatre use"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

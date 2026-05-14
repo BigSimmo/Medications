@@ -1,0 +1,396 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: Clinical Drug Guide API specification.
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: drugs
+    description: Drug catalogue operations
+  - name: guide
+    description: Static guide and converter reference pages
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /:
+    get:
+      operationId: getGuideShell
+      tags: [guide]
+      summary: Clinical Drug Guide shell
+      responses:
+        "200":
+          description: HTML shell
+          content:
+            text/html:
+              schema:
+                type: string
+  /converter-quickref:
+    get:
+      operationId: getConverterQuickref
+      tags: [guide]
+      summary: Converter quick reference page
+      responses:
+        "200":
+          description: HTML quick reference
+          content:
+            text/html:
+              schema:
+                type: string
+  /drugs:
+    get:
+      operationId: getDrugs
+      tags: [drugs]
+      summary: List drugs as a flat index
+      deprecated: true
+      responses:
+        "200":
+          description: Flat drug list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DrugIndexItem"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    post:
+      operationId: createDrug
+      tags: [drugs]
+      summary: Create a drug entry
+      security:
+        - AdminBearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DrugCreate"
+      responses:
+        "201":
+          description: Created drug identity
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DrugWriteResult"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /drugs/categories:
+    get:
+      operationId: getDrugCategories
+      tags: [drugs]
+      summary: List drugs grouped by category
+      description: Returns all drugs organised into category groups.
+      responses:
+        "200":
+          description: Category list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DrugCategoryGroup"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /drugs/{idOrSlug}:
+    get:
+      operationId: getDrug
+      tags: [drugs]
+      summary: Get a drug by numeric id or slug
+      parameters:
+        - $ref: "#/components/parameters/IdOrSlug"
+      responses:
+        "200":
+          description: Full drug entry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Drug"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    put:
+      operationId: updateDrug
+      tags: [drugs]
+      summary: Update a drug by numeric id
+      security:
+        - AdminBearer: []
+      parameters:
+        - $ref: "#/components/parameters/IdOrSlug"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DrugUpdate"
+      responses:
+        "200":
+          description: Updated drug identity
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DrugWriteResult"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    delete:
+      operationId: deleteDrug
+      tags: [drugs]
+      summary: Delete a drug by numeric id
+      security:
+        - AdminBearer: []
+      parameters:
+        - $ref: "#/components/parameters/IdOrSlug"
+      responses:
+        "204":
+          description: Deleted
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/ServerError"
+components:
+  securitySchemes:
+    AdminBearer:
+      type: http
+      scheme: bearer
+      description: ADMIN_API_KEY bearer token for write endpoints.
+  parameters:
+    IdOrSlug:
+      name: idOrSlug
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Numeric drug id or URL slug.
+  responses:
+    ValidationError:
+      description: Validation error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ApiError"
+    Unauthorized:
+      description: Missing or invalid bearer token
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ApiError"
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ApiError"
+    ServerError:
+      description: Server error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ApiError"
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required: [status]
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+        fields:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+      required: [error]
+    DrugStat:
+      type: object
+      properties:
+        label:
+          type: string
+        value:
+          type: string
+        cls:
+          type: string
+        flag:
+          type: string
+      required: [label, value]
+    DrugSectionRow:
+      type: object
+      properties:
+        key:
+          type: string
+        val:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+      required: [key, val]
+    DrugSection:
+      type: object
+      properties:
+        title:
+          type: string
+        type:
+          type: string
+        rows:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/DrugSectionRow"
+      required: [title, type, rows]
+    DrugQuickRow:
+      type: object
+      properties:
+        label:
+          type: string
+        value:
+          type: string
+      required: [label, value]
+    DrugBase:
+      type: object
+      properties:
+        name:
+          type: string
+        class:
+          type: string
+        subclass:
+          type: string
+        category:
+          type: string
+        accent:
+          type: string
+          pattern: "^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$"
+        tag:
+          type: string
+        schedule:
+          type: string
+        stats:
+          type: array
+          maxItems: 4
+          items:
+            $ref: "#/components/schemas/DrugStat"
+        sections:
+          type: array
+          items:
+            $ref: "#/components/schemas/DrugSection"
+        quick:
+          type: array
+          maxItems: 11
+          items:
+            $ref: "#/components/schemas/DrugQuickRow"
+      required: [name, class, subclass, category, accent, tag, schedule]
+    DrugCreate:
+      $ref: "#/components/schemas/DrugBase"
+    DrugUpdate:
+      allOf:
+        - $ref: "#/components/schemas/DrugBase"
+      required: []
+    DrugIndexItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        name:
+          type: string
+        class:
+          type: string
+        subclass:
+          type: string
+        category:
+          type: string
+        accent:
+          type: string
+        tag:
+          type: string
+        schedule:
+          type: string
+      required: [id, slug, name, class, subclass, category, accent, tag, schedule]
+    DrugSummary:
+      allOf:
+        - $ref: "#/components/schemas/DrugIndexItem"
+        - type: object
+          properties:
+            indications:
+              type: array
+              items:
+                type: string
+            summary:
+              type:
+                - string
+                - "null"
+          required: [indications, summary]
+    DrugCategoryGroup:
+      type: object
+      properties:
+        category:
+          type: string
+        drugs:
+          type: array
+          items:
+            $ref: "#/components/schemas/DrugSummary"
+      required: [category, drugs]
+    Drug:
+      allOf:
+        - $ref: "#/components/schemas/DrugIndexItem"
+        - type: object
+          properties:
+            stats:
+              type: array
+              items:
+                $ref: "#/components/schemas/DrugStat"
+            sections:
+              type: array
+              items:
+                $ref: "#/components/schemas/DrugSection"
+            quick:
+              type:
+                - array
+                - "null"
+              maxItems: 11
+              items:
+                $ref: "#/components/schemas/DrugQuickRow"
+          required: [stats, sections, quick]
+    DrugWriteResult:
+      type: object
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        name:
+          type: string
+      required: [id, slug, name]

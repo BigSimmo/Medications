@@ -1,0 +1,117 @@
+{
+  "generatedAt": "2026-05-10T13:18:54.787Z",
+  "group": "addiction",
+  "mode": "appraise",
+  "drugSlug": "buprenorphine-sl-depot",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "buprenorphine-sl-depot-tga-artg-buvidal-295045-2026-05-10",
+      "drugSlug": "buprenorphine-sl-depot",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 295045: BUVIDAL MONTHLY buprenorphine 64 mg/0.18 mL modified release solution for injection",
+      "url": "https://www.tga.gov.au/resources/artg/295045",
+      "cachePath": "reports/source-cache/buprenorphine-sl-depot/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Buvidal Monthly buprenorphine ARTG 295045",
+      "supports": [
+        "slug:buprenorphine-sl-depot",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "PI/CMI links available"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "buprenorphine-sl-depot-tga-artg-sublocade-303753-2026-05-10",
+      "drugSlug": "buprenorphine-sl-depot",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG: SUBLOCADE buprenorphine modified-release injection",
+      "url": "https://www.tga.gov.au/resources/section-19a-approvals/approval-lapsed-sublocade-buprenorphine-extended-release-300-mg15-ml-injection-usa",
+      "cachePath": "reports/source-cache/buprenorphine-sl-depot/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Sublocade buprenorphine AUST R 303753",
+      "supports": [
+        "slug:buprenorphine-sl-depot",
+        "Australian product identity",
+        "Sublocade AUST R 303753 reference"
+      ],
+      "limitations": [
+        "Section 19A page is used only to anchor the AUST R identifier; Sublocade clinical claims use the Australian PI."
+      ]
+    },
+    {
+      "sourceId": "buprenorphine-sl-depot-tga-pi-buvidal-2026-05-10",
+      "drugSlug": "buprenorphine-sl-depot",
+      "sourceType": "tga-pi",
+      "title": "BUVIDAL Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/capbuvwm.pdf",
+      "cachePath": "reports/source-cache/buprenorphine-sl-depot/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Buvidal buprenorphine modified release injection Australian Product Information",
+      "supports": [
+        "slug:buprenorphine-sl-depot",
+        "reviewed-full-entry",
+        "weekly 8-32 mg and monthly 64-160 mg dosing range",
+        "subcutaneous administration by healthcare professional",
+        "opioid-dependence indication",
+        "pregnancy category C caution",
+        "hepatic monitoring and severe hepatic impairment caution"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "buprenorphine-sl-depot-tga-pi-sublocade-2026-05-10",
+      "drugSlug": "buprenorphine-sl-depot",
+      "sourceType": "tga-pi",
+      "title": "SUBLOCADE Australian Product Information",
+      "url": "https://apps.medicines.org.au/pdf.cfm?drug=Sublocade&handle=irpsublc&src=Updated+Products",
+      "cachePath": "reports/source-cache/buprenorphine-sl-depot/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Sublocade buprenorphine Australian Product Information",
+      "supports": [
+        "slug:buprenorphine-sl-depot",
+        "reviewed-full-entry",
+        "maintenance treatment of opioid dependence",
+        "verify transmucosal buprenorphine tolerance before first injection",
+        "recommended 300 mg monthly for first two months then 100 mg monthly maintenance",
+        "300 mg monthly maintenance may be considered if tolerated and response inadequate",
+        "baseline LFTs and viral hepatitis documentation recommended",
+        "healthcare-professional subcutaneous abdominal injection"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "buprenorphine-sl-depot-pbs-search-buvidal-sublocade-2026-05-10",
+      "drugSlug": "buprenorphine-sl-depot",
+      "sourceType": "pbs",
+      "title": "PBS search: buprenorphine modified release injection",
+      "url": "https://www.pbs.gov.au/pbs/search?term=buvidal",
+      "cachePath": "reports/source-cache/buprenorphine-sl-depot/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS Buvidal Sublocade buprenorphine modified release injection",
+      "supports": [
+        "slug:buprenorphine-sl-depot",
+        "reviewed-full-entry",
+        "pbs-item",
+        "S100 HSD Community Access",
+        "buprenorphine modified release injection strengths"
+      ],
+      "limitations": [
+        "PBS search supports access/formulation discovery; check individual item/restriction pages before prescribing.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 0
+}

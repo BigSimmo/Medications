@@ -1,0 +1,134 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "aztreonam",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "aztreonam-tga-search-2026-05-13",
+      "drugSlug": "aztreonam",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Aztreonam",
+      "url": "https://www.tga.gov.au/search?keywords=Aztreonam",
+      "cachePath": "reports/source-cache/aztreonam/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Aztreonam",
+      "supports": [
+        "slug:aztreonam"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "aztreonam-pbs-search-2026-05-13",
+      "drugSlug": "aztreonam",
+      "sourceType": "pbs",
+      "title": "PBS search: Aztreonam",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Aztreonam",
+      "cachePath": "reports/source-cache/aztreonam/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Aztreonam",
+      "supports": [
+        "slug:aztreonam"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "aztreonam-tga-artg-14032-2026-05-13",
+      "drugSlug": "aztreonam",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 14032: AZACTAM aztreonam 1 g powder for injection vial",
+      "url": "https://www.tga.gov.au/resources/artg/14032",
+      "cachePath": "reports/source-cache/aztreonam/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Azactam aztreonam ARTG 14032",
+      "supports": [
+        "slug:aztreonam",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "aztreonam-tga-pi-artg-14032-2026-05-13",
+      "drugSlug": "aztreonam",
+      "sourceType": "tga-pi",
+      "title": "AZACTAM Australian PI linked from ARTG 14032",
+      "url": "https://www.tga.gov.au/resources/artg/14032",
+      "cachePath": "reports/source-cache/aztreonam/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Azactam aztreonam Product Information",
+      "supports": [
+        "slug:aztreonam",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "aztreonam-acsqhc-azactam-cmi-2026-05-13",
+      "drugSlug": "aztreonam",
+      "sourceType": "tga-cmi",
+      "title": "Australian CMI: AZACTAM aztreonam",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/azactam-powder-for-injection",
+      "cachePath": "reports/source-cache/aztreonam/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Azactam aztreonam Australian Consumer Medicine Information",
+      "supports": [
+        "slug:aztreonam",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "CMI is used where a current public PI was not identified; re-open the linked CMI and relevant ARTG page before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "aztreonam-pbs-not-listed-checked-2026-05-13",
+      "drugSlug": "aztreonam",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: aztreonam",
+      "url": "https://www.pbs.gov.au/pbs/search?term=aztreonam",
+      "cachePath": "reports/source-cache/aztreonam/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS aztreonam",
+      "supports": [
+        "slug:aztreonam",
+        "reviewed-full-entry",
+        "pbs-not-listed-checked"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

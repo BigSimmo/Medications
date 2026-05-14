@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:38:28.196Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "paliperidone-er",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "paliperidone-er-tga-search-2026-05-10",
+      "drugSlug": "paliperidone-er",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Paliperidone ER",
+      "url": "https://www.tga.gov.au/search?keywords=Paliperidone%20ER",
+      "cachePath": "reports/source-cache/paliperidone-er/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Paliperidone ER",
+      "supports": [
+        "slug:paliperidone-er"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "paliperidone-er-pbs-search-2026-05-10",
+      "drugSlug": "paliperidone-er",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: paliperidone",
+      "url": "https://www.pbs.gov.au/pbs/search?term=paliperidone",
+      "cachePath": "reports/source-cache/paliperidone-er/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS paliperidone",
+      "supports": [
+        "slug:paliperidone-er",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "paliperidone-er-tga-artg-130732-2026-05-10",
+      "drugSlug": "paliperidone-er",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 130732: INVEGA paliperidone 12 mg modified release tablet",
+      "url": "https://www.tga.gov.au/resources/artg/130732",
+      "cachePath": "reports/source-cache/paliperidone-er/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Invega paliperidone ARTG 130732",
+      "supports": [
+        "slug:paliperidone-er",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "paliperidone-er-tga-pi-artg-130732-2026-05-10",
+      "drugSlug": "paliperidone-er",
+      "sourceType": "tga-pi",
+      "title": "INVEGA Australian PI linked from ARTG 130732",
+      "url": "https://www.tga.gov.au/resources/artg/130732",
+      "cachePath": "reports/source-cache/paliperidone-er/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Invega paliperidone Australian Product Information",
+      "supports": [
+        "slug:paliperidone-er",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "renal impairment dose limits",
+        "mechanical GI obstruction caution",
+        "elderly dementia warning"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

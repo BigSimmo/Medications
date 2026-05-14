@@ -1,0 +1,134 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "methotrexate",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "methotrexate-tga-search-2026-05-12",
+      "drugSlug": "methotrexate",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Methotrexate",
+      "url": "https://www.tga.gov.au/search?keywords=Methotrexate",
+      "cachePath": "reports/source-cache/methotrexate/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Methotrexate",
+      "supports": [
+        "slug:methotrexate"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "methotrexate-pbs-search-2026-05-12",
+      "drugSlug": "methotrexate",
+      "sourceType": "pbs",
+      "title": "PBS search: Methotrexate",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Methotrexate",
+      "cachePath": "reports/source-cache/methotrexate/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Methotrexate",
+      "supports": [
+        "slug:methotrexate"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "methotrexate-tga-pi-methoblastin-methotrexate-2026-05-12",
+      "drugSlug": "methotrexate",
+      "sourceType": "tga-pi",
+      "title": "METHOBLASTIN methotrexate Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/pfpmethb.pdf",
+      "cachePath": "reports/source-cache/methotrexate/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Methoblastin methotrexate Australian Product Information",
+      "supports": [
+        "slug:methotrexate",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "rheumatology/musculoskeletal indication and practical counselling"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "methotrexate-tga-cmi-methoblastin-methotrexate-2026-05-12",
+      "drugSlug": "methotrexate",
+      "sourceType": "tga-cmi",
+      "title": "METHOBLASTIN methotrexate Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/methoblastin-tablets",
+      "cachePath": "reports/source-cache/methotrexate/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Methoblastin methotrexate Australian CMI",
+      "supports": [
+        "slug:methotrexate",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "rheumatology/musculoskeletal indication and practical counselling"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "methotrexate-tga-safety-methotrexate-weekly-2026-05-12",
+      "drugSlug": "methotrexate",
+      "sourceType": "tga-safety-alert",
+      "title": "TGA safety alert: low-dose methotrexate once-weekly dosing",
+      "url": "https://www.tga.gov.au/news/safety-alerts/methotrexate-and-risk-death-low-dose-weekly-administration",
+      "cachePath": "reports/source-cache/methotrexate/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "TGA methotrexate once weekly dosing safety alert",
+      "supports": [
+        "slug:methotrexate",
+        "reviewed-full-entry",
+        "Australian safety alert weekly dosing",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "rheumatology/musculoskeletal indication and practical counselling"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

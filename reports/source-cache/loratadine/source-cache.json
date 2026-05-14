@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-05-12T02:58:52.138Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "loratadine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "loratadine-tga-search-2026-05-12",
+      "drugSlug": "loratadine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Loratadine",
+      "url": "https://www.tga.gov.au/search?keywords=Loratadine",
+      "cachePath": "reports/source-cache/loratadine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Loratadine",
+      "supports": [
+        "slug:loratadine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "loratadine-pbs-search-2026-05-12",
+      "drugSlug": "loratadine",
+      "sourceType": "pbs",
+      "title": "PBS search: Loratadine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Loratadine",
+      "cachePath": "reports/source-cache/loratadine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Loratadine",
+      "supports": [
+        "slug:loratadine"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "loratadine-tga-cmi-claratyne-loratadine-2026-05-12",
+      "drugSlug": "loratadine",
+      "sourceType": "tga-cmi",
+      "title": "CLARATYNE loratadine Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/claratyne-unscheduled",
+      "cachePath": "reports/source-cache/loratadine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Claratyne loratadine Australian CMI",
+      "supports": [
+        "slug:loratadine",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "anaphylaxis first-line treatment",
+        "adrenaline device dose/access guidance",
+        "sedating antihistamine anticholinergic risk",
+        "non-sedating antihistamine practical counselling"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "loratadine-pbs-item-loratadine-4313b-2026-05-12",
+      "drugSlug": "loratadine",
+      "sourceType": "pbs",
+      "title": "PBS item 4313B: Loratadine",
+      "url": "https://www.pbs.gov.au/medicine/item/4313B",
+      "cachePath": "reports/source-cache/loratadine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "PBS loratadine item 4313B",
+      "supports": [
+        "slug:loratadine",
+        "reviewed-full-entry",
+        "pbs-item",
+        "PBS loratadine listing",
+        "identity",
+        "formulation/access",
+        "dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "anaphylaxis first-line treatment",
+        "adrenaline device dose/access guidance",
+        "sedating antihistamine anticholinergic risk",
+        "non-sedating antihistamine practical counselling"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

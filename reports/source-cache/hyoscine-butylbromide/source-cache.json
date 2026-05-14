@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "hyoscine-butylbromide",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "hyoscine-butylbromide-tga-search-2026-05-12",
+      "drugSlug": "hyoscine-butylbromide",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Hyoscine butylbromide",
+      "url": "https://www.tga.gov.au/search?keywords=Hyoscine%20butylbromide",
+      "cachePath": "reports/source-cache/hyoscine-butylbromide/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Hyoscine butylbromide",
+      "supports": [
+        "slug:hyoscine-butylbromide"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "hyoscine-butylbromide-pbs-search-2026-05-12",
+      "drugSlug": "hyoscine-butylbromide",
+      "sourceType": "pbs",
+      "title": "PBS search: Hyoscine butylbromide",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Hyoscine%20butylbromide",
+      "cachePath": "reports/source-cache/hyoscine-butylbromide/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Hyoscine butylbromide",
+      "supports": [
+        "slug:hyoscine-butylbromide"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "hyoscine-butylbromide-tga-pi-buscopan-hyoscine-butylbromide-2026-05-12",
+      "drugSlug": "hyoscine-butylbromide",
+      "sourceType": "tga-pi",
+      "title": "BUSCOPAN hyoscine butylbromide Australian Product Information and CMI",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/buscopan-tablets",
+      "cachePath": "reports/source-cache/hyoscine-butylbromide/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Buscopan hyoscine butylbromide Australian Product Information",
+      "supports": [
+        "slug:hyoscine-butylbromide",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "hyoscine-butylbromide-tga-pi-buscopan-injection-hyoscine-butylbromide-2026-05-12",
+      "drugSlug": "hyoscine-butylbromide",
+      "sourceType": "tga-pi",
+      "title": "BUSCOPAN hyoscine butylbromide injection Australian Product Information and CMI",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/buscopan-ampoules",
+      "cachePath": "reports/source-cache/hyoscine-butylbromide/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Buscopan hyoscine butylbromide injection Australian Product Information",
+      "supports": [
+        "slug:hyoscine-butylbromide",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

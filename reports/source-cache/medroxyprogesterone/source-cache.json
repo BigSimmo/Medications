@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-05-12T03:51:10.848Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "medroxyprogesterone",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "medroxyprogesterone-tga-search-2026-05-12",
+      "drugSlug": "medroxyprogesterone",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Medroxyprogesterone",
+      "url": "https://www.tga.gov.au/search?keywords=Medroxyprogesterone",
+      "cachePath": "reports/source-cache/medroxyprogesterone/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Medroxyprogesterone",
+      "supports": [
+        "slug:medroxyprogesterone"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "medroxyprogesterone-pbs-search-2026-05-12",
+      "drugSlug": "medroxyprogesterone",
+      "sourceType": "pbs",
+      "title": "PBS search: Medroxyprogesterone",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Medroxyprogesterone",
+      "cachePath": "reports/source-cache/medroxyprogesterone/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Medroxyprogesterone",
+      "supports": [
+        "slug:medroxyprogesterone"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "medroxyprogesterone-tga-cmi-depo-provera-medroxyprogesterone-2026-05-12",
+      "drugSlug": "medroxyprogesterone",
+      "sourceType": "tga-cmi",
+      "title": "DEPO-PROVERA medroxyprogesterone Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/depo-provera-injection",
+      "cachePath": "reports/source-cache/medroxyprogesterone/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Depo-Provera medroxyprogesterone Australian CMI",
+      "supports": [
+        "slug:medroxyprogesterone",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "contraception access and counselling",
+        "thrombosis, liver, breast cancer, and bone-density cautions"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

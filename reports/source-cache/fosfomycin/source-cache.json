@@ -1,0 +1,116 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "fosfomycin",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "fosfomycin-tga-search-2026-05-13",
+      "drugSlug": "fosfomycin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Fosfomycin",
+      "url": "https://www.tga.gov.au/search?keywords=Fosfomycin",
+      "cachePath": "reports/source-cache/fosfomycin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Fosfomycin",
+      "supports": [
+        "slug:fosfomycin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "fosfomycin-pbs-search-2026-05-13",
+      "drugSlug": "fosfomycin",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: fosfomycin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=fosfomycin",
+      "cachePath": "reports/source-cache/fosfomycin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS fosfomycin",
+      "supports": [
+        "slug:fosfomycin",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "fosfomycin-tga-auspar-fosfomycin-2026-05-13",
+      "drugSlug": "fosfomycin",
+      "sourceType": "tga-artg",
+      "title": "TGA AusPAR: Fosfomycin trometamol / Monurol",
+      "url": "https://www.tga.gov.au/resources/auspar/auspar-fosfomycin-trometamol",
+      "cachePath": "reports/source-cache/fosfomycin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "TGA AusPAR fosfomycin trometamol Monurol",
+      "supports": [
+        "slug:fosfomycin",
+        "reviewed-full-entry",
+        "Australian regulatory assessment anchor",
+        "Monurol product identity"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "fosfomycin-tga-auspar-fosfomycin-pi-2026-05-13",
+      "drugSlug": "fosfomycin",
+      "sourceType": "tga-pi",
+      "title": "TGA AusPAR attachment: Product Information for fosfomycin trometamol",
+      "url": "https://www.tga.gov.au/node/288967",
+      "cachePath": "reports/source-cache/fosfomycin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "TGA AusPAR fosfomycin Product Information",
+      "supports": [
+        "slug:fosfomycin",
+        "reviewed-full-entry",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "AusPAR PI attachment is used as the public PI source for this pass; recheck current ARTG/PI links before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "fosfomycin-acsqhc-monurol-cmi-2026-05-13",
+      "drugSlug": "fosfomycin",
+      "sourceType": "tga-cmi",
+      "title": "Australian CMI: Monurol fosfomycin",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/monurol-granules-for-oral-solution",
+      "cachePath": "reports/source-cache/fosfomycin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Monurol fosfomycin Australian CMI",
+      "supports": [
+        "slug:fosfomycin",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "CMI is used where a current public PI was not identified; re-open the linked CMI and relevant ARTG page before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

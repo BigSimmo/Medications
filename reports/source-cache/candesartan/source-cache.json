@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "candesartan",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "candesartan-tga-search-2026-05-12",
+      "drugSlug": "candesartan",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Candesartan",
+      "url": "https://www.tga.gov.au/search?keywords=Candesartan",
+      "cachePath": "reports/source-cache/candesartan/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Candesartan",
+      "supports": [
+        "slug:candesartan"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "candesartan-pbs-search-2026-05-12",
+      "drugSlug": "candesartan",
+      "sourceType": "pbs",
+      "title": "PBS search: Candesartan",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Candesartan",
+      "cachePath": "reports/source-cache/candesartan/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Candesartan",
+      "supports": [
+        "slug:candesartan"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "candesartan-tga-cmi-atacand-candesartan-2026-05-12",
+      "drugSlug": "candesartan",
+      "sourceType": "tga-cmi",
+      "title": "ATACAND candesartan Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/atacand-tablets",
+      "cachePath": "reports/source-cache/candesartan/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "candesartan Atacand Australian CMI",
+      "supports": [
+        "slug:candesartan",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

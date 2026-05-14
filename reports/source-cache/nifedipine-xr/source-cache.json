@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "nifedipine-xr",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "nifedipine-xr-tga-search-2026-05-12",
+      "drugSlug": "nifedipine-xr",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Nifedipine XR",
+      "url": "https://www.tga.gov.au/search?keywords=Nifedipine%20XR",
+      "cachePath": "reports/source-cache/nifedipine-xr/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Nifedipine XR",
+      "supports": [
+        "slug:nifedipine-xr"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "nifedipine-xr-pbs-search-2026-05-12",
+      "drugSlug": "nifedipine-xr",
+      "sourceType": "pbs",
+      "title": "PBS search: Nifedipine XR",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Nifedipine%20XR",
+      "cachePath": "reports/source-cache/nifedipine-xr/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Nifedipine XR",
+      "supports": [
+        "slug:nifedipine-xr"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "nifedipine-xr-tga-pi-adalat-oros-nifedipine-2026-05-12",
+      "drugSlug": "nifedipine-xr",
+      "sourceType": "tga-pi",
+      "title": "ADALAT OROS nifedipine Australian Product Information",
+      "url": "https://resources.bayer.com.au/resources/uploads/PI/file9304.pdf",
+      "cachePath": "reports/source-cache/nifedipine-xr/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "nifedipine Adalat OROS Australian Product Information",
+      "supports": [
+        "slug:nifedipine-xr",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

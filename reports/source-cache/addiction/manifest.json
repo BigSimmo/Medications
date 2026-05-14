@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-05-12T06:03:46.758Z",
+  "group": "addiction",
+  "mode": "appraise",
+  "description": "Addiction Medicine source pack after the Acamprosate stress test.",
+  "checkedAt": "2026-05-12",
+  "slugs": [
+    "nicotine-sublingual-tablet"
+  ],
+  "sourceSeededSlugs": [
+    "nicotine-sublingual-tablet"
+  ],
+  "appraisedSlugs": [
+    "nicotine-sublingual-tablet"
+  ],
+  "alreadyCurrentSlugs": [],
+  "unappraisedSlugs": [],
+  "needsSourcePackSlugs": [],
+  "sourceReadyPendingAppraiserSlugs": [],
+  "blockedSourceGapSlugs": [],
+  "blockedAppraiserErrorSlugs": [],
+  "appraiserErrors": [],
+  "editedSlugs": [
+    "nicotine-sublingual-tablet"
+  ],
+  "layoutSlugs": [
+    "nicotine-sublingual-tablet"
+  ],
+  "sourceCount": 2,
+  "proposedEdits": 1,
+  "sourceCacheFiles": [
+    "reports/source-cache/nicotine-sublingual-tablet/source-cache.json"
+  ],
+  "priorityNotes": [
+    "Opioid substitution safety, precipitated withdrawal, overdose risk, QTc, renal/hepatic limits, pregnancy/lactation, PBS/access, interactions, and counselling."
+  ],
+  "failureModeNotes": [
+    "Source search records are not sufficient for clinical edits.",
+    "Clinical/regulatory edits must cite exact sourceIds and before/after text.",
+    "Appraise mode only creates proposed edits for drugs with curated exact source evidence.",
+    "Coverage may mark a registered appraiser as implemented-with-source-gap if its required ARTG/PI/PBS source set is incomplete.",
+    "A single appraiser failure is isolated as blocked-appraiser-error so the rest of the batch can still be appraised.",
+    "Unresolved gaps remain explicit until human/source review resolves them.",
+    "Snapshot remains canonical; database sync is separate and requires explicit approval."
+  ]
+}

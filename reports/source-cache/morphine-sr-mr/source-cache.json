@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "morphine-sr-mr",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "morphine-sr-mr-tga-search-2026-05-13",
+      "drugSlug": "morphine-sr-mr",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Morphine SR / MR",
+      "url": "https://www.tga.gov.au/search?keywords=Morphine%20SR%20%2F%20MR",
+      "cachePath": "reports/source-cache/morphine-sr-mr/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Morphine SR / MR",
+      "supports": [
+        "slug:morphine-sr-mr"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "morphine-sr-mr-pbs-search-2026-05-13",
+      "drugSlug": "morphine-sr-mr",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: morphine modified release",
+      "url": "https://www.pbs.gov.au/pbs/search?term=morphine%20modified%20release",
+      "cachePath": "reports/source-cache/morphine-sr-mr/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS morphine modified release",
+      "supports": [
+        "slug:morphine-sr-mr",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "morphine-sr-mr-tga-artg-78208-2026-05-13",
+      "drugSlug": "morphine-sr-mr",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 78208: MS CONTIN morphine sulfate pentahydrate 15 mg modified release tablet",
+      "url": "https://www.tga.gov.au/resources/artg/78208",
+      "cachePath": "reports/source-cache/morphine-sr-mr/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "MS Contin morphine sulfate ARTG 78208",
+      "supports": [
+        "slug:morphine-sr-mr",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "morphine-sr-mr-tga-pi-artg-78208-2026-05-13",
+      "drugSlug": "morphine-sr-mr",
+      "sourceType": "tga-pi",
+      "title": "MS CONTIN Australian PI linked from ARTG 78208",
+      "url": "https://www.tga.gov.au/resources/artg/78208",
+      "cachePath": "reports/source-cache/morphine-sr-mr/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "MS Contin morphine modified release Product Information",
+      "supports": [
+        "slug:morphine-sr-mr",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "opioid indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "respiratory depression and CNS depressant warnings",
+        "pregnancy/lactation status",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-12T10:44:00.059Z",
+  "group": "sedatives-acute-calming",
+  "mode": "appraise",
+  "drugSlug": "clonazepam",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "clonazepam-tga-search-2026-05-12",
+      "drugSlug": "clonazepam",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Clonazepam",
+      "url": "https://www.tga.gov.au/search?keywords=Clonazepam",
+      "cachePath": "reports/source-cache/clonazepam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Clonazepam",
+      "supports": [
+        "slug:clonazepam"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "clonazepam-pbs-search-2026-05-12",
+      "drugSlug": "clonazepam",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: clonazepam",
+      "url": "https://www.pbs.gov.au/pbs/search?term=clonazepam",
+      "cachePath": "reports/source-cache/clonazepam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "PBS clonazepam",
+      "supports": [
+        "slug:clonazepam",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "clonazepam-tga-artg-285708-2026-05-12",
+      "drugSlug": "clonazepam",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 285708: RIVOTRIL clonazepam 0.5 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/285708",
+      "cachePath": "reports/source-cache/clonazepam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Rivotril clonazepam ARTG 285708",
+      "supports": [
+        "slug:clonazepam",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "clonazepam-tga-pi-artg-285708-2026-05-12",
+      "drugSlug": "clonazepam",
+      "sourceType": "tga-pi",
+      "title": "RIVOTRIL Australian PI linked from ARTG 285708",
+      "url": "https://www.tga.gov.au/resources/artg/285708",
+      "cachePath": "reports/source-cache/clonazepam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Rivotril clonazepam Australian Product Information",
+      "supports": [
+        "slug:clonazepam",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "benzodiazepine dosing and dependence/withdrawal warnings",
+        "respiratory depression and CNS depressant interaction warnings",
+        "pregnancy/category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

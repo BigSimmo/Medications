@@ -1,0 +1,112 @@
+{
+  "generatedAt": "2026-05-12T05:10:09.634Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "ispaghula-husk",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "ispaghula-husk-tga-search-2026-05-12",
+      "drugSlug": "ispaghula-husk",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Ispaghula husk",
+      "url": "https://www.tga.gov.au/search?keywords=Ispaghula%20husk",
+      "cachePath": "reports/source-cache/ispaghula-husk/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Ispaghula husk",
+      "supports": [
+        "slug:ispaghula-husk"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "ispaghula-husk-pbs-search-2026-05-12",
+      "drugSlug": "ispaghula-husk",
+      "sourceType": "pbs",
+      "title": "PBS search: Ispaghula husk",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Ispaghula%20husk",
+      "cachePath": "reports/source-cache/ispaghula-husk/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Ispaghula husk",
+      "supports": [
+        "slug:ispaghula-husk"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "ispaghula-husk-uk-emc-fybogel-ispaghula-2026-05-12",
+      "drugSlug": "ispaghula-husk",
+      "sourceType": "international-regulator",
+      "title": "UK eMC Fybogel ispaghula husk patient leaflet",
+      "url": "https://www.medicines.org.uk/emc/files/pil.621.pdf",
+      "cachePath": "reports/source-cache/ispaghula-husk/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Fybogel ispaghula husk patient leaflet",
+      "supports": [
+        "slug:ispaghula-husk",
+        "reviewed-full-entry",
+        "fallback official product leaflet",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "International product leaflet is fallback evidence because a current public Australian PI/CMI was not identified.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "ispaghula-husk-state-health-seslhd-bulk-laxatives-2026-05-12",
+      "drugSlug": "ispaghula-husk",
+      "sourceType": "state-health",
+      "title": "SESLHD constipation guideline: bulk-forming laxatives",
+      "url": "https://www.seslhd.health.nsw.gov.au/sites/default/files/documents/SESLHDGL%20098%20-%20Constipation%20-%20Prevention%20and%20Management.pdf",
+      "cachePath": "reports/source-cache/ispaghula-husk/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "SESLHD constipation guideline psyllium bulk forming laxative",
+      "supports": [
+        "slug:ispaghula-husk",
+        "reviewed-full-entry",
+        "Australian state-health bulk-forming laxative guidance",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

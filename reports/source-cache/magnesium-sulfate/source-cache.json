@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-05-12T04:36:49.730Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "magnesium-sulfate",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "magnesium-sulfate-tga-search-2026-05-12",
+      "drugSlug": "magnesium-sulfate",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Magnesium sulfate",
+      "url": "https://www.tga.gov.au/search?keywords=Magnesium%20sulfate",
+      "cachePath": "reports/source-cache/magnesium-sulfate/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Magnesium sulfate",
+      "supports": [
+        "slug:magnesium-sulfate"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "magnesium-sulfate-pbs-search-2026-05-12",
+      "drugSlug": "magnesium-sulfate",
+      "sourceType": "pbs",
+      "title": "PBS search: Magnesium sulfate",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Magnesium%20sulfate",
+      "cachePath": "reports/source-cache/magnesium-sulfate/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Magnesium sulfate",
+      "supports": [
+        "slug:magnesium-sulfate"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "magnesium-sulfate-magnesium-sulfate-cmi-2026-05-12",
+      "drugSlug": "magnesium-sulfate",
+      "sourceType": "tga-cmi",
+      "title": "Magnesium Sulfate Heptahydrate 50% Concentrated Injection Australian Consumer Medicine Information",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/magnesium-sulfate-heptahydrate-50-concentrated-injection",
+      "cachePath": "reports/source-cache/magnesium-sulfate/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "magnesium sulfate heptahydrate injection",
+      "supports": [
+        "slug:magnesium-sulfate",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "deficiency treatment and toxicity cautions",
+        "Australian nutrient reference values"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "magnesium-sulfate-nrv-magnesium-sulfate-2026-05-12",
+      "drugSlug": "magnesium-sulfate",
+      "sourceType": "australian-guideline",
+      "title": "NHMRC/Eat For Health Nutrient Reference Values: Magnesium",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients",
+      "cachePath": "reports/source-cache/magnesium-sulfate/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Australian nutrient reference values magnesium sulfate",
+      "supports": [
+        "slug:magnesium-sulfate",
+        "reviewed-full-entry",
+        "Public Australian guideline or official nutrition reference",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "deficiency treatment and toxicity cautions",
+        "Australian nutrient reference values"
+      ],
+      "limitations": [
+        "Guideline/reference source is used where a stable Australian PI/CMI is not available or where the entry is an unscheduled nutrient rather than a medicine monograph.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

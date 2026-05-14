@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-12T10:44:00.059Z",
+  "group": "sedatives-acute-calming",
+  "mode": "appraise",
+  "drugSlug": "ketamine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "ketamine-tga-search-2026-05-12",
+      "drugSlug": "ketamine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Ketamine",
+      "url": "https://www.tga.gov.au/search?keywords=Ketamine",
+      "cachePath": "reports/source-cache/ketamine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Ketamine",
+      "supports": [
+        "slug:ketamine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "ketamine-pbs-search-2026-05-12",
+      "drugSlug": "ketamine",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: ketamine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=ketamine",
+      "cachePath": "reports/source-cache/ketamine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "PBS ketamine",
+      "supports": [
+        "slug:ketamine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "ketamine-tga-artg-310912-2026-05-12",
+      "drugSlug": "ketamine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 310912: KETAMINE INTERPHARMA 250 mg/5 mL injection",
+      "url": "https://www.tga.gov.au/resources/artg/310912",
+      "cachePath": "reports/source-cache/ketamine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Ketamine Interpharma ARTG 310912",
+      "supports": [
+        "slug:ketamine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "ketamine-tga-pi-artg-310912-2026-05-12",
+      "drugSlug": "ketamine",
+      "sourceType": "tga-pi",
+      "title": "KETAMINE INTERPHARMA Australian PI linked from ARTG 310912",
+      "url": "https://www.tga.gov.au/resources/artg/310912",
+      "cachePath": "reports/source-cache/ketamine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Ketamine Australian Product Information",
+      "supports": [
+        "slug:ketamine",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "ketamine anaesthetic dosing context",
+        "emergence reactions, cardiovascular stimulation, respiratory/airway monitoring",
+        "Schedule 8 and abuse/misuse caution context"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

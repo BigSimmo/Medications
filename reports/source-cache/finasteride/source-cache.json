@@ -1,0 +1,135 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "finasteride",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "finasteride-tga-search-2026-05-12",
+      "drugSlug": "finasteride",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Finasteride",
+      "url": "https://www.tga.gov.au/search?keywords=Finasteride",
+      "cachePath": "reports/source-cache/finasteride/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Finasteride",
+      "supports": [
+        "slug:finasteride"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "finasteride-pbs-search-2026-05-12",
+      "drugSlug": "finasteride",
+      "sourceType": "pbs",
+      "title": "PBS search: Finasteride",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Finasteride",
+      "cachePath": "reports/source-cache/finasteride/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Finasteride",
+      "supports": [
+        "slug:finasteride"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "finasteride-tga-pi-finasteride-5mg-2026-05-12",
+      "drugSlug": "finasteride",
+      "sourceType": "tga-pi",
+      "title": "FINASTERIDE VIATRIS 5 mg Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/afpfinam.pdf",
+      "cachePath": "reports/source-cache/finasteride/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "finasteride 5 mg Australian Product Information",
+      "supports": [
+        "slug:finasteride",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "urology indication and practical counselling"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "finasteride-tga-pi-finasteride-1mg-2026-05-12",
+      "drugSlug": "finasteride",
+      "sourceType": "tga-pi",
+      "title": "FINASTERIDE VIATRIS 1 mg Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/afpfinav.pdf",
+      "cachePath": "reports/source-cache/finasteride/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "finasteride 1 mg Australian Product Information",
+      "supports": [
+        "slug:finasteride",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "urology indication and practical counselling"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "finasteride-tga-cmi-proscar-finasteride-2026-05-12",
+      "drugSlug": "finasteride",
+      "sourceType": "tga-cmi",
+      "title": "PROSCAR finasteride Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/proscar-tablets",
+      "cachePath": "reports/source-cache/finasteride/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Proscar finasteride Australian CMI",
+      "supports": [
+        "slug:finasteride",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "urology indication and practical counselling"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

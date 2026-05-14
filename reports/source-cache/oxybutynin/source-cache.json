@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "oxybutynin",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "oxybutynin-tga-search-2026-05-12",
+      "drugSlug": "oxybutynin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Oxybutynin",
+      "url": "https://www.tga.gov.au/search?keywords=Oxybutynin",
+      "cachePath": "reports/source-cache/oxybutynin/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Oxybutynin",
+      "supports": [
+        "slug:oxybutynin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "oxybutynin-pbs-search-2026-05-12",
+      "drugSlug": "oxybutynin",
+      "sourceType": "pbs",
+      "title": "PBS search: Oxybutynin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Oxybutynin",
+      "cachePath": "reports/source-cache/oxybutynin/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Oxybutynin",
+      "supports": [
+        "slug:oxybutynin"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "oxybutynin-tga-pi-ditropan-oxybutynin-2026-05-12",
+      "drugSlug": "oxybutynin",
+      "sourceType": "tga-pi",
+      "title": "DITROPAN oxybutynin Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/swpditro.pdf",
+      "cachePath": "reports/source-cache/oxybutynin/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Ditropan oxybutynin Australian Product Information",
+      "supports": [
+        "slug:oxybutynin",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "urology indication and practical counselling"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "oxybutynin-tga-cmi-ditropan-oxybutynin-2026-05-12",
+      "drugSlug": "oxybutynin",
+      "sourceType": "tga-cmi",
+      "title": "DITROPAN oxybutynin Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/ditropan-tablets",
+      "cachePath": "reports/source-cache/oxybutynin/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Ditropan oxybutynin Australian CMI",
+      "supports": [
+        "slug:oxybutynin",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "urology indication and practical counselling"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

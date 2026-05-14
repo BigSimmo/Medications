@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "exenatide",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "exenatide-tga-search-2026-05-13",
+      "drugSlug": "exenatide",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Exenatide",
+      "url": "https://www.tga.gov.au/search?keywords=Exenatide",
+      "cachePath": "reports/source-cache/exenatide/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Exenatide",
+      "supports": [
+        "slug:exenatide"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "exenatide-pbs-search-2026-05-13",
+      "drugSlug": "exenatide",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: exenatide",
+      "url": "https://www.pbs.gov.au/pbs/search?term=exenatide",
+      "cachePath": "reports/source-cache/exenatide/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS exenatide",
+      "supports": [
+        "slug:exenatide",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "exenatide-tga-auspar-exenatide-pi-2026-05-13",
+      "drugSlug": "exenatide",
+      "sourceType": "tga-pi",
+      "title": "TGA AusPAR attachment: Product Information for exenatide",
+      "url": "https://www.tga.gov.au/sites/default/files/auspar-exenatide-130205-pi.pdf",
+      "cachePath": "reports/source-cache/exenatide/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "TGA AusPAR exenatide Product Information Byetta Bydureon",
+      "supports": [
+        "slug:exenatide",
+        "reviewed-full-entry",
+        "diabetes indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "AusPAR PI attachment is used because a current ARTG PI page was not identified during this pass; recheck current sponsor PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "exenatide-tga-auspar-exenatide-2026-05-13",
+      "drugSlug": "exenatide",
+      "sourceType": "tga-artg",
+      "title": "TGA AusPAR: Exenatide",
+      "url": "https://www.tga.gov.au/resources/auspar/auspar-exenatide-0",
+      "cachePath": "reports/source-cache/exenatide/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "TGA AusPAR Exenatide Byetta Bydureon",
+      "supports": [
+        "slug:exenatide",
+        "reviewed-full-entry",
+        "Australian regulatory assessment anchor",
+        "exenatide product identity"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "exenatide-tga-glp1-aspiration-alert-2026-05-13",
+      "drugSlug": "exenatide",
+      "sourceType": "tga-safety-alert",
+      "title": "TGA Medicines Safety Update: GLP-1/GIP medicines and aspiration risk during anaesthesia or deep sedation",
+      "url": "https://www.tga.gov.au/node/499267",
+      "cachePath": "reports/source-cache/exenatide/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "TGA GLP-1 receptor agonist aspiration warning exenatide",
+      "supports": [
+        "slug:exenatide",
+        "reviewed-full-entry",
+        "GLP-1 delayed gastric emptying warning",
+        "anaesthesia/deep sedation aspiration-risk counselling"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

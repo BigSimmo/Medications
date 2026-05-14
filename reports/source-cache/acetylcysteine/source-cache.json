@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "acetylcysteine",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "acetylcysteine-tga-search-2026-05-13",
+      "drugSlug": "acetylcysteine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Acetylcysteine",
+      "url": "https://www.tga.gov.au/search?keywords=Acetylcysteine",
+      "cachePath": "reports/source-cache/acetylcysteine/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Acetylcysteine",
+      "supports": [
+        "slug:acetylcysteine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "acetylcysteine-pbs-search-2026-05-13",
+      "drugSlug": "acetylcysteine",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: acetylcysteine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=acetylcysteine",
+      "cachePath": "reports/source-cache/acetylcysteine/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS acetylcysteine",
+      "supports": [
+        "slug:acetylcysteine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "acetylcysteine-tga-artg-170803-2026-05-13",
+      "drugSlug": "acetylcysteine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 170803: ACETYLCYSTEINE-LINK INJECTION acetylcysteine 2 g/10 mL concentrated injection ampoule",
+      "url": "https://www.tga.gov.au/resources/artg/170803",
+      "cachePath": "reports/source-cache/acetylcysteine/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Acetylcysteine-Link injection ARTG 170803",
+      "supports": [
+        "slug:acetylcysteine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "acetylcysteine-tga-pi-artg-170803-2026-05-13",
+      "drugSlug": "acetylcysteine",
+      "sourceType": "tga-pi",
+      "title": "ACETYLCYSTEINE-LINK Australian PI linked from ARTG 170803",
+      "url": "https://www.tga.gov.au/resources/artg/170803",
+      "cachePath": "reports/source-cache/acetylcysteine/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Acetylcysteine injection Product Information",
+      "supports": [
+        "slug:acetylcysteine",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "antidote indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "short half-life and resedation/rebound-risk warnings",
+        "pregnancy/lactation status",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

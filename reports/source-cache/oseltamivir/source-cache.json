@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "oseltamivir",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "oseltamivir-tga-search-2026-05-13",
+      "drugSlug": "oseltamivir",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Oseltamivir",
+      "url": "https://www.tga.gov.au/search?keywords=Oseltamivir",
+      "cachePath": "reports/source-cache/oseltamivir/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Oseltamivir",
+      "supports": [
+        "slug:oseltamivir"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "oseltamivir-pbs-search-2026-05-13",
+      "drugSlug": "oseltamivir",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: oseltamivir",
+      "url": "https://www.pbs.gov.au/pbs/search?term=oseltamivir",
+      "cachePath": "reports/source-cache/oseltamivir/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS oseltamivir",
+      "supports": [
+        "slug:oseltamivir",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "oseltamivir-tga-artg-145957-2026-05-13",
+      "drugSlug": "oseltamivir",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 145957: TAMIFLU oseltamivir 45 mg capsule",
+      "url": "https://www.tga.gov.au/resources/artg/145957",
+      "cachePath": "reports/source-cache/oseltamivir/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Tamiflu oseltamivir ARTG 145957",
+      "supports": [
+        "slug:oseltamivir",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "oseltamivir-tga-pi-artg-145957-2026-05-13",
+      "drugSlug": "oseltamivir",
+      "sourceType": "tga-pi",
+      "title": "TAMIFLU Australian PI linked from ARTG 145957",
+      "url": "https://www.tga.gov.au/resources/artg/145957",
+      "cachePath": "reports/source-cache/oseltamivir/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Oseltamivir Product Information",
+      "supports": [
+        "slug:oseltamivir",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-05-10T14:06:22.208Z",
+  "group": "antidepressants",
+  "mode": "appraise",
+  "drugSlug": "sertraline",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "sertraline-tga-search-2026-05-10",
+      "drugSlug": "sertraline",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Sertraline",
+      "url": "https://www.tga.gov.au/search?keywords=Sertraline",
+      "cachePath": "reports/source-cache/sertraline/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Sertraline",
+      "supports": [
+        "slug:sertraline"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "sertraline-pbs-search-2026-05-10",
+      "drugSlug": "sertraline",
+      "sourceType": "pbs",
+      "title": "PBS search checked: sertraline",
+      "url": "https://www.pbs.gov.au/pbs/search?term=sertraline",
+      "cachePath": "reports/source-cache/sertraline/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS sertraline",
+      "supports": [
+        "slug:sertraline",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "sertraline-tga-artg-321601-2026-05-10",
+      "drugSlug": "sertraline",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 321601: ZOLOFT sertraline 50 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/321601",
+      "cachePath": "reports/source-cache/sertraline/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Zoloft sertraline ARTG 321601",
+      "supports": [
+        "slug:sertraline",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "sertraline-tga-pi-zoloft-2026-05-10",
+      "drugSlug": "sertraline",
+      "sourceType": "tga-pi",
+      "title": "ZOLOFT Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/gopzolof.pdf",
+      "cachePath": "reports/source-cache/sertraline/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Zoloft sertraline Australian Product Information",
+      "supports": [
+        "slug:sertraline",
+        "reviewed-full-entry",
+        "adult MDD/OCD/panic/social anxiety/PMDD indications",
+        "paediatric OCD indication from age 6 years",
+        "50-200 mg/day dosing",
+        "MAOI contraindication",
+        "SIADH and bleeding cautions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "sertraline-tga-cmi-zoloft-2026-05-10",
+      "drugSlug": "sertraline",
+      "sourceType": "tga-cmi",
+      "title": "ZOLOFT Consumer Medicine Information",
+      "url": "https://apps.medicines.org.au/mob/item.cfm?handle=goczolof&src=New+products&type=cmi",
+      "cachePath": "reports/source-cache/sertraline/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Zoloft sertraline CMI",
+      "supports": [
+        "slug:sertraline",
+        "reviewed-full-entry",
+        "patient-facing pregnancy/lactation and interaction cautions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

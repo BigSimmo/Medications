@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:38:28.196Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "risperidone-lai",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "risperidone-lai-tga-search-2026-05-10",
+      "drugSlug": "risperidone-lai",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Risperidone LAI",
+      "url": "https://www.tga.gov.au/search?keywords=Risperidone%20LAI",
+      "cachePath": "reports/source-cache/risperidone-lai/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Risperidone LAI",
+      "supports": [
+        "slug:risperidone-lai"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "risperidone-lai-pbs-search-2026-05-10",
+      "drugSlug": "risperidone-lai",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: risperdal consta",
+      "url": "https://www.pbs.gov.au/pbs/search?term=risperdal%20consta",
+      "cachePath": "reports/source-cache/risperidone-lai/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS risperdal consta",
+      "supports": [
+        "slug:risperidone-lai",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "risperidone-lai-tga-artg-81489-2026-05-10",
+      "drugSlug": "risperidone-lai",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 81489: RISPERDAL CONSTA risperidone 25 mg LAI",
+      "url": "https://www.tga.gov.au/resources/artg/81489",
+      "cachePath": "reports/source-cache/risperidone-lai/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Risperdal Consta risperidone ARTG 81489",
+      "supports": [
+        "slug:risperidone-lai",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "risperidone-lai-tga-pi-artg-81489-2026-05-10",
+      "drugSlug": "risperidone-lai",
+      "sourceType": "tga-pi",
+      "title": "RISPERDAL CONSTA Australian PI linked from ARTG 81489",
+      "url": "https://www.tga.gov.au/resources/artg/81489",
+      "cachePath": "reports/source-cache/risperidone-lai/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Risperdal Consta Australian Product Information",
+      "supports": [
+        "slug:risperidone-lai",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "depot dosing and oral overlap",
+        "elderly dementia warning",
+        "prolactin/metabolic/EPS cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

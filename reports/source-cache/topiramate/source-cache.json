@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:59:18.293Z",
+  "group": "mood-stabilisers-anticonvulsants",
+  "mode": "appraise",
+  "drugSlug": "topiramate",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "topiramate-tga-search-2026-05-10",
+      "drugSlug": "topiramate",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Topiramate",
+      "url": "https://www.tga.gov.au/search?keywords=Topiramate",
+      "cachePath": "reports/source-cache/topiramate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Topiramate",
+      "supports": [
+        "slug:topiramate"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "topiramate-pbs-search-2026-05-10",
+      "drugSlug": "topiramate",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: topiramate",
+      "url": "https://www.pbs.gov.au/pbs/search?term=topiramate",
+      "cachePath": "reports/source-cache/topiramate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS topiramate",
+      "supports": [
+        "slug:topiramate",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "topiramate-tga-artg-62710-2026-05-10",
+      "drugSlug": "topiramate",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 62710: TOPAMAX topiramate 50 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/62710",
+      "cachePath": "reports/source-cache/topiramate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Topamax topiramate ARTG 62710",
+      "supports": [
+        "slug:topiramate",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "topiramate-tga-pi-artg-62710-2026-05-10",
+      "drugSlug": "topiramate",
+      "sourceType": "tga-pi",
+      "title": "TOPAMAX Australian PI linked from ARTG 62710",
+      "url": "https://www.tga.gov.au/resources/artg/62710",
+      "cachePath": "reports/source-cache/topiramate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Topamax topiramate Australian Product Information",
+      "supports": [
+        "slug:topiramate",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "topiramate dosing and titration",
+        "renal adjustment and metabolic acidosis warnings",
+        "pregnancy category and teratogenicity warnings"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

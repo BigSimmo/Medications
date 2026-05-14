@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "pantoprazole",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "pantoprazole-tga-search-2026-05-12",
+      "drugSlug": "pantoprazole",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Pantoprazole",
+      "url": "https://www.tga.gov.au/search?keywords=Pantoprazole",
+      "cachePath": "reports/source-cache/pantoprazole/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Pantoprazole",
+      "supports": [
+        "slug:pantoprazole"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "pantoprazole-pbs-search-2026-05-12",
+      "drugSlug": "pantoprazole",
+      "sourceType": "pbs",
+      "title": "PBS search: Pantoprazole",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Pantoprazole",
+      "cachePath": "reports/source-cache/pantoprazole/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Pantoprazole",
+      "supports": [
+        "slug:pantoprazole"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "pantoprazole-tga-pi-somac-pantoprazole-2026-05-12",
+      "drugSlug": "pantoprazole",
+      "sourceType": "tga-pi",
+      "title": "SOMAC pantoprazole Australian Product Information and CMI",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/somac-tablets",
+      "cachePath": "reports/source-cache/pantoprazole/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Somac pantoprazole Australian Product Information",
+      "supports": [
+        "slug:pantoprazole",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

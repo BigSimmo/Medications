@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "naloxone",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "naloxone-tga-search-2026-05-13",
+      "drugSlug": "naloxone",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Naloxone",
+      "url": "https://www.tga.gov.au/search?keywords=Naloxone",
+      "cachePath": "reports/source-cache/naloxone/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Naloxone",
+      "supports": [
+        "slug:naloxone"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "naloxone-pbs-search-2026-05-13",
+      "drugSlug": "naloxone",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: naloxone",
+      "url": "https://www.pbs.gov.au/pbs/search?term=naloxone",
+      "cachePath": "reports/source-cache/naloxone/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS naloxone",
+      "supports": [
+        "slug:naloxone",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "naloxone-tga-artg-57306-2026-05-13",
+      "drugSlug": "naloxone",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 57306: NARCAN naloxone hydrochloride 400 microgram/1 mL injection ampoule",
+      "url": "https://www.tga.gov.au/resources/artg/57306",
+      "cachePath": "reports/source-cache/naloxone/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Narcan naloxone injection ARTG 57306",
+      "supports": [
+        "slug:naloxone",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "naloxone-tga-pi-artg-57306-2026-05-13",
+      "drugSlug": "naloxone",
+      "sourceType": "tga-pi",
+      "title": "NARCAN Australian PI linked from ARTG 57306",
+      "url": "https://www.tga.gov.au/resources/artg/57306",
+      "cachePath": "reports/source-cache/naloxone/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Naloxone injection Product Information",
+      "supports": [
+        "slug:naloxone",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "antidote indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "short half-life and resedation/rebound-risk warnings",
+        "pregnancy/lactation status",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "naloxone-tga-artg-309381-2026-05-13",
+      "drugSlug": "naloxone",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 309381: NYXOID naloxone hydrochloride dihydrate 2.2 mg/actuation nasal spray vial",
+      "url": "https://www.tga.gov.au/resources/artg/309381",
+      "cachePath": "reports/source-cache/naloxone/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Nyxoid naloxone nasal spray ARTG 309381",
+      "supports": [
+        "slug:naloxone",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

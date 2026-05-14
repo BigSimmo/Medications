@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-05-10T14:38:28.196Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "olanzapine-pamoate-lai",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "olanzapine-pamoate-lai-tga-search-2026-05-10",
+      "drugSlug": "olanzapine-pamoate-lai",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Olanzapine pamoate LAI",
+      "url": "https://www.tga.gov.au/search?keywords=Olanzapine%20pamoate%20LAI",
+      "cachePath": "reports/source-cache/olanzapine-pamoate-lai/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Olanzapine pamoate LAI",
+      "supports": [
+        "slug:olanzapine-pamoate-lai"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "olanzapine-pamoate-lai-pbs-search-2026-05-10",
+      "drugSlug": "olanzapine-pamoate-lai",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: olanzapine pamoate",
+      "url": "https://www.pbs.gov.au/pbs/search?term=olanzapine%20pamoate",
+      "cachePath": "reports/source-cache/olanzapine-pamoate-lai/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS olanzapine pamoate",
+      "supports": [
+        "slug:olanzapine-pamoate-lai",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "olanzapine-pamoate-lai-tga-artg-143658-2026-05-10",
+      "drugSlug": "olanzapine-pamoate-lai",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 143658: ZYPREXA RELPREVV olanzapine pamoate 210 mg",
+      "url": "https://www.tga.gov.au/resources/artg/143658",
+      "cachePath": "reports/source-cache/olanzapine-pamoate-lai/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Zyprexa Relprevv ARTG 143658",
+      "supports": [
+        "slug:olanzapine-pamoate-lai",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "olanzapine-pamoate-lai-tga-artg-143636-2026-05-10",
+      "drugSlug": "olanzapine-pamoate-lai",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 143636: ZYPREXA RELPREVV olanzapine pamoate 405 mg",
+      "url": "https://www.tga.gov.au/resources/artg/143636",
+      "cachePath": "reports/source-cache/olanzapine-pamoate-lai/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Zyprexa Relprevv ARTG 143636",
+      "supports": [
+        "slug:olanzapine-pamoate-lai",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "olanzapine-pamoate-lai-tga-pi-artg-143658-2026-05-10",
+      "drugSlug": "olanzapine-pamoate-lai",
+      "sourceType": "tga-pi",
+      "title": "ZYPREXA RELPREVV Australian PI linked from ARTG 143658",
+      "url": "https://www.tga.gov.au/resources/artg/143658",
+      "cachePath": "reports/source-cache/olanzapine-pamoate-lai/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Zyprexa Relprevv Australian Product Information",
+      "supports": [
+        "slug:olanzapine-pamoate-lai",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "post-injection syndrome risk and observation",
+        "LAI dose schedules",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

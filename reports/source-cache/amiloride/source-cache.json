@@ -1,0 +1,111 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "amiloride",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "amiloride-tga-search-2026-05-12",
+      "drugSlug": "amiloride",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Amiloride",
+      "url": "https://www.tga.gov.au/search?keywords=Amiloride",
+      "cachePath": "reports/source-cache/amiloride/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Amiloride",
+      "supports": [
+        "slug:amiloride"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "amiloride-pbs-search-2026-05-12",
+      "drugSlug": "amiloride",
+      "sourceType": "pbs",
+      "title": "PBS search: Amiloride",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Amiloride",
+      "cachePath": "reports/source-cache/amiloride/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Amiloride",
+      "supports": [
+        "slug:amiloride"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "amiloride-tga-cmi-kaluril-amiloride-2026-05-12",
+      "drugSlug": "amiloride",
+      "sourceType": "tga-cmi",
+      "title": "KALURIL amiloride Australian Consumer Medicine Information",
+      "url": "https://www.nps.org.au/assets/medicines/07992c87-a5bc-4201-8603-a53300fec8c6.pdf",
+      "cachePath": "reports/source-cache/amiloride/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Kaluril amiloride Australian CMI",
+      "supports": [
+        "slug:amiloride",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "electrolyte disturbance warnings",
+        "hyperkalaemia/hypokalaemia risk",
+        "volume depletion cautions",
+        "diuretic interaction warnings"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "amiloride-tga-pi-moduretic-amiloride-hctz-2026-05-12",
+      "drugSlug": "amiloride",
+      "sourceType": "tga-pi",
+      "title": "MODURETIC amiloride/hydrochlorothiazide Australian Product Information",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/moduretic-tablets",
+      "cachePath": "reports/source-cache/amiloride/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Moduretic amiloride hydrochlorothiazide Australian Product Information",
+      "supports": [
+        "slug:amiloride",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "electrolyte disturbance warnings",
+        "hyperkalaemia/hypokalaemia risk",
+        "volume depletion cautions",
+        "diuretic interaction warnings"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "lidocaine-patch",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "lidocaine-patch-tga-search-2026-05-12",
+      "drugSlug": "lidocaine-patch",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Lidocaine patch",
+      "url": "https://www.tga.gov.au/search?keywords=Lidocaine%20patch",
+      "cachePath": "reports/source-cache/lidocaine-patch/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Lidocaine patch",
+      "supports": [
+        "slug:lidocaine-patch"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "lidocaine-patch-pbs-search-2026-05-12",
+      "drugSlug": "lidocaine-patch",
+      "sourceType": "pbs",
+      "title": "PBS search: Lidocaine patch",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Lidocaine%20patch",
+      "cachePath": "reports/source-cache/lidocaine-patch/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Lidocaine patch",
+      "supports": [
+        "slug:lidocaine-patch"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "lidocaine-patch-tga-pi-versatis-lidocaine-patch-2026-05-12",
+      "drugSlug": "lidocaine-patch",
+      "sourceType": "tga-pi",
+      "title": "VERSATIS lidocaine 5% dermal patch Australian Product Information",
+      "url": "https://labeling.seqirus.com/PI/AU/Versatis/EN/VERSATIS-Product-Information.pdf",
+      "cachePath": "reports/source-cache/lidocaine-patch/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Versatis lidocaine patch Australian Product Information",
+      "supports": [
+        "slug:lidocaine-patch",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "local anaesthetic systemic toxicity"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

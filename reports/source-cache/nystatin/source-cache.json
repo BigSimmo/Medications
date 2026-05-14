@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "nystatin",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "nystatin-tga-search-2026-05-13",
+      "drugSlug": "nystatin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Nystatin",
+      "url": "https://www.tga.gov.au/search?keywords=Nystatin",
+      "cachePath": "reports/source-cache/nystatin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Nystatin",
+      "supports": [
+        "slug:nystatin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "nystatin-pbs-search-2026-05-13",
+      "drugSlug": "nystatin",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: nystatin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=nystatin",
+      "cachePath": "reports/source-cache/nystatin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS nystatin",
+      "supports": [
+        "slug:nystatin",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "nystatin-tga-artg-200793-2026-05-13",
+      "drugSlug": "nystatin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 200793: MYCOSTATIN ORAL DROPS nystatin 100,000 IU/mL",
+      "url": "https://www.tga.gov.au/resources/artg/200793",
+      "cachePath": "reports/source-cache/nystatin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Mycostatin nystatin oral drops ARTG 200793",
+      "supports": [
+        "slug:nystatin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "nystatin-tga-pi-artg-200793-2026-05-13",
+      "drugSlug": "nystatin",
+      "sourceType": "tga-pi",
+      "title": "MYCOSTATIN Australian PI linked from ARTG 200793",
+      "url": "https://www.tga.gov.au/resources/artg/200793",
+      "cachePath": "reports/source-cache/nystatin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Nystatin Product Information",
+      "supports": [
+        "slug:nystatin",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

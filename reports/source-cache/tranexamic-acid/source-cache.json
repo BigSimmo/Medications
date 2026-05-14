@@ -1,0 +1,135 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "tranexamic-acid",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "tranexamic-acid-tga-search-2026-05-13",
+      "drugSlug": "tranexamic-acid",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Tranexamic acid",
+      "url": "https://www.tga.gov.au/search?keywords=Tranexamic%20acid",
+      "cachePath": "reports/source-cache/tranexamic-acid/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Tranexamic acid",
+      "supports": [
+        "slug:tranexamic-acid"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "tranexamic-acid-pbs-search-2026-05-13",
+      "drugSlug": "tranexamic-acid",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: tranexamic acid",
+      "url": "https://www.pbs.gov.au/pbs/search?term=tranexamic%20acid",
+      "cachePath": "reports/source-cache/tranexamic-acid/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS tranexamic acid",
+      "supports": [
+        "slug:tranexamic-acid",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "tranexamic-acid-tga-artg-14463-2026-05-13",
+      "drugSlug": "tranexamic-acid",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 14463: CYKLOKAPRON tranexamic acid 500 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/14463",
+      "cachePath": "reports/source-cache/tranexamic-acid/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Cyklokapron tranexamic acid tablet ARTG 14463",
+      "supports": [
+        "slug:tranexamic-acid",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "tranexamic-acid-tga-pi-artg-14463-2026-05-13",
+      "drugSlug": "tranexamic-acid",
+      "sourceType": "tga-pi",
+      "title": "CYKLOKAPRON Australian PI linked from ARTG 14463",
+      "url": "https://www.tga.gov.au/resources/artg/14463",
+      "cachePath": "reports/source-cache/tranexamic-acid/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Cyklokapron tranexamic acid Product Information",
+      "supports": [
+        "slug:tranexamic-acid",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "antifibrinolytic indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal dose adjustment and seizure warning",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "tranexamic-acid-tga-artg-263048-2026-05-13",
+      "drugSlug": "tranexamic-acid",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 263048: CYKLOTRAN tranexamic acid 500 mg/5 mL injection",
+      "url": "https://www.tga.gov.au/resources/artg/263048",
+      "cachePath": "reports/source-cache/tranexamic-acid/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Cyklotran tranexamic acid injection ARTG 263048",
+      "supports": [
+        "slug:tranexamic-acid",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "tranexamic-acid-tga-pi-artg-263048-2026-05-13",
+      "drugSlug": "tranexamic-acid",
+      "sourceType": "tga-pi",
+      "title": "CYKLOTRAN Australian PI linked from ARTG 263048",
+      "url": "https://www.tga.gov.au/resources/artg/263048",
+      "cachePath": "reports/source-cache/tranexamic-acid/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Cyklotran tranexamic acid injection Product Information",
+      "supports": [
+        "slug:tranexamic-acid",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "injectable antifibrinolytic formulation",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal dose adjustment and seizure warning"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

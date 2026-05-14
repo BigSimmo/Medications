@@ -1,0 +1,99 @@
+{
+  "generatedAt": "2026-05-10T13:18:54.787Z",
+  "group": "addiction",
+  "mode": "appraise",
+  "drugSlug": "buprenorphine-naloxone",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "buprenorphine-naloxone-tga-artg-211117-2026-05-10",
+      "drugSlug": "buprenorphine-naloxone",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 211117: SUBOXONE buprenorphine/naloxone sublingual film",
+      "url": "https://www.tga.gov.au/resources/artg/211117",
+      "cachePath": "reports/source-cache/buprenorphine-naloxone/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Suboxone buprenorphine naloxone ARTG 211117",
+      "supports": [
+        "slug:buprenorphine-naloxone",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "PI/CMI links available"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "buprenorphine-naloxone-tga-pi-suboxone-2026-05-10",
+      "drugSlug": "buprenorphine-naloxone",
+      "sourceType": "tga-pi",
+      "title": "SUBOXONE FILM Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/irpsubsf.pdf",
+      "cachePath": "reports/source-cache/buprenorphine-naloxone/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Suboxone Film Australian Product Information buprenorphine naloxone",
+      "supports": [
+        "slug:buprenorphine-naloxone",
+        "reviewed-full-entry",
+        "opioid-dependence indication",
+        "sublingual and buccal administration",
+        "film should not be swallowed whole or split",
+        "usual maintenance 8-24 mg/day and maximum 32 mg/day buprenorphine",
+        "severe hepatic impairment contraindication",
+        "moderate hepatic impairment caution",
+        "severe renal impairment caution",
+        "pregnancy category C and lactation caution",
+        "respiratory depression and CNS depressant warnings",
+        "liver function monitoring before and during treatment"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "buprenorphine-naloxone-tga-cmi-suboxone-2026-05-10",
+      "drugSlug": "buprenorphine-naloxone",
+      "sourceType": "tga-cmi",
+      "title": "SUBOXONE Consumer Medicine Information",
+      "url": "https://apps.medicines.org.au/mob/item.cfm?handle=ircsubsf&src=Direct&type=cmi",
+      "cachePath": "reports/source-cache/buprenorphine-naloxone/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Suboxone Consumer Medicine Information buprenorphine naloxone",
+      "supports": [
+        "slug:buprenorphine-naloxone",
+        "patient-facing formulation and safety information"
+      ],
+      "limitations": [
+        "Batch source pack metadata only. Do not change clinical or regulatory content from this source without exact before/after evidence review."
+      ]
+    },
+    {
+      "sourceId": "buprenorphine-naloxone-pbs-search-suboxone-2026-05-10",
+      "drugSlug": "buprenorphine-naloxone",
+      "sourceType": "pbs",
+      "title": "PBS search: SUBOXONE Film",
+      "url": "https://www.pbs.gov.au/pbs/search?term=suboxone",
+      "cachePath": "reports/source-cache/buprenorphine-naloxone/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS Suboxone Film buprenorphine naloxone",
+      "supports": [
+        "slug:buprenorphine-naloxone",
+        "reviewed-full-entry",
+        "pbs-item",
+        "S100 HSD Community Access",
+        "buprenorphine 2 mg + naloxone 500 microgram sublingual film",
+        "buprenorphine 8 mg + naloxone 2 mg sublingual film"
+      ],
+      "limitations": [
+        "PBS search confirms listed strengths and S100 HSD schedule; check current item/restriction details before prescribing.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 0
+}

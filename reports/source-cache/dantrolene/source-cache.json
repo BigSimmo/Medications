@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "dantrolene",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "dantrolene-tga-search-2026-05-12",
+      "drugSlug": "dantrolene",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Dantrolene",
+      "url": "https://www.tga.gov.au/search?keywords=Dantrolene",
+      "cachePath": "reports/source-cache/dantrolene/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Dantrolene",
+      "supports": [
+        "slug:dantrolene"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "dantrolene-pbs-search-2026-05-12",
+      "drugSlug": "dantrolene",
+      "sourceType": "pbs",
+      "title": "PBS search: Dantrolene",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Dantrolene",
+      "cachePath": "reports/source-cache/dantrolene/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Dantrolene",
+      "supports": [
+        "slug:dantrolene"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "dantrolene-tga-pi-dantrium-iv-dantrolene-2026-05-12",
+      "drugSlug": "dantrolene",
+      "sourceType": "tga-pi",
+      "title": "DANTRIUM IV dantrolene Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/pfpdantv.pdf",
+      "cachePath": "reports/source-cache/dantrolene/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Dantrium IV dantrolene Australian Product Information",
+      "supports": [
+        "slug:dantrolene",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "rheumatology/musculoskeletal indication and practical counselling"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "dantrolene-tga-pi-dantrium-capsules-dantrolene-2026-05-12",
+      "drugSlug": "dantrolene",
+      "sourceType": "tga-pi",
+      "title": "DANTRIUM capsules dantrolene Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/pfpdantc.pdf",
+      "cachePath": "reports/source-cache/dantrolene/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Dantrium capsules dantrolene Australian Product Information",
+      "supports": [
+        "slug:dantrolene",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "rheumatology/musculoskeletal indication and practical counselling"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

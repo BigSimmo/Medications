@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "edoxaban",
+  "appraised": false,
+  "appraisalStatus": "source-gap-scaffolded",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "edoxaban-tga-search-no-exact-australian-product-2026-05-13",
+      "drugSlug": "edoxaban",
+      "sourceType": "tga-artg",
+      "title": "TGA search checked: edoxaban",
+      "url": "https://www.tga.gov.au/search?keywords=Edoxaban",
+      "cachePath": "reports/source-cache/edoxaban/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "TGA ARTG edoxaban Lixiana Australia",
+      "supports": [
+        "slug:edoxaban",
+        "Australian source-gap context"
+      ],
+      "limitations": [
+        "Source-gap scaffold only. This record must not be used to change clinical or regulatory content.",
+        "Human clinical review remains required before real-world prescribing reliance.",
+        "Search/non-availability evidence only. Exact ARTG entry was not recorded; do not use international Lixiana sources for Australian edits."
+      ]
+    },
+    {
+      "sourceId": "edoxaban-pbs-not-listed-checked-2026-05-13",
+      "drugSlug": "edoxaban",
+      "sourceType": "pbs",
+      "title": "PBS search checked: edoxaban",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Edoxaban",
+      "cachePath": "reports/source-cache/edoxaban/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS edoxaban Lixiana",
+      "supports": [
+        "slug:edoxaban",
+        "pbs-not-listed-checked"
+      ],
+      "limitations": [
+        "Source-gap scaffold only. This record must not be used to change clinical or regulatory content.",
+        "Human clinical review remains required before real-world prescribing reliance.",
+        "PBS non-listing/search context cannot support clinical edits."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 0
+}

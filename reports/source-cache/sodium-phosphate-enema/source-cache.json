@@ -1,0 +1,145 @@
+{
+  "generatedAt": "2026-05-12T05:10:09.634Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "sodium-phosphate-enema",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "sodium-phosphate-enema-tga-search-2026-05-12",
+      "drugSlug": "sodium-phosphate-enema",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Sodium phosphate enema",
+      "url": "https://www.tga.gov.au/search?keywords=Sodium%20phosphate%20enema",
+      "cachePath": "reports/source-cache/sodium-phosphate-enema/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Sodium phosphate enema",
+      "supports": [
+        "slug:sodium-phosphate-enema"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "sodium-phosphate-enema-pbs-search-2026-05-12",
+      "drugSlug": "sodium-phosphate-enema",
+      "sourceType": "pbs",
+      "title": "PBS search: Sodium phosphate enema",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Sodium%20phosphate%20enema",
+      "cachePath": "reports/source-cache/sodium-phosphate-enema/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Sodium phosphate enema",
+      "supports": [
+        "slug:sodium-phosphate-enema"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "sodium-phosphate-enema-state-health-nsw-cec-fleet-2026-05-12",
+      "drugSlug": "sodium-phosphate-enema",
+      "sourceType": "state-health",
+      "title": "NSW Clinical Excellence Commission medication safety communication: Fleet Ready-to-Use Enema",
+      "url": "https://cec.health.nsw.gov.au/__data/assets/pdf_file/0015/703221/medication-safety-communication-fleet-ready-to-use-enema.pdf",
+      "cachePath": "reports/source-cache/sodium-phosphate-enema/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Fleet Ready-to-Use Enema NSW CEC sodium phosphate",
+      "supports": [
+        "slug:sodium-phosphate-enema",
+        "reviewed-full-entry",
+        "Australian medication safety communication",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "sodium-phosphate-enema-state-health-seslhd-fleet-2026-05-12",
+      "drugSlug": "sodium-phosphate-enema",
+      "sourceType": "state-health",
+      "title": "SESLHD constipation prevention and management guideline: Fleet sodium phosphate enema",
+      "url": "https://www.seslhd.health.nsw.gov.au/sites/default/files/documents/SESLHDGL%20098%20-%20Constipation%20-%20Prevention%20and%20Management.pdf",
+      "cachePath": "reports/source-cache/sodium-phosphate-enema/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "SESLHD Fleet sodium phosphate enema renal electrolyte caution",
+      "supports": [
+        "slug:sodium-phosphate-enema",
+        "reviewed-full-entry",
+        "Australian state-health constipation guidance",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "sodium-phosphate-enema-dailymed-fleet-australia-label-2026-05-12",
+      "drugSlug": "sodium-phosphate-enema",
+      "sourceType": "international-regulator",
+      "title": "Fleet sodium phosphate enema Australia export label",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=2d4f908a-85b1-49d6-85cf-e44556b87c4c&type=display",
+      "cachePath": "reports/source-cache/sodium-phosphate-enema/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Fleet Enema Adult Australia label sodium phosphate",
+      "supports": [
+        "slug:sodium-phosphate-enema",
+        "reviewed-full-entry",
+        "fallback official label",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "DailyMed export label is fallback product-label evidence and should be rechecked against current Australian product status.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

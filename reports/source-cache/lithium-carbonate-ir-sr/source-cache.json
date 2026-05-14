@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:59:18.293Z",
+  "group": "mood-stabilisers-anticonvulsants",
+  "mode": "appraise",
+  "drugSlug": "lithium-carbonate-ir-sr",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "lithium-carbonate-ir-sr-tga-search-2026-05-10",
+      "drugSlug": "lithium-carbonate-ir-sr",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Lithium carbonate (IR/SR)",
+      "url": "https://www.tga.gov.au/search?keywords=Lithium%20carbonate%20(IR%2FSR)",
+      "cachePath": "reports/source-cache/lithium-carbonate-ir-sr/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Lithium carbonate (IR/SR)",
+      "supports": [
+        "slug:lithium-carbonate-ir-sr"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "lithium-carbonate-ir-sr-pbs-search-2026-05-10",
+      "drugSlug": "lithium-carbonate-ir-sr",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: lithium carbonate",
+      "url": "https://www.pbs.gov.au/pbs/search?term=lithium%20carbonate",
+      "cachePath": "reports/source-cache/lithium-carbonate-ir-sr/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS lithium carbonate",
+      "supports": [
+        "slug:lithium-carbonate-ir-sr",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "lithium-carbonate-ir-sr-tga-artg-49625-2026-05-10",
+      "drugSlug": "lithium-carbonate-ir-sr",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 49625: LITHICARB lithium carbonate 250 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/49625",
+      "cachePath": "reports/source-cache/lithium-carbonate-ir-sr/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Lithicarb lithium carbonate ARTG 49625",
+      "supports": [
+        "slug:lithium-carbonate-ir-sr",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "lithium-carbonate-ir-sr-tga-pi-artg-49625-2026-05-10",
+      "drugSlug": "lithium-carbonate-ir-sr",
+      "sourceType": "tga-pi",
+      "title": "LITHICARB Australian PI linked from ARTG 49625",
+      "url": "https://www.tga.gov.au/resources/artg/49625",
+      "cachePath": "reports/source-cache/lithium-carbonate-ir-sr/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Lithicarb lithium carbonate Australian Product Information",
+      "supports": [
+        "slug:lithium-carbonate-ir-sr",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "lithium dosing and serum concentration monitoring",
+        "renal, thyroid, toxicity, interaction, and dehydration warnings",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

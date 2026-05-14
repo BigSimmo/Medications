@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:38:28.196Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "chlorpromazine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "chlorpromazine-tga-search-2026-05-10",
+      "drugSlug": "chlorpromazine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Chlorpromazine",
+      "url": "https://www.tga.gov.au/search?keywords=Chlorpromazine",
+      "cachePath": "reports/source-cache/chlorpromazine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Chlorpromazine",
+      "supports": [
+        "slug:chlorpromazine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "chlorpromazine-pbs-search-2026-05-10",
+      "drugSlug": "chlorpromazine",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: chlorpromazine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=chlorpromazine",
+      "cachePath": "reports/source-cache/chlorpromazine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS chlorpromazine",
+      "supports": [
+        "slug:chlorpromazine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "chlorpromazine-tga-artg-27511-2026-05-10",
+      "drugSlug": "chlorpromazine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 27511: LARGACTIL chlorpromazine 50 mg/2 mL injection",
+      "url": "https://www.tga.gov.au/resources/artg/27511",
+      "cachePath": "reports/source-cache/chlorpromazine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Largactil chlorpromazine ARTG 27511",
+      "supports": [
+        "slug:chlorpromazine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "chlorpromazine-tga-pi-artg-27511-2026-05-10",
+      "drugSlug": "chlorpromazine",
+      "sourceType": "tga-pi",
+      "title": "LARGACTIL Australian PI linked from ARTG 27511",
+      "url": "https://www.tga.gov.au/resources/artg/27511",
+      "cachePath": "reports/source-cache/chlorpromazine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Largactil chlorpromazine Australian Product Information",
+      "supports": [
+        "slug:chlorpromazine",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "chlorpromazine indications and dosing context",
+        "sedation, hypotension, QTc, anticholinergic cautions",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

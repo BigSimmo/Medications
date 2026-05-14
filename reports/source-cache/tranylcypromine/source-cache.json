@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-05-10T14:06:22.208Z",
+  "group": "antidepressants",
+  "mode": "appraise",
+  "drugSlug": "tranylcypromine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "tranylcypromine-tga-search-2026-05-10",
+      "drugSlug": "tranylcypromine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Tranylcypromine",
+      "url": "https://www.tga.gov.au/search?keywords=Tranylcypromine",
+      "cachePath": "reports/source-cache/tranylcypromine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Tranylcypromine",
+      "supports": [
+        "slug:tranylcypromine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "tranylcypromine-pbs-search-2026-05-10",
+      "drugSlug": "tranylcypromine",
+      "sourceType": "pbs",
+      "title": "PBS search checked: tranylcypromine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=tranylcypromine",
+      "cachePath": "reports/source-cache/tranylcypromine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS tranylcypromine",
+      "supports": [
+        "slug:tranylcypromine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "tranylcypromine-tga-artg-174086-2026-05-10",
+      "drugSlug": "tranylcypromine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 174086: PARNATE tranylcypromine 10 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/174086",
+      "cachePath": "reports/source-cache/tranylcypromine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Parnate tranylcypromine ARTG 174086",
+      "supports": [
+        "slug:tranylcypromine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "tranylcypromine-tga-pi-parnate-2026-05-10",
+      "drugSlug": "tranylcypromine",
+      "sourceType": "tga-pi",
+      "title": "PARNATE Australian Medicine Finder PI/CMI",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/parnate-tablets",
+      "cachePath": "reports/source-cache/tranylcypromine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Parnate tranylcypromine Australian Product Information",
+      "supports": [
+        "slug:tranylcypromine",
+        "reviewed-full-entry",
+        "treatment-resistant depressive illness indication",
+        "10 mg tablets",
+        "maximum 30 mg/day in current Australian Medicine Finder text",
+        "under-18 not indicated",
+        "MAOI diet and drug interaction cautions"
+      ],
+      "limitations": [
+        "Australian Medicine Finder renders current Australian PI/CMI text; direct ARTG identity is recorded separately where available.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

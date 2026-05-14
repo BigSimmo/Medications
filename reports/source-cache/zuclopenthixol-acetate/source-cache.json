@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:38:28.196Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "zuclopenthixol-acetate",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "zuclopenthixol-acetate-tga-search-2026-05-10",
+      "drugSlug": "zuclopenthixol-acetate",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Zuclopenthixol acetate",
+      "url": "https://www.tga.gov.au/search?keywords=Zuclopenthixol%20acetate",
+      "cachePath": "reports/source-cache/zuclopenthixol-acetate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Zuclopenthixol acetate",
+      "supports": [
+        "slug:zuclopenthixol-acetate"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "zuclopenthixol-acetate-pbs-search-2026-05-10",
+      "drugSlug": "zuclopenthixol-acetate",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: zuclopenthixol acetate",
+      "url": "https://www.pbs.gov.au/pbs/search?term=zuclopenthixol%20acetate",
+      "cachePath": "reports/source-cache/zuclopenthixol-acetate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS zuclopenthixol acetate",
+      "supports": [
+        "slug:zuclopenthixol-acetate",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "zuclopenthixol-acetate-tga-artg-46061-2026-05-10",
+      "drugSlug": "zuclopenthixol-acetate",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 46061: CLOPIXOL ACUPHASE zuclopenthixol acetate injection",
+      "url": "https://www.tga.gov.au/resources/artg/46061",
+      "cachePath": "reports/source-cache/zuclopenthixol-acetate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Clopixol Acuphase ARTG 46061",
+      "supports": [
+        "slug:zuclopenthixol-acetate",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "zuclopenthixol-acetate-tga-pi-artg-46061-2026-05-10",
+      "drugSlug": "zuclopenthixol-acetate",
+      "sourceType": "tga-pi",
+      "title": "CLOPIXOL ACUPHASE Australian PI linked from ARTG 46061",
+      "url": "https://www.tga.gov.au/resources/artg/46061",
+      "cachePath": "reports/source-cache/zuclopenthixol-acetate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Clopixol Acuphase Australian Product Information",
+      "supports": [
+        "slug:zuclopenthixol-acetate",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "short-acting depot use and repeat-dose limits",
+        "sedation/EPS cautions",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

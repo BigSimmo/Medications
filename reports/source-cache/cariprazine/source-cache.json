@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-05-10T14:38:28.196Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "cariprazine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "cariprazine-tga-search-2026-05-10",
+      "drugSlug": "cariprazine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Cariprazine",
+      "url": "https://www.tga.gov.au/search?keywords=Cariprazine",
+      "cachePath": "reports/source-cache/cariprazine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Cariprazine",
+      "supports": [
+        "slug:cariprazine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "cariprazine-pbs-search-2026-05-10",
+      "drugSlug": "cariprazine",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: cariprazine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=cariprazine",
+      "cachePath": "reports/source-cache/cariprazine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS cariprazine",
+      "supports": [
+        "slug:cariprazine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "cariprazine-tga-artg-325479-2026-05-10",
+      "drugSlug": "cariprazine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 325479: REAGILA cariprazine 4.5 mg capsule",
+      "url": "https://www.tga.gov.au/resources/artg/325479",
+      "cachePath": "reports/source-cache/cariprazine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Reagila cariprazine ARTG 325479",
+      "supports": [
+        "slug:cariprazine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "cariprazine-tga-pi-artg-325479-2026-05-10",
+      "drugSlug": "cariprazine",
+      "sourceType": "tga-pi",
+      "title": "REAGILA Australian PI linked from ARTG 325479",
+      "url": "https://www.tga.gov.au/resources/artg/325479",
+      "cachePath": "reports/source-cache/cariprazine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Reagila cariprazine Australian Product Information",
+      "supports": [
+        "slug:cariprazine",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "schizophrenia indication",
+        "long half-life and CYP3A4 interaction cautions",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "cariprazine-tga-auspmd-reagila-2026-05-10",
+      "drugSlug": "cariprazine",
+      "sourceType": "tga-artg",
+      "title": "TGA AusPMD: Reagila cariprazine approval summary",
+      "url": "https://www.tga.gov.au/resources/auspmd/reagila",
+      "cachePath": "reports/source-cache/cariprazine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Reagila cariprazine AusPMD",
+      "supports": [
+        "slug:cariprazine",
+        "reviewed-full-entry",
+        "Australian approval summary",
+        "schizophrenia indication"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

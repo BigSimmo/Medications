@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-05-10T15:08:49.162Z",
+  "group": "adhd-stimulants",
+  "mode": "appraise",
+  "drugSlug": "lisdexamfetamine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "lisdexamfetamine-tga-search-2026-05-10",
+      "drugSlug": "lisdexamfetamine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Lisdexamfetamine",
+      "url": "https://www.tga.gov.au/search?keywords=Lisdexamfetamine",
+      "cachePath": "reports/source-cache/lisdexamfetamine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Lisdexamfetamine",
+      "supports": [
+        "slug:lisdexamfetamine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "lisdexamfetamine-pbs-search-2026-05-10",
+      "drugSlug": "lisdexamfetamine",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: lisdexamfetamine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=lisdexamfetamine",
+      "cachePath": "reports/source-cache/lisdexamfetamine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS lisdexamfetamine",
+      "supports": [
+        "slug:lisdexamfetamine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "lisdexamfetamine-tga-artg-284019-2026-05-10",
+      "drugSlug": "lisdexamfetamine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 284019: VYVANSE lisdexamfetamine dimesilate 20 mg capsule",
+      "url": "https://www.tga.gov.au/resources/artg/284019",
+      "cachePath": "reports/source-cache/lisdexamfetamine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Vyvanse lisdexamfetamine ARTG 284019",
+      "supports": [
+        "slug:lisdexamfetamine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "lisdexamfetamine-tga-pi-artg-284019-2026-05-10",
+      "drugSlug": "lisdexamfetamine",
+      "sourceType": "tga-pi",
+      "title": "VYVANSE Australian PI linked from ARTG 284019",
+      "url": "https://www.tga.gov.au/resources/artg/284019",
+      "cachePath": "reports/source-cache/lisdexamfetamine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Vyvanse lisdexamfetamine Australian Product Information",
+      "supports": [
+        "slug:lisdexamfetamine",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "lisdexamfetamine dosing and renal impairment maximum doses",
+        "cardiovascular, psychiatric, misuse/diversion, and MAOI warnings",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "lisdexamfetamine-tga-safety-vyvanse-2025-2026-05-10",
+      "drugSlug": "lisdexamfetamine",
+      "sourceType": "tga-safety-alert",
+      "title": "TGA safety update: Vyvanse (lisdexamfetamine dimesilate)",
+      "url": "https://www.tga.gov.au/news/safety-updates/vyvanse-lisdexamfetamine-dimesilate",
+      "cachePath": "reports/source-cache/lisdexamfetamine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Vyvanse lisdexamfetamine TGA safety update",
+      "supports": [
+        "slug:lisdexamfetamine",
+        "reviewed-full-entry",
+        "2025 TGA review found no quality/safety/effectiveness concern from tested batches",
+        "context for recent adverse-event reports"
+      ],
+      "limitations": [
+        "Safety update is used as contextual regulator evidence; exact dose and contraindication edits still require PI/ARTG evidence.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-05-12T02:58:52.138Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "capsaicin-cream",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "capsaicin-cream-tga-search-2026-05-12",
+      "drugSlug": "capsaicin-cream",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Capsaicin cream",
+      "url": "https://www.tga.gov.au/search?keywords=Capsaicin%20cream",
+      "cachePath": "reports/source-cache/capsaicin-cream/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Capsaicin cream",
+      "supports": [
+        "slug:capsaicin-cream"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "capsaicin-cream-pbs-search-2026-05-12",
+      "drugSlug": "capsaicin-cream",
+      "sourceType": "pbs",
+      "title": "PBS search: Capsaicin cream",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Capsaicin%20cream",
+      "cachePath": "reports/source-cache/capsaicin-cream/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Capsaicin cream",
+      "supports": [
+        "slug:capsaicin-cream"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "capsaicin-cream-tga-cmi-zostrix-capsaicin-2026-05-12",
+      "drugSlug": "capsaicin-cream",
+      "sourceType": "tga-cmi",
+      "title": "ZOSTRIX capsaicin Australian CMI",
+      "url": "https://www.nps.org.au/assets/medicines/7f9869ab-b4b7-4d2d-843d-a53300ff7d6d-reduced.pdf",
+      "cachePath": "reports/source-cache/capsaicin-cream/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Zostrix capsaicin Australian CMI",
+      "supports": [
+        "slug:capsaicin-cream",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "topical application safety and counselling"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "capsaicin-cream-zostrix-australia-product-page-2026-05-12",
+      "drugSlug": "capsaicin-cream",
+      "sourceType": "australian-guideline",
+      "title": "ZOSTRIX Australia product directions and warnings",
+      "url": "https://www.zostrix.com.au/products/zostrix-0-025",
+      "cachePath": "reports/source-cache/capsaicin-cream/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Zostrix Australia capsaicin directions warnings",
+      "supports": [
+        "slug:capsaicin-cream",
+        "reviewed-full-entry",
+        "Australian product directions and warnings",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "topical application safety and counselling"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

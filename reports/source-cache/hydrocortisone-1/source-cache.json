@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-05-12T03:23:31.240Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "hydrocortisone-1",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "hydrocortisone-1-tga-search-2026-05-12",
+      "drugSlug": "hydrocortisone-1",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Hydrocortisone 1%",
+      "url": "https://www.tga.gov.au/search?keywords=Hydrocortisone%201%25",
+      "cachePath": "reports/source-cache/hydrocortisone-1/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Hydrocortisone 1%",
+      "supports": [
+        "slug:hydrocortisone-1"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "hydrocortisone-1-pbs-search-2026-05-12",
+      "drugSlug": "hydrocortisone-1",
+      "sourceType": "pbs",
+      "title": "PBS search: Hydrocortisone 1%",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Hydrocortisone%201%25",
+      "cachePath": "reports/source-cache/hydrocortisone-1/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Hydrocortisone 1%",
+      "supports": [
+        "slug:hydrocortisone-1"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "hydrocortisone-1-tga-cmi-sigmacort-hydrocortisone-2026-05-12",
+      "drugSlug": "hydrocortisone-1",
+      "sourceType": "tga-cmi",
+      "title": "SIGMACORT hydrocortisone Australian PI/CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/sigmacort-ointment",
+      "cachePath": "reports/source-cache/hydrocortisone-1/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Sigmacort hydrocortisone Australian PI/CMI",
+      "supports": [
+        "slug:hydrocortisone-1",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "topical steroid potency and application safety",
+        "infection, occlusion, and skin atrophy cautions"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

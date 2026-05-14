@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "solifenacin",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "solifenacin-tga-search-2026-05-12",
+      "drugSlug": "solifenacin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Solifenacin",
+      "url": "https://www.tga.gov.au/search?keywords=Solifenacin",
+      "cachePath": "reports/source-cache/solifenacin/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Solifenacin",
+      "supports": [
+        "slug:solifenacin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "solifenacin-pbs-search-2026-05-12",
+      "drugSlug": "solifenacin",
+      "sourceType": "pbs",
+      "title": "PBS search: Solifenacin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Solifenacin",
+      "cachePath": "reports/source-cache/solifenacin/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Solifenacin",
+      "supports": [
+        "slug:solifenacin"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "solifenacin-tga-pi-vesicare-solifenacin-2026-05-12",
+      "drugSlug": "solifenacin",
+      "sourceType": "tga-pi",
+      "title": "VESICARE solifenacin Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/axpvesic.pdf",
+      "cachePath": "reports/source-cache/solifenacin/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Vesicare solifenacin Australian Product Information",
+      "supports": [
+        "slug:solifenacin",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "urology indication and practical counselling"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "solifenacin-tga-cmi-vesicare-solifenacin-2026-05-12",
+      "drugSlug": "solifenacin",
+      "sourceType": "tga-cmi",
+      "title": "VESICARE solifenacin Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/vesicare-tablets",
+      "cachePath": "reports/source-cache/solifenacin/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Vesicare solifenacin Australian CMI",
+      "supports": [
+        "slug:solifenacin",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "urology indication and practical counselling"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

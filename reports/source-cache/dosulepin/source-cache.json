@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-05-10T14:06:22.208Z",
+  "group": "antidepressants",
+  "mode": "appraise",
+  "drugSlug": "dosulepin",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "dosulepin-tga-search-2026-05-10",
+      "drugSlug": "dosulepin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Dosulepin",
+      "url": "https://www.tga.gov.au/search?keywords=Dosulepin",
+      "cachePath": "reports/source-cache/dosulepin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Dosulepin",
+      "supports": [
+        "slug:dosulepin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "dosulepin-pbs-search-2026-05-10",
+      "drugSlug": "dosulepin",
+      "sourceType": "pbs",
+      "title": "PBS search checked: dosulepin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=dosulepin",
+      "cachePath": "reports/source-cache/dosulepin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS dosulepin",
+      "supports": [
+        "slug:dosulepin",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "dosulepin-tga-artg-34419-2026-05-10",
+      "drugSlug": "dosulepin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 34419: DOTHEP dosulepin 25 mg capsule",
+      "url": "https://www.tga.gov.au/resources/artg/34419",
+      "cachePath": "reports/source-cache/dosulepin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Dothep dosulepin ARTG 34419",
+      "supports": [
+        "slug:dosulepin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "dosulepin-tga-pi-dothep-2026-05-10",
+      "drugSlug": "dosulepin",
+      "sourceType": "tga-pi",
+      "title": "DOTHEP Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/afpdothe.pdf",
+      "cachePath": "reports/source-cache/dosulepin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Dothep dosulepin Australian Product Information",
+      "supports": [
+        "slug:dosulepin",
+        "reviewed-full-entry",
+        "major depression indication",
+        "maximum 200 mg/day",
+        "contraindications including epilepsy, recent MI, hepatic failure, MAOI use",
+        "not for children/adolescents under 18 for depression"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "dosulepin-tga-cmi-dothep-2026-05-10",
+      "drugSlug": "dosulepin",
+      "sourceType": "tga-cmi",
+      "title": "DOTHEP Consumer Medicine Information",
+      "url": "https://apps.medicines.org.au/mob/item.cfm?handle=afcdothe",
+      "cachePath": "reports/source-cache/dosulepin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Dothep dosulepin CMI",
+      "supports": [
+        "slug:dosulepin",
+        "reviewed-full-entry",
+        "patient-facing contraindications",
+        "overdose and storage cautions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

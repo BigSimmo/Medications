@@ -1,0 +1,79 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "fenofibrate",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "fenofibrate-tga-search-2026-05-12",
+      "drugSlug": "fenofibrate",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Fenofibrate",
+      "url": "https://www.tga.gov.au/search?keywords=Fenofibrate",
+      "cachePath": "reports/source-cache/fenofibrate/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Fenofibrate",
+      "supports": [
+        "slug:fenofibrate"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "fenofibrate-pbs-search-2026-05-12",
+      "drugSlug": "fenofibrate",
+      "sourceType": "pbs",
+      "title": "PBS search: Fenofibrate",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Fenofibrate",
+      "cachePath": "reports/source-cache/fenofibrate/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Fenofibrate",
+      "supports": [
+        "slug:fenofibrate"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "fenofibrate-tga-pi-lipidil-fenofibrate-2026-05-12",
+      "drugSlug": "fenofibrate",
+      "sourceType": "tga-pi",
+      "title": "LIPIDIL fenofibrate Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/goplipid.pdf",
+      "cachePath": "reports/source-cache/fenofibrate/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "fenofibrate Lipidil Australian Product Information",
+      "supports": [
+        "slug:fenofibrate",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "lipid-lowering indications",
+        "myopathy/rhabdomyolysis risk",
+        "hepatic contraindications",
+        "pregnancy contraindications/cautions",
+        "renal dose adjustment"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

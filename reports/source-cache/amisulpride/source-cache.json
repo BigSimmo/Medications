@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:38:28.196Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "amisulpride",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "amisulpride-tga-search-2026-05-10",
+      "drugSlug": "amisulpride",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Amisulpride",
+      "url": "https://www.tga.gov.au/search?keywords=Amisulpride",
+      "cachePath": "reports/source-cache/amisulpride/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Amisulpride",
+      "supports": [
+        "slug:amisulpride"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "amisulpride-pbs-search-2026-05-10",
+      "drugSlug": "amisulpride",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: amisulpride",
+      "url": "https://www.pbs.gov.au/pbs/search?term=amisulpride",
+      "cachePath": "reports/source-cache/amisulpride/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS amisulpride",
+      "supports": [
+        "slug:amisulpride",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "amisulpride-tga-artg-96425-2026-05-10",
+      "drugSlug": "amisulpride",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 96425: SOLIAN amisulpride 200 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/96425",
+      "cachePath": "reports/source-cache/amisulpride/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Solian amisulpride ARTG 96425",
+      "supports": [
+        "slug:amisulpride",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "amisulpride-tga-pi-artg-96425-2026-05-10",
+      "drugSlug": "amisulpride",
+      "sourceType": "tga-pi",
+      "title": "SOLIAN Australian PI linked from ARTG 96425",
+      "url": "https://www.tga.gov.au/resources/artg/96425",
+      "cachePath": "reports/source-cache/amisulpride/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Solian amisulpride Australian Product Information",
+      "supports": [
+        "slug:amisulpride",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "renal dose adjustment and severe renal contraindication",
+        "QTc/prolactin cautions",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

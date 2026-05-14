@@ -1,0 +1,79 @@
+{
+  "generatedAt": "2026-05-10T13:18:54.787Z",
+  "group": "addiction",
+  "mode": "appraise",
+  "drugSlug": "disulfiram",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "disulfiram-tga-artg-70468-2026-05-10",
+      "drugSlug": "disulfiram",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 70468: ANTABUSE disulfiram 200 mg tablet bottle",
+      "url": "https://www.tga.gov.au/resources/artg/70468",
+      "cachePath": "reports/source-cache/disulfiram/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Antabuse disulfiram ARTG 70468",
+      "supports": [
+        "slug:disulfiram",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "PI/CMI links available",
+        "Schedule 4"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "disulfiram-tga-pi-antabuse-2026-05-10",
+      "drugSlug": "disulfiram",
+      "sourceType": "tga-pi",
+      "title": "ANTABUSE Australian Product Information",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/antabuse-effervescent-tablet",
+      "cachePath": "reports/source-cache/disulfiram/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Antabuse disulfiram Australian Product Information",
+      "supports": [
+        "slug:disulfiram",
+        "reviewed-full-entry",
+        "alcohol-deterrent indication in selected motivated patients with counselling/psychiatry support",
+        "initial dose 100 mg daily for 7-14 days then up to 300 mg daily if required",
+        "maintenance 200 mg daily for 6 weeks to 6 months with review before longer use",
+        "contraindications include severe cardiovascular disease, pregnancy, advanced liver/renal disease, psychosis/psychotic states, suicidal risk, serious organic brain damage, intoxication, metronidazole and paraldehyde",
+        "avoid alcohol before, during and for 14 days after treatment; reactions may occur up to three weeks",
+        "drug-induced liver injury and fatal cases reported; monitor LFTs before and periodically",
+        "phenytoin levels may rise; disulfiram-alcohol reaction may be intensified by amitriptyline or chlorpromazine",
+        "pregnancy category B2 but should not be used in pregnancy",
+        "active metabolite effect can persist 7-14 days after discontinuation"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "disulfiram-pbs-not-listed-checked-2026-05-10",
+      "drugSlug": "disulfiram",
+      "sourceType": "pbs",
+      "title": "PBS search checked: disulfiram",
+      "url": "https://www.pbs.gov.au/pbs/search?term=disulfiram",
+      "cachePath": "reports/source-cache/disulfiram/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS disulfiram Antabuse",
+      "supports": [
+        "slug:disulfiram",
+        "reviewed-full-entry",
+        "pbs-not-listed-checked"
+      ],
+      "limitations": [
+        "No PBS item was identified from the public PBS search on the checked date; recheck before access claims.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 0
+}

@@ -1,0 +1,142 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "warfarin-vka",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "warfarin-vka-tga-artg-12514-2026-05-13",
+      "drugSlug": "warfarin-vka",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 12514: MAREVAN warfarin sodium 5 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/12514",
+      "cachePath": "reports/source-cache/warfarin-vka/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Marevan warfarin ARTG 12514",
+      "supports": [
+        "slug:warfarin-vka",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "warfarin-vka-tga-pi-artg-12514-2026-05-13",
+      "drugSlug": "warfarin-vka",
+      "sourceType": "tga-pi",
+      "title": "MAREVAN Australian PI linked from ARTG 12514",
+      "url": "https://www.tga.gov.au/resources/artg/12514",
+      "cachePath": "reports/source-cache/warfarin-vka/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Marevan warfarin Product Information",
+      "supports": [
+        "slug:warfarin-vka",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "anticoagulant indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety and bleeding-risk warnings",
+        "pregnancy/lactation status",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "warfarin-vka-tga-artg-14937-2026-05-13",
+      "drugSlug": "warfarin-vka",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 14937: COUMADIN warfarin sodium 2 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/14937",
+      "cachePath": "reports/source-cache/warfarin-vka/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Coumadin warfarin ARTG 14937",
+      "supports": [
+        "slug:warfarin-vka",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "warfarin-vka-tga-pi-artg-14937-2026-05-13",
+      "drugSlug": "warfarin-vka",
+      "sourceType": "tga-pi",
+      "title": "COUMADIN Australian PI linked from ARTG 14937",
+      "url": "https://www.tga.gov.au/resources/artg/14937",
+      "cachePath": "reports/source-cache/warfarin-vka/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Coumadin warfarin Product Information",
+      "supports": [
+        "slug:warfarin-vka",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "anticoagulant indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety and bleeding-risk warnings",
+        "pregnancy/lactation status",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "warfarin-vka-tga-safety-arn-2026-05-13",
+      "drugSlug": "warfarin-vka",
+      "sourceType": "tga-safety-alert",
+      "title": "TGA safety update: oral anticoagulants can cause serious kidney damage in rare circumstances",
+      "url": "https://www.tga.gov.au/news/safety-updates/oral-anticoagulants-can-cause-serious-kidney-damage-rare-circumstances",
+      "cachePath": "reports/source-cache/warfarin-vka/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "TGA oral anticoagulants anticoagulant-related nephropathy warfarin",
+      "supports": [
+        "slug:warfarin-vka",
+        "reviewed-full-entry",
+        "anticoagulant-related nephropathy",
+        "renal monitoring warning",
+        "oral anticoagulant safety update"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "warfarin-vka-pbs-search-2026-05-13",
+      "drugSlug": "warfarin-vka",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: warfarin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=warfarin",
+      "cachePath": "reports/source-cache/warfarin-vka/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS warfarin",
+      "supports": [
+        "slug:warfarin-vka",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 0
+}

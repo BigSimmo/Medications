@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:38:28.196Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "zuclopenthixol",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "zuclopenthixol-tga-search-2026-05-10",
+      "drugSlug": "zuclopenthixol",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Zuclopenthixol",
+      "url": "https://www.tga.gov.au/search?keywords=Zuclopenthixol",
+      "cachePath": "reports/source-cache/zuclopenthixol/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Zuclopenthixol",
+      "supports": [
+        "slug:zuclopenthixol"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "zuclopenthixol-pbs-search-2026-05-10",
+      "drugSlug": "zuclopenthixol",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: zuclopenthixol",
+      "url": "https://www.pbs.gov.au/pbs/search?term=zuclopenthixol",
+      "cachePath": "reports/source-cache/zuclopenthixol/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS zuclopenthixol",
+      "supports": [
+        "slug:zuclopenthixol",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "zuclopenthixol-tga-artg-45077-2026-05-10",
+      "drugSlug": "zuclopenthixol",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 45077: CLOPIXOL zuclopenthixol 10 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/45077",
+      "cachePath": "reports/source-cache/zuclopenthixol/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Clopixol zuclopenthixol ARTG 45077",
+      "supports": [
+        "slug:zuclopenthixol",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "zuclopenthixol-tga-pi-artg-45077-2026-05-10",
+      "drugSlug": "zuclopenthixol",
+      "sourceType": "tga-pi",
+      "title": "CLOPIXOL oral Australian PI linked from ARTG 45077",
+      "url": "https://www.tga.gov.au/resources/artg/45077",
+      "cachePath": "reports/source-cache/zuclopenthixol/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Clopixol zuclopenthixol Australian Product Information",
+      "supports": [
+        "slug:zuclopenthixol",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "oral dosing and transition to depot context",
+        "EPS/sedation/QTc cautions",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

@@ -1,0 +1,145 @@
+{
+  "generatedAt": "2026-05-12T05:10:09.634Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "senna",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "senna-tga-search-2026-05-12",
+      "drugSlug": "senna",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Senna",
+      "url": "https://www.tga.gov.au/search?keywords=Senna",
+      "cachePath": "reports/source-cache/senna/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Senna",
+      "supports": [
+        "slug:senna"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "senna-pbs-search-2026-05-12",
+      "drugSlug": "senna",
+      "sourceType": "pbs",
+      "title": "PBS search: Senna",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Senna",
+      "cachePath": "reports/source-cache/senna/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Senna",
+      "supports": [
+        "slug:senna"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "senna-tga-otc-monograph-sennosides-2026-05-12",
+      "drugSlug": "senna",
+      "sourceType": "tga-artg",
+      "title": "TGA draft OTC medicine monograph: sennosides",
+      "url": "https://www.tga.gov.au/sites/default/files/consult-draft-otc-medicine-monograph-laxatives-docusate-sodium-sennosides-150430.pdf",
+      "cachePath": "reports/source-cache/senna/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "TGA OTC monograph sennosides senna",
+      "supports": [
+        "slug:senna",
+        "reviewed-full-entry",
+        "Australian OTC label warnings",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Draft OTC monograph is used for label-warning context and does not replace a current product PI/CMI.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "senna-state-health-seslhd-senna-2026-05-12",
+      "drugSlug": "senna",
+      "sourceType": "state-health",
+      "title": "SESLHD constipation prevention and management guideline: senna/docusate-senna",
+      "url": "https://www.seslhd.health.nsw.gov.au/sites/default/files/documents/SESLHDGL%20098%20-%20Constipation%20-%20Prevention%20and%20Management.pdf",
+      "cachePath": "reports/source-cache/senna/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "SESLHD constipation senna Coloxyl and Senna",
+      "supports": [
+        "slug:senna",
+        "reviewed-full-entry",
+        "Australian state-health constipation guidance",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "senna-state-health-pch-senna-2026-05-12",
+      "drugSlug": "senna",
+      "sourceType": "state-health",
+      "title": "Perth Children's Hospital constipation in children health facts: senna",
+      "url": "https://pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Patients-and-Families/Health-facts/Constipation-in-children.pdf",
+      "cachePath": "reports/source-cache/senna/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "PCH senna constipation children",
+      "supports": [
+        "slug:senna",
+        "reviewed-full-entry",
+        "Australian paediatric constipation guidance",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

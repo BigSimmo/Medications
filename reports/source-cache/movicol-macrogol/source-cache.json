@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "movicol-macrogol",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "movicol-macrogol-tga-search-2026-05-12",
+      "drugSlug": "movicol-macrogol",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Movicol/Macrogol",
+      "url": "https://www.tga.gov.au/search?keywords=Movicol%2FMacrogol",
+      "cachePath": "reports/source-cache/movicol-macrogol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Movicol/Macrogol",
+      "supports": [
+        "slug:movicol-macrogol"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "movicol-macrogol-pbs-search-2026-05-12",
+      "drugSlug": "movicol-macrogol",
+      "sourceType": "pbs",
+      "title": "PBS search: Movicol/Macrogol",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Movicol%2FMacrogol",
+      "cachePath": "reports/source-cache/movicol-macrogol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Movicol/Macrogol",
+      "supports": [
+        "slug:movicol-macrogol"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "movicol-macrogol-tga-pi-movicol-macrogol-2026-05-12",
+      "drugSlug": "movicol-macrogol",
+      "sourceType": "tga-pi",
+      "title": "MOVICOL macrogol with electrolytes Australian Product Information and CMI",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/movicol-flavour-free-powder-for-oral-solution",
+      "cachePath": "reports/source-cache/movicol-macrogol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Movicol macrogol Australian Product Information",
+      "supports": [
+        "slug:movicol-macrogol",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "movicol-macrogol-tga-pi-molaxole-macrogol-2026-05-12",
+      "drugSlug": "movicol-macrogol",
+      "sourceType": "tga-pi",
+      "title": "MOLAXOLE macrogol with electrolytes Australian Product Information and CMI",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/molaxole-powder-for-oral-solution",
+      "cachePath": "reports/source-cache/movicol-macrogol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Molaxole macrogol Australian Product Information",
+      "supports": [
+        "slug:movicol-macrogol",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

@@ -1,0 +1,135 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "zoledronic-acid",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "zoledronic-acid-tga-search-2026-05-12",
+      "drugSlug": "zoledronic-acid",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Zoledronic acid",
+      "url": "https://www.tga.gov.au/search?keywords=Zoledronic%20acid",
+      "cachePath": "reports/source-cache/zoledronic-acid/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Zoledronic acid",
+      "supports": [
+        "slug:zoledronic-acid"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "zoledronic-acid-pbs-search-2026-05-12",
+      "drugSlug": "zoledronic-acid",
+      "sourceType": "pbs",
+      "title": "PBS search: Zoledronic acid",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Zoledronic%20acid",
+      "cachePath": "reports/source-cache/zoledronic-acid/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Zoledronic acid",
+      "supports": [
+        "slug:zoledronic-acid"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "zoledronic-acid-tga-cmi-aclasta-zoledronic-acid-2026-05-12",
+      "drugSlug": "zoledronic-acid",
+      "sourceType": "tga-cmi",
+      "title": "ACLASTA zoledronic acid Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/aclasta-solution-for-infusion",
+      "cachePath": "reports/source-cache/zoledronic-acid/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Aclasta zoledronic acid Australian CMI",
+      "supports": [
+        "slug:zoledronic-acid",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "endocrine/bone indication and practical counselling"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "zoledronic-acid-tga-cmi-zometa-zoledronic-acid-2026-05-12",
+      "drugSlug": "zoledronic-acid",
+      "sourceType": "tga-cmi",
+      "title": "ZOMETA zoledronic acid Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/zometa-injection-solution",
+      "cachePath": "reports/source-cache/zoledronic-acid/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Zometa zoledronic acid Australian CMI",
+      "supports": [
+        "slug:zoledronic-acid",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "endocrine/bone indication and practical counselling"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "zoledronic-acid-tga-pi-aclasta-auspar-2026-05-12",
+      "drugSlug": "zoledronic-acid",
+      "sourceType": "tga-pi",
+      "title": "ACLASTA zoledronic acid Australian AusPAR/Product Information",
+      "url": "https://www.tga.gov.au/sites/default/files/auspar-aclasta.pdf",
+      "cachePath": "reports/source-cache/zoledronic-acid/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Aclasta zoledronic acid Australian Product Information",
+      "supports": [
+        "slug:zoledronic-acid",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "endocrine/bone indication and practical counselling"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

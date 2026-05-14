@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T15:08:49.162Z",
+  "group": "adhd-stimulants",
+  "mode": "appraise",
+  "drugSlug": "armodafinil",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "armodafinil-tga-search-2026-05-10",
+      "drugSlug": "armodafinil",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Armodafinil",
+      "url": "https://www.tga.gov.au/search?keywords=Armodafinil",
+      "cachePath": "reports/source-cache/armodafinil/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Armodafinil",
+      "supports": [
+        "slug:armodafinil"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "armodafinil-pbs-search-2026-05-10",
+      "drugSlug": "armodafinil",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: armodafinil",
+      "url": "https://www.pbs.gov.au/pbs/search?term=armodafinil",
+      "cachePath": "reports/source-cache/armodafinil/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS armodafinil",
+      "supports": [
+        "slug:armodafinil",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "armodafinil-tga-artg-226558-2026-05-10",
+      "drugSlug": "armodafinil",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 226558: NUVIGIL armodafinil 250 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/226558",
+      "cachePath": "reports/source-cache/armodafinil/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Nuvigil armodafinil ARTG 226558",
+      "supports": [
+        "slug:armodafinil",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "armodafinil-tga-pi-artg-226558-2026-05-10",
+      "drugSlug": "armodafinil",
+      "sourceType": "tga-pi",
+      "title": "NUVIGIL Australian PI linked from ARTG 226558",
+      "url": "https://www.tga.gov.au/resources/artg/226558",
+      "cachePath": "reports/source-cache/armodafinil/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Nuvigil armodafinil Australian Product Information",
+      "supports": [
+        "slug:armodafinil",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "armodafinil dosing and severe hepatic impairment adjustment",
+        "rash/SJS/TEN and cardiovascular warnings",
+        "pregnancy category and contraceptive interaction warnings"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

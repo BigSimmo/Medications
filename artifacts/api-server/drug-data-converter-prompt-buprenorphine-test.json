@@ -1,0 +1,181 @@
+{
+  "name": "Buprenorphine + Naloxone",
+  "class": "Opioid Dependence Pharmacotherapy",
+  "subclass": "Partial Mu-Opioid Agonist + Naloxone Deterrent",
+  "category": "Addiction Medicine - Opioid Substitution Therapy",
+  "accent": "#e11d48",
+  "tag": "BUP-NX",
+  "schedule": "S8",
+  "stats": [
+    { "label": "Max Dose",       "value": "32 mg/day",        "cls": "hi",   "flag": "hi"   },
+    { "label": "Schedule",       "value": "S8 / CPOP",         "cls": "warn", "flag": "warn" },
+    { "label": "Precip. W/D",    "value": "HIGH RISK",         "cls": "hi",   "flag": ""     },
+    { "label": "Route",          "value": "SL / Buccal Only",  "cls": "",     "flag": ""     }
+  ],
+  "sections": [
+    {
+      "title": "Rapid Summary",
+      "type": "summary",
+      "rows": [
+        { "key": "Overview",       "val": "Buprenorphine + Naloxone (Suboxone Film) is a high-affinity partial mu-opioid agonist with naloxone deterrent formulation for the treatment of opioid dependence within structured opioid substitution therapy (OST) programs.", "tags": [] },
+        { "key": "Maximum Dose",   "val": "Max **32 mg/day** buprenorphine component. Most patients stabilise on 12–24 mg/day at maintenance. Dose is program-governed; initiation and titration follow CPOP/local OST protocol.", "tags": [] },
+        { "key": "Clinical Focus", "val": "CRITICAL — Precipitated withdrawal occurs if dosed before objective withdrawal is established. Confirm COWS ≥ 8–12 and document time since last opioid use before the first dose. Starting too early — even at low doses — triggers abrupt, severe withdrawal within 30–60 minutes.", "tags": [] },
+        { "key": "Bottom Line",    "val": "Buprenorphine + Naloxone is the preferred OST option when diversion deterrence and overdose-safety profile matter, but induction timing is critical and all prescribing is CPOP-governed in WA.", "tags": [] }
+      ]
+    },
+    {
+      "title": "Dosing & Administration",
+      "type": "dose",
+      "rows": [
+        { "key": "Short-Acting Opioid Induction", "val": "Start when objective withdrawal is confirmed (COWS ≥ 8–12) and at least 6 hours after last heroin or short-acting opioid use. Day 1: **SL** 4–8 mg; additional 4 mg may be given if withdrawal persists after 1–2 hours. Titrate over subsequent days toward maintenance dose.", "tags": [] },
+        { "key": "Methadone Transfer",            "val": "Reduce methadone to ≤ 30 mg/day before transfer. Wait at least 24 hours after last methadone dose and confirm moderate objective withdrawal before starting buprenorphine. Use lower initial doses than for short-acting opioid induction. Inpatient setting is preferred for methadone transfers.", "tags": [] },
+        { "key": "Maintenance",                   "val": "Usual maintenance: **SL** or buccal 12–24 mg **OD**. Some patients are adequately managed on 4–8 mg/day; others require up to 32 mg/day. Follow CPOP/program protocol for titration intervals and dose adjustments.", "tags": [] },
+        { "key": "Hepatic Impairment",            "val": "MANDATORY — Severe hepatic impairment: contraindicated. Moderate impairment: use with caution; monitor **LFTs** closely and consider switching to buprenorphine monoproduct. Mild impairment: acceptable with regular **LFT** monitoring.", "tags": [] },
+        { "key": "Administration",                "val": "**SL** or buccal route after stabilisation; **SL** route recommended during induction. Place film under tongue (or against cheek for buccal) and allow to fully dissolve — do not cut, chew, swallow, or move film. Do not eat or drink until film is completely dissolved. Supervised dosing, missed-dose rules, and take-away arrangements are governed by CPOP/local protocol — do not apply standard opioid analgesic missed-dose rules.", "tags": [] }
+      ]
+    },
+    {
+      "title": "Formulation & Access",
+      "type": "form",
+      "rows": [
+        { "key": "Brand Names",       "val": "Suboxone Film.", "tags": [] },
+        { "key": "Sublingual / Buccal Film", "val": "Suboxone Film buprenorphine/naloxone 2 mg/0.5 mg and 8 mg/2 mg are currently supplied. 4 mg/1 mg and 12 mg/3 mg are listed but not currently supplied per reviewed source. Confirm current stock with pharmacy before prescribing.", "tags": [] },
+        { "key": "Prescribing & PBS", "val": "S8. WA OST prescribing requires CPOP authority unless covered by local hospital continuation procedures. Written patient authorisation required before prescribing. PBS/Section 100 supply arrangements require current verification — confirm with pharmacy. Confirm WA HSP initiation, continuation, and discharge procedures before prescribing in the inpatient setting.", "tags": [] }
+      ]
+    },
+    {
+      "title": "Indications & Use",
+      "type": "ind",
+      "rows": [
+        { "key": "Primary",        "val": "Opioid dependence — treatment within medical, social, and psychological structured opioid substitution therapy (OST) program.", "tags": ["PBS", "TGA"] },
+        { "key": "Clinical Place", "val": "First-choice formulation within OST when buprenorphine is clinically appropriate and a misuse-deterrent formulation is preferred over buprenorphine monoproduct. Particularly suited where diversion risk is a clinical concern and induction can be safely managed.", "tags": [] }
+      ]
+    },
+    {
+      "title": "Mechanism & Pharmacokinetics",
+      "type": "evid",
+      "rows": [
+        { "key": "Mechanism",  "val": "Buprenorphine is a high-affinity partial mu-opioid agonist. Partial agonism provides a ceiling effect on respiratory depression relative to full agonists (methadone, heroin, fentanyl), reducing overdose mortality risk. High receptor affinity allows buprenorphine to displace full agonists — if started before adequate washout, it precipitates abrupt withdrawal by forcibly displacing the prior opioid from receptors. Naloxone is added as a deterrent: sublingual naloxone has negligible bioavailability and exerts minimal effect at therapeutic doses, but parenteral naloxone (if the film is injected) precipitates immediate withdrawal.", "tags": [] },
+        { "key": "Onset",     "val": "**SL**: Withdrawal suppression begins within 30–60 minutes of first dose. Duration of effect: 24–72 hours at maintenance doses, enabling once-daily dosing. If dosed too early (insufficient opioid receptor washout), precipitated withdrawal onset occurs within 30–60 minutes of administration and can persist for several hours.", "tags": [] },
+        { "key": "Half-life", "val": "Buprenorphine half-life: 24–42 hours with prolonged receptor binding extending clinical effect beyond plasma half-life due to high receptor affinity. Active metabolite norbuprenorphine contributes to effect. Hepatic impairment prolongs exposure — increases risk particularly with the naloxone-containing formulation.", "tags": [] },
+        { "key": "PK Detail", "val": "Tmax: 40–180 minutes (sublingual). Steady state: approximately 7 days with daily dosing. Washout: prolonged receptor binding means clinical effects persist 24–72+ hours after last dose — relevant when transitioning to another opioid or assessing re-induction. Metabolised by **CYP3A4**; inhibitors (azole antifungals, ritonavir, clarithromycin) may significantly increase buprenorphine exposure; inducers (rifampicin, carbamazepine, phenytoin, phenobarbital) may reduce efficacy. Smoking does not significantly affect levels (not **CYP1A2**-mediated). Primarily hepatic clearance; not significantly removed by haemodialysis.", "tags": [] }
+      ]
+    },
+    {
+      "title": "Risk Profile",
+      "type": "risk",
+      "rows": [
+        { "key": "Induction / Precipitated Withdrawal", "val": "CRITICAL — Common: mild withdrawal symptoms if dosed when objective withdrawal is not adequately established. Serious: precipitated withdrawal — abrupt, severe opioid withdrawal syndrome (agitation, sweating, vomiting, pain, dysphoria) occurring within 30–60 minutes of premature first dose. Toxicity: prolonged severe withdrawal requiring supportive care including benzodiazepine management; not directly fatal but severely distressing and may prompt unsafe self-medication.", "tags": [] },
+        { "key": "Respiratory",                         "val": "HIGH — Common: respiratory rate mildly reduced, usually clinically insignificant in opioid-tolerant patients at therapeutic doses. Serious: respiratory depression when combined with CNS depressants (benzodiazepines, alcohol, gabapentinoids, sedating antipsychotics, TCAs). Toxicity: fatal respiratory depression — most buprenorphine-related deaths involve concurrent CNS depressants. Naloxone reversal is effective but may require higher repeated doses due to buprenorphine's high receptor affinity.", "tags": [] },
+        { "key": "Hepatic",                             "val": "MODERATE — Common: transient liver enzyme elevations, particularly in patients with hepatitis C co-infection or alcohol use disorder. Serious: hepatic injury with significant enzyme elevations requiring dose adjustment or cessation. Toxicity: severe hepatic decompensation reported, especially in pre-existing severe liver disease — contraindicated in severe hepatic impairment.", "tags": [] },
+        { "key": "CNS / General",                       "val": "MODERATE — Common: headache, insomnia, sweating, nausea, constipation (opioid class effect). Serious: sedation at supratherapeutic doses or with CNS depressant co-use; cognitive impairment affecting driving. Toxicity: impaired consciousness — escalate urgently if difficult to rouse.", "tags": [] },
+        { "key": "Diversion",                           "val": "CAUTION — Common: risk of diversion and non-prescribed use exists. Film formulation with naloxone reduces but does not eliminate diversion. Manage via supervised dosing, urine drug screen (**UDS**) where indicated, and take-home restrictions per CPOP protocol.", "tags": [] }
+      ]
+    },
+    {
+      "title": "Contraindications & Populations",
+      "type": "contra",
+      "rows": [
+        { "key": "Absolute",          "val": "ABSOLUTE — Severe hepatic impairment: contraindicated for Suboxone Film (naloxone component adds additional hepatic burden). Known allergy to buprenorphine or naloxone: do not use.", "tags": [] },
+        { "key": "Relative / Avoid",  "val": "CAUTION — Avoid or delay if: patient is intoxicated or sedated, significant respiratory depression is present, no objective withdrawal has been established (COWS < 8), opioid dependence is uncertain, recent full agonist exposure is insufficient for adequate receptor washout, or unsafe polysubstance use is present without adequate clinical support.", "tags": [] },
+        { "key": "Pregnancy",         "val": "CAUTION — Buprenorphine monoproduct (without naloxone) is generally preferred in pregnancy as safety data for the naloxone component in pregnancy are limited. If already stabilised on Suboxone Film, specialist advice determines continuation vs switch. Neonatal opioid withdrawal syndrome (NOWS) occurs in exposed neonates — ensure neonatal monitoring is planned. Seek specialist or program advice before initiating or continuing.", "tags": [] },
+        { "key": "Hepatic Impairment","val": "MANDATORY — Severe: contraindicated. Moderate: Suboxone Film may be unsuitable, especially during induction; consider buprenorphine monoproduct with specialist advice; monitor **LFTs**. Mild: acceptable with regular **LFT** monitoring.", "tags": [] },
+        { "key": "Elderly / Frail",   "val": "CAUTION — Increased sensitivity to sedation, respiratory depression, and falls. Specialist advice recommended. Start at the lower end of the dose range with enhanced monitoring.", "tags": [] }
+      ]
+    },
+    {
+      "title": "Key Interactions",
+      "type": "inter",
+      "rows": [
+        { "key": "CNS Depressants (Class)",   "val": "CRITICAL — Benzodiazepines, alcohol, gabapentinoids (gabapentin, pregabalin), sedating antihistamines, TCAs, sedating antipsychotics, cannabis. Additive sedation and respiratory depression — fatal respiratory depression has occurred with buprenorphine + benzodiazepine combination. Avoid concurrent use wherever possible. If unavoidable: use minimum effective doses of both agents, increase supervised dosing frequency, provide take-home naloxone, and monitor **RR** and sedation closely.", "tags": [] },
+        { "key": "**CYP3A4** Inhibitors",     "val": "HIGH — Azole antifungals (ketoconazole, fluconazole, itraconazole), ritonavir, clarithromycin. May significantly increase buprenorphine plasma levels. Monitor for increased opioid effects, sedation, and respiratory depression. Dose reduction of buprenorphine may be required.", "tags": [] },
+        { "key": "**CYP3A4** Inducers",       "val": "HIGH — Rifampicin, carbamazepine, phenytoin, phenobarbital. May substantially reduce buprenorphine exposure. Monitor for withdrawal symptoms and reduced OST efficacy. Dose increase may be required; consult CPOP/specialist.", "tags": [] },
+        { "key": "Full Opioid Agonists",       "val": "CRITICAL — Concurrent use of full opioid agonists (heroin, morphine, oxycodone, fentanyl, methadone) while on buprenorphine produces blunted effect due to competitive receptor displacement. If a patient stops buprenorphine abruptly to use full agonists, reduced tolerance may precipitate fatal overdose — this is a key harm-reduction conversation at every review.", "tags": [] },
+        { "key": "MAOIs",                      "val": "HIGH — Potential combined serotonergic and opioid interaction risk. Avoid concurrent use. Allow adequate washout period.", "tags": [] }
+      ]
+    },
+    {
+      "title": "Monitoring & Cautions",
+      "type": "mon",
+      "rows": [
+        { "key": "Pre-Induction Assessment",  "val": "MANDATORY — Before first dose: confirm opioid dependence, document opioid type used, time since last dose, and COWS score (aim for ≥ 8–12 before dosing). Document all concurrent medications, CNS depressant use, and hepatic status.", "tags": [] },
+        { "key": "Laboratory",                "val": "MANDATORY — **LFTs** at baseline and periodically during treatment (especially in patients with hepatitis C co-infection, alcohol use disorder, or abnormal baseline). **UDS** where clinically indicated per program protocol to monitor opioid use and detect undisclosed substance use.", "tags": [] },
+        { "key": "Bedside",                   "val": "Monitor sedation and **RR** after each dose change and whenever CNS depressant co-use is suspected. Assess cravings, intoxication signs, diversion risk, program attendance, and adherence at each review.", "tags": [] },
+        { "key": "Program Governance Review", "val": "MANDATORY — At each prescribing episode confirm: authorised prescriber CPOP status, patient OST authority, recent doses (missed doses, take-home eligibility), pharmacy/program contact details, and supervised dosing arrangement. Do not prescribe without confirming these at each episode.", "tags": [] }
+      ]
+    },
+    {
+      "title": "Clinical Pearls",
+      "type": "pearl",
+      "rows": [
+        { "key": "Bottom Line",                                    "val": "Core buprenorphine OST option when diversion deterrence and overdose-safety profile matter, limited by induction timing complexity and CPOP governance requirements.", "tags": [] },
+        { "key": "The Induction Question Is Not the Dose",         "val": "The most important induction decision is not what dose to start — it is what opioid is still on board and how much receptor occupancy remains. Objective withdrawal (COWS ≥ 8–12) must be confirmed and the time since last opioid use documented before the first dose. Starting even 2–4 mg too early can trigger precipitated withdrawal regardless of the dose chosen.", "tags": [] },
+        { "key": "Precipitated Withdrawal Looks Like Akathisia",   "val": "Severe agitation, restlessness, sweating, and dysphoria appearing within 30–60 minutes of the first dose is precipitated withdrawal — not anxiety, akathisia, or a benzodiazepine need. Benzodiazepines may be required for supportive care but the root cause is premature induction. Document the timing, review the induction protocol, and report through the OST program.", "tags": [] },
+        { "key": "Naloxone in the Film Is Not an Overdose Safety Net", "val": "Naloxone in Suboxone Film has negligible sublingual bioavailability and does not protect against respiratory depression from orally co-ingested benzodiazepines, alcohol, or gabapentinoids. It deters parenteral misuse only. Overdose education and provision of take-home naloxone remain essential for every patient regardless of which buprenorphine formulation they are on.", "tags": [] }
+      ]
+    },
+    {
+      "title": "Special Populations",
+      "type": "spec",
+      "rows": [
+        { "key": "Pregnancy",              "val": "Buprenorphine monoproduct (without naloxone) is generally preferred in pregnancy — safety data for the naloxone component in pregnancy are limited. If already stabilised on Suboxone Film, specialist assessment determines continuation vs switch to monoproduct. Neonatal opioid withdrawal syndrome (NOWS) occurs in neonates exposed in utero — plan neonatal monitoring. Breastfeeding: buprenorphine transfers at low levels; generally considered compatible under clinical supervision — seek specialist advice.", "tags": [] },
+        { "key": "Hepatic Impairment",     "val": "Severe: contraindicated for Suboxone Film. Moderate: may be unsuitable, especially during induction — consider buprenorphine monoproduct; monitor **LFTs** closely. Mild: acceptable with regular monitoring.", "tags": [] },
+        { "key": "Severe Respiratory Disease", "val": "CAUTION — Increased risk of respiratory depression in patients with severe COPD, sleep apnoea, or other respiratory compromise. Specialist advice required. Monitor **RR** closely during induction and dose changes.", "tags": [] },
+        { "key": "Polysubstance Use",      "val": "MANDATORY — Concurrent benzodiazepine, alcohol, or gabapentinoid use substantially increases risk of fatal respiratory depression. Requires specialist management, reduced take-home privileges, enhanced monitoring, and harm-reduction education including take-home naloxone.", "tags": [] }
+      ]
+    },
+    {
+      "title": "Opioid Dependence Treatment Rules",
+      "type": "safe",
+      "rows": [
+        { "key": "Prescribing Authority",    "val": "MANDATORY — In WA, all prescribing of buprenorphine or methadone for opioid dependence requires CPOP authority. Confirm authorised prescriber status, written patient authority, and program registration before charting or supplying. Hospital continuation procedures may allow short-term inpatient prescribing without CPOP authority — confirm local HSP policy before assuming this applies.", "tags": [] },
+        { "key": "Induction Rules",          "val": "MANDATORY — Confirm opioid dependence diagnosis and objective withdrawal (COWS ≥ 8–12) before the first dose. Document: opioid type last used, time since last dose, and whether any long-acting opioids (methadone, long-acting fentanyl) may still be on board. Do not start during active intoxication, significant sedation, or absent objective withdrawal.", "tags": [] },
+        { "key": "CNS Depressant Management","val": "MANDATORY — Document all concurrent CNS depressants (benzodiazepines, alcohol, gabapentinoids, sedating antipsychotics, sedating antihistamines) at initiation and each review. Significant concurrent CNS depressant use requires enhanced monitoring and may preclude take-home dose eligibility. Discuss risks explicitly with patient and document consent.", "tags": [] },
+        { "key": "Take-Home / Supervised Dosing", "val": "MANDATORY — Follow CPOP protocol for supervised dosing periods and take-home eligibility criteria. Missed-dose rules are protocol-specific — do not apply standard opioid analgesic missed-dose guidance. Contact CPOP or treating OST service for advice on missed doses or interruptions to treatment.", "tags": [] },
+        { "key": "Overdose Safety",          "val": "MANDATORY — Provide overdose education at induction and review. Arrange take-home naloxone where appropriate. Counsel patient against use of other opioids or CNS depressants. Escalate urgently for: respiratory depression, difficulty rousing, precipitated withdrawal, severe intoxication, suspected diversion, or unsafe polysubstance use.", "tags": [] }
+      ]
+    },
+    {
+      "title": "Best Uses & Selection",
+      "type": "sel",
+      "rows": [
+        { "key": "Ideal Patient",                 "val": "Patient with confirmed opioid dependence who is not pregnant, does not have severe hepatic impairment, has an identified diversion risk that justifies the naloxone deterrent formulation, and can cooperate with the induction protocol. Particularly suited to stable community-based OST where flexible take-home dosing is the medium-term goal.", "tags": [] },
+        { "key": "Over Buprenorphine Monoproduct", "val": "Choose Buprenorphine + Naloxone over buprenorphine mono when diversion deterrence is a clinically important factor. Buprenorphine monoproduct is preferred in pregnancy, and in patients with significant hepatic impairment where the naloxone component adds additional hepatic risk.", "tags": [] },
+        { "key": "Over Methadone",                "val": "Prefer Buprenorphine + Naloxone when: a lower overdose risk profile is the priority (partial agonist ceiling effect), the patient has cardiac concerns (methadone prolongs QTc), flexible community management with take-home dosing is planned, or eventual OST cessation is anticipated (easier to taper off than methadone). Methadone remains preferred for patients with severe physiological dependence requiring stronger agonism, or where induction risks are unacceptably high.", "tags": [] },
+        { "key": "Avoid When",                    "val": "Avoid in: severe hepatic impairment, allergy to buprenorphine or naloxone, active intoxication, no objective withdrawal established, uncertain opioid dependence, or significant unsafe polysubstance use without adequate clinical containment. Switch to monoproduct in pregnancy.", "tags": [] }
+      ]
+    },
+    {
+      "title": "Pros & Cons",
+      "type": "comp",
+      "rows": [
+        { "key": "Advantages",        "val": "Lower overdose risk than methadone due to partial agonist ceiling effect on respiratory depression. Naloxone deterrent component reduces injection misuse compared to buprenorphine monoproduct. Once-daily dosing at maintenance. No clinically significant QTc prolongation (unlike methadone — no routine ECG monitoring required). Easier to taper and cease than methadone when OST exit is planned.", "tags": [] },
+        { "key": "Disadvantages",     "val": "Precipitated withdrawal risk during induction — requires careful timing and COWS assessment; induction failure can cause severe patient distress. Hepatic caveats with Suboxone Film (severe impairment contraindicated). CPOP governance adds prescribing complexity vs standard S8 prescribing. Diversion risk not fully eliminated by naloxone. Methadone transfer induction is complex and higher-risk.", "tags": [] },
+        { "key": "Monitoring Burden", "val": "LFTs at baseline and periodically. COWS at induction and after dose changes. UDS where program-indicated. Regular program attendance and supervised dosing reviews. No QTc monitoring required (advantage over methadone). Moderate overall burden, lower than methadone OST in cardiac monitoring requirements.", "tags": [] },
+        { "key": "Adherence Fit",     "val": "Once daily. Sublingual/buccal film requires cooperative administration: must dissolve fully, no eating or drinking during dissolution. Supervised dosing initially, with take-home eligibility once program criteria are met. Prescribing requires authorised prescriber and program enrolment — not freely available.", "tags": [] },
+        { "key": "Overdose Profile",  "val": "Partial agonist ceiling effect substantially reduces but does not eliminate overdose risk compared to full agonist opioids. Fatal overdose risk is substantially amplified by concurrent CNS depressants — particularly benzodiazepines, alcohol, and gabapentinoids. Naloxone reversal (for overdose) is effective but buprenorphine's high receptor affinity and prolonged binding may require higher and repeated doses of naloxone. Take-home naloxone provision is standard practice.", "tags": [] }
+      ]
+    },
+    {
+      "title": "References",
+      "type": "src",
+      "rows": [
+        { "key": "Sources",            "val": "Suboxone Film Australian Medicine Finder; WA Health CPOP information; WA Monitored Medicines Prescribing Code search result. Verified: Suboxone Film is S8, indicated for opioid dependence within medical, social, and psychological treatment, sublingual or buccal administration only. Some listed strengths (4/1 mg, 12/3 mg) are not currently supplied per reviewed source. WA Health requires CPOP authorisation and written patient authority before prescribing buprenorphine or methadone for opioid substitution therapy.", "tags": [] },
+        { "key": "Caveats",            "val": "Section 100/PBS and pharmacy supply details require current verification before prescribing. Confirm WA HSP hospital continuation, initiation, and discharge procedures locally before prescribing in inpatient settings. Missed-dose, transfer (including methadone transfer), and local inpatient bridging rules must follow current CPOP and HSP protocols — do not apply standard analgesic opioid rules. Recheck full PI, AMH, and current CPOP policy before final clinical use.", "tags": [] },
+        { "key": "Verification Date",  "val": "5 May 2026.", "tags": [] }
+      ]
+    }
+  ],
+  "quick": [
+    { "label": "Class & Role",         "value": "Partial mu-opioid agonist + naloxone deterrent formulation for opioid dependence treatment within structured OST program. S8 — CPOP-governed." },
+    { "label": "Route / Formulation",  "value": "**SL** or buccal (after stabilisation; **SL** during induction). Suboxone Film 2/0.5 mg and 8/2 mg currently supplied. Confirm stock." },
+    { "label": "Usual Dose & Max",     "value": "Maintenance: 12–24 mg buprenorphine **OD**. Range: 4–32 mg/day. Max 32 mg/day per PI. Dose is program-governed." },
+    { "label": "Key Indication Doses", "value": "Short-acting opioid induction: COWS ≥ 8–12 and ≥ 6 h after last use, start 4–8 mg **SL**. Methadone transfer: reduce methadone first, wait ≥ 24 h, require moderate objective withdrawal, start lower doses." },
+    { "label": "Best Uses",            "value": "Opioid dependence where diversion deterrence matters and buprenorphine is clinically suitable. Preferred over methadone when QTc concerns or OST exit is planned." },
+    { "label": "Avoid / Cautions",     "value": "Avoid if intoxicated, sedated, respiratory-depressed, no objective withdrawal (COWS < 8), severe hepatic impairment, uncertain dependence, or unsafe polydrug use." },
+    { "label": "Key Risks",            "value": "Precipitated withdrawal, respiratory depression (especially + CNS depressants), hepatic injury, diversion, constipation, sedation." },
+    { "label": "Key Interactions",     "value": "Benzodiazepines, alcohol, gabapentinoids, sedating antipsychotics — all increase respiratory depression risk. **CYP3A4** inhibitors (raise levels) and inducers (reduce efficacy)." },
+    { "label": "Monitoring",           "value": "**COWS** before induction. **LFTs** at baseline and periodically. **RR** and sedation after dose changes. **UDS** per program protocol. Program attendance and take-home review at each episode." },
+    { "label": "Clinical Pearl",       "value": "The induction question is what opioid is still on board — not what dose to start. Precipitated withdrawal begins within 30–60 minutes of premature dosing, regardless of the dose given." }
+  ]
+}

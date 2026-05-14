@@ -1,0 +1,104 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "probenecid",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "probenecid-tga-search-2026-05-12",
+      "drugSlug": "probenecid",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Probenecid",
+      "url": "https://www.tga.gov.au/search?keywords=Probenecid",
+      "cachePath": "reports/source-cache/probenecid/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Probenecid",
+      "supports": [
+        "slug:probenecid"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "probenecid-pbs-search-2026-05-12",
+      "drugSlug": "probenecid",
+      "sourceType": "pbs",
+      "title": "PBS search: Probenecid",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Probenecid",
+      "cachePath": "reports/source-cache/probenecid/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Probenecid",
+      "supports": [
+        "slug:probenecid"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "probenecid-tga-cmi-probenecid-aft-2026-05-12",
+      "drugSlug": "probenecid",
+      "sourceType": "tga-cmi",
+      "title": "PROBENECID AFT Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/probenecid-aft-tablets",
+      "cachePath": "reports/source-cache/probenecid/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Probenecid AFT Australian CMI",
+      "supports": [
+        "slug:probenecid",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "rheumatology/musculoskeletal indication and practical counselling"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "probenecid-australian-prescriber-gout-probenecid-2026-05-12",
+      "drugSlug": "probenecid",
+      "sourceType": "australian-guideline",
+      "title": "Australian Prescriber: The management of gout",
+      "url": "https://australianprescriber.tg.org.au/articles/the-management-of-gout.html",
+      "cachePath": "reports/source-cache/probenecid/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Australian Prescriber gout probenecid uricosuric renal",
+      "supports": [
+        "slug:probenecid",
+        "reviewed-full-entry",
+        "Australian gout management guidance",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "rheumatology/musculoskeletal indication and practical counselling"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

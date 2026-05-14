@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "cefazolin",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "cefazolin-tga-search-2026-05-13",
+      "drugSlug": "cefazolin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Cefazolin",
+      "url": "https://www.tga.gov.au/search?keywords=Cefazolin",
+      "cachePath": "reports/source-cache/cefazolin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Cefazolin",
+      "supports": [
+        "slug:cefazolin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "cefazolin-pbs-search-2026-05-13",
+      "drugSlug": "cefazolin",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: cefazolin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=cefazolin",
+      "cachePath": "reports/source-cache/cefazolin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS cefazolin",
+      "supports": [
+        "slug:cefazolin",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "cefazolin-tga-artg-154640-2026-05-13",
+      "drugSlug": "cefazolin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 154640: CEPHAZOLIN VIATRIS cefazolin 2 g powder for solution for injection vial",
+      "url": "https://www.tga.gov.au/resources/artg/154640",
+      "cachePath": "reports/source-cache/cefazolin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Cephazolin Viatris ARTG 154640",
+      "supports": [
+        "slug:cefazolin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "cefazolin-tga-pi-artg-154640-2026-05-13",
+      "drugSlug": "cefazolin",
+      "sourceType": "tga-pi",
+      "title": "CEPHAZOLIN VIATRIS Australian PI linked from ARTG 154640",
+      "url": "https://www.tga.gov.au/resources/artg/154640",
+      "cachePath": "reports/source-cache/cefazolin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Cefazolin Product Information",
+      "supports": [
+        "slug:cefazolin",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

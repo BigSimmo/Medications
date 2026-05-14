@@ -1,0 +1,145 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "lactulose",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "lactulose-tga-search-2026-05-12",
+      "drugSlug": "lactulose",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Lactulose",
+      "url": "https://www.tga.gov.au/search?keywords=Lactulose",
+      "cachePath": "reports/source-cache/lactulose/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Lactulose",
+      "supports": [
+        "slug:lactulose"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "lactulose-pbs-search-2026-05-12",
+      "drugSlug": "lactulose",
+      "sourceType": "pbs",
+      "title": "PBS search: Lactulose",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Lactulose",
+      "cachePath": "reports/source-cache/lactulose/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Lactulose",
+      "supports": [
+        "slug:lactulose"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "lactulose-tga-cmi-duphalac-lactulose-2026-05-12",
+      "drugSlug": "lactulose",
+      "sourceType": "tga-cmi",
+      "title": "DUPHALAC lactulose Australian Consumer Medicine Information",
+      "url": "https://media.healthdirect.org.au/medicines/GuildLink_Information/13295/CMI/gocduphl10718.pdf",
+      "cachePath": "reports/source-cache/lactulose/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Duphalac lactulose Australian CMI",
+      "supports": [
+        "slug:lactulose",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "lactulose-state-health-seslhd-lactulose-2026-05-12",
+      "drugSlug": "lactulose",
+      "sourceType": "state-health",
+      "title": "SESLHD constipation prevention and management guideline: lactulose",
+      "url": "https://www.seslhd.health.nsw.gov.au/sites/default/files/documents/SESLHDGL%20098%20-%20Constipation%20-%20Prevention%20and%20Management.pdf",
+      "cachePath": "reports/source-cache/lactulose/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "SESLHD constipation guideline lactulose",
+      "supports": [
+        "slug:lactulose",
+        "reviewed-full-entry",
+        "Australian state-health constipation guidance",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "lactulose-state-health-pch-paediatric-constipation-2026-05-12",
+      "drugSlug": "lactulose",
+      "sourceType": "state-health",
+      "title": "Perth Children's Hospital constipation in children health facts",
+      "url": "https://pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Patients-and-Families/Health-facts/Constipation-in-children.pdf",
+      "cachePath": "reports/source-cache/lactulose/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Perth Children's Hospital lactulose constipation children",
+      "supports": [
+        "slug:lactulose",
+        "reviewed-full-entry",
+        "Australian paediatric constipation guidance",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

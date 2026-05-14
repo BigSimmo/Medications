@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-05-12T04:36:49.730Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "vitamin-k",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "vitamin-k-tga-search-2026-05-12",
+      "drugSlug": "vitamin-k",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Vitamin K",
+      "url": "https://www.tga.gov.au/search?keywords=Vitamin%20K",
+      "cachePath": "reports/source-cache/vitamin-k/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Vitamin K",
+      "supports": [
+        "slug:vitamin-k"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "vitamin-k-pbs-search-2026-05-12",
+      "drugSlug": "vitamin-k",
+      "sourceType": "pbs",
+      "title": "PBS search: Vitamin K",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Vitamin%20K",
+      "cachePath": "reports/source-cache/vitamin-k/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Vitamin K",
+      "supports": [
+        "slug:vitamin-k"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "vitamin-k-tga-cmi-konakion-phytomenadione-2026-05-12",
+      "drugSlug": "vitamin-k",
+      "sourceType": "tga-cmi",
+      "title": "KONAKION MM phytomenadione Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/konakion-mm-paediatric-mixed-micelle-ampoules",
+      "cachePath": "reports/source-cache/vitamin-k/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Konakion MM phytomenadione Australian CMI",
+      "supports": [
+        "slug:vitamin-k",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "deficiency treatment and toxicity cautions",
+        "Australian nutrient reference values"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

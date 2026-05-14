@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:06:22.208Z",
+  "group": "antidepressants",
+  "mode": "appraise",
+  "drugSlug": "desvenlafaxine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "desvenlafaxine-tga-search-2026-05-10",
+      "drugSlug": "desvenlafaxine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Desvenlafaxine",
+      "url": "https://www.tga.gov.au/search?keywords=Desvenlafaxine",
+      "cachePath": "reports/source-cache/desvenlafaxine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Desvenlafaxine",
+      "supports": [
+        "slug:desvenlafaxine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "desvenlafaxine-pbs-search-2026-05-10",
+      "drugSlug": "desvenlafaxine",
+      "sourceType": "pbs",
+      "title": "PBS search checked: desvenlafaxine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=desvenlafaxine",
+      "cachePath": "reports/source-cache/desvenlafaxine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS desvenlafaxine",
+      "supports": [
+        "slug:desvenlafaxine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "desvenlafaxine-tga-artg-227804-2026-05-10",
+      "drugSlug": "desvenlafaxine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 227804: DESVENLAFAXINE AN XR 100 mg extended-release tablet",
+      "url": "https://www.tga.gov.au/resources/artg/227804",
+      "cachePath": "reports/source-cache/desvenlafaxine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "desvenlafaxine ARTG 227804",
+      "supports": [
+        "slug:desvenlafaxine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "desvenlafaxine-tga-pi-pristiq-2026-05-10",
+      "drugSlug": "desvenlafaxine",
+      "sourceType": "tga-pi",
+      "title": "PRISTIQ Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/pfpprist.pdf",
+      "cachePath": "reports/source-cache/desvenlafaxine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Pristiq desvenlafaxine Australian Product Information",
+      "supports": [
+        "slug:desvenlafaxine",
+        "reviewed-full-entry",
+        "MDD indication",
+        "50 mg recommended dose",
+        "extended-release tablets must not be crushed/chewed/divided",
+        "paediatric not indicated",
+        "blood pressure and serotonin syndrome cautions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

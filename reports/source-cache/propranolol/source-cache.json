@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-12T10:44:00.059Z",
+  "group": "sedatives-acute-calming",
+  "mode": "appraise",
+  "drugSlug": "propranolol",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "propranolol-tga-search-2026-05-12",
+      "drugSlug": "propranolol",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Propranolol",
+      "url": "https://www.tga.gov.au/search?keywords=Propranolol",
+      "cachePath": "reports/source-cache/propranolol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Propranolol",
+      "supports": [
+        "slug:propranolol"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "propranolol-pbs-search-2026-05-12",
+      "drugSlug": "propranolol",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: propranolol",
+      "url": "https://www.pbs.gov.au/pbs/search?term=propranolol",
+      "cachePath": "reports/source-cache/propranolol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "PBS propranolol",
+      "supports": [
+        "slug:propranolol",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "propranolol-tga-artg-222960-2026-05-12",
+      "drugSlug": "propranolol",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 222960: PROPRANOLOL-WGR propranolol 40 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/222960",
+      "cachePath": "reports/source-cache/propranolol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Propranolol-WGR ARTG 222960",
+      "supports": [
+        "slug:propranolol",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "propranolol-tga-pi-artg-222960-2026-05-12",
+      "drugSlug": "propranolol",
+      "sourceType": "tga-pi",
+      "title": "PROPRANOLOL-WGR Australian PI linked from ARTG 222960",
+      "url": "https://www.tga.gov.au/resources/artg/222960",
+      "cachePath": "reports/source-cache/propranolol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Propranolol Australian Product Information",
+      "supports": [
+        "slug:propranolol",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "propranolol dosing and cardiovascular monitoring",
+        "asthma/bronchospasm, bradycardia, hypotension, diabetes, and interaction warnings",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

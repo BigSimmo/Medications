@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "trimethoprim",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "trimethoprim-tga-search-2026-05-13",
+      "drugSlug": "trimethoprim",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Trimethoprim",
+      "url": "https://www.tga.gov.au/search?keywords=Trimethoprim",
+      "cachePath": "reports/source-cache/trimethoprim/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Trimethoprim",
+      "supports": [
+        "slug:trimethoprim"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "trimethoprim-pbs-search-2026-05-13",
+      "drugSlug": "trimethoprim",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: trimethoprim",
+      "url": "https://www.pbs.gov.au/pbs/search?term=trimethoprim",
+      "cachePath": "reports/source-cache/trimethoprim/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS trimethoprim",
+      "supports": [
+        "slug:trimethoprim",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "trimethoprim-tga-artg-338350-2026-05-13",
+      "drugSlug": "trimethoprim",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 338350: TRIMETHOPRIM VIATRIS trimethoprim 300 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/338350",
+      "cachePath": "reports/source-cache/trimethoprim/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Trimethoprim Viatris ARTG 338350",
+      "supports": [
+        "slug:trimethoprim",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "trimethoprim-tga-pi-artg-338350-2026-05-13",
+      "drugSlug": "trimethoprim",
+      "sourceType": "tga-pi",
+      "title": "TRIMETHOPRIM VIATRIS Australian PI linked from ARTG 338350",
+      "url": "https://www.tga.gov.au/resources/artg/338350",
+      "cachePath": "reports/source-cache/trimethoprim/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Trimethoprim Product Information",
+      "supports": [
+        "slug:trimethoprim",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

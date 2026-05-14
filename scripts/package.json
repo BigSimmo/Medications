@@ -1,0 +1,51 @@
+{
+  "name": "@workspace/scripts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "hello": "tsx ./src/hello.ts",
+    "seed-drugs": "tsx ./src/seed-drugs.ts",
+    "seed-drugs-if-empty": "tsx ./src/seed-drugs-if-empty.ts",
+    "check-drug-guide-sync": "tsx ./src/check-drug-guide-sync.ts",
+    "check-drug-entry": "tsx ./src/check-drug-entry.ts",
+    "regen-converter-docs": "tsx ./src/regen-converter-docs.ts",
+    "validate-drug-json": "tsx ./src/validate-drug-json.ts",
+    "normalize-row-keys": "tsx ./src/normalize-row-keys.ts",
+    "intake:prepare": "tsx ./src/intake-prepare.ts",
+    "intake:validate": "tsx ./src/intake-validate.ts",
+    "intake:apply": "tsx ./src/intake-apply.ts",
+    "badge:audit": "tsx ./src/badge-audit.ts",
+    "badge:apply": "tsx ./src/badge-apply.ts",
+    "content:seed-acamprosate": "tsx ./src/source-review-seed-acamprosate.ts",
+    "content:seed-batch": "tsx ./src/source-review-seed-batch.ts",
+    "content:seed-trial": "tsx ./src/source-review-seed-trial.ts",
+    "content:apply-proposed": "tsx ./src/source-review-apply-proposed.ts",
+    "drug:review": "tsx ./src/full-drug-review.ts && tsx ./src/source-backed-content-review.ts",
+    "content:review": "tsx ./src/source-backed-content-review.ts",
+    "content:coverage": "tsx ./src/source-review-coverage.ts",
+    "content:complete-batch": "tsx ./src/source-review-complete-batch.ts",
+    "content:source-recheck": "tsx ./src/source-review-source-recheck.ts",
+    "content:scaffold-appraiser": "tsx ./src/source-review-scaffold-appraiser.ts",
+    "patient-context:audit": "tsx ./src/patient-context-audit.ts",
+    "patient-context:apply": "tsx ./src/patient-context-apply.ts",
+    "ensure-db-schema": "tsx ./src/ensure-db-schema.ts",
+    "sync-local-db": "tsx ./src/sync-local-db-from-snapshot.ts",
+    "project:audit": "tsx ./src/project-audit.ts",
+    "design:audit": "tsx ./src/design-audit.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --config vitest.config.ts",
+    "identity:audit": "tsx ./src/identity-audit.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.94.0",
+    "@workspace/db": "file:../lib/db",
+    "drizzle-orm": "^0.45.2",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.3",
+    "tsx": "^4.21.0",
+    "vitest": "^4.1.5"
+  }
+}

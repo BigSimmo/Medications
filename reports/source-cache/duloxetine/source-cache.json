@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-05-10T14:06:22.208Z",
+  "group": "antidepressants",
+  "mode": "appraise",
+  "drugSlug": "duloxetine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "duloxetine-tga-search-2026-05-10",
+      "drugSlug": "duloxetine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Duloxetine",
+      "url": "https://www.tga.gov.au/search?keywords=Duloxetine",
+      "cachePath": "reports/source-cache/duloxetine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Duloxetine",
+      "supports": [
+        "slug:duloxetine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "duloxetine-pbs-search-2026-05-10",
+      "drugSlug": "duloxetine",
+      "sourceType": "pbs",
+      "title": "PBS search checked: duloxetine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=duloxetine",
+      "cachePath": "reports/source-cache/duloxetine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS duloxetine",
+      "supports": [
+        "slug:duloxetine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "duloxetine-tga-artg-199254-2026-05-10",
+      "drugSlug": "duloxetine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 199254: DULOXETINE SANDOZ duloxetine 60 mg enteric capsule",
+      "url": "https://www.tga.gov.au/resources/artg/199254",
+      "cachePath": "reports/source-cache/duloxetine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Duloxetine Sandoz ARTG 199254",
+      "supports": [
+        "slug:duloxetine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "duloxetine-tga-pi-cymbalta-2026-05-10",
+      "drugSlug": "duloxetine",
+      "sourceType": "tga-pi",
+      "title": "CYMBALTA Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/lypcymbt.pdf",
+      "cachePath": "reports/source-cache/duloxetine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Cymbalta duloxetine Australian Product Information",
+      "supports": [
+        "slug:duloxetine",
+        "reviewed-full-entry",
+        "MDD/GAD/diabetic peripheral neuropathic pain indications",
+        "30 mg and 60 mg enteric capsule formulation",
+        "hepatic disease and renal impairment precautions",
+        "MAOI and narrow-angle glaucoma cautions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

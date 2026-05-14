@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "empagliflozin",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "empagliflozin-tga-search-2026-05-13",
+      "drugSlug": "empagliflozin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Empagliflozin",
+      "url": "https://www.tga.gov.au/search?keywords=Empagliflozin",
+      "cachePath": "reports/source-cache/empagliflozin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Empagliflozin",
+      "supports": [
+        "slug:empagliflozin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "empagliflozin-pbs-search-2026-05-13",
+      "drugSlug": "empagliflozin",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: empagliflozin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=empagliflozin",
+      "cachePath": "reports/source-cache/empagliflozin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS empagliflozin",
+      "supports": [
+        "slug:empagliflozin",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "empagliflozin-tga-artg-208829-2026-05-13",
+      "drugSlug": "empagliflozin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 208829: JARDIANCE empagliflozin 10 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/208829",
+      "cachePath": "reports/source-cache/empagliflozin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Jardiance empagliflozin ARTG 208829",
+      "supports": [
+        "slug:empagliflozin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "empagliflozin-tga-auspar-jardiance-pi-2026-05-13",
+      "drugSlug": "empagliflozin",
+      "sourceType": "tga-pi",
+      "title": "TGA AusPAR evidence for empagliflozin/Jardiance",
+      "url": "https://www.tga.gov.au/sites/default/files/auspar-empagliflozin-171026.pdf",
+      "cachePath": "reports/source-cache/empagliflozin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "TGA AusPAR Jardiance empagliflozin Product Information",
+      "supports": [
+        "slug:empagliflozin",
+        "reviewed-full-entry",
+        "diabetes indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "AusPAR evidence is used as the public source anchor for this pass; recheck current ARTG/PI links before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

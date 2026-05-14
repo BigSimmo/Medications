@@ -1,0 +1,114 @@
+{
+  "generatedAt": "2026-05-10T13:18:54.787Z",
+  "group": "addiction",
+  "mode": "appraise",
+  "drugSlug": "varenicline",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "varenicline-tga-artg-124941-2026-05-10",
+      "drugSlug": "varenicline",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 124941: CHAMPIX varenicline 1 mg tablet blister pack",
+      "url": "https://www.tga.gov.au/resources/artg/124941",
+      "cachePath": "reports/source-cache/varenicline/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Champix varenicline ARTG 124941",
+      "supports": [
+        "slug:varenicline",
+        "Australian ARTG entry",
+        "product identity"
+      ],
+      "limitations": [
+        "Batch source pack metadata only. Do not change clinical or regulatory content from this source without exact before/after evidence review."
+      ]
+    },
+    {
+      "sourceId": "varenicline-tga-cmi-2026-05-10",
+      "drugSlug": "varenicline",
+      "sourceType": "tga-cmi",
+      "title": "Varenicline Consumer Medicine Information",
+      "url": "https://apps.medicines.org.au/mob/item.cfm?handle=afcvaren&src=Direct&type=cmi",
+      "cachePath": "reports/source-cache/varenicline/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "varenicline Consumer Medicine Information Australia",
+      "supports": [
+        "slug:varenicline",
+        "patient-facing dosing and safety information"
+      ],
+      "limitations": [
+        "Batch source pack metadata only. Do not change clinical or regulatory content from this source without exact before/after evidence review."
+      ]
+    },
+    {
+      "sourceId": "varenicline-pbs-items-2026-05-10",
+      "drugSlug": "varenicline",
+      "sourceType": "pbs",
+      "title": "PBS varenicline items 12947K, 12978C, 5469W, and 9129L",
+      "url": "https://www.pbs.gov.au/medicine/item/12947K-12978C-5469W-9129L",
+      "cachePath": "reports/source-cache/varenicline/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS varenicline 500 microgram 1 mg tablet streamlined authority smoking cessation",
+      "supports": [
+        "slug:varenicline",
+        "PBS item records for varenicline 500 microgram and 1 mg tablets",
+        "Authority Required (STREAMLINED)",
+        "Pack/item details for starter and continuation therapy"
+      ],
+      "limitations": [
+        "PBS supports access wording; product dose/safety details use the Australian PI."
+      ]
+    },
+    {
+      "sourceId": "varenicline-tga-pi-2026-05-10",
+      "drugSlug": "varenicline",
+      "sourceType": "tga-pi",
+      "title": "Varenicline Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/afpvaren.pdf",
+      "cachePath": "reports/source-cache/varenicline/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "varenicline Australian Product Information smoking cessation renal neuropsychiatric",
+      "supports": [
+        "reviewed-full-entry",
+        "Indicated as an aid to smoking cessation in adults",
+        "Usual titration: 0.5 mg once daily days 1-3, 0.5 mg twice daily days 4-7, then 1 mg twice daily",
+        "Patient should set a target quit date and usually begin dosing 1-2 weeks before it; alternative flexible quit approaches may be used",
+        "Severe renal impairment requires lower dosing; end-stage renal disease requires further maximum-dose restriction",
+        "Hypersensitivity is a contraindication",
+        "Nausea is common and is reduced by taking tablets after food with water",
+        "Neuropsychiatric symptoms including mood, behaviour change and suicidal ideation have been reported; monitor and stop/seek advice if serious symptoms occur",
+        "Seizures have been reported; use caution in patients with seizure history or other seizure-threshold risks",
+        "Co-administration with transdermal nicotine replacement increased adverse reactions in clinical study data",
+        "No clinically meaningful CYP450 interaction profile",
+        "Pregnancy category B3; use only if benefit justifies risk"
+      ],
+      "limitations": [
+        "Cache stores metadata and short claim summaries only; review the public PI before clinical reliance.",
+        "Exact current PBS restriction wording is supported by PBS source records, not the PI."
+      ]
+    },
+    {
+      "sourceId": "varenicline-pbac-smoking-cessation-2026-05-10",
+      "drugSlug": "varenicline",
+      "sourceType": "pbs",
+      "title": "PBAC public summary: varenicline smoking cessation restriction context",
+      "url": "https://www.pbs.gov.au/pbs/industry/listing/elements/pbac-meetings/psd/2012-11/varenicline",
+      "cachePath": "reports/source-cache/varenicline/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBAC varenicline smoking cessation course 12 weeks 24 weeks counselling program",
+      "supports": [
+        "slug:varenicline",
+        "Varenicline PBS restriction context includes comprehensive support/counselling program",
+        "Course commonly 12 weeks, with up to 24 weeks in selected successful initial treatment context",
+        "Only one PBS-subsidised course per year and spacing from bupropion or another varenicline course requires review of current PBS wording"
+      ],
+      "limitations": [
+        "PBAC source is historical restriction context; always check current PBS item pages before prescribing."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 0
+}

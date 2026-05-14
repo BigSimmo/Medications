@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "verapamil",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "verapamil-tga-search-2026-05-12",
+      "drugSlug": "verapamil",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Verapamil",
+      "url": "https://www.tga.gov.au/search?keywords=Verapamil",
+      "cachePath": "reports/source-cache/verapamil/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Verapamil",
+      "supports": [
+        "slug:verapamil"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "verapamil-pbs-search-2026-05-12",
+      "drugSlug": "verapamil",
+      "sourceType": "pbs",
+      "title": "PBS search: Verapamil",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Verapamil",
+      "cachePath": "reports/source-cache/verapamil/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Verapamil",
+      "supports": [
+        "slug:verapamil"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "verapamil-tga-cmi-isoptin-verapamil-2026-05-12",
+      "drugSlug": "verapamil",
+      "sourceType": "tga-cmi",
+      "title": "ISOPTIN verapamil Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/isoptin-sr-sustained-release-tablets",
+      "cachePath": "reports/source-cache/verapamil/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "verapamil Isoptin Australian CMI",
+      "supports": [
+        "slug:verapamil",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

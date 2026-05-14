@@ -1,0 +1,51 @@
+{
+  "name": "@workspace/api-server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ./dev.mjs",
+    "build": "node ./build.mjs",
+    "start": "node --enable-source-maps ./dist/index.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run && playwright test",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "test:e2e:fixture": "playwright test",
+    "test:e2e:live": "playwright test --config playwright.live.config.ts",
+    "test:design": "playwright test --config playwright.design.config.ts",
+    "test:diagnostic": "playwright test --config playwright.diagnostic.config.ts",
+    "test:layout-bugs": "playwright test --config playwright.layout-bugs.config.ts",
+    "test:all-drugs-layout": "playwright test --config playwright.all-drugs.config.ts",
+    "test:edited-drugs-layout": "playwright test --config playwright.edited-drugs.config.ts"
+  },
+  "dependencies": {
+    "@workspace/api-zod": "file:../../lib/api-zod",
+    "@workspace/db": "file:../../lib/db",
+    "compression": "^1.8.0",
+    "cors": "^2",
+    "drizzle-orm": "^0.45.2",
+    "express": "^5",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "marked": "^18.0.3",
+    "pino": "^9",
+    "pino-http": "^10",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@types/compression": "^1.7.5",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.3.3",
+    "@types/supertest": "^7.2.0",
+    "@vitest/coverage-v8": "^4.1.5",
+    "esbuild": "^0.27.3",
+    "esbuild-plugin-pino": "^2.3.3",
+    "pino-pretty": "^13",
+    "supertest": "^7.2.2",
+    "thread-stream": "3.1.0",
+    "vitest": "^4.1.5"
+  }
+}

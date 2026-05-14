@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:38:28.196Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "quetiapine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "quetiapine-tga-search-2026-05-10",
+      "drugSlug": "quetiapine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Quetiapine",
+      "url": "https://www.tga.gov.au/search?keywords=Quetiapine",
+      "cachePath": "reports/source-cache/quetiapine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Quetiapine",
+      "supports": [
+        "slug:quetiapine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "quetiapine-pbs-search-2026-05-10",
+      "drugSlug": "quetiapine",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: quetiapine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=quetiapine",
+      "cachePath": "reports/source-cache/quetiapine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS quetiapine",
+      "supports": [
+        "slug:quetiapine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "quetiapine-tga-artg-58112-2026-05-10",
+      "drugSlug": "quetiapine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 58112: SEROQUEL quetiapine 25 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/58112",
+      "cachePath": "reports/source-cache/quetiapine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Seroquel quetiapine ARTG 58112",
+      "supports": [
+        "slug:quetiapine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "quetiapine-tga-pi-artg-58112-2026-05-10",
+      "drugSlug": "quetiapine",
+      "sourceType": "tga-pi",
+      "title": "SEROQUEL Australian PI linked from ARTG 58112",
+      "url": "https://www.tga.gov.au/resources/artg/58112",
+      "cachePath": "reports/source-cache/quetiapine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Seroquel quetiapine Australian Product Information",
+      "supports": [
+        "slug:quetiapine",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "dose ranges by indication",
+        "CYP3A4 interaction contraindication",
+        "metabolic, sedation, QTc, and pregnancy cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

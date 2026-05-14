@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:59:18.293Z",
+  "group": "mood-stabilisers-anticonvulsants",
+  "mode": "appraise",
+  "drugSlug": "phenytoin",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "phenytoin-tga-search-2026-05-10",
+      "drugSlug": "phenytoin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Phenytoin",
+      "url": "https://www.tga.gov.au/search?keywords=Phenytoin",
+      "cachePath": "reports/source-cache/phenytoin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Phenytoin",
+      "supports": [
+        "slug:phenytoin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "phenytoin-pbs-search-2026-05-10",
+      "drugSlug": "phenytoin",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: phenytoin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=phenytoin",
+      "cachePath": "reports/source-cache/phenytoin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS phenytoin",
+      "supports": [
+        "slug:phenytoin",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "phenytoin-tga-artg-295265-2026-05-10",
+      "drugSlug": "phenytoin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 295265: DILANTIN phenytoin sodium 100 mg capsule",
+      "url": "https://www.tga.gov.au/resources/artg/295265",
+      "cachePath": "reports/source-cache/phenytoin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Dilantin phenytoin ARTG 295265",
+      "supports": [
+        "slug:phenytoin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "phenytoin-tga-pi-artg-295265-2026-05-10",
+      "drugSlug": "phenytoin",
+      "sourceType": "tga-pi",
+      "title": "DILANTIN Australian PI linked from ARTG 295265",
+      "url": "https://www.tga.gov.au/resources/artg/295265",
+      "cachePath": "reports/source-cache/phenytoin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Dilantin phenytoin Australian Product Information",
+      "supports": [
+        "slug:phenytoin",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "phenytoin dosing and therapeutic drug monitoring",
+        "non-linear kinetics and interaction warnings",
+        "pregnancy and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

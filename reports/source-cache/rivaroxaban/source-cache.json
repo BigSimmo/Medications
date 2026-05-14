@@ -1,0 +1,132 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "rivaroxaban",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "rivaroxaban-tga-search-2026-05-13",
+      "drugSlug": "rivaroxaban",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Rivaroxaban",
+      "url": "https://www.tga.gov.au/search?keywords=Rivaroxaban",
+      "cachePath": "reports/source-cache/rivaroxaban/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Rivaroxaban",
+      "supports": [
+        "slug:rivaroxaban"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "rivaroxaban-pbs-search-2026-05-13",
+      "drugSlug": "rivaroxaban",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: rivaroxaban",
+      "url": "https://www.pbs.gov.au/pbs/search?term=rivaroxaban",
+      "cachePath": "reports/source-cache/rivaroxaban/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS rivaroxaban",
+      "supports": [
+        "slug:rivaroxaban",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "rivaroxaban-tga-artg-181185-2026-05-13",
+      "drugSlug": "rivaroxaban",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 181185: XARELTO rivaroxaban 15 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/181185",
+      "cachePath": "reports/source-cache/rivaroxaban/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Xarelto rivaroxaban ARTG 181185",
+      "supports": [
+        "slug:rivaroxaban",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "rivaroxaban-tga-pi-artg-181185-2026-05-13",
+      "drugSlug": "rivaroxaban",
+      "sourceType": "tga-pi",
+      "title": "XARELTO Australian PI linked from ARTG 181185",
+      "url": "https://www.tga.gov.au/resources/artg/181185",
+      "cachePath": "reports/source-cache/rivaroxaban/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Xarelto rivaroxaban Product Information",
+      "supports": [
+        "slug:rivaroxaban",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "anticoagulant indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety and bleeding-risk warnings",
+        "pregnancy/lactation status",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "rivaroxaban-tga-safety-arn-2026-05-13",
+      "drugSlug": "rivaroxaban",
+      "sourceType": "tga-safety-alert",
+      "title": "TGA safety update: oral anticoagulants can cause serious kidney damage in rare circumstances",
+      "url": "https://www.tga.gov.au/news/safety-updates/oral-anticoagulants-can-cause-serious-kidney-damage-rare-circumstances",
+      "cachePath": "reports/source-cache/rivaroxaban/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "TGA oral anticoagulants anticoagulant-related nephropathy",
+      "supports": [
+        "slug:rivaroxaban",
+        "reviewed-full-entry",
+        "anticoagulant-related nephropathy",
+        "renal monitoring warning",
+        "oral anticoagulant safety update"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "rivaroxaban-tga-safety-aps-2026-05-13",
+      "drugSlug": "rivaroxaban",
+      "sourceType": "tga-safety-alert",
+      "title": "TGA safety update: direct acting oral anticoagulants and recurrent thrombotic events in antiphospholipid syndrome",
+      "url": "https://www.tga.gov.au/news/safety-updates/direct-acting-oral-anticoagulants-and-risk-recurrent-thrombotic-events",
+      "cachePath": "reports/source-cache/rivaroxaban/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "TGA DOAC antiphospholipid syndrome recurrent thrombotic events",
+      "supports": [
+        "slug:rivaroxaban",
+        "reviewed-full-entry",
+        "DOAC safety warning",
+        "antiphospholipid syndrome caution"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

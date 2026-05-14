@@ -1,0 +1,100 @@
+{
+  "generatedAt": "2026-05-10T14:59:18.293Z",
+  "group": "mood-stabilisers-anticonvulsants",
+  "mode": "appraise",
+  "description": "Mood stabiliser and clinically relevant anticonvulsant source pack.",
+  "checkedAt": "2026-05-10",
+  "slugs": [
+    "carbamazepine",
+    "gabapentin",
+    "lamotrigine",
+    "levetiracetam",
+    "phenytoin",
+    "pregabalin",
+    "sodium-valproate-oral-iv",
+    "topiramate",
+    "lithium-carbonate-ir-sr",
+    "oxcarbazepine"
+  ],
+  "sourceSeededSlugs": [
+    "carbamazepine",
+    "gabapentin",
+    "lamotrigine",
+    "levetiracetam",
+    "phenytoin",
+    "pregabalin",
+    "sodium-valproate-oral-iv",
+    "topiramate",
+    "lithium-carbonate-ir-sr",
+    "oxcarbazepine"
+  ],
+  "appraisedSlugs": [
+    "carbamazepine",
+    "gabapentin",
+    "lamotrigine",
+    "levetiracetam",
+    "phenytoin",
+    "pregabalin",
+    "sodium-valproate-oral-iv",
+    "topiramate",
+    "lithium-carbonate-ir-sr",
+    "oxcarbazepine"
+  ],
+  "alreadyCurrentSlugs": [
+    "carbamazepine",
+    "gabapentin",
+    "lamotrigine",
+    "levetiracetam",
+    "phenytoin",
+    "pregabalin",
+    "sodium-valproate-oral-iv",
+    "topiramate",
+    "lithium-carbonate-ir-sr",
+    "oxcarbazepine"
+  ],
+  "unappraisedSlugs": [],
+  "needsSourcePackSlugs": [],
+  "sourceReadyPendingAppraiserSlugs": [],
+  "blockedSourceGapSlugs": [],
+  "blockedAppraiserErrorSlugs": [],
+  "appraiserErrors": [],
+  "editedSlugs": [],
+  "layoutSlugs": [
+    "carbamazepine",
+    "gabapentin",
+    "lamotrigine",
+    "levetiracetam",
+    "phenytoin",
+    "pregabalin",
+    "sodium-valproate-oral-iv",
+    "topiramate",
+    "lithium-carbonate-ir-sr",
+    "oxcarbazepine"
+  ],
+  "sourceCount": 42,
+  "proposedEdits": 0,
+  "sourceCacheFiles": [
+    "reports/source-cache/carbamazepine/source-cache.json",
+    "reports/source-cache/gabapentin/source-cache.json",
+    "reports/source-cache/lamotrigine/source-cache.json",
+    "reports/source-cache/levetiracetam/source-cache.json",
+    "reports/source-cache/phenytoin/source-cache.json",
+    "reports/source-cache/pregabalin/source-cache.json",
+    "reports/source-cache/sodium-valproate-oral-iv/source-cache.json",
+    "reports/source-cache/topiramate/source-cache.json",
+    "reports/source-cache/lithium-carbonate-ir-sr/source-cache.json",
+    "reports/source-cache/oxcarbazepine/source-cache.json"
+  ],
+  "priorityNotes": [
+    "Therapeutic drug monitoring, teratogenicity, renal/hepatic dosing, toxicity, blood monitoring, interactions, and patient metadata."
+  ],
+  "failureModeNotes": [
+    "Source search records are not sufficient for clinical edits.",
+    "Clinical/regulatory edits must cite exact sourceIds and before/after text.",
+    "Appraise mode only creates proposed edits for drugs with curated exact source evidence.",
+    "Coverage may mark a registered appraiser as implemented-with-source-gap if its required ARTG/PI/PBS source set is incomplete.",
+    "A single appraiser failure is isolated as blocked-appraiser-error so the rest of the batch can still be appraised.",
+    "Unresolved gaps remain explicit until human/source review resolves them.",
+    "Snapshot remains canonical; database sync is separate and requires explicit approval."
+  ]
+}

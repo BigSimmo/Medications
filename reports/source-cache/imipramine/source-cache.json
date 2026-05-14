@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-05-10T14:06:22.208Z",
+  "group": "antidepressants",
+  "mode": "appraise",
+  "drugSlug": "imipramine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "imipramine-tga-search-2026-05-10",
+      "drugSlug": "imipramine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Imipramine",
+      "url": "https://www.tga.gov.au/search?keywords=Imipramine",
+      "cachePath": "reports/source-cache/imipramine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Imipramine",
+      "supports": [
+        "slug:imipramine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "imipramine-pbs-search-2026-05-10",
+      "drugSlug": "imipramine",
+      "sourceType": "pbs",
+      "title": "PBS search checked: imipramine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=imipramine",
+      "cachePath": "reports/source-cache/imipramine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS imipramine",
+      "supports": [
+        "slug:imipramine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "imipramine-tga-artg-11064-2026-05-10",
+      "drugSlug": "imipramine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 11064: TOFRANIL imipramine 10 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/11064",
+      "cachePath": "reports/source-cache/imipramine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Tofranil imipramine ARTG 11064",
+      "supports": [
+        "slug:imipramine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "imipramine-tga-pi-tofranil-2026-05-10",
+      "drugSlug": "imipramine",
+      "sourceType": "tga-pi",
+      "title": "TOFRANIL Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/ghpimipr.pdf",
+      "cachePath": "reports/source-cache/imipramine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Tofranil imipramine Australian Product Information",
+      "supports": [
+        "slug:imipramine",
+        "reviewed-full-entry",
+        "major depression and nocturnal enuresis indications",
+        "TCA dosing principles",
+        "MAOI contraindication",
+        "children/adolescents safety cautions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

@@ -1,0 +1,140 @@
+{
+  "generatedAt": "2026-05-12T02:58:52.138Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "adrenaline-epinephrine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "adrenaline-epinephrine-tga-search-2026-05-12",
+      "drugSlug": "adrenaline-epinephrine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Adrenaline / Epinephrine",
+      "url": "https://www.tga.gov.au/search?keywords=Adrenaline%20%2F%20Epinephrine",
+      "cachePath": "reports/source-cache/adrenaline-epinephrine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Adrenaline / Epinephrine",
+      "supports": [
+        "slug:adrenaline-epinephrine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "adrenaline-epinephrine-pbs-search-2026-05-12",
+      "drugSlug": "adrenaline-epinephrine",
+      "sourceType": "pbs",
+      "title": "PBS search: Adrenaline / Epinephrine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Adrenaline%20%2F%20Epinephrine",
+      "cachePath": "reports/source-cache/adrenaline-epinephrine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Adrenaline / Epinephrine",
+      "supports": [
+        "slug:adrenaline-epinephrine"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "adrenaline-epinephrine-tga-pi-epipen-adrenaline-2026-05-12",
+      "drugSlug": "adrenaline-epinephrine",
+      "sourceType": "tga-pi",
+      "title": "EPIPEN adrenaline Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/afpepipe.pdf",
+      "cachePath": "reports/source-cache/adrenaline-epinephrine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "EpiPen adrenaline Australian Product Information",
+      "supports": [
+        "slug:adrenaline-epinephrine",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "anaphylaxis first-line treatment",
+        "adrenaline device dose/access guidance",
+        "sedating antihistamine anticholinergic risk",
+        "non-sedating antihistamine practical counselling"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "adrenaline-epinephrine-tga-cmi-adrenaline-viatris-2026-05-12",
+      "drugSlug": "adrenaline-epinephrine",
+      "sourceType": "tga-cmi",
+      "title": "ADRENALINE VIATRIS Australian CMI and product page",
+      "url": "https://apps.medicines.org.au/mob/item.cfm?handle=afcadrmy&src=Direct&type=cmi",
+      "cachePath": "reports/source-cache/adrenaline-epinephrine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Adrenaline Viatris Australian CMI",
+      "supports": [
+        "slug:adrenaline-epinephrine",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "anaphylaxis first-line treatment",
+        "adrenaline device dose/access guidance",
+        "sedating antihistamine anticholinergic risk",
+        "non-sedating antihistamine practical counselling"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "adrenaline-epinephrine-ascia-adrenaline-device-guidance-2026-05-12",
+      "drugSlug": "adrenaline-epinephrine",
+      "sourceType": "australian-guideline",
+      "title": "ASCIA Guidelines: Adrenaline (Epinephrine) Device Prescription",
+      "url": "https://allergy.org.au/hp/anaphylaxis/adrenaline-device-prescription",
+      "cachePath": "reports/source-cache/adrenaline-epinephrine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "ASCIA adrenaline device prescription dose PBS EpiPen Anapen",
+      "supports": [
+        "slug:adrenaline-epinephrine",
+        "reviewed-full-entry",
+        "ASCIA adrenaline device dosing and PBS/access guidance",
+        "identity",
+        "formulation/access",
+        "dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "anaphylaxis first-line treatment",
+        "adrenaline device dose/access guidance",
+        "sedating antihistamine anticholinergic risk",
+        "non-sedating antihistamine practical counselling"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "bisacodyl",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "bisacodyl-tga-search-2026-05-12",
+      "drugSlug": "bisacodyl",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Bisacodyl",
+      "url": "https://www.tga.gov.au/search?keywords=Bisacodyl",
+      "cachePath": "reports/source-cache/bisacodyl/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Bisacodyl",
+      "supports": [
+        "slug:bisacodyl"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "bisacodyl-pbs-search-2026-05-12",
+      "drugSlug": "bisacodyl",
+      "sourceType": "pbs",
+      "title": "PBS search: Bisacodyl",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Bisacodyl",
+      "cachePath": "reports/source-cache/bisacodyl/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Bisacodyl",
+      "supports": [
+        "slug:bisacodyl"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "bisacodyl-tga-pi-dulcolax-bisacodyl-tablets-2026-05-12",
+      "drugSlug": "bisacodyl",
+      "sourceType": "tga-pi",
+      "title": "DULCOLAX bisacodyl tablets Australian Product Information and CMI",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/dulcolax-tablets",
+      "cachePath": "reports/source-cache/bisacodyl/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Dulcolax bisacodyl Australian Product Information",
+      "supports": [
+        "slug:bisacodyl",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "bisacodyl-tga-pi-bisalax-bisacodyl-enema-2026-05-12",
+      "drugSlug": "bisacodyl",
+      "sourceType": "tga-pi",
+      "title": "BISALAX bisacodyl enema Australian Product Information and CMI",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/bisalax-enema",
+      "cachePath": "reports/source-cache/bisacodyl/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Bisalax bisacodyl enema Australian Product Information",
+      "supports": [
+        "slug:bisacodyl",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

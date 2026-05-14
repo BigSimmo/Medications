@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:06:22.208Z",
+  "group": "antidepressants",
+  "mode": "appraise",
+  "drugSlug": "citalopram",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "citalopram-tga-search-2026-05-10",
+      "drugSlug": "citalopram",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Citalopram",
+      "url": "https://www.tga.gov.au/search?keywords=Citalopram",
+      "cachePath": "reports/source-cache/citalopram/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Citalopram",
+      "supports": [
+        "slug:citalopram"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "citalopram-pbs-search-2026-05-10",
+      "drugSlug": "citalopram",
+      "sourceType": "pbs",
+      "title": "PBS search checked: citalopram",
+      "url": "https://www.pbs.gov.au/pbs/search?term=citalopram",
+      "cachePath": "reports/source-cache/citalopram/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS citalopram",
+      "supports": [
+        "slug:citalopram",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "citalopram-tga-artg-82904-2026-05-10",
+      "drugSlug": "citalopram",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 82904: CELAPRAM citalopram 20 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/82904",
+      "cachePath": "reports/source-cache/citalopram/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Celapram citalopram ARTG 82904",
+      "supports": [
+        "slug:citalopram",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "citalopram-tga-pi-celapram-2026-05-10",
+      "drugSlug": "citalopram",
+      "sourceType": "tga-pi",
+      "title": "CELAPRAM Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/afpcelap.pdf",
+      "cachePath": "reports/source-cache/citalopram/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Celapram citalopram Australian Product Information",
+      "supports": [
+        "slug:citalopram",
+        "reviewed-full-entry",
+        "major depression indication",
+        "adult max 40 mg/day",
+        "elderly max 20 mg/day",
+        "not for children/adolescents under 18",
+        "QT and interaction cautions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

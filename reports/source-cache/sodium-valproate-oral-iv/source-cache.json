@@ -1,0 +1,132 @@
+{
+  "generatedAt": "2026-05-10T14:59:18.293Z",
+  "group": "mood-stabilisers-anticonvulsants",
+  "mode": "appraise",
+  "drugSlug": "sodium-valproate-oral-iv",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "sodium-valproate-oral-iv-tga-search-2026-05-10",
+      "drugSlug": "sodium-valproate-oral-iv",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Sodium valproate (oral/IV)",
+      "url": "https://www.tga.gov.au/search?keywords=Sodium%20valproate%20(oral%2FIV)",
+      "cachePath": "reports/source-cache/sodium-valproate-oral-iv/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Sodium valproate (oral/IV)",
+      "supports": [
+        "slug:sodium-valproate-oral-iv"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "sodium-valproate-oral-iv-pbs-search-2026-05-10",
+      "drugSlug": "sodium-valproate-oral-iv",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: sodium valproate",
+      "url": "https://www.pbs.gov.au/pbs/search?term=sodium%20valproate",
+      "cachePath": "reports/source-cache/sodium-valproate-oral-iv/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS sodium valproate",
+      "supports": [
+        "slug:sodium-valproate-oral-iv",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "sodium-valproate-oral-iv-tga-artg-15373-2026-05-10",
+      "drugSlug": "sodium-valproate-oral-iv",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 15373: EPILIM sodium valproate 100 mg crushable tablet",
+      "url": "https://www.tga.gov.au/resources/artg/15373",
+      "cachePath": "reports/source-cache/sodium-valproate-oral-iv/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Epilim sodium valproate ARTG 15373",
+      "supports": [
+        "slug:sodium-valproate-oral-iv",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "sodium-valproate-oral-iv-tga-pi-artg-15373-2026-05-10",
+      "drugSlug": "sodium-valproate-oral-iv",
+      "sourceType": "tga-pi",
+      "title": "EPILIM Australian PI linked from ARTG 15373",
+      "url": "https://www.tga.gov.au/resources/artg/15373",
+      "cachePath": "reports/source-cache/sodium-valproate-oral-iv/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Epilim sodium valproate Australian Product Information",
+      "supports": [
+        "slug:sodium-valproate-oral-iv",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "valproate oral dosing",
+        "hepatotoxicity and hyperammonaemia warnings",
+        "pregnancy prevention and teratogenicity warnings"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "sodium-valproate-oral-iv-tga-artg-297320-2026-05-10",
+      "drugSlug": "sodium-valproate-oral-iv",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 297320: VALPROATE-AFT sodium valproate 300 mg/3 mL injection",
+      "url": "https://www.tga.gov.au/resources/artg/297320",
+      "cachePath": "reports/source-cache/sodium-valproate-oral-iv/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Valproate-AFT IV ARTG 297320",
+      "supports": [
+        "slug:sodium-valproate-oral-iv",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "sodium-valproate-oral-iv-tga-pi-artg-297320-2026-05-10",
+      "drugSlug": "sodium-valproate-oral-iv",
+      "sourceType": "tga-pi",
+      "title": "VALPROATE-AFT Australian PI linked from ARTG 297320",
+      "url": "https://www.tga.gov.au/resources/artg/297320",
+      "cachePath": "reports/source-cache/sodium-valproate-oral-iv/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Valproate-AFT sodium valproate injection Australian Product Information",
+      "supports": [
+        "slug:sodium-valproate-oral-iv",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "intravenous sodium valproate formulation/access",
+        "acute dosing context",
+        "hepatic and pregnancy warnings"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

@@ -1,0 +1,138 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "flucloxacillin",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "flucloxacillin-tga-search-2026-05-13",
+      "drugSlug": "flucloxacillin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Flucloxacillin",
+      "url": "https://www.tga.gov.au/search?keywords=Flucloxacillin",
+      "cachePath": "reports/source-cache/flucloxacillin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Flucloxacillin",
+      "supports": [
+        "slug:flucloxacillin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "flucloxacillin-pbs-search-2026-05-13",
+      "drugSlug": "flucloxacillin",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: flucloxacillin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=flucloxacillin",
+      "cachePath": "reports/source-cache/flucloxacillin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS flucloxacillin",
+      "supports": [
+        "slug:flucloxacillin",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "flucloxacillin-tga-artg-17683-2026-05-13",
+      "drugSlug": "flucloxacillin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 17683: STAPHYLEX flucloxacillin 250 mg capsule",
+      "url": "https://www.tga.gov.au/resources/artg/17683",
+      "cachePath": "reports/source-cache/flucloxacillin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Staphylex flucloxacillin ARTG 17683",
+      "supports": [
+        "slug:flucloxacillin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "flucloxacillin-tga-pi-artg-17683-2026-05-13",
+      "drugSlug": "flucloxacillin",
+      "sourceType": "tga-pi",
+      "title": "STAPHYLEX Australian PI linked from ARTG 17683",
+      "url": "https://www.tga.gov.au/resources/artg/17683",
+      "cachePath": "reports/source-cache/flucloxacillin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Flucloxacillin oral Product Information",
+      "supports": [
+        "slug:flucloxacillin",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "flucloxacillin-tga-artg-414669-2026-05-13",
+      "drugSlug": "flucloxacillin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 414669: FLUCLOXACILLIN EUGIA 500 mg powder for injection",
+      "url": "https://www.tga.gov.au/resources/artg/414669",
+      "cachePath": "reports/source-cache/flucloxacillin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Flucloxacillin Eugia ARTG 414669",
+      "supports": [
+        "slug:flucloxacillin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "flucloxacillin-tga-pi-artg-414669-2026-05-13",
+      "drugSlug": "flucloxacillin",
+      "sourceType": "tga-pi",
+      "title": "FLUCLOXACILLIN EUGIA Australian PI linked from ARTG 414669",
+      "url": "https://www.tga.gov.au/resources/artg/414669",
+      "cachePath": "reports/source-cache/flucloxacillin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Flucloxacillin injection Product Information",
+      "supports": [
+        "slug:flucloxacillin",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

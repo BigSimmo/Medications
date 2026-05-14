@@ -1,0 +1,107 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "codeine",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "codeine-tga-search-2026-05-13",
+      "drugSlug": "codeine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Codeine",
+      "url": "https://www.tga.gov.au/search?keywords=Codeine",
+      "cachePath": "reports/source-cache/codeine/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Codeine",
+      "supports": [
+        "slug:codeine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "codeine-pbs-search-2026-05-13",
+      "drugSlug": "codeine",
+      "sourceType": "pbs",
+      "title": "PBS search: Codeine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Codeine",
+      "cachePath": "reports/source-cache/codeine/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Codeine",
+      "supports": [
+        "slug:codeine"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "codeine-tga-artg-338093-2026-05-13",
+      "drugSlug": "codeine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 338093: APX-PARACETAMOL/CODEINE paracetamol 500 mg and codeine phosphate hemihydrate 30 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/338093",
+      "cachePath": "reports/source-cache/codeine/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "APX-Paracetamol/Codeine ARTG 338093",
+      "supports": [
+        "slug:codeine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "codeine-tga-pi-apx-paracetamol-codeine-2026-05-13",
+      "drugSlug": "codeine",
+      "sourceType": "tga-pi",
+      "title": "Australian PI: APX-PARACETAMOL/CODEINE 500 mg/30 mg",
+      "url": "https://apps.medicines.org.au/files/swpapxpa.pdf",
+      "cachePath": "reports/source-cache/codeine/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "APX-Paracetamol/Codeine Australian Product Information",
+      "supports": [
+        "slug:codeine",
+        "reviewed-full-entry",
+        "opioid indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "respiratory depression and CNS depressant warnings",
+        "pregnancy/lactation status",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "codeine-pbs-item-12054k-2026-05-13",
+      "drugSlug": "codeine",
+      "sourceType": "pbs",
+      "title": "PBS item 12054K/12065B/12081W/1214X/5063L: codeine phosphate hemihydrate 30 mg tablet",
+      "url": "https://www.pbs.gov.au/medicine/item/12054K-12065B-12081W-1214X-5063L",
+      "cachePath": "reports/source-cache/codeine/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS codeine phosphate hemihydrate 30 mg tablet",
+      "supports": [
+        "slug:codeine",
+        "reviewed-full-entry",
+        "pbs-item",
+        "PBS restricted benefit/access"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "oxycodone-ir",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "oxycodone-ir-tga-search-2026-05-13",
+      "drugSlug": "oxycodone-ir",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Oxycodone IR",
+      "url": "https://www.tga.gov.au/search?keywords=Oxycodone%20IR",
+      "cachePath": "reports/source-cache/oxycodone-ir/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Oxycodone IR",
+      "supports": [
+        "slug:oxycodone-ir"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "oxycodone-ir-pbs-search-2026-05-13",
+      "drugSlug": "oxycodone-ir",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: oxycodone immediate release",
+      "url": "https://www.pbs.gov.au/pbs/search?term=oxycodone%20immediate%20release",
+      "cachePath": "reports/source-cache/oxycodone-ir/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS oxycodone immediate release",
+      "supports": [
+        "slug:oxycodone-ir",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "oxycodone-ir-tga-artg-14945-2026-05-13",
+      "drugSlug": "oxycodone-ir",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 14945: ENDONE oxycodone hydrochloride 5 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/14945",
+      "cachePath": "reports/source-cache/oxycodone-ir/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Endone oxycodone ARTG 14945",
+      "supports": [
+        "slug:oxycodone-ir",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "oxycodone-ir-tga-pi-artg-14945-2026-05-13",
+      "drugSlug": "oxycodone-ir",
+      "sourceType": "tga-pi",
+      "title": "ENDONE Australian PI linked from ARTG 14945",
+      "url": "https://www.tga.gov.au/resources/artg/14945",
+      "cachePath": "reports/source-cache/oxycodone-ir/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Endone oxycodone Product Information",
+      "supports": [
+        "slug:oxycodone-ir",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "opioid indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "respiratory depression and CNS depressant warnings",
+        "pregnancy/lactation status",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

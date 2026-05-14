@@ -1,0 +1,132 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "apixaban",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "apixaban-tga-search-2026-05-13",
+      "drugSlug": "apixaban",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Apixaban",
+      "url": "https://www.tga.gov.au/search?keywords=Apixaban",
+      "cachePath": "reports/source-cache/apixaban/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Apixaban",
+      "supports": [
+        "slug:apixaban"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "apixaban-pbs-search-2026-05-13",
+      "drugSlug": "apixaban",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: apixaban",
+      "url": "https://www.pbs.gov.au/pbs/search?term=apixaban",
+      "cachePath": "reports/source-cache/apixaban/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS apixaban",
+      "supports": [
+        "slug:apixaban",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "apixaban-tga-artg-193474-2026-05-13",
+      "drugSlug": "apixaban",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 193474: ELIQUIS apixaban 5 mg film-coated tablet",
+      "url": "https://www.tga.gov.au/resources/artg/193474",
+      "cachePath": "reports/source-cache/apixaban/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Eliquis apixaban ARTG 193474",
+      "supports": [
+        "slug:apixaban",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "apixaban-tga-pi-artg-193474-2026-05-13",
+      "drugSlug": "apixaban",
+      "sourceType": "tga-pi",
+      "title": "ELIQUIS Australian PI linked from ARTG 193474",
+      "url": "https://www.tga.gov.au/resources/artg/193474",
+      "cachePath": "reports/source-cache/apixaban/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Eliquis apixaban Product Information",
+      "supports": [
+        "slug:apixaban",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "anticoagulant indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety and bleeding-risk warnings",
+        "pregnancy/lactation status",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "apixaban-tga-safety-arn-2026-05-13",
+      "drugSlug": "apixaban",
+      "sourceType": "tga-safety-alert",
+      "title": "TGA safety update: oral anticoagulants can cause serious kidney damage in rare circumstances",
+      "url": "https://www.tga.gov.au/news/safety-updates/oral-anticoagulants-can-cause-serious-kidney-damage-rare-circumstances",
+      "cachePath": "reports/source-cache/apixaban/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "TGA oral anticoagulants anticoagulant-related nephropathy",
+      "supports": [
+        "slug:apixaban",
+        "reviewed-full-entry",
+        "anticoagulant-related nephropathy",
+        "renal monitoring warning",
+        "oral anticoagulant safety update"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "apixaban-tga-safety-aps-2026-05-13",
+      "drugSlug": "apixaban",
+      "sourceType": "tga-safety-alert",
+      "title": "TGA safety update: direct acting oral anticoagulants and recurrent thrombotic events in antiphospholipid syndrome",
+      "url": "https://www.tga.gov.au/news/safety-updates/direct-acting-oral-anticoagulants-and-risk-recurrent-thrombotic-events",
+      "cachePath": "reports/source-cache/apixaban/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "TGA DOAC antiphospholipid syndrome recurrent thrombotic events",
+      "supports": [
+        "slug:apixaban",
+        "reviewed-full-entry",
+        "DOAC safety warning",
+        "antiphospholipid syndrome caution"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

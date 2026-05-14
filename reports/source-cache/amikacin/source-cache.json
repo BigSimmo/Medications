@@ -1,0 +1,129 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "amikacin",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "amikacin-tga-search-2026-05-13",
+      "drugSlug": "amikacin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Amikacin",
+      "url": "https://www.tga.gov.au/search?keywords=Amikacin",
+      "cachePath": "reports/source-cache/amikacin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Amikacin",
+      "supports": [
+        "slug:amikacin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "amikacin-pbs-search-2026-05-13",
+      "drugSlug": "amikacin",
+      "sourceType": "pbs",
+      "title": "PBS search: Amikacin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Amikacin",
+      "cachePath": "reports/source-cache/amikacin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Amikacin",
+      "supports": [
+        "slug:amikacin"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "amikacin-tga-artg-49945-2026-05-13",
+      "drugSlug": "amikacin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 49945: DBL AMIKACIN 500 mg/2 mL injection vial",
+      "url": "https://www.tga.gov.au/resources/artg/49945",
+      "cachePath": "reports/source-cache/amikacin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "DBL amikacin ARTG 49945",
+      "supports": [
+        "slug:amikacin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "amikacin-tga-pi-artg-49945-2026-05-13",
+      "drugSlug": "amikacin",
+      "sourceType": "tga-pi",
+      "title": "DBL AMIKACIN Australian PI linked from ARTG 49945",
+      "url": "https://www.tga.gov.au/resources/artg/49945",
+      "cachePath": "reports/source-cache/amikacin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Amikacin injection Product Information",
+      "supports": [
+        "slug:amikacin",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "amikacin-tga-artg-308297-2026-05-13",
+      "drugSlug": "amikacin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 308297: AMIKACIN EMC 500 mg/2 mL injection vial",
+      "url": "https://www.tga.gov.au/resources/artg/308297",
+      "cachePath": "reports/source-cache/amikacin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Amikacin EMC ARTG 308297",
+      "supports": [
+        "slug:amikacin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "amikacin-pbs-not-listed-checked-2026-05-13",
+      "drugSlug": "amikacin",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: amikacin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=amikacin",
+      "cachePath": "reports/source-cache/amikacin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS amikacin",
+      "supports": [
+        "slug:amikacin",
+        "reviewed-full-entry",
+        "pbs-not-listed-checked"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

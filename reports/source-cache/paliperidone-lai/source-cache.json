@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-05-10T14:38:28.196Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "paliperidone-lai",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "paliperidone-lai-tga-search-2026-05-10",
+      "drugSlug": "paliperidone-lai",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Paliperidone LAI",
+      "url": "https://www.tga.gov.au/search?keywords=Paliperidone%20LAI",
+      "cachePath": "reports/source-cache/paliperidone-lai/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Paliperidone LAI",
+      "supports": [
+        "slug:paliperidone-lai"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "paliperidone-lai-pbs-search-2026-05-10",
+      "drugSlug": "paliperidone-lai",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: paliperidone palmitate",
+      "url": "https://www.pbs.gov.au/pbs/search?term=paliperidone%20palmitate",
+      "cachePath": "reports/source-cache/paliperidone-lai/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS paliperidone palmitate",
+      "supports": [
+        "slug:paliperidone-lai",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "paliperidone-lai-tga-artg-160857-2026-05-10",
+      "drugSlug": "paliperidone-lai",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 160857: INVEGA SUSTENNA paliperidone palmitate 150 mg",
+      "url": "https://www.tga.gov.au/resources/artg/160857",
+      "cachePath": "reports/source-cache/paliperidone-lai/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Invega Sustenna ARTG 160857",
+      "supports": [
+        "slug:paliperidone-lai",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "paliperidone-lai-tga-pi-artg-160857-2026-05-10",
+      "drugSlug": "paliperidone-lai",
+      "sourceType": "tga-pi",
+      "title": "INVEGA SUSTENNA Australian PI linked from ARTG 160857",
+      "url": "https://www.tga.gov.au/resources/artg/160857",
+      "cachePath": "reports/source-cache/paliperidone-lai/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Invega Sustenna Australian Product Information",
+      "supports": [
+        "slug:paliperidone-lai",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "initiation regimen",
+        "renal impairment dose limits",
+        "prolactin/metabolic/EPS cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "paliperidone-lai-tga-auspar-paliperidone-palmitate-2026-05-10",
+      "drugSlug": "paliperidone-lai",
+      "sourceType": "tga-pi",
+      "title": "TGA AusPAR: Paliperidone palmitate / Invega Sustenna",
+      "url": "https://www.tga.gov.au/resources/auspar/auspar-paliperidone-palmitate",
+      "cachePath": "reports/source-cache/paliperidone-lai/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Invega Sustenna AusPAR paliperidone palmitate",
+      "supports": [
+        "slug:paliperidone-lai",
+        "reviewed-full-entry",
+        "LAI regulatory context",
+        "renal impairment source context"
+      ],
+      "limitations": [
+        "AusPAR attachment/PI is used where a current direct Australian PI page was not available in the public index; re-check the latest PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

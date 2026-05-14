@@ -1,0 +1,134 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "hydroxychloroquine",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "hydroxychloroquine-tga-search-2026-05-12",
+      "drugSlug": "hydroxychloroquine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Hydroxychloroquine",
+      "url": "https://www.tga.gov.au/search?keywords=Hydroxychloroquine",
+      "cachePath": "reports/source-cache/hydroxychloroquine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Hydroxychloroquine",
+      "supports": [
+        "slug:hydroxychloroquine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "hydroxychloroquine-pbs-search-2026-05-12",
+      "drugSlug": "hydroxychloroquine",
+      "sourceType": "pbs",
+      "title": "PBS search: Hydroxychloroquine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Hydroxychloroquine",
+      "cachePath": "reports/source-cache/hydroxychloroquine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Hydroxychloroquine",
+      "supports": [
+        "slug:hydroxychloroquine"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "hydroxychloroquine-tga-pi-plaquenil-hydroxychloroquine-2026-05-12",
+      "drugSlug": "hydroxychloroquine",
+      "sourceType": "tga-pi",
+      "title": "PLAQUENIL hydroxychloroquine Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/swpplaqu.pdf",
+      "cachePath": "reports/source-cache/hydroxychloroquine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Plaquenil hydroxychloroquine Australian Product Information",
+      "supports": [
+        "slug:hydroxychloroquine",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "rheumatology/musculoskeletal indication and practical counselling"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "hydroxychloroquine-tga-cmi-plaquenil-hydroxychloroquine-2026-05-12",
+      "drugSlug": "hydroxychloroquine",
+      "sourceType": "tga-cmi",
+      "title": "PLAQUENIL hydroxychloroquine Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/plaquenil-tablets",
+      "cachePath": "reports/source-cache/hydroxychloroquine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Plaquenil hydroxychloroquine Australian CMI",
+      "supports": [
+        "slug:hydroxychloroquine",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "rheumatology/musculoskeletal indication and practical counselling"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "hydroxychloroquine-australian-rheumatology-pregnancy-medicines-2026-05-12",
+      "drugSlug": "hydroxychloroquine",
+      "sourceType": "australian-guideline",
+      "title": "Australian Rheumatology Association: medicines in pregnancy and breastfeeding",
+      "url": "https://rheumatology.org.au/For-Patients/Medication-Information/Pregnancy-and-breastfeeding",
+      "cachePath": "reports/source-cache/hydroxychloroquine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Australian Rheumatology Association hydroxychloroquine pregnancy breastfeeding",
+      "supports": [
+        "slug:hydroxychloroquine",
+        "reviewed-full-entry",
+        "Australian rheumatology pregnancy/lactation guidance",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "rheumatology/musculoskeletal indication and practical counselling"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

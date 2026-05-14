@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:06:22.208Z",
+  "group": "antidepressants",
+  "mode": "appraise",
+  "drugSlug": "moclobemide",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "moclobemide-tga-search-2026-05-10",
+      "drugSlug": "moclobemide",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Moclobemide",
+      "url": "https://www.tga.gov.au/search?keywords=Moclobemide",
+      "cachePath": "reports/source-cache/moclobemide/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Moclobemide",
+      "supports": [
+        "slug:moclobemide"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "moclobemide-pbs-search-2026-05-10",
+      "drugSlug": "moclobemide",
+      "sourceType": "pbs",
+      "title": "PBS search checked: moclobemide",
+      "url": "https://www.pbs.gov.au/pbs/search?term=moclobemide",
+      "cachePath": "reports/source-cache/moclobemide/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS moclobemide",
+      "supports": [
+        "slug:moclobemide",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "moclobemide-tga-artg-9987-2026-05-10",
+      "drugSlug": "moclobemide",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 9987: AURORIX moclobemide 150 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/9987",
+      "cachePath": "reports/source-cache/moclobemide/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Aurorix moclobemide ARTG 9987",
+      "supports": [
+        "slug:moclobemide",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "moclobemide-tga-pi-aurorix-2026-05-10",
+      "drugSlug": "moclobemide",
+      "sourceType": "tga-pi",
+      "title": "AURORIX Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/gopauror.pdf",
+      "cachePath": "reports/source-cache/moclobemide/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Aurorix moclobemide Australian Product Information",
+      "supports": [
+        "slug:moclobemide",
+        "reviewed-full-entry",
+        "major depression indication",
+        "300-600 mg/day dosing after meals",
+        "contraindicated interacting serotonergic/opioid medicines",
+        "renal/hepatic dosing cautions",
+        "under-18 not established"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

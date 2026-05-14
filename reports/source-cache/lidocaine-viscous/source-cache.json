@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "lidocaine-viscous",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "lidocaine-viscous-tga-search-2026-05-12",
+      "drugSlug": "lidocaine-viscous",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Lidocaine viscous",
+      "url": "https://www.tga.gov.au/search?keywords=Lidocaine%20viscous",
+      "cachePath": "reports/source-cache/lidocaine-viscous/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Lidocaine viscous",
+      "supports": [
+        "slug:lidocaine-viscous"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "lidocaine-viscous-pbs-search-2026-05-12",
+      "drugSlug": "lidocaine-viscous",
+      "sourceType": "pbs",
+      "title": "PBS search: Lidocaine viscous",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Lidocaine%20viscous",
+      "cachePath": "reports/source-cache/lidocaine-viscous/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Lidocaine viscous",
+      "supports": [
+        "slug:lidocaine-viscous"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "lidocaine-viscous-tga-pi-xylocaine-viscous-2026-05-12",
+      "drugSlug": "lidocaine-viscous",
+      "sourceType": "tga-pi",
+      "title": "XYLOCAINE VISCOUS lidocaine Australian Product Information",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/xylocaine-2-viscous-oral-liquid",
+      "cachePath": "reports/source-cache/lidocaine-viscous/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Xylocaine viscous Australian Product Information",
+      "supports": [
+        "slug:lidocaine-viscous",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "local anaesthetic systemic toxicity"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "gentamicin",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "gentamicin-tga-search-2026-05-13",
+      "drugSlug": "gentamicin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Gentamicin",
+      "url": "https://www.tga.gov.au/search?keywords=Gentamicin",
+      "cachePath": "reports/source-cache/gentamicin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Gentamicin",
+      "supports": [
+        "slug:gentamicin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "gentamicin-pbs-search-2026-05-13",
+      "drugSlug": "gentamicin",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: gentamicin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=gentamicin",
+      "cachePath": "reports/source-cache/gentamicin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS gentamicin",
+      "supports": [
+        "slug:gentamicin",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "gentamicin-tga-artg-11376-2026-05-13",
+      "drugSlug": "gentamicin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 11376: Pfizer (Australia) GENTAMICIN 80 mg/2 mL injection BP ampoule",
+      "url": "https://www.tga.gov.au/resources/artg/11376",
+      "cachePath": "reports/source-cache/gentamicin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Pfizer gentamicin injection ARTG 11376",
+      "supports": [
+        "slug:gentamicin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "gentamicin-tga-pi-artg-11376-2026-05-13",
+      "drugSlug": "gentamicin",
+      "sourceType": "tga-pi",
+      "title": "Pfizer Gentamicin Australian PI linked from ARTG 11376",
+      "url": "https://www.tga.gov.au/resources/artg/11376",
+      "cachePath": "reports/source-cache/gentamicin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Gentamicin injection Product Information",
+      "supports": [
+        "slug:gentamicin",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

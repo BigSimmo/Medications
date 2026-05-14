@@ -1,0 +1,144 @@
+{
+  "generatedAt": "2026-05-12T05:10:09.634Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "glycerol-suppository",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "glycerol-suppository-tga-search-2026-05-12",
+      "drugSlug": "glycerol-suppository",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Glycerol suppository",
+      "url": "https://www.tga.gov.au/search?keywords=Glycerol%20suppository",
+      "cachePath": "reports/source-cache/glycerol-suppository/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Glycerol suppository",
+      "supports": [
+        "slug:glycerol-suppository"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "glycerol-suppository-pbs-search-2026-05-12",
+      "drugSlug": "glycerol-suppository",
+      "sourceType": "pbs",
+      "title": "PBS search: Glycerol suppository",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Glycerol%20suppository",
+      "cachePath": "reports/source-cache/glycerol-suppository/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Glycerol suppository",
+      "supports": [
+        "slug:glycerol-suppository"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "glycerol-suppository-healthdirect-glycerol-active-2026-05-12",
+      "drugSlug": "glycerol-suppository",
+      "sourceType": "australian-guideline",
+      "title": "healthdirect medicines: glycerol active ingredient page",
+      "url": "https://www.healthdirect.gov.au/medicines/medicinal-product/aht%2C22506/glycerol",
+      "cachePath": "reports/source-cache/glycerol-suppository/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "healthdirect glycerol medicines",
+      "supports": [
+        "slug:glycerol-suppository",
+        "reviewed-full-entry",
+        "Australian medicine identity",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "glycerol-suppository-healthdirect-glycerol-petrus-adults-2026-05-12",
+      "drugSlug": "glycerol-suppository",
+      "sourceType": "australian-guideline",
+      "title": "healthdirect medicines: Glycerol for Adults (Petrus)",
+      "url": "https://www.healthdirect.gov.au/medicines/brand/amt%2C35211000168104/glycerol-for-adults-petrus",
+      "cachePath": "reports/source-cache/glycerol-suppository/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Glycerol for Adults Petrus healthdirect",
+      "supports": [
+        "slug:glycerol-suppository",
+        "reviewed-full-entry",
+        "ARTG-derived adult formulation/access",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "glycerol-suppository-state-health-seslhd-constipation-2026-05-12",
+      "drugSlug": "glycerol-suppository",
+      "sourceType": "state-health",
+      "title": "SESLHD constipation prevention and management guideline",
+      "url": "https://www.seslhd.health.nsw.gov.au/sites/default/files/documents/SESLHDGL%20098%20-%20Constipation%20-%20Prevention%20and%20Management.pdf",
+      "cachePath": "reports/source-cache/glycerol-suppository/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "SESLHD constipation guideline glycerol suppository",
+      "supports": [
+        "slug:glycerol-suppository",
+        "reviewed-full-entry",
+        "Australian state-health constipation guidance",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:59:18.293Z",
+  "group": "mood-stabilisers-anticonvulsants",
+  "mode": "appraise",
+  "drugSlug": "pregabalin",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "pregabalin-tga-search-2026-05-10",
+      "drugSlug": "pregabalin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Pregabalin",
+      "url": "https://www.tga.gov.au/search?keywords=Pregabalin",
+      "cachePath": "reports/source-cache/pregabalin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Pregabalin",
+      "supports": [
+        "slug:pregabalin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "pregabalin-pbs-search-2026-05-10",
+      "drugSlug": "pregabalin",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: pregabalin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=pregabalin",
+      "cachePath": "reports/source-cache/pregabalin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS pregabalin",
+      "supports": [
+        "slug:pregabalin",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "pregabalin-tga-artg-210046-2026-05-10",
+      "drugSlug": "pregabalin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 210046: PREGABALIN SANDOZ pregabalin 150 mg capsule",
+      "url": "https://www.tga.gov.au/resources/artg/210046",
+      "cachePath": "reports/source-cache/pregabalin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Pregabalin Sandoz ARTG 210046",
+      "supports": [
+        "slug:pregabalin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "pregabalin-tga-pi-artg-210046-2026-05-10",
+      "drugSlug": "pregabalin",
+      "sourceType": "tga-pi",
+      "title": "PREGABALIN SANDOZ Australian PI linked from ARTG 210046",
+      "url": "https://www.tga.gov.au/resources/artg/210046",
+      "cachePath": "reports/source-cache/pregabalin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Pregabalin Australian Product Information",
+      "supports": [
+        "slug:pregabalin",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "pregabalin dosing and renal adjustment",
+        "CNS/respiratory depression and dependence cautions",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

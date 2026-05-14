@@ -1,0 +1,120 @@
+{
+  "generatedAt": "2026-05-10T13:18:54.787Z",
+  "group": "addiction",
+  "mode": "appraise",
+  "drugSlug": "acamprosate",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "acamprosate-tga-artg-286653-2026-05-10",
+      "drugSlug": "acamprosate",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 286653: ACAMPROSATE-WGR acamprosate calcium 333 mg enteric coated tablets",
+      "url": "https://www.tga.gov.au/resources/artg/286653",
+      "cachePath": "reports/source-cache/acamprosate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "acamprosate Campral ARTG 286653",
+      "supports": [
+        "slug:acamprosate",
+        "Australian ARTG entry for acamprosate calcium 333 mg enteric coated tablets",
+        "Product information and consumer medicine information links are available from the ARTG entry"
+      ],
+      "limitations": [
+        "ARTG confirms product identity and registration metadata; dosing and clinical safety claims use the Product Information source."
+      ]
+    },
+    {
+      "sourceId": "acamprosate-tga-pi-campral-2026-05-10",
+      "drugSlug": "acamprosate",
+      "sourceType": "tga-pi",
+      "title": "CAMPRAL Australian Product Information: acamprosate calcium enteric coated tablets",
+      "url": "https://apps.medicines.org.au/files/afpcampr.pdf",
+      "cachePath": "reports/source-cache/acamprosate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Campral Australian Product Information acamprosate calcium",
+      "supports": [
+        "reviewed-full-entry",
+        "Indication: therapy to maintain abstinence in alcohol dependent patients, combined with counselling",
+        "Dose: 333 mg enteric coated tablets; 2 tablets three times daily for adults at least 60 kg; reduced tablet count for adults under 60 kg",
+        "Dose timing: initiate as soon as possible after withdrawal period; recommended treatment period is 1 year; continue if relapse occurs",
+        "Contraindications: pregnancy or breastfeeding, renal insufficiency with serum creatinine >120 micromol/L, severe hepatic failure Child-Pugh C, hypersensitivity",
+        "Pregnancy category B2; should not be administered during pregnancy",
+        "Lactation: must not be administered to breastfeeding women",
+        "Elderly and paediatric use: safety and efficacy not established; should not be administered to elderly patients or children",
+        "Monitoring warning: monitor alcohol-dependent patients for depression and suicidality symptoms",
+        "Interactions: no pharmacokinetic interaction with diazepam, disulfiram, or imipramine; monitor when used with psychotropics not studied",
+        "Interactions: naltrexone increases acamprosate exposure but no dose adjustment is necessary",
+        "Half-life: after oral 666 mg, apparent elimination half-life ranged from 13 to 28.4 hours",
+        "Hepatic dysfunction does not alter pharmacokinetics, but severe hepatic failure is still a contraindication",
+        "Schedule: S4 Prescription Only Medicine"
+      ],
+      "limitations": [
+        "Renal contraindication is stated by serum creatinine threshold, not by eGFR threshold.",
+        "Cache stores metadata and short claim summaries only; human clinical review remains required before clinical reliance."
+      ]
+    },
+    {
+      "sourceId": "acamprosate-pbs-8357w-2026-05-10",
+      "drugSlug": "acamprosate",
+      "sourceType": "pbs",
+      "title": "PBS medicine item 8357W: acamprosate calcium 333 mg enteric tablet",
+      "url": "https://www.pbs.gov.au/medicine/item/8357W",
+      "cachePath": "reports/source-cache/acamprosate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS 8357W acamprosate calcium 333 mg enteric tablet",
+      "supports": [
+        "slug:acamprosate",
+        "PBS item 8357W",
+        "Authority Required (STREAMLINED)",
+        "Medicinal product pack: acamprosate calcium 333 mg enteric tablet, 180"
+      ],
+      "limitations": [
+        "PBS item page confirms subsidy/access status and pack details; clinical dosing/safety claims use the Product Information source."
+      ]
+    },
+    {
+      "sourceId": "acamprosate-australian-prescriber-alcohol-dependence-2026-05-10",
+      "drugSlug": "acamprosate",
+      "sourceType": "australian-guideline",
+      "title": "Australian Prescriber: Long-term drug treatment of patients with alcohol dependence",
+      "url": "https://australianprescriber.tg.org.au/articles/long-term-drug-treatment-of-patients-with-alcohol-dependence.html",
+      "cachePath": "reports/source-cache/acamprosate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Australian Prescriber acamprosate alcohol dependence first-line abstinence",
+      "supports": [
+        "slug:acamprosate",
+        "Naltrexone and acamprosate have well established efficacy and are first-line treatments",
+        "Acamprosate is recommended for patients who have achieved and wish to maintain abstinence",
+        "Acamprosate is generally well tolerated and can be given to patients with liver dysfunction",
+        "Three-times-daily dosing can reduce adherence"
+      ],
+      "limitations": [
+        "Secondary public Australian prescribing review. Exact dose, contraindication, pregnancy, renal, schedule, and PBS facts still use TGA/PBS sources."
+      ]
+    },
+    {
+      "sourceId": "acamprosate-dacas-factsheet-2026-05-10",
+      "drugSlug": "acamprosate",
+      "sourceType": "australian-guideline",
+      "title": "DACAS GP factsheet: Acamprosate in alcohol dependence",
+      "url": "https://www.dacas.org.au/clinical-resources/gp-factsheets/acamprosate-alcohol-dependence",
+      "cachePath": "reports/source-cache/acamprosate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "DACAS acamprosate alcohol dependence LFT opioid Child-Pugh C",
+      "supports": [
+        "slug:acamprosate",
+        "Acamprosate has no significant drug interactions and does not block opioid drugs",
+        "Severe Child-Pugh C liver failure is contraindicated",
+        "LFTs should be a routine part of commencement work-up",
+        "Patients do not need to stop acamprosate if they relapse"
+      ],
+      "limitations": [
+        "Secondary public Australian clinical factsheet. Product-specific contraindications and dosing still use the checked Australian PI."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 0
+}

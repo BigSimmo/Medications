@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "labetalol",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "labetalol-tga-search-2026-05-12",
+      "drugSlug": "labetalol",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Labetalol",
+      "url": "https://www.tga.gov.au/search?keywords=Labetalol",
+      "cachePath": "reports/source-cache/labetalol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Labetalol",
+      "supports": [
+        "slug:labetalol"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "labetalol-pbs-search-2026-05-12",
+      "drugSlug": "labetalol",
+      "sourceType": "pbs",
+      "title": "PBS search: Labetalol",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Labetalol",
+      "cachePath": "reports/source-cache/labetalol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Labetalol",
+      "supports": [
+        "slug:labetalol"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "labetalol-tga-pi-labetalol-sxp-2026-05-12",
+      "drugSlug": "labetalol",
+      "sourceType": "tga-pi",
+      "title": "LABETALOL SXP labetalol hydrochloride Australian Product Information",
+      "url": "https://www.tga.gov.au/sites/default/files/auspar-labetalol-hydrochloride-210319-pi-sxp-01.pdf",
+      "cachePath": "reports/source-cache/labetalol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "labetalol SXP Australian Product Information",
+      "supports": [
+        "slug:labetalol",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "beta-blocker class warnings",
+        "bradycardia/heart-block precautions",
+        "bronchospasm precautions"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "labetalol-tga-artg-trandate-labetalol-2026-05-12",
+      "drugSlug": "labetalol",
+      "sourceType": "tga-artg",
+      "title": "TRANDATE labetalol Australian ARTG product record",
+      "url": "https://www.healthdirect.gov.au/medicines/brand/amt%2C4428011000036107/trandate",
+      "cachePath": "reports/source-cache/labetalol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Trandate labetalol Australian ARTG",
+      "supports": [
+        "slug:labetalol",
+        "reviewed-full-entry",
+        "Australian ARTG identity",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "beta-blocker class warnings",
+        "bradycardia/heart-block precautions",
+        "bronchospasm precautions"
+      ],
+      "limitations": [
+        "Healthdirect mirrors ARTG/AMT/PBS product metadata; use current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

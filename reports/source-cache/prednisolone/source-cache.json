@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "prednisolone",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "prednisolone-tga-search-2026-05-13",
+      "drugSlug": "prednisolone",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Prednisolone",
+      "url": "https://www.tga.gov.au/search?keywords=Prednisolone",
+      "cachePath": "reports/source-cache/prednisolone/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Prednisolone",
+      "supports": [
+        "slug:prednisolone"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "prednisolone-pbs-search-2026-05-13",
+      "drugSlug": "prednisolone",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: prednisolone",
+      "url": "https://www.pbs.gov.au/pbs/search?term=prednisolone",
+      "cachePath": "reports/source-cache/prednisolone/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS prednisolone",
+      "supports": [
+        "slug:prednisolone",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "prednisolone-tga-artg-13468-2026-05-13",
+      "drugSlug": "prednisolone",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 13468: SOLONE prednisolone 25 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/13468",
+      "cachePath": "reports/source-cache/prednisolone/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Solone prednisolone ARTG 13468",
+      "supports": [
+        "slug:prednisolone",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "prednisolone-tga-pi-artg-13468-2026-05-13",
+      "drugSlug": "prednisolone",
+      "sourceType": "tga-pi",
+      "title": "SOLONE Australian PI linked from ARTG 13468",
+      "url": "https://www.tga.gov.au/resources/artg/13468",
+      "cachePath": "reports/source-cache/prednisolone/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Solone prednisolone Product Information",
+      "supports": [
+        "slug:prednisolone",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "corticosteroid indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "pregnancy/lactation status",
+        "infection, adrenal suppression, metabolic and psychiatric warnings",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

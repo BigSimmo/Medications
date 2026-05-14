@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "moxifloxacin",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "moxifloxacin-tga-search-2026-05-13",
+      "drugSlug": "moxifloxacin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Moxifloxacin",
+      "url": "https://www.tga.gov.au/search?keywords=Moxifloxacin",
+      "cachePath": "reports/source-cache/moxifloxacin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Moxifloxacin",
+      "supports": [
+        "slug:moxifloxacin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "moxifloxacin-pbs-search-2026-05-13",
+      "drugSlug": "moxifloxacin",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: moxifloxacin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=moxifloxacin",
+      "cachePath": "reports/source-cache/moxifloxacin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS moxifloxacin",
+      "supports": [
+        "slug:moxifloxacin",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "moxifloxacin-tga-artg-75766-2026-05-13",
+      "drugSlug": "moxifloxacin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 75766: AVELOX moxifloxacin 400 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/75766",
+      "cachePath": "reports/source-cache/moxifloxacin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Avelox moxifloxacin ARTG 75766",
+      "supports": [
+        "slug:moxifloxacin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "moxifloxacin-tga-pi-artg-75766-2026-05-13",
+      "drugSlug": "moxifloxacin",
+      "sourceType": "tga-pi",
+      "title": "AVELOX Australian PI linked from ARTG 75766",
+      "url": "https://www.tga.gov.au/resources/artg/75766",
+      "cachePath": "reports/source-cache/moxifloxacin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Moxifloxacin Product Information",
+      "supports": [
+        "slug:moxifloxacin",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "moxifloxacin-tga-artg-78977-2026-05-13",
+      "drugSlug": "moxifloxacin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 78977: AVELOX IV moxifloxacin 400 mg infusion",
+      "url": "https://www.tga.gov.au/resources/artg/78977",
+      "cachePath": "reports/source-cache/moxifloxacin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Avelox IV ARTG 78977",
+      "supports": [
+        "slug:moxifloxacin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

@@ -1,0 +1,129 @@
+{
+  "generatedAt": "2026-05-10T09:27:29.052Z",
+  "checkedAt": "2026-05-10",
+  "group": "trial",
+  "slugs": [
+    "naltrexone",
+    "bupropion-sr",
+    "methadone"
+  ],
+  "sources": [
+    {
+      "sourceId": "naltrexone-tga-artg-386568-2026-05-10",
+      "drugSlug": "naltrexone",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 386568: ARX-NALTREXONE naltrexone hydrochloride 50 mg tablet bottle",
+      "url": "https://www.tga.gov.au/resources/artg/386568",
+      "limitations": [
+        "ARTG confirms product identity; dosing and contraindications use Product Information."
+      ]
+    },
+    {
+      "sourceId": "naltrexone-tga-pi-arx-2026-05-10",
+      "drugSlug": "naltrexone",
+      "sourceType": "tga-pi",
+      "title": "ARX-NALTREXONE Australian Product Information",
+      "url": "https://www.ebs.tga.gov.au/ebs/picmi/picmirepository.nsf/pdf?OpenAgent&id=CP-2024-PI-01545-1",
+      "limitations": [
+        "Public PI PDF requires the TGA PI/CMI licence flow; cache stores metadata and short claim summaries only."
+      ]
+    },
+    {
+      "sourceId": "naltrexone-pbs-8370m-2026-05-10",
+      "drugSlug": "naltrexone",
+      "sourceType": "pbs",
+      "title": "PBS item 8370M: NALTREXONE naltrexone hydrochloride 50 mg tablet",
+      "url": "https://www.pbs.gov.au/medicine/item/8370M",
+      "limitations": [
+        "PBS supports access/restriction wording; clinical precautions use Product Information."
+      ]
+    },
+    {
+      "sourceId": "naltrexone-matod-guidelines-2026-05-10",
+      "drugSlug": "naltrexone",
+      "sourceType": "australian-guideline",
+      "title": "National guidelines for medication-assisted treatment of opioid dependence",
+      "url": "https://www.health.gov.au/sites/default/files/national-guidelines-for-medication-assisted-treatment-of-opioid-dependence_0.pdf",
+      "limitations": [
+        "Guideline context refines clinical-place wording; exact product contraindications use PI."
+      ]
+    },
+    {
+      "sourceId": "bupropion-sr-tga-pi-zyban-2026-05-10",
+      "drugSlug": "bupropion-sr",
+      "sourceType": "tga-pi",
+      "title": "ZYBAN SR Australian Product Information: bupropion hydrochloride modified release tablet",
+      "url": "https://apps.medicines.org.au/files/gwpbupor.pdf",
+      "limitations": [
+        "Australian PI is used for exact dosing/safety; off-label antidepressant use needs separate source review."
+      ]
+    },
+    {
+      "sourceId": "bupropion-sr-pbs-8465m-8710k-2026-05-10",
+      "drugSlug": "bupropion-sr",
+      "sourceType": "pbs",
+      "title": "PBS bupropion hydrochloride 150 mg modified release tablet items 8465M and 8710K",
+      "url": "https://www.pbs.gov.au/medicine/item/8465M",
+      "limitations": [
+        "PBS item pair requires current PBS page review before exact authority wording is used beyond general access context."
+      ]
+    },
+    {
+      "sourceId": "methadone-tga-pi-physeptone-2026-05-10",
+      "drugSlug": "methadone",
+      "sourceType": "tga-pi",
+      "title": "Physeptone Australian Product Information: methadone hydrochloride tablet",
+      "url": "https://apps.medicines.org.au/files/gwpphyse.pdf",
+      "limitations": [
+        "Physeptone PI is analgesia-focused; OAT induction/maintenance wording also uses Australian MATOD guidance."
+      ]
+    },
+    {
+      "sourceId": "methadone-pbs-13334t-2026-05-10",
+      "drugSlug": "methadone",
+      "sourceType": "pbs",
+      "title": "PBS item 13334T: METHADONE methadone hydrochloride 5 mg/mL oral liquid",
+      "url": "https://www.pbs.gov.au/medicine/item/13334T",
+      "limitations": [
+        "PBS item supports access/formulation context; OAT program rules vary by jurisdiction and require local protocol review."
+      ]
+    },
+    {
+      "sourceId": "methadone-matod-guidelines-2026-05-10",
+      "drugSlug": "methadone",
+      "sourceType": "australian-guideline",
+      "title": "National guidelines for medication-assisted treatment of opioid dependence",
+      "url": "https://www.health.gov.au/sites/default/files/national-guidelines-for-medication-assisted-treatment-of-opioid-dependence_0.pdf",
+      "limitations": [
+        "Guideline is used for OAT induction/maintenance context; PI remains source for product contraindications and renal/hepatic/pregnancy details."
+      ]
+    }
+  ],
+  "proposedEdits": [
+    {
+      "slug": "bupropion-sr",
+      "location": "sections[4].ind.Indications & Use.rows[1].Off-Label",
+      "sourceIds": [
+        "bupropion-sr-tga-pi-zyban-2026-05-10"
+      ],
+      "riskLevel": "regulatory"
+    },
+    {
+      "slug": "bupropion-sr",
+      "location": "sections[7].mon.Monitoring & Cautions.rows[0].Bedside",
+      "sourceIds": [
+        "bupropion-sr-tga-pi-zyban-2026-05-10"
+      ],
+      "riskLevel": "clinical"
+    },
+    {
+      "slug": "methadone",
+      "location": "sections[7].mon.Monitoring & Cautions.rows[1].Bedside",
+      "sourceIds": [
+        "methadone-tga-pi-physeptone-2026-05-10",
+        "methadone-matod-guidelines-2026-05-10"
+      ],
+      "riskLevel": "clinical"
+    }
+  ]
+}

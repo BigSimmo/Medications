@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:06:22.208Z",
+  "group": "antidepressants",
+  "mode": "appraise",
+  "drugSlug": "nortriptyline",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "nortriptyline-tga-search-2026-05-10",
+      "drugSlug": "nortriptyline",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Nortriptyline",
+      "url": "https://www.tga.gov.au/search?keywords=Nortriptyline",
+      "cachePath": "reports/source-cache/nortriptyline/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Nortriptyline",
+      "supports": [
+        "slug:nortriptyline"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "nortriptyline-pbs-search-2026-05-10",
+      "drugSlug": "nortriptyline",
+      "sourceType": "pbs",
+      "title": "PBS search checked: nortriptyline",
+      "url": "https://www.pbs.gov.au/pbs/search?term=nortriptyline",
+      "cachePath": "reports/source-cache/nortriptyline/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS nortriptyline",
+      "supports": [
+        "slug:nortriptyline",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "nortriptyline-tga-artg-14619-2026-05-10",
+      "drugSlug": "nortriptyline",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 14619: ALLEGRON nortriptyline 10 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/14619",
+      "cachePath": "reports/source-cache/nortriptyline/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Allegron nortriptyline ARTG 14619",
+      "supports": [
+        "slug:nortriptyline",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "nortriptyline-tga-pi-allegron-2026-05-10",
+      "drugSlug": "nortriptyline",
+      "sourceType": "tga-pi",
+      "title": "ALLEGRON Australian Medicine Finder PI/CMI",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/allegron-tablets",
+      "cachePath": "reports/source-cache/nortriptyline/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Allegron nortriptyline Australian Product Information",
+      "supports": [
+        "slug:nortriptyline",
+        "reviewed-full-entry",
+        "major depression indication",
+        "10 mg and 25 mg tablets",
+        "lower dosing in elderly/adolescents",
+        "MAOI contraindication"
+      ],
+      "limitations": [
+        "Australian Medicine Finder renders current Australian PI/CMI text; direct ARTG identity is recorded separately where available.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

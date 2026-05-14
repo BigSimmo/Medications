@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="Clinical Drug Guide - Ward Reference for WA Health professionals.">
+<title>Clinical Drug Guide — WA Health</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230f172a'/%3E%3Cpath d='M12 6v12M6 12h12' stroke='%2360a5fa' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/api/static/drug-guide.css?v=20260509-mobile-hero-layout">
+</head>
+<body>
+
+<header id="appBar">
+  <span class="appbar-wordmark">Clinical Drug Guide</span>
+  <div id="currentDrugChip" aria-live="polite">Select a drug ›</div>
+  <button id="patientBtn" aria-label="Set patient context" aria-haspopup="dialog" aria-expanded="false" aria-controls="patientPanel">
+    <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span id="patientBtnText">Patient</span>
+  </button>
+  <button id="paletteBtn" aria-label="Search medications" aria-haspopup="dialog" aria-expanded="false" aria-controls="palette">
+    <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    <span class="palette-btn-text">Search medications…</span>
+    <span class="palette-btn-kbd">⌘K</span>
+  </button>
+</header>
+
+<div id="palette" role="dialog" aria-modal="true" aria-label="Search medications" aria-hidden="true" inert>
+  <div id="paletteBackdrop"></div>
+  <div id="palettePanel">
+    <div class="palette-search-wrap">
+      <svg class="palette-search-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input id="paletteInput" type="text" placeholder="Search medications…" aria-label="Search medications" autocomplete="off" spellcheck="false">
+      <button id="paletteClear" class="search-clear" aria-label="Clear search" style="display:none"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      <span class="palette-esc-hint" aria-hidden="true">esc</span>
+    </div>
+    <div id="paletteChips"></div>
+    <div id="paletteClassChips"></div>
+    <nav id="paletteList" aria-label="Medication list">
+      <div id="favsGroup" style="display:none">
+        <div class="cat-label">Favourites</div>
+        <div class="favs-items"></div>
+      </div>
+      <div id="recentGroup" style="display:none">
+        <div class="cat-label">Recent</div>
+        <div class="recent-items"></div>
+      </div>
+      <div id="emptyState" class="empty-state">
+        <svg class="empty-icon" aria-hidden="true" focusable="false" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <div>No medications found</div>
+        <a href="/api/converter-quickref" target="_blank" rel="noopener" class="empty-state-add-link" aria-label="How to add a drug — open the converter quick reference">
+          <svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          How to add a drug
+        </a>
+      </div>
+    </nav>
+    <div id="paletteFooter" aria-hidden="true">
+      <span id="paletteFooterCount"></span>
+      <span>↑↓ · Enter · Esc</span>
+    </div>
+  </div>
+</div>
+
+<div id="patientPanel" role="dialog" aria-modal="true" aria-label="Patient context" aria-hidden="true" inert>
+  <div id="patientPanelBackdrop"></div>
+  <div id="patientPanelContent">
+    <div class="pp-header">
+      <div class="pp-title">Patient Context</div>
+      <button id="patientPanelClose" class="pp-close" aria-label="Close">×</button>
+    </div>
+    <div class="pp-body">
+      <p class="pp-intro">Set patient parameters to highlight dose adjustments, contraindications, and monitoring requirements throughout the guide.</p>
+      <div class="pp-match-count" id="ppMatchCount">Set parameters to highlight relevant entries</div>
+      <div class="pp-active-chips" id="ppActiveChips" aria-live="polite"></div>
+      <div class="pp-validation" id="ppValidation" aria-live="polite" hidden></div>
+
+      <div class="pp-section-header">Demographics</div>
+      <div class="pp-field">
+        <label>Sex</label>
+        <div class="pp-sex-toggle" id="ppSexToggle" role="group" aria-label="Sex">
+          <button type="button" class="pp-sex-btn" data-value="m" id="ppSexM">M</button>
+          <button type="button" class="pp-sex-btn" data-value="f" id="ppSexF">F</button>
+          <button type="button" class="pp-sex-btn" data-value="" id="ppSexNone">Not specified</button>
+        </div>
+      </div>
+      <div class="pp-field">
+        <label for="ppAge">Age (years)</label>
+        <input id="ppAge" type="number" min="1" max="110" step="1" placeholder="e.g. 71">
+        <div class="pp-age-hint" id="ppAgeHint"></div>
+      </div>
+      <div class="pp-field">
+        <label for="ppWeight">Weight (kg)</label>
+        <input id="ppWeight" type="number" min="1" max="300" step="0.5" placeholder="e.g. 72">
+      </div>
+
+      <div class="pp-divider"></div>
+      <div class="pp-section-header">Renal Function</div>
+      <div class="pp-field">
+        <label for="ppScr">Serum Creatinine (µmol/L)</label>
+        <input id="ppScr" type="number" min="20" max="2000" step="1" placeholder="e.g. 120">
+        <div class="pp-scr-hint" id="ppScrHint"></div>
+      </div>
+      <div class="pp-field">
+        <label for="ppEgfr">eGFR — manual override (mL/min/1.73m²)</label>
+        <input id="ppEgfr" type="number" min="0" max="150" step="1" placeholder="e.g. 45">
+        <div class="pp-egfr-hint" id="ppEgfrHint"></div>
+      </div>
+
+      <div class="pp-divider"></div>
+      <div class="pp-section-header">Organ Function &amp; Reproductive</div>
+      <div class="pp-field">
+        <label for="ppHepatic">Hepatic Function</label>
+        <select id="ppHepatic">
+          <option value="normal">Normal</option>
+          <option value="mild">Mild — Child-Pugh A</option>
+          <option value="moderate">Moderate — Child-Pugh B</option>
+          <option value="severe">Severe — Child-Pugh C</option>
+        </select>
+      </div>
+      <div class="pp-field">
+        <label for="ppPregnancy">Pregnancy / Lactation</label>
+        <select id="ppPregnancy">
+          <option value="none">Not applicable</option>
+          <option value="pregnant">Pregnant</option>
+          <option value="lactating">Breastfeeding / Lactating</option>
+        </select>
+      </div>
+
+      <div class="pp-divider"></div>
+      <div class="pp-section-header">Cardiac Risk</div>
+      <div class="pp-field">
+        <label for="ppQtc">Baseline QTc (ms)</label>
+        <input id="ppQtc" type="number" min="200" max="700" step="1" placeholder="e.g. 460">
+        <div class="pp-qtc-hint" id="ppQtcHint"></div>
+      </div>
+
+      <div class="pp-divider"></div>
+      <div class="pp-section-header">Known Allergies</div>
+      <div class="pp-allergy-grid">
+        <label class="pp-checkbox-row">
+          <input type="checkbox" id="ppAllergyPcn" value="pcn">
+          <span>Penicillin / β-lactam</span>
+        </label>
+        <label class="pp-checkbox-row">
+          <input type="checkbox" id="ppAllergySulfa" value="sulfa">
+          <span>Sulfonamide</span>
+        </label>
+        <label class="pp-checkbox-row">
+          <input type="checkbox" id="ppAllergyNsaid" value="nsaid">
+          <span>NSAID / Aspirin</span>
+        </label>
+        <label class="pp-checkbox-row">
+          <input type="checkbox" id="ppAllergyCeph" value="ceph">
+          <span>Cephalosporin</span>
+        </label>
+        <label class="pp-checkbox-row">
+          <input type="checkbox" id="ppAllergyMacro" value="macro">
+          <span>Macrolide</span>
+        </label>
+        <label class="pp-checkbox-row">
+          <input type="checkbox" id="ppAllergyFluoro" value="fluoro">
+          <span>Fluoroquinolone</span>
+        </label>
+      </div>
+
+      <div class="pp-actions">
+        <button id="ppClear" class="pp-btn-secondary">Clear</button>
+        <button id="ppApply" class="pp-btn-primary">Apply Context</button>
+      </div>
+    </div>
+    <div class="pp-disclaimer">Patient context is stored in this browser only and is never transmitted. Clinical judgment always takes precedence.</div>
+  </div>
+</div>
+
+<main id="main" aria-hidden="false">
+  <div id="content-wrapper">
+    <article id="content"></article>
+    <footer class="clinical-footer">
+      <div class="clinical-footer-title">Clinical Sources</div>
+      <div class="clinical-footer-text">RANZCP CPG • Therapeutic Guidelines 2025 • AMH • Australian Prescriber</div>
+    </footer>
+  </div>
+</main>
+
+<div id="compareBar" class="compare-bar" role="region" aria-label="Drug comparison tray">
+  <div class="compare-bar-inner">
+    <div class="compare-bar-slots" id="compareBarSlots" aria-hidden="true"></div>
+    <div class="compare-bar-drugs" id="compareBarDrugs"></div>
+    <span class="compare-bar-hint" id="compareBarHint" aria-live="polite"></span>
+    <div class="compare-bar-actions">
+      <button id="compareViewBtn" class="compare-bar-btn-primary" type="button" disabled>Compare</button>
+      <button id="compareClearBtn" class="compare-bar-btn-secondary" type="button">Clear</button>
+    </div>
+  </div>
+</div>
+
+<div id="compareView" role="dialog" aria-modal="true" aria-label="Drug Comparison" aria-hidden="true" inert>
+  <div class="cv-header">
+    <span class="cv-title">Drug Comparison</span>
+    <span id="cvCount" class="cv-count"></span>
+    <button id="cvStackToggle" class="cv-stacked-toggle" type="button" aria-pressed="false" aria-label="Switch to stacked view" title="Switch to stacked view">
+      <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="5" rx="1"/><rect x="3" y="10" width="18" height="5" rx="1"/><rect x="3" y="17" width="18" height="5" rx="1"/></svg>
+    </button>
+    <button id="compareClose" class="cv-close" type="button" aria-label="Close comparison" title="Close (Esc)">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="cv-body">
+    <div class="cv-table-wrap" id="compareTable"></div>
+  </div>
+</div>
+
+<button id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top" title="Back to top">
+  <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script src="/api/static/drug-guide.js?v=20260509-compare-overhaul"></script>
+</body>
+</html>

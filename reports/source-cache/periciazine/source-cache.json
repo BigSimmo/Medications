@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-05-10T14:38:28.196Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "periciazine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "periciazine-tga-search-2026-05-10",
+      "drugSlug": "periciazine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Periciazine",
+      "url": "https://www.tga.gov.au/search?keywords=Periciazine",
+      "cachePath": "reports/source-cache/periciazine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Periciazine",
+      "supports": [
+        "slug:periciazine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "periciazine-pbs-search-2026-05-10",
+      "drugSlug": "periciazine",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: periciazine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=periciazine",
+      "cachePath": "reports/source-cache/periciazine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS periciazine",
+      "supports": [
+        "slug:periciazine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "periciazine-tga-artg-27523-2026-05-10",
+      "drugSlug": "periciazine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 27523: NEULACTIL periciazine 10 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/27523",
+      "cachePath": "reports/source-cache/periciazine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Neulactil periciazine ARTG 27523",
+      "supports": [
+        "slug:periciazine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "periciazine-tga-pi-artg-27523-2026-05-10",
+      "drugSlug": "periciazine",
+      "sourceType": "tga-pi",
+      "title": "NEULACTIL Australian PI linked from ARTG 27523",
+      "url": "https://www.tga.gov.au/resources/artg/27523",
+      "cachePath": "reports/source-cache/periciazine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Neulactil periciazine Australian Product Information",
+      "supports": [
+        "slug:periciazine",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "periciazine formulation and indication context",
+        "sedation, hypotension, anticholinergic, and elderly cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

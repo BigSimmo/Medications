@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "acarbose",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "acarbose-tga-search-2026-05-13",
+      "drugSlug": "acarbose",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Acarbose",
+      "url": "https://www.tga.gov.au/search?keywords=Acarbose",
+      "cachePath": "reports/source-cache/acarbose/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Acarbose",
+      "supports": [
+        "slug:acarbose"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "acarbose-pbs-search-2026-05-13",
+      "drugSlug": "acarbose",
+      "sourceType": "pbs",
+      "title": "PBS search: Acarbose",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Acarbose",
+      "cachePath": "reports/source-cache/acarbose/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Acarbose",
+      "supports": [
+        "slug:acarbose"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "acarbose-tga-artg-226797-2026-05-13",
+      "drugSlug": "acarbose",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 226797: ACARBOSE VIATRIS acarbose 100 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/226797",
+      "cachePath": "reports/source-cache/acarbose/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Acarbose Viatris ARTG 226797",
+      "supports": [
+        "slug:acarbose",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "acarbose-tga-pi-artg-226797-2026-05-13",
+      "drugSlug": "acarbose",
+      "sourceType": "tga-pi",
+      "title": "ACARBOSE VIATRIS Australian PI linked from ARTG 226797",
+      "url": "https://www.tga.gov.au/resources/artg/226797",
+      "cachePath": "reports/source-cache/acarbose/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Acarbose Product Information",
+      "supports": [
+        "slug:acarbose",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "diabetes indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "acarbose-pbs-not-listed-checked-2026-05-13",
+      "drugSlug": "acarbose",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: acarbose",
+      "url": "https://www.pbs.gov.au/pbs/search?term=acarbose",
+      "cachePath": "reports/source-cache/acarbose/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS acarbose",
+      "supports": [
+        "slug:acarbose",
+        "reviewed-full-entry",
+        "pbs-not-listed-checked"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

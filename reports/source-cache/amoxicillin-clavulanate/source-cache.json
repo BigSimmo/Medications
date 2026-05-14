@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "amoxicillin-clavulanate",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "amoxicillin-clavulanate-tga-search-2026-05-13",
+      "drugSlug": "amoxicillin-clavulanate",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Amoxicillin/clavulanate",
+      "url": "https://www.tga.gov.au/search?keywords=Amoxicillin%2Fclavulanate",
+      "cachePath": "reports/source-cache/amoxicillin-clavulanate/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Amoxicillin/clavulanate",
+      "supports": [
+        "slug:amoxicillin-clavulanate"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "amoxicillin-clavulanate-pbs-search-2026-05-13",
+      "drugSlug": "amoxicillin-clavulanate",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: amoxicillin clavulanate",
+      "url": "https://www.pbs.gov.au/pbs/search?term=amoxicillin%20clavulanate",
+      "cachePath": "reports/source-cache/amoxicillin-clavulanate/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS amoxicillin clavulanate",
+      "supports": [
+        "slug:amoxicillin-clavulanate",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "amoxicillin-clavulanate-tga-artg-406957-2026-05-13",
+      "drugSlug": "amoxicillin-clavulanate",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 406957: AUGMENTIN DUO FORTE tablet",
+      "url": "https://www.tga.gov.au/resources/artg/406957",
+      "cachePath": "reports/source-cache/amoxicillin-clavulanate/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Augmentin Duo Forte ARTG 406957",
+      "supports": [
+        "slug:amoxicillin-clavulanate",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "amoxicillin-clavulanate-tga-pi-artg-406957-2026-05-13",
+      "drugSlug": "amoxicillin-clavulanate",
+      "sourceType": "tga-pi",
+      "title": "AUGMENTIN DUO FORTE Australian PI linked from ARTG 406957",
+      "url": "https://www.tga.gov.au/resources/artg/406957",
+      "cachePath": "reports/source-cache/amoxicillin-clavulanate/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Amoxicillin/clavulanate Product Information",
+      "supports": [
+        "slug:amoxicillin-clavulanate",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

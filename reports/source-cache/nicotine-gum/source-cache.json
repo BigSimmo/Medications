@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-05-10T13:18:54.787Z",
+  "group": "addiction",
+  "mode": "appraise",
+  "drugSlug": "nicotine-gum",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "nicotine-gum-tga-pi-nicorette-2026-05-10",
+      "drugSlug": "nicotine-gum",
+      "sourceType": "tga-pi",
+      "title": "NICORETTE Chewing Gum Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/pcpnicgu.pdf",
+      "cachePath": "reports/source-cache/nicotine-gum/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Nicorette gum Australian Product Information nicotine",
+      "supports": [
+        "slug:nicotine-gum",
+        "reviewed-full-entry",
+        "tobacco dependence indication",
+        "2 mg and 4 mg gum strengths",
+        "maximum 20 pieces/day for 2 mg and 10 pieces/day for 4 mg",
+        "chew-and-park technique",
+        "acidic beverages reduce buccal absorption",
+        "contraindications and cautions",
+        "pregnancy and lactation cautions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 0
+}

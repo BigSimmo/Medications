@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "lignocaine-lidocaine-sc",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "lignocaine-lidocaine-sc-tga-search-2026-05-12",
+      "drugSlug": "lignocaine-lidocaine-sc",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Lignocaine/Lidocaine SC",
+      "url": "https://www.tga.gov.au/search?keywords=Lignocaine%2FLidocaine%20SC",
+      "cachePath": "reports/source-cache/lignocaine-lidocaine-sc/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Lignocaine/Lidocaine SC",
+      "supports": [
+        "slug:lignocaine-lidocaine-sc"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "lignocaine-lidocaine-sc-pbs-search-2026-05-12",
+      "drugSlug": "lignocaine-lidocaine-sc",
+      "sourceType": "pbs",
+      "title": "PBS search: Lignocaine/Lidocaine SC",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Lignocaine%2FLidocaine%20SC",
+      "cachePath": "reports/source-cache/lignocaine-lidocaine-sc/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Lignocaine/Lidocaine SC",
+      "supports": [
+        "slug:lignocaine-lidocaine-sc"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "lignocaine-lidocaine-sc-tga-pi-xylocaine-injection-2026-05-12",
+      "drugSlug": "lignocaine-lidocaine-sc",
+      "sourceType": "tga-pi",
+      "title": "XYLOCAINE lidocaine injection Australian Product Information",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/xylocaine-ampoules-with-adrenaline-180-000-solution-for-injection",
+      "cachePath": "reports/source-cache/lignocaine-lidocaine-sc/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Xylocaine injection Australian Product Information",
+      "supports": [
+        "slug:lignocaine-lidocaine-sc",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "local anaesthetic systemic toxicity"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

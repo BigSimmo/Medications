@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "paracetamol",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "paracetamol-tga-search-2026-05-12",
+      "drugSlug": "paracetamol",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Paracetamol",
+      "url": "https://www.tga.gov.au/search?keywords=Paracetamol",
+      "cachePath": "reports/source-cache/paracetamol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Paracetamol",
+      "supports": [
+        "slug:paracetamol"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "paracetamol-pbs-search-2026-05-12",
+      "drugSlug": "paracetamol",
+      "sourceType": "pbs",
+      "title": "PBS search: Paracetamol",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Paracetamol",
+      "cachePath": "reports/source-cache/paracetamol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Paracetamol",
+      "supports": [
+        "slug:paracetamol"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "paracetamol-tga-pi-panadol-paracetamol-2026-05-12",
+      "drugSlug": "paracetamol",
+      "sourceType": "tga-pi",
+      "title": "PANADOL paracetamol Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/gcppbase.pdf",
+      "cachePath": "reports/source-cache/paracetamol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "paracetamol Panadol Australian Product Information",
+      "supports": [
+        "slug:paracetamol",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

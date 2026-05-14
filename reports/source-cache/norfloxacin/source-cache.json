@@ -1,0 +1,134 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "norfloxacin",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "norfloxacin-tga-search-2026-05-13",
+      "drugSlug": "norfloxacin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Norfloxacin",
+      "url": "https://www.tga.gov.au/search?keywords=Norfloxacin",
+      "cachePath": "reports/source-cache/norfloxacin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Norfloxacin",
+      "supports": [
+        "slug:norfloxacin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "norfloxacin-pbs-search-2026-05-13",
+      "drugSlug": "norfloxacin",
+      "sourceType": "pbs",
+      "title": "PBS search: Norfloxacin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Norfloxacin",
+      "cachePath": "reports/source-cache/norfloxacin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Norfloxacin",
+      "supports": [
+        "slug:norfloxacin"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "norfloxacin-tga-artg-155546-2026-05-13",
+      "drugSlug": "norfloxacin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 155546: APO-NORFLOXACIN norfloxacin 400 mg tablet bottle",
+      "url": "https://www.tga.gov.au/resources/artg/155546",
+      "cachePath": "reports/source-cache/norfloxacin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "APO-Norfloxacin ARTG 155546",
+      "supports": [
+        "slug:norfloxacin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "norfloxacin-tga-pi-artg-155546-2026-05-13",
+      "drugSlug": "norfloxacin",
+      "sourceType": "tga-pi",
+      "title": "APO-NORFLOXACIN Australian PI linked from ARTG 155546",
+      "url": "https://www.tga.gov.au/resources/artg/155546",
+      "cachePath": "reports/source-cache/norfloxacin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Norfloxacin Product Information",
+      "supports": [
+        "slug:norfloxacin",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "norfloxacin-nufloxib-cmi-2026-05-13",
+      "drugSlug": "norfloxacin",
+      "sourceType": "tga-cmi",
+      "title": "Australian CMI: Nufloxib norfloxacin",
+      "url": "https://www.nps.org.au/assets/medicines/f4b3dd3e-b14b-4cd7-889b-a53300ff0321.pdf",
+      "cachePath": "reports/source-cache/norfloxacin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Nufloxib norfloxacin Australian Consumer Medicine Information",
+      "supports": [
+        "slug:norfloxacin",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "CMI is used where a current public PI was not identified; re-open the linked CMI and relevant ARTG page before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "norfloxacin-pbs-not-listed-checked-2026-05-13",
+      "drugSlug": "norfloxacin",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: norfloxacin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=norfloxacin",
+      "cachePath": "reports/source-cache/norfloxacin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS norfloxacin",
+      "supports": [
+        "slug:norfloxacin",
+        "reviewed-full-entry",
+        "pbs-not-listed-checked"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

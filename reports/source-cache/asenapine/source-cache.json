@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:38:28.196Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "asenapine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "asenapine-tga-search-2026-05-10",
+      "drugSlug": "asenapine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Asenapine",
+      "url": "https://www.tga.gov.au/search?keywords=Asenapine",
+      "cachePath": "reports/source-cache/asenapine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Asenapine",
+      "supports": [
+        "slug:asenapine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "asenapine-pbs-search-2026-05-10",
+      "drugSlug": "asenapine",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: asenapine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=asenapine",
+      "cachePath": "reports/source-cache/asenapine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS asenapine",
+      "supports": [
+        "slug:asenapine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "asenapine-tga-artg-166562-2026-05-10",
+      "drugSlug": "asenapine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 166562: SAPHRIS asenapine 5 mg sublingual wafer",
+      "url": "https://www.tga.gov.au/resources/artg/166562",
+      "cachePath": "reports/source-cache/asenapine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Saphris asenapine ARTG 166562",
+      "supports": [
+        "slug:asenapine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "asenapine-tga-pi-artg-166562-2026-05-10",
+      "drugSlug": "asenapine",
+      "sourceType": "tga-pi",
+      "title": "SAPHRIS Australian PI linked from ARTG 166562",
+      "url": "https://www.tga.gov.au/resources/artg/166562",
+      "cachePath": "reports/source-cache/asenapine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Saphris asenapine Australian Product Information",
+      "supports": [
+        "slug:asenapine",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "sublingual administration",
+        "severe hepatic impairment contraindication",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

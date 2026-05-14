@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-05-12T10:44:00.059Z",
+  "group": "sedatives-acute-calming",
+  "mode": "appraise",
+  "drugSlug": "alimemazine",
+  "appraised": false,
+  "appraisalStatus": "source-gap-scaffolded",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "alimemazine-tga-cmi-vallergan-2026-05-12",
+      "drugSlug": "alimemazine",
+      "sourceType": "tga-cmi",
+      "title": "VALLERGAN alimemazine Consumer Medicine Information",
+      "url": "https://www.ebs.tga.gov.au/ebs/picmi/picmirepository.nsf/pdf?OpenAgent=&id=CP-2011-CMI-01861-3",
+      "cachePath": "reports/source-cache/alimemazine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Vallergan alimemazine Australian Consumer Medicine Information",
+      "supports": [
+        "slug:alimemazine",
+        "Australian patient-facing medicine information",
+        "alimemazine source-gap context"
+      ],
+      "limitations": [
+        "Source-gap scaffold only. This record must not be used to change clinical or regulatory content.",
+        "Human clinical review remains required before real-world prescribing reliance.",
+        "CMI alone does not satisfy current Australian product-status evidence for registering a clinical appraiser."
+      ]
+    },
+    {
+      "sourceId": "alimemazine-pbs-not-listed-checked-2026-05-12",
+      "drugSlug": "alimemazine",
+      "sourceType": "pbs",
+      "title": "PBS search checked: alimemazine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Alimemazine",
+      "cachePath": "reports/source-cache/alimemazine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "PBS alimemazine",
+      "supports": [
+        "slug:alimemazine",
+        "pbs-not-listed-checked"
+      ],
+      "limitations": [
+        "Source-gap scaffold only. This record must not be used to change clinical or regulatory content.",
+        "Human clinical review remains required before real-world prescribing reliance.",
+        "No PBS item is inferred from this scaffold; recheck PBS before access-status edits."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 0
+}

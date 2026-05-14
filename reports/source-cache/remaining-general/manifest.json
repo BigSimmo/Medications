@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-05-12T05:10:09.634Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "description": "Remaining general prescribing source pack after priority groups.",
+  "checkedAt": "2026-05-12",
+  "slugs": [
+    "docusate-sodium",
+    "glycerol-suppository",
+    "ispaghula-husk",
+    "osmolax",
+    "psyllium",
+    "senna",
+    "sodium-phosphate-enema"
+  ],
+  "sourceSeededSlugs": [
+    "docusate-sodium",
+    "glycerol-suppository",
+    "ispaghula-husk",
+    "osmolax",
+    "psyllium",
+    "senna",
+    "sodium-phosphate-enema"
+  ],
+  "appraisedSlugs": [
+    "docusate-sodium",
+    "glycerol-suppository",
+    "ispaghula-husk",
+    "osmolax",
+    "psyllium",
+    "senna",
+    "sodium-phosphate-enema"
+  ],
+  "alreadyCurrentSlugs": [
+    "docusate-sodium",
+    "glycerol-suppository",
+    "ispaghula-husk",
+    "osmolax",
+    "psyllium",
+    "senna",
+    "sodium-phosphate-enema"
+  ],
+  "unappraisedSlugs": [],
+  "needsSourcePackSlugs": [],
+  "sourceReadyPendingAppraiserSlugs": [],
+  "blockedSourceGapSlugs": [],
+  "blockedAppraiserErrorSlugs": [],
+  "appraiserErrors": [],
+  "editedSlugs": [],
+  "layoutSlugs": [
+    "docusate-sodium",
+    "glycerol-suppository",
+    "ispaghula-husk",
+    "osmolax",
+    "psyllium",
+    "senna",
+    "sodium-phosphate-enema"
+  ],
+  "sourceCount": 34,
+  "proposedEdits": 0,
+  "sourceCacheFiles": [
+    "reports/source-cache/docusate-sodium/source-cache.json",
+    "reports/source-cache/glycerol-suppository/source-cache.json",
+    "reports/source-cache/ispaghula-husk/source-cache.json",
+    "reports/source-cache/osmolax/source-cache.json",
+    "reports/source-cache/psyllium/source-cache.json",
+    "reports/source-cache/senna/source-cache.json",
+    "reports/source-cache/sodium-phosphate-enema/source-cache.json"
+  ],
+  "priorityNotes": [
+    "Concise source-backed corrections only; avoid turning entries into exhaustive monographs."
+  ],
+  "failureModeNotes": [
+    "Source search records are not sufficient for clinical edits.",
+    "Clinical/regulatory edits must cite exact sourceIds and before/after text.",
+    "Appraise mode only creates proposed edits for drugs with curated exact source evidence.",
+    "Coverage may mark a registered appraiser as implemented-with-source-gap if its required ARTG/PI/PBS source set is incomplete.",
+    "A single appraiser failure is isolated as blocked-appraiser-error so the rest of the batch can still be appraised.",
+    "Unresolved gaps remain explicit until human/source review resolves them.",
+    "Snapshot remains canonical; database sync is separate and requires explicit approval."
+  ]
+}

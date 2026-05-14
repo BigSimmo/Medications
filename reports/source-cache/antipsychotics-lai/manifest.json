@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-05-12T06:04:51.294Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "description": "Oral antipsychotic and long-acting injectable antipsychotic source pack.",
+  "checkedAt": "2026-05-12",
+  "slugs": [
+    "trifluoperazine"
+  ],
+  "sourceSeededSlugs": [
+    "trifluoperazine"
+  ],
+  "appraisedSlugs": [
+    "trifluoperazine"
+  ],
+  "alreadyCurrentSlugs": [],
+  "unappraisedSlugs": [],
+  "needsSourcePackSlugs": [],
+  "sourceReadyPendingAppraiserSlugs": [],
+  "blockedSourceGapSlugs": [],
+  "blockedAppraiserErrorSlugs": [],
+  "appraiserErrors": [],
+  "editedSlugs": [
+    "trifluoperazine"
+  ],
+  "layoutSlugs": [
+    "trifluoperazine"
+  ],
+  "sourceCount": 4,
+  "proposedEdits": 1,
+  "sourceCacheFiles": [
+    "reports/source-cache/trifluoperazine/source-cache.json"
+  ],
+  "priorityNotes": [
+    "Metabolic monitoring, QTc, EPS, prolactin, clozapine safety, LAI initiation/loading, post-injection monitoring, pregnancy/lactation, PBS/TGA status."
+  ],
+  "failureModeNotes": [
+    "Source search records are not sufficient for clinical edits.",
+    "Clinical/regulatory edits must cite exact sourceIds and before/after text.",
+    "Appraise mode only creates proposed edits for drugs with curated exact source evidence.",
+    "Coverage may mark a registered appraiser as implemented-with-source-gap if its required ARTG/PI/PBS source set is incomplete.",
+    "A single appraiser failure is isolated as blocked-appraiser-error so the rest of the batch can still be appraised.",
+    "Unresolved gaps remain explicit until human/source review resolves them.",
+    "Snapshot remains canonical; database sync is separate and requires explicit approval."
+  ]
+}

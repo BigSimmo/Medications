@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "prochlorperazine",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "prochlorperazine-tga-search-2026-05-12",
+      "drugSlug": "prochlorperazine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Prochlorperazine",
+      "url": "https://www.tga.gov.au/search?keywords=Prochlorperazine",
+      "cachePath": "reports/source-cache/prochlorperazine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Prochlorperazine",
+      "supports": [
+        "slug:prochlorperazine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "prochlorperazine-pbs-search-2026-05-12",
+      "drugSlug": "prochlorperazine",
+      "sourceType": "pbs",
+      "title": "PBS search: Prochlorperazine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Prochlorperazine",
+      "cachePath": "reports/source-cache/prochlorperazine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Prochlorperazine",
+      "supports": [
+        "slug:prochlorperazine"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "prochlorperazine-tga-pi-stemetil-prochlorperazine-2026-05-12",
+      "drugSlug": "prochlorperazine",
+      "sourceType": "tga-pi",
+      "title": "STEMETIL prochlorperazine Australian Product Information and CMI",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/stemetil-tablets",
+      "cachePath": "reports/source-cache/prochlorperazine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Stemetil prochlorperazine Australian Product Information",
+      "supports": [
+        "slug:prochlorperazine",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "prochlorperazine-tga-pi-stemzine-prochlorperazine-2026-05-12",
+      "drugSlug": "prochlorperazine",
+      "sourceType": "tga-pi",
+      "title": "STEMZINE prochlorperazine buccal tablets Australian Product Information and CMI",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/stemzine-buccal-tablets",
+      "cachePath": "reports/source-cache/prochlorperazine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Stemzine prochlorperazine Australian Product Information",
+      "supports": [
+        "slug:prochlorperazine",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

@@ -1,0 +1,16 @@
+node_modules
+**/node_modules
+dist
+**/dist
+.tools
+.cache
+.local
+.git
+playwright-report
+test-results
+*.log
+.env
+.env.*
+!/.env.example
+database-backup*.sql
+database-backup*.sql.gz

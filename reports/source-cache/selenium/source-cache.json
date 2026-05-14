@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-05-12T04:36:49.730Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "selenium",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "selenium-tga-search-2026-05-12",
+      "drugSlug": "selenium",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Selenium",
+      "url": "https://www.tga.gov.au/search?keywords=Selenium",
+      "cachePath": "reports/source-cache/selenium/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Selenium",
+      "supports": [
+        "slug:selenium"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "selenium-pbs-search-2026-05-12",
+      "drugSlug": "selenium",
+      "sourceType": "pbs",
+      "title": "PBS search: Selenium",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Selenium",
+      "cachePath": "reports/source-cache/selenium/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Selenium",
+      "supports": [
+        "slug:selenium"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "selenium-nrv-selenium-2026-05-12",
+      "drugSlug": "selenium",
+      "sourceType": "australian-guideline",
+      "title": "NHMRC/Eat For Health Nutrient Reference Values: Selenium",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients",
+      "cachePath": "reports/source-cache/selenium/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Australian nutrient reference values selenium",
+      "supports": [
+        "slug:selenium",
+        "reviewed-full-entry",
+        "Public Australian guideline or official nutrition reference",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "deficiency treatment and toxicity cautions",
+        "Australian nutrient reference values"
+      ],
+      "limitations": [
+        "Guideline/reference source is used where a stable Australian PI/CMI is not available or where the entry is an unscheduled nutrient rather than a medicine monograph.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

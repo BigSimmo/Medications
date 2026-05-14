@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:59:18.293Z",
+  "group": "mood-stabilisers-anticonvulsants",
+  "mode": "appraise",
+  "drugSlug": "levetiracetam",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "levetiracetam-tga-search-2026-05-10",
+      "drugSlug": "levetiracetam",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Levetiracetam",
+      "url": "https://www.tga.gov.au/search?keywords=Levetiracetam",
+      "cachePath": "reports/source-cache/levetiracetam/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Levetiracetam",
+      "supports": [
+        "slug:levetiracetam"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "levetiracetam-pbs-search-2026-05-10",
+      "drugSlug": "levetiracetam",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: levetiracetam",
+      "url": "https://www.pbs.gov.au/pbs/search?term=levetiracetam",
+      "cachePath": "reports/source-cache/levetiracetam/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS levetiracetam",
+      "supports": [
+        "slug:levetiracetam",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "levetiracetam-tga-artg-120510-2026-05-10",
+      "drugSlug": "levetiracetam",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 120510: KEPPRA levetiracetam 750 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/120510",
+      "cachePath": "reports/source-cache/levetiracetam/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Keppra levetiracetam ARTG 120510",
+      "supports": [
+        "slug:levetiracetam",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "levetiracetam-tga-pi-artg-120510-2026-05-10",
+      "drugSlug": "levetiracetam",
+      "sourceType": "tga-pi",
+      "title": "KEPPRA Australian PI linked from ARTG 120510",
+      "url": "https://www.tga.gov.au/resources/artg/120510",
+      "cachePath": "reports/source-cache/levetiracetam/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Keppra levetiracetam Australian Product Information",
+      "supports": [
+        "slug:levetiracetam",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "levetiracetam dosing and renal adjustment",
+        "minimal hepatic metabolism context",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

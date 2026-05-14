@@ -1,0 +1,116 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "erythromycin",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "erythromycin-tga-search-2026-05-13",
+      "drugSlug": "erythromycin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Erythromycin",
+      "url": "https://www.tga.gov.au/search?keywords=Erythromycin",
+      "cachePath": "reports/source-cache/erythromycin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Erythromycin",
+      "supports": [
+        "slug:erythromycin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "erythromycin-pbs-search-2026-05-13",
+      "drugSlug": "erythromycin",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: erythromycin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=erythromycin",
+      "cachePath": "reports/source-cache/erythromycin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS erythromycin",
+      "supports": [
+        "slug:erythromycin",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "erythromycin-tga-artg-63154-2026-05-13",
+      "drugSlug": "erythromycin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 63154: ERYC erythromycin 250 mg capsule",
+      "url": "https://www.tga.gov.au/resources/artg/63154",
+      "cachePath": "reports/source-cache/erythromycin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "ERYC erythromycin ARTG 63154",
+      "supports": [
+        "slug:erythromycin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "erythromycin-medicines-org-e-mycin-pi-2026-05-13",
+      "drugSlug": "erythromycin",
+      "sourceType": "tga-pi",
+      "title": "Australian PI: E-MYCIN erythromycin",
+      "url": "https://apps.medicines.org.au/files/afpemyci.pdf",
+      "cachePath": "reports/source-cache/erythromycin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "E-MYCIN erythromycin Australian Product Information",
+      "supports": [
+        "slug:erythromycin",
+        "reviewed-full-entry",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "erythromycin-medicines-org-erythromycin-cmi-2026-05-13",
+      "drugSlug": "erythromycin",
+      "sourceType": "tga-cmi",
+      "title": "Australian CMI: Mayne Pharma Erythromycin capsules",
+      "url": "https://apps.medicines.org.au/mob/item.cfm?handle=ynceryth",
+      "cachePath": "reports/source-cache/erythromycin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Mayne Pharma erythromycin CMI",
+      "supports": [
+        "slug:erythromycin",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "CMI is used where a current public PI was not identified; re-open the linked CMI and relevant ARTG page before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

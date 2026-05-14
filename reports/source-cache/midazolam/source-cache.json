@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-12T10:44:00.059Z",
+  "group": "sedatives-acute-calming",
+  "mode": "appraise",
+  "drugSlug": "midazolam",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "midazolam-tga-search-2026-05-12",
+      "drugSlug": "midazolam",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Midazolam",
+      "url": "https://www.tga.gov.au/search?keywords=Midazolam",
+      "cachePath": "reports/source-cache/midazolam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Midazolam",
+      "supports": [
+        "slug:midazolam"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "midazolam-pbs-search-2026-05-12",
+      "drugSlug": "midazolam",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: midazolam",
+      "url": "https://www.pbs.gov.au/pbs/search?term=midazolam",
+      "cachePath": "reports/source-cache/midazolam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "PBS midazolam",
+      "supports": [
+        "slug:midazolam",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "midazolam-tga-artg-160206-2026-05-12",
+      "drugSlug": "midazolam",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 160206: MIDAZOLAM VIATRIS 5 mg/5 mL injection",
+      "url": "https://www.tga.gov.au/resources/artg/160206",
+      "cachePath": "reports/source-cache/midazolam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Midazolam Viatris ARTG 160206",
+      "supports": [
+        "slug:midazolam",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "midazolam-tga-pi-artg-160206-2026-05-12",
+      "drugSlug": "midazolam",
+      "sourceType": "tga-pi",
+      "title": "MIDAZOLAM VIATRIS Australian PI linked from ARTG 160206",
+      "url": "https://www.tga.gov.au/resources/artg/160206",
+      "cachePath": "reports/source-cache/midazolam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Midazolam Australian Product Information",
+      "supports": [
+        "slug:midazolam",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "midazolam procedural sedation and ICU sedation context",
+        "respiratory depression and cardiorespiratory monitoring warnings",
+        "elderly dose sensitivity and CNS depressant interaction warnings"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

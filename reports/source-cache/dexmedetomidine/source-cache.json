@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-12T10:44:00.059Z",
+  "group": "sedatives-acute-calming",
+  "mode": "appraise",
+  "drugSlug": "dexmedetomidine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "dexmedetomidine-tga-search-2026-05-12",
+      "drugSlug": "dexmedetomidine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Dexmedetomidine",
+      "url": "https://www.tga.gov.au/search?keywords=Dexmedetomidine",
+      "cachePath": "reports/source-cache/dexmedetomidine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Dexmedetomidine",
+      "supports": [
+        "slug:dexmedetomidine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "dexmedetomidine-pbs-search-2026-05-12",
+      "drugSlug": "dexmedetomidine",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: dexmedetomidine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=dexmedetomidine",
+      "cachePath": "reports/source-cache/dexmedetomidine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "PBS dexmedetomidine",
+      "supports": [
+        "slug:dexmedetomidine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "dexmedetomidine-tga-artg-271410-2026-05-12",
+      "drugSlug": "dexmedetomidine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 271410: DEXMEDETOMIDINE VIATRIS 200 microgram/2 mL vial",
+      "url": "https://www.tga.gov.au/resources/artg/271410",
+      "cachePath": "reports/source-cache/dexmedetomidine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Dexmedetomidine Viatris ARTG 271410",
+      "supports": [
+        "slug:dexmedetomidine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "dexmedetomidine-tga-pi-artg-271410-2026-05-12",
+      "drugSlug": "dexmedetomidine",
+      "sourceType": "tga-pi",
+      "title": "DEXMEDETOMIDINE VIATRIS Australian PI linked from ARTG 271410",
+      "url": "https://www.tga.gov.au/resources/artg/271410",
+      "cachePath": "reports/source-cache/dexmedetomidine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Dexmedetomidine Australian Product Information",
+      "supports": [
+        "slug:dexmedetomidine",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "dexmedetomidine ICU/procedural sedation dosing context",
+        "bradycardia, hypotension, and monitoring warnings",
+        "elderly titration cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

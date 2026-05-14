@@ -1,0 +1,79 @@
+{
+  "generatedAt": "2026-05-10T13:18:54.787Z",
+  "group": "addiction",
+  "mode": "appraise",
+  "drugSlug": "bupropion-sr",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "bupropion-sr-tga-artg-75233-2026-05-10",
+      "drugSlug": "bupropion-sr",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 75233: ZYBAN SR bupropion hydrochloride 150 mg tablet blister pack",
+      "url": "https://www.tga.gov.au/resources/artg/75233",
+      "cachePath": "reports/source-cache/bupropion-sr/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "ZYBAN SR bupropion ARTG 75233",
+      "supports": [
+        "slug:bupropion-sr",
+        "Australian ARTG entry",
+        "product identity",
+        "PI/CMI links available"
+      ],
+      "limitations": [
+        "Batch source pack metadata only. Do not change clinical or regulatory content from this source without exact before/after evidence review."
+      ]
+    },
+    {
+      "sourceId": "bupropion-sr-tga-pi-zyban-2026-05-10",
+      "drugSlug": "bupropion-sr",
+      "sourceType": "tga-pi",
+      "title": "ZYBAN SR Australian Product Information: bupropion hydrochloride modified release tablet",
+      "url": "https://apps.medicines.org.au/files/gwpbupor.pdf",
+      "cachePath": "reports/source-cache/bupropion-sr/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "ZYBAN bupropion Australian Product Information",
+      "supports": [
+        "reviewed-full-entry",
+        "Indication: short-term adjunctive therapy for nicotine dependence in patients committed to quitting with counselling",
+        "Dose: start while still smoking; target stop date in first two weeks; 150 mg daily for 3 days then 150 mg twice daily; at least 8 hours between doses; max single 150 mg and max daily 300 mg",
+        "Discontinue if no significant abstinence progress by week 7",
+        "Swallow tablets whole; do not crush, divide, or chew",
+        "Contraindications: seizure disorder/history, CNS tumour, abrupt alcohol or benzodiazepine withdrawal, current/previous bulimia or anorexia, concomitant MAOI or within 14 days, hypersensitivity",
+        "Seizure risk is dose-related; about 0.1% at sustained-release doses up to 300 mg/day",
+        "Caution and reduced dose/frequency in renal impairment and hepatic impairment; severe hepatic cirrhosis maximum 150 mg every other day",
+        "Elderly may require reduced frequency/dose because renal function is more likely reduced",
+        "Under 18 years: safety and effectiveness not established",
+        "Pregnancy category B2; pregnant smokers should be encouraged to quit without pharmacotherapy; use only if expected benefit outweighs risk",
+        "Bupropion and metabolites are excreted in human milk; mothers are advised not to breastfeed",
+        "Bupropion and hydroxybupropion inhibit CYP2D6; use low starting doses or reduce dose for narrow-therapeutic-index CYP2D6 substrates",
+        "Alcohol should be minimised or avoided; monitor blood pressure with nicotine transdermal systems"
+      ],
+      "limitations": [
+        "Australian PI is used for exact dosing/safety; off-label antidepressant use needs separate source review."
+      ]
+    },
+    {
+      "sourceId": "bupropion-sr-pbs-8465m-8710k-2026-05-10",
+      "drugSlug": "bupropion-sr",
+      "sourceType": "pbs",
+      "title": "PBS bupropion hydrochloride 150 mg modified release tablet items 8465M and 8710K",
+      "url": "https://www.pbs.gov.au/medicine/item/8465M",
+      "cachePath": "reports/source-cache/bupropion-sr/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS bupropion hydrochloride 150 mg modified release tablet",
+      "supports": [
+        "slug:bupropion-sr",
+        "PBS-listed bupropion hydrochloride 150 mg modified release tablet items",
+        "Smoking-cessation access context should be checked against current item/restriction pages"
+      ],
+      "limitations": [
+        "PBS item pair requires current PBS page review before exact authority wording is used beyond general access context."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 0
+}

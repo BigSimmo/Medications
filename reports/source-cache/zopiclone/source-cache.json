@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-12T10:44:00.059Z",
+  "group": "sedatives-acute-calming",
+  "mode": "appraise",
+  "drugSlug": "zopiclone",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "zopiclone-tga-search-2026-05-12",
+      "drugSlug": "zopiclone",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Zopiclone",
+      "url": "https://www.tga.gov.au/search?keywords=Zopiclone",
+      "cachePath": "reports/source-cache/zopiclone/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Zopiclone",
+      "supports": [
+        "slug:zopiclone"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "zopiclone-pbs-search-2026-05-12",
+      "drugSlug": "zopiclone",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: zopiclone",
+      "url": "https://www.pbs.gov.au/pbs/search?term=zopiclone",
+      "cachePath": "reports/source-cache/zopiclone/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "PBS zopiclone",
+      "supports": [
+        "slug:zopiclone",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "zopiclone-tga-artg-239212-2026-05-12",
+      "drugSlug": "zopiclone",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 239212: IPCA-ZOPICLONE zopiclone 7.5 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/239212",
+      "cachePath": "reports/source-cache/zopiclone/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "IPCA-Zopiclone ARTG 239212",
+      "supports": [
+        "slug:zopiclone",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "zopiclone-tga-cmi-artg-239212-2026-05-12",
+      "drugSlug": "zopiclone",
+      "sourceType": "tga-cmi",
+      "title": "IPCA-ZOPICLONE Australian CMI linked from ARTG 239212",
+      "url": "https://www.tga.gov.au/resources/artg/239212",
+      "cachePath": "reports/source-cache/zopiclone/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Zopiclone Australian Consumer Medicine Information",
+      "supports": [
+        "slug:zopiclone",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information linked from ARTG entry",
+        "zopiclone use warnings and population cautions",
+        "respiratory/hepatic caution context",
+        "pregnancy and elderly caution context"
+      ],
+      "limitations": [
+        "CMI is accepted for source readiness where no public PI was identified; do not use it to override exact PI-level dosing or contraindication text without rechecking sponsor PI.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

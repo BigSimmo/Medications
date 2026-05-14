@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:38:28.196Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "aripiprazole",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "aripiprazole-tga-search-2026-05-10",
+      "drugSlug": "aripiprazole",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Aripiprazole",
+      "url": "https://www.tga.gov.au/search?keywords=Aripiprazole",
+      "cachePath": "reports/source-cache/aripiprazole/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Aripiprazole",
+      "supports": [
+        "slug:aripiprazole"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "aripiprazole-pbs-search-2026-05-10",
+      "drugSlug": "aripiprazole",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: aripiprazole",
+      "url": "https://www.pbs.gov.au/pbs/search?term=aripiprazole",
+      "cachePath": "reports/source-cache/aripiprazole/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS aripiprazole",
+      "supports": [
+        "slug:aripiprazole",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "aripiprazole-tga-artg-91001-2026-05-10",
+      "drugSlug": "aripiprazole",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 91001: ABILIFY aripiprazole 2 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/91001",
+      "cachePath": "reports/source-cache/aripiprazole/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Abilify aripiprazole ARTG 91001",
+      "supports": [
+        "slug:aripiprazole",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "aripiprazole-tga-pi-artg-91001-2026-05-10",
+      "drugSlug": "aripiprazole",
+      "sourceType": "tga-pi",
+      "title": "ABILIFY Australian PI linked from ARTG 91001",
+      "url": "https://www.tga.gov.au/resources/artg/91001",
+      "cachePath": "reports/source-cache/aripiprazole/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Abilify aripiprazole Australian Product Information",
+      "supports": [
+        "slug:aripiprazole",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "oral aripiprazole dosing",
+        "CYP2D6/CYP3A4 interaction dose adjustment",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

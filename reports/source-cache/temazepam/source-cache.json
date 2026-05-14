@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-12T10:44:00.059Z",
+  "group": "sedatives-acute-calming",
+  "mode": "appraise",
+  "drugSlug": "temazepam",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "temazepam-tga-search-2026-05-12",
+      "drugSlug": "temazepam",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Temazepam",
+      "url": "https://www.tga.gov.au/search?keywords=Temazepam",
+      "cachePath": "reports/source-cache/temazepam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Temazepam",
+      "supports": [
+        "slug:temazepam"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "temazepam-pbs-search-2026-05-12",
+      "drugSlug": "temazepam",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: temazepam",
+      "url": "https://www.pbs.gov.au/pbs/search?term=temazepam",
+      "cachePath": "reports/source-cache/temazepam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "PBS temazepam",
+      "supports": [
+        "slug:temazepam",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "temazepam-tga-artg-408408-2026-05-12",
+      "drugSlug": "temazepam",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 408408: TEMAZE temazepam 10 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/408408",
+      "cachePath": "reports/source-cache/temazepam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Temaze temazepam ARTG 408408",
+      "supports": [
+        "slug:temazepam",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "temazepam-tga-pi-artg-408408-2026-05-12",
+      "drugSlug": "temazepam",
+      "sourceType": "tga-pi",
+      "title": "TEMAZE Australian PI linked from ARTG 408408",
+      "url": "https://www.tga.gov.au/resources/artg/408408",
+      "cachePath": "reports/source-cache/temazepam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Temazepam Australian Product Information",
+      "supports": [
+        "slug:temazepam",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "benzodiazepine dosing and dependence/withdrawal warnings",
+        "respiratory depression and CNS depressant interaction warnings",
+        "pregnancy/category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

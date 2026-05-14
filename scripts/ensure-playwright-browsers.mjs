@@ -1,0 +1,33 @@
+import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const isWindows = process.platform === "win32";
+const binaryName = isWindows ? "playwright.CMD" : "playwright";
+const candidates = [
+  path.join(ROOT, "node_modules", ".bin", binaryName),
+  path.join(ROOT, "artifacts", "api-server", "node_modules", ".bin", binaryName),
+];
+const playwrightBin = candidates.find((candidate) => existsSync(candidate));
+
+if (!playwrightBin) {
+  console.error("Playwright is not installed. Run npm ci or pnpm install before running browser checks.");
+  process.exit(1);
+}
+
+const command = isWindows ? process.env.ComSpec || "cmd.exe" : playwrightBin;
+const args = isWindows ? ["/d", "/c", playwrightBin, "install", "chromium"] : ["install", "chromium"];
+const result = spawnSync(command, args, {
+  cwd: ROOT,
+  env: process.env,
+  stdio: "inherit",
+});
+
+if (result.error) {
+  console.error(result.error.message);
+  process.exit(1);
+}
+
+process.exit(result.status ?? 0);

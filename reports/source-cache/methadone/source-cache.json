@@ -1,0 +1,96 @@
+{
+  "generatedAt": "2026-05-10T13:18:54.787Z",
+  "group": "addiction",
+  "mode": "appraise",
+  "drugSlug": "methadone",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "methadone-tga-artg-biodone-64800-2026-05-10",
+      "drugSlug": "methadone",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 64800: BIODONE FORTE methadone hydrochloride oral liquid",
+      "url": "https://www.tga.gov.au/resources/artg/64800",
+      "cachePath": "reports/source-cache/methadone/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Biodone Forte methadone ARTG 64800",
+      "supports": [
+        "slug:methadone",
+        "Australian ARTG entry",
+        "product identity"
+      ],
+      "limitations": [
+        "Batch source pack metadata only. Do not change clinical or regulatory content from this source without exact before/after evidence review."
+      ]
+    },
+    {
+      "sourceId": "methadone-pbs-13334t-2026-05-10",
+      "drugSlug": "methadone",
+      "sourceType": "pbs",
+      "title": "PBS item 13334T: METHADONE methadone hydrochloride 5 mg/mL oral liquid",
+      "url": "https://www.pbs.gov.au/medicine/item/13334T",
+      "cachePath": "reports/source-cache/methadone/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS 13334T methadone hydrochloride oral liquid",
+      "supports": [
+        "slug:methadone",
+        "PBS methadone oral liquid item",
+        "Access/formulation context for methadone oral liquid"
+      ],
+      "limitations": [
+        "PBS item supports access/formulation context; OAT program rules vary by jurisdiction and require local protocol review."
+      ]
+    },
+    {
+      "sourceId": "methadone-tga-pi-physeptone-2026-05-10",
+      "drugSlug": "methadone",
+      "sourceType": "tga-pi",
+      "title": "Physeptone Australian Product Information: methadone hydrochloride tablet",
+      "url": "https://apps.medicines.org.au/files/gwpphyse.pdf",
+      "cachePath": "reports/source-cache/methadone/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Physeptone methadone Australian Product Information",
+      "supports": [
+        "reviewed-full-entry",
+        "Methadone half-life after chronic administration about 22 hours with range 15-60 hours",
+        "Contraindications include severe respiratory depression, MAOI use within 2 weeks, ulcerative colitis, severe hepatic impairment, biliary/renal tract spasm, and existing QT prolongation including congenital long QT",
+        "Respiratory depression is the major hazard; peak depressant effects persist longer than peak analgesia",
+        "Deaths from respiratory depression and cardiac arrhythmias may occur during initiation/conversion",
+        "QT prolongation and torsade have been observed, especially with higher doses and risk factors",
+        "Hepatic impairment: metabolise more slowly; less than normal dose and response-guided dosing where not contraindicated",
+        "Renal impairment: use caution and increase dosing interval to at least 8-hourly if GFR 10-50 and 12-hourly if GFR <10",
+        "Pregnancy category C; use only if benefit justifies risk; neonates may have withdrawal",
+        "Breastfeeding is permissible in methadone-treated mothers with infant monitoring for sedation/respiratory depression and withdrawal",
+        "Interactions include CYP inducers, CNS depressants, MAOIs, QT-prolonging medicines, and electrolyte-lowering medicines",
+        "Overdose management requires naloxone and ECG monitoring; naloxone duration is shorter than methadone and infusion is preferred"
+      ],
+      "limitations": [
+        "Physeptone PI is analgesia-focused; OAT induction/maintenance wording also uses Australian MATOD guidance."
+      ]
+    },
+    {
+      "sourceId": "methadone-matod-guidelines-2026-05-10",
+      "drugSlug": "methadone",
+      "sourceType": "australian-guideline",
+      "title": "National guidelines for medication-assisted treatment of opioid dependence",
+      "url": "https://www.health.gov.au/sites/default/files/national-guidelines-for-medication-assisted-treatment-of-opioid-dependence_0.pdf",
+      "cachePath": "reports/source-cache/methadone/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Australian MATOD methadone induction initial dose 20 30 40 maintenance 60 100",
+      "supports": [
+        "slug:methadone",
+        "Methadone induction: initial 20-30 mg daily for unsanctioned opioid use; up to 40 mg for higher tolerance; first-day total generally should not exceed 40 mg unless clear high tolerance and supervised monitoring",
+        "Do not give additional dose for at least 3 hours after first dose",
+        "Increase by 5-10 mg every few days if no sedation/intoxication; avoid increases over 20 mg per week",
+        "Therapeutic maintenance dose is generally 60-100 mg"
+      ],
+      "limitations": [
+        "Guideline is used for OAT induction/maintenance context; PI remains source for product contraindications and renal/hepatic/pregnancy details."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 0
+}

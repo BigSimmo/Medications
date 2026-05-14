@@ -1,0 +1,112 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "benzathine-benzylpenicillin",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "benzathine-benzylpenicillin-tga-search-2026-05-13",
+      "drugSlug": "benzathine-benzylpenicillin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Benzathine benzylpenicillin",
+      "url": "https://www.tga.gov.au/search?keywords=Benzathine%20benzylpenicillin",
+      "cachePath": "reports/source-cache/benzathine-benzylpenicillin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Benzathine benzylpenicillin",
+      "supports": [
+        "slug:benzathine-benzylpenicillin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "benzathine-benzylpenicillin-pbs-search-2026-05-13",
+      "drugSlug": "benzathine-benzylpenicillin",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: benzathine benzylpenicillin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=benzathine%20benzylpenicillin",
+      "cachePath": "reports/source-cache/benzathine-benzylpenicillin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS benzathine benzylpenicillin",
+      "supports": [
+        "slug:benzathine-benzylpenicillin",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "benzathine-benzylpenicillin-tga-artg-147169-2026-05-13",
+      "drugSlug": "benzathine-benzylpenicillin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 147169: BICILLIN L-A benzathine benzylpenicillin 1,200,000 units syringe",
+      "url": "https://www.tga.gov.au/resources/artg/147169",
+      "cachePath": "reports/source-cache/benzathine-benzylpenicillin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Bicillin L-A ARTG 147169",
+      "supports": [
+        "slug:benzathine-benzylpenicillin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "benzathine-benzylpenicillin-tga-pi-artg-147169-2026-05-13",
+      "drugSlug": "benzathine-benzylpenicillin",
+      "sourceType": "tga-pi",
+      "title": "BICILLIN L-A Australian PI linked from ARTG 147169",
+      "url": "https://www.tga.gov.au/resources/artg/147169",
+      "cachePath": "reports/source-cache/benzathine-benzylpenicillin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Benzathine benzylpenicillin Product Information",
+      "supports": [
+        "slug:benzathine-benzylpenicillin",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "benzathine-benzylpenicillin-tga-bicillin-shortage-2026-05-13",
+      "drugSlug": "benzathine-benzylpenicillin",
+      "sourceType": "tga-safety-alert",
+      "title": "TGA shortage notice: Bicillin L-A benzathine benzylpenicillin",
+      "url": "https://www.tga.gov.au/safety/shortages/information-about-major-medicine-shortages/about-2024-2025-shortage-bicillin-l-benzathine-benzylpenicillin-tetrahydrate-prefilled-syringe-injection",
+      "cachePath": "reports/source-cache/benzathine-benzylpenicillin/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "TGA Bicillin L-A benzathine benzylpenicillin shortage",
+      "supports": [
+        "slug:benzathine-benzylpenicillin",
+        "reviewed-full-entry",
+        "Australian access/shortage status",
+        "section 19A alternative access context"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

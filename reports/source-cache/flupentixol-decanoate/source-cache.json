@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:38:28.196Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "flupentixol-decanoate",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "flupentixol-decanoate-tga-search-2026-05-10",
+      "drugSlug": "flupentixol-decanoate",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Flupentixol decanoate",
+      "url": "https://www.tga.gov.au/search?keywords=Flupentixol%20decanoate",
+      "cachePath": "reports/source-cache/flupentixol-decanoate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Flupentixol decanoate",
+      "supports": [
+        "slug:flupentixol-decanoate"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "flupentixol-decanoate-pbs-search-2026-05-10",
+      "drugSlug": "flupentixol-decanoate",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: flupentixol decanoate",
+      "url": "https://www.pbs.gov.au/pbs/search?term=flupentixol%20decanoate",
+      "cachePath": "reports/source-cache/flupentixol-decanoate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS flupentixol decanoate",
+      "supports": [
+        "slug:flupentixol-decanoate",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "flupentixol-decanoate-tga-artg-47109-2026-05-10",
+      "drugSlug": "flupentixol-decanoate",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 47109: FLUANXOL DEPOT flupentixol decanoate 20 mg/mL",
+      "url": "https://www.tga.gov.au/resources/artg/47109",
+      "cachePath": "reports/source-cache/flupentixol-decanoate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Fluanxol Depot flupentixol ARTG 47109",
+      "supports": [
+        "slug:flupentixol-decanoate",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "flupentixol-decanoate-tga-pi-artg-47109-2026-05-10",
+      "drugSlug": "flupentixol-decanoate",
+      "sourceType": "tga-pi",
+      "title": "FLUANXOL DEPOT Australian PI linked from ARTG 47109",
+      "url": "https://www.tga.gov.au/resources/artg/47109",
+      "cachePath": "reports/source-cache/flupentixol-decanoate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Fluanxol Depot Australian Product Information",
+      "supports": [
+        "slug:flupentixol-decanoate",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "depot dosing interval",
+        "EPS/QTc cautions",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

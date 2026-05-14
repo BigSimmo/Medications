@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-05-12T02:57:45.510Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "metoprolol",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "metoprolol-tga-search-2026-05-12",
+      "drugSlug": "metoprolol",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Metoprolol",
+      "url": "https://www.tga.gov.au/search?keywords=Metoprolol",
+      "cachePath": "reports/source-cache/metoprolol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Metoprolol",
+      "supports": [
+        "slug:metoprolol"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "metoprolol-pbs-search-2026-05-12",
+      "drugSlug": "metoprolol",
+      "sourceType": "pbs",
+      "title": "PBS search: Metoprolol",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Metoprolol",
+      "cachePath": "reports/source-cache/metoprolol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Metoprolol",
+      "supports": [
+        "slug:metoprolol"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "metoprolol-tga-pi-betaloc-metoprolol-tartrate-2026-05-12",
+      "drugSlug": "metoprolol",
+      "sourceType": "tga-pi",
+      "title": "BETALOC metoprolol tartrate Australian Product Information",
+      "url": "https://apps.medicines.org.au/files/appbetat.pdf",
+      "cachePath": "reports/source-cache/metoprolol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "metoprolol Betaloc Australian Product Information",
+      "supports": [
+        "slug:metoprolol",
+        "reviewed-full-entry",
+        "Australian Product Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "beta-blocker class warnings",
+        "bradycardia/heart-block precautions",
+        "bronchospasm precautions"
+      ],
+      "limitations": [
+        "Public PI URL is used as the source anchor; re-open the current PI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "metoprolol-tga-cmi-toprol-xl-metoprolol-succinate-2026-05-12",
+      "drugSlug": "metoprolol",
+      "sourceType": "tga-cmi",
+      "title": "TOPROL-XL metoprolol succinate Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/toprol-xl-controlled-release-tablets",
+      "cachePath": "reports/source-cache/metoprolol/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "metoprolol succinate Toprol-XL Australian CMI",
+      "supports": [
+        "slug:metoprolol",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "beta-blocker class warnings",
+        "bradycardia/heart-block precautions",
+        "bronchospasm precautions"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

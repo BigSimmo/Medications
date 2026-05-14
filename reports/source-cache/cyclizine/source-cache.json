@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-05-12T03:51:10.848Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "cyclizine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "cyclizine-tga-search-2026-05-12",
+      "drugSlug": "cyclizine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Cyclizine",
+      "url": "https://www.tga.gov.au/search?keywords=Cyclizine",
+      "cachePath": "reports/source-cache/cyclizine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Cyclizine",
+      "supports": [
+        "slug:cyclizine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "cyclizine-pbs-search-2026-05-12",
+      "drugSlug": "cyclizine",
+      "sourceType": "pbs",
+      "title": "PBS search: Cyclizine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Cyclizine",
+      "cachePath": "reports/source-cache/cyclizine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Cyclizine",
+      "supports": [
+        "slug:cyclizine"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "cyclizine-tga-cmi-nausicalm-cyclizine-2026-05-12",
+      "drugSlug": "cyclizine",
+      "sourceType": "tga-cmi",
+      "title": "NAUSICALM cyclizine Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/nausicalm-tablets",
+      "cachePath": "reports/source-cache/cyclizine/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Nausicalm cyclizine Australian CMI",
+      "supports": [
+        "slug:cyclizine",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "sedation and anticholinergic cautions"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

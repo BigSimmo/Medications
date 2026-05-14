@@ -1,0 +1,135 @@
+{
+  "generatedAt": "2026-05-12T03:51:10.848Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "levonorgestrel",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "levonorgestrel-tga-search-2026-05-12",
+      "drugSlug": "levonorgestrel",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Levonorgestrel",
+      "url": "https://www.tga.gov.au/search?keywords=Levonorgestrel",
+      "cachePath": "reports/source-cache/levonorgestrel/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Levonorgestrel",
+      "supports": [
+        "slug:levonorgestrel"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "levonorgestrel-pbs-search-2026-05-12",
+      "drugSlug": "levonorgestrel",
+      "sourceType": "pbs",
+      "title": "PBS search: Levonorgestrel",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Levonorgestrel",
+      "cachePath": "reports/source-cache/levonorgestrel/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Levonorgestrel",
+      "supports": [
+        "slug:levonorgestrel"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "levonorgestrel-tga-cmi-postinor-levonorgestrel-2026-05-12",
+      "drugSlug": "levonorgestrel",
+      "sourceType": "tga-cmi",
+      "title": "POSTINOR-1 levonorgestrel Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/postinor-1-tablet",
+      "cachePath": "reports/source-cache/levonorgestrel/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Postinor-1 levonorgestrel Australian CMI",
+      "supports": [
+        "slug:levonorgestrel",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "contraception access and counselling",
+        "thrombosis, liver, breast cancer, and bone-density cautions"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "levonorgestrel-tga-cmi-microlut-levonorgestrel-2026-05-12",
+      "drugSlug": "levonorgestrel",
+      "sourceType": "tga-cmi",
+      "title": "MICROLUT levonorgestrel Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/microlut-tablets",
+      "cachePath": "reports/source-cache/levonorgestrel/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Microlut levonorgestrel Australian CMI",
+      "supports": [
+        "slug:levonorgestrel",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "contraception access and counselling",
+        "thrombosis, liver, breast cancer, and bone-density cautions"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "levonorgestrel-tga-cmi-mirena-levonorgestrel-2026-05-12",
+      "drugSlug": "levonorgestrel",
+      "sourceType": "tga-cmi",
+      "title": "MIRENA levonorgestrel intrauterine system Australian CMI and product page",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/mirena-intrauterine-delivery-system",
+      "cachePath": "reports/source-cache/levonorgestrel/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Mirena levonorgestrel Australian CMI",
+      "supports": [
+        "slug:levonorgestrel",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "contraception access and counselling",
+        "thrombosis, liver, breast cancer, and bone-density cautions"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

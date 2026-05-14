@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-05-10T14:38:28.196Z",
+  "group": "antipsychotics-lai",
+  "mode": "appraise",
+  "drugSlug": "clozapine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "clozapine-tga-search-2026-05-10",
+      "drugSlug": "clozapine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Clozapine",
+      "url": "https://www.tga.gov.au/search?keywords=Clozapine",
+      "cachePath": "reports/source-cache/clozapine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Clozapine",
+      "supports": [
+        "slug:clozapine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "clozapine-pbs-search-2026-05-10",
+      "drugSlug": "clozapine",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: clozapine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=clozapine",
+      "cachePath": "reports/source-cache/clozapine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS clozapine",
+      "supports": [
+        "slug:clozapine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "clozapine-tga-artg-50511-2026-05-10",
+      "drugSlug": "clozapine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 50511: CLOZARIL clozapine 100 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/50511",
+      "cachePath": "reports/source-cache/clozapine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Clozaril clozapine ARTG 50511",
+      "supports": [
+        "slug:clozapine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "clozapine-tga-pi-artg-50511-2026-05-10",
+      "drugSlug": "clozapine",
+      "sourceType": "tga-pi",
+      "title": "CLOZARIL Australian PI linked from ARTG 50511",
+      "url": "https://www.tga.gov.au/resources/artg/50511",
+      "cachePath": "reports/source-cache/clozapine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Clozaril clozapine Australian Product Information",
+      "supports": [
+        "slug:clozapine",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "treatment-resistant schizophrenia indication",
+        "haematological monitoring",
+        "myocarditis, seizure, constipation, and smoking interaction warnings",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

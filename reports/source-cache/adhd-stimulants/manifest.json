@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-05-10T15:08:49.162Z",
+  "group": "adhd-stimulants",
+  "mode": "appraise",
+  "description": "ADHD and stimulant-like medicines source pack.",
+  "checkedAt": "2026-05-10",
+  "slugs": [
+    "armodafinil",
+    "atomoxetine",
+    "dexamfetamine",
+    "guanfacine-mr",
+    "lisdexamfetamine",
+    "methylphenidate"
+  ],
+  "sourceSeededSlugs": [
+    "armodafinil",
+    "atomoxetine",
+    "dexamfetamine",
+    "guanfacine-mr",
+    "lisdexamfetamine",
+    "methylphenidate"
+  ],
+  "appraisedSlugs": [
+    "armodafinil",
+    "atomoxetine",
+    "dexamfetamine",
+    "guanfacine-mr",
+    "lisdexamfetamine",
+    "methylphenidate"
+  ],
+  "alreadyCurrentSlugs": [
+    "armodafinil",
+    "atomoxetine",
+    "dexamfetamine",
+    "guanfacine-mr",
+    "lisdexamfetamine",
+    "methylphenidate"
+  ],
+  "unappraisedSlugs": [],
+  "needsSourcePackSlugs": [],
+  "sourceReadyPendingAppraiserSlugs": [],
+  "blockedSourceGapSlugs": [],
+  "blockedAppraiserErrorSlugs": [],
+  "appraiserErrors": [],
+  "editedSlugs": [],
+  "layoutSlugs": [
+    "armodafinil",
+    "atomoxetine",
+    "dexamfetamine",
+    "guanfacine-mr",
+    "lisdexamfetamine",
+    "methylphenidate"
+  ],
+  "sourceCount": 27,
+  "proposedEdits": 0,
+  "sourceCacheFiles": [
+    "reports/source-cache/armodafinil/source-cache.json",
+    "reports/source-cache/atomoxetine/source-cache.json",
+    "reports/source-cache/dexamfetamine/source-cache.json",
+    "reports/source-cache/guanfacine-mr/source-cache.json",
+    "reports/source-cache/lisdexamfetamine/source-cache.json",
+    "reports/source-cache/methylphenidate/source-cache.json"
+  ],
+  "priorityNotes": [
+    "Controlled-drug status, dose ranges, cardiovascular screening, misuse/diversion risk, growth/appetite, pregnancy/lactation, and PBS/TGA status."
+  ],
+  "failureModeNotes": [
+    "Source search records are not sufficient for clinical edits.",
+    "Clinical/regulatory edits must cite exact sourceIds and before/after text.",
+    "Appraise mode only creates proposed edits for drugs with curated exact source evidence.",
+    "Coverage may mark a registered appraiser as implemented-with-source-gap if its required ARTG/PI/PBS source set is incomplete.",
+    "A single appraiser failure is isolated as blocked-appraiser-error so the rest of the batch can still be appraised.",
+    "Unresolved gaps remain explicit until human/source review resolves them.",
+    "Snapshot remains canonical; database sync is separate and requires explicit approval."
+  ]
+}

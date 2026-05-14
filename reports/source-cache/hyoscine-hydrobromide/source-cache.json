@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-05-12T03:51:10.848Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "hyoscine-hydrobromide",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "hyoscine-hydrobromide-tga-search-2026-05-12",
+      "drugSlug": "hyoscine-hydrobromide",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Hyoscine hydrobromide",
+      "url": "https://www.tga.gov.au/search?keywords=Hyoscine%20hydrobromide",
+      "cachePath": "reports/source-cache/hyoscine-hydrobromide/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Hyoscine hydrobromide",
+      "supports": [
+        "slug:hyoscine-hydrobromide"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "hyoscine-hydrobromide-pbs-search-2026-05-12",
+      "drugSlug": "hyoscine-hydrobromide",
+      "sourceType": "pbs",
+      "title": "PBS search: Hyoscine hydrobromide",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Hyoscine%20hydrobromide",
+      "cachePath": "reports/source-cache/hyoscine-hydrobromide/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Hyoscine hydrobromide",
+      "supports": [
+        "slug:hyoscine-hydrobromide"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "hyoscine-hydrobromide-tga-cmi-kwells-hyoscine-hydrobromide-2026-05-12",
+      "drugSlug": "hyoscine-hydrobromide",
+      "sourceType": "tga-cmi",
+      "title": "KWELLS hyoscine hydrobromide Australian medicine information",
+      "url": "https://www.healthdirect.gov.au/medicines/brand/amt,363701000168102/kwells",
+      "cachePath": "reports/source-cache/hyoscine-hydrobromide/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Kwells hyoscine hydrobromide Australian medicine information",
+      "supports": [
+        "slug:hyoscine-hydrobromide",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "sedation and anticholinergic cautions"
+      ],
+      "limitations": [
+        "CMI is used where a stable current public PI URL was not identified; re-open the current PI/CMI before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

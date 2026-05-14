@@ -1,0 +1,112 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "dulaglutide",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "dulaglutide-tga-search-2026-05-13",
+      "drugSlug": "dulaglutide",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Dulaglutide",
+      "url": "https://www.tga.gov.au/search?keywords=Dulaglutide",
+      "cachePath": "reports/source-cache/dulaglutide/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Dulaglutide",
+      "supports": [
+        "slug:dulaglutide"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "dulaglutide-pbs-search-2026-05-13",
+      "drugSlug": "dulaglutide",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: dulaglutide",
+      "url": "https://www.pbs.gov.au/pbs/search?term=dulaglutide",
+      "cachePath": "reports/source-cache/dulaglutide/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS dulaglutide",
+      "supports": [
+        "slug:dulaglutide",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "dulaglutide-tga-artg-217965-2026-05-13",
+      "drugSlug": "dulaglutide",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 217965: TRULICITY dulaglutide 1.5 mg/0.5 mL prefilled pen",
+      "url": "https://www.tga.gov.au/resources/artg/217965",
+      "cachePath": "reports/source-cache/dulaglutide/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Trulicity dulaglutide ARTG 217965",
+      "supports": [
+        "slug:dulaglutide",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "dulaglutide-tga-pi-artg-217965-2026-05-13",
+      "drugSlug": "dulaglutide",
+      "sourceType": "tga-pi",
+      "title": "TRULICITY Australian PI linked from ARTG 217965",
+      "url": "https://www.tga.gov.au/resources/artg/217965",
+      "cachePath": "reports/source-cache/dulaglutide/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Trulicity dulaglutide Product Information",
+      "supports": [
+        "slug:dulaglutide",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "diabetes indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "monitoring and counselling"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "dulaglutide-tga-glp1-aspiration-alert-2026-05-13",
+      "drugSlug": "dulaglutide",
+      "sourceType": "tga-safety-alert",
+      "title": "TGA Medicines Safety Update: GLP-1/GIP medicines and aspiration risk during anaesthesia or deep sedation",
+      "url": "https://www.tga.gov.au/node/499267",
+      "cachePath": "reports/source-cache/dulaglutide/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "TGA GLP-1 receptor agonist aspiration warning dulaglutide semaglutide",
+      "supports": [
+        "slug:dulaglutide",
+        "reviewed-full-entry",
+        "GLP-1 delayed gastric emptying warning",
+        "anaesthesia/deep sedation aspiration-risk counselling"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 1
+}

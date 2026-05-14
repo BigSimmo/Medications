@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T14:59:18.293Z",
+  "group": "mood-stabilisers-anticonvulsants",
+  "mode": "appraise",
+  "drugSlug": "gabapentin",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "gabapentin-tga-search-2026-05-10",
+      "drugSlug": "gabapentin",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Gabapentin",
+      "url": "https://www.tga.gov.au/search?keywords=Gabapentin",
+      "cachePath": "reports/source-cache/gabapentin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Gabapentin",
+      "supports": [
+        "slug:gabapentin"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "gabapentin-pbs-search-2026-05-10",
+      "drugSlug": "gabapentin",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: gabapentin",
+      "url": "https://www.pbs.gov.au/pbs/search?term=gabapentin",
+      "cachePath": "reports/source-cache/gabapentin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS gabapentin",
+      "supports": [
+        "slug:gabapentin",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "gabapentin-tga-artg-66005-2026-05-10",
+      "drugSlug": "gabapentin",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 66005: NEURONTIN gabapentin 400 mg capsule",
+      "url": "https://www.tga.gov.au/resources/artg/66005",
+      "cachePath": "reports/source-cache/gabapentin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Neurontin gabapentin ARTG 66005",
+      "supports": [
+        "slug:gabapentin",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "gabapentin-tga-pi-artg-66005-2026-05-10",
+      "drugSlug": "gabapentin",
+      "sourceType": "tga-pi",
+      "title": "NEURONTIN Australian PI linked from ARTG 66005",
+      "url": "https://www.tga.gov.au/resources/artg/66005",
+      "cachePath": "reports/source-cache/gabapentin/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Neurontin gabapentin Australian Product Information",
+      "supports": [
+        "slug:gabapentin",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "gabapentin dosing and renal adjustment",
+        "CNS/respiratory depression cautions",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

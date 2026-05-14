@@ -1,0 +1,405 @@
+import { expect, test, type Page, type TestInfo } from '@playwright/test';
+
+const pageErrors = new WeakMap<Page, string[]>();
+
+interface RectInfo {
+  bottom: number;
+  height: number;
+  left: number;
+  right: number;
+  top: number;
+  width: number;
+}
+
+function round(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
+async function loadDrug(page: Page, slug: string): Promise<void> {
+  await page.goto(`/#${slug}`);
+  await expect(page.locator('.hero-name')).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('.stat-item').first()).toBeVisible({ timeout: 10_000 });
+  await page.evaluate(() => {
+    const main = document.getElementById('main');
+    if (main) main.scrollTop = 0;
+  });
+}
+
+async function expectNoPageOverflow(page: Page, context: string): Promise<void> {
+  const result = await page.evaluate(() => {
+    const viewportWidth = window.innerWidth;
+    const visibleFixed = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        '#palette.open #palettePanel, #patientPanel.open #patientPanelContent, #compareView.open, .compare-bar.visible',
+      ),
+    ).map((el) => {
+      const rect = el.getBoundingClientRect();
+      return {
+        selector: el.id ? `#${el.id}` : `.${Array.from(el.classList).join('.')}`,
+        left: Math.round(rect.left),
+        right: Math.round(rect.right),
+        width: Math.round(rect.width),
+      };
+    });
+
+    return {
+      viewportWidth,
+      documentWidth: document.documentElement.scrollWidth,
+      bodyWidth: document.body.scrollWidth,
+      mainWidth: document.getElementById('main')?.scrollWidth ?? 0,
+      visibleFixed,
+    };
+  });
+
+  expect(result.documentWidth, `${context}: document overflow`).toBeLessThanOrEqual(result.viewportWidth + 1);
+  expect(result.bodyWidth, `${context}: body overflow`).toBeLessThanOrEqual(result.viewportWidth + 1);
+  expect(result.mainWidth, `${context}: main overflow`).toBeLessThanOrEqual(result.viewportWidth + 1);
+  for (const box of result.visibleFixed) {
+    expect(box.left, `${context}: ${box.selector} left edge`).toBeGreaterThanOrEqual(-1);
+    expect(box.right, `${context}: ${box.selector} right edge`).toBeLessThanOrEqual(result.viewportWidth + 1);
+    expect(box.width, `${context}: ${box.selector} width`).toBeGreaterThan(0);
+  }
+}
+
+async function expectCoreSurfacesSane(page: Page, context: string): Promise<void> {
+  const result = await page.evaluate(() => {
+    const rectOf = (selector: string): (RectInfo & { selector: string }) | { selector: string; missing: true } => {
+      const el = document.querySelector<HTMLElement>(selector);
+      if (!el) return { selector, missing: true };
+      const rect = el.getBoundingClientRect();
+      return {
+        selector,
+        top: Math.round(rect.top),
+        bottom: Math.round(rect.bottom),
+        left: Math.round(rect.left),
+        right: Math.round(rect.right),
+        width: Math.round(rect.width),
+        height: Math.round(rect.height),
+      };
+    };
+
+    return {
+      viewportWidth: window.innerWidth,
+      viewportHeight: window.innerHeight,
+      surfaces: [
+        rectOf('.hero'),
+        rectOf('.hero-name'),
+        rectOf('.section-nav-wrap'),
+        rectOf('.stats-bar'),
+        rectOf('.sections'),
+        rectOf('.quick-card'),
+      ],
+    };
+  });
+
+  for (const surface of result.surfaces) {
+    expect('missing' in surface, `${context}: ${surface.selector} exists`).toBe(false);
+    if ('missing' in surface) continue;
+    expect(surface.width, `${context}: ${surface.selector} has width`).toBeGreaterThan(0);
+    expect(surface.height, `${context}: ${surface.selector} has height`).toBeGreaterThan(0);
+    expect(surface.left, `${context}: ${surface.selector} left edge`).toBeLessThanOrEqual(result.viewportWidth);
+    expect(surface.right, `${context}: ${surface.selector} right edge`).toBeGreaterThanOrEqual(0);
+  }
+}
+
+async function expectHeroTextAndControlsFit(page: Page, context: string): Promise<void> {
+  const result = await page.evaluate(() => {
+    const rect = (selector: string): (RectInfo & {
+      clientWidth: number;
+      scrollWidth: number;
+      selector: string;
+      text: string;
+    }) | null => {
+      const el = document.querySelector<HTMLElement>(selector);
+      if (!el) return null;
+      const box = el.getBoundingClientRect();
+      return {
+        selector,
+        top: Math.round(box.top),
+        bottom: Math.round(box.bottom),
+        left: Math.round(box.left),
+        right: Math.round(box.right),
+        width: Math.round(box.width),
+        height: Math.round(box.height),
+        clientWidth: el.clientWidth,
+        scrollWidth: el.scrollWidth,
+        text: el.textContent?.trim() ?? '',
+      };
+    };
+    const intersects = (a: RectInfo | null, b: RectInfo | null): boolean => {
+      if (!a || !b) return false;
+      return !(a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1);
+    };
+    const heroLeft = rect('.hero-left');
+    const heroName = rect('.hero-name');
+    const heroEyebrow = rect('.hero-eyebrow');
+    const heroClass = rect('.hero-class');
+    const heroRight = rect('.hero-right');
+    const heroBadge = rect('.hero-badge');
+    const heroSchedule = rect('.hero-schedule');
+    const compareButton = rect('.hero-compare-btn');
+    const favButton = rect('.fav-btn');
+    const currentDrugChip = rect('#currentDrugChip');
+    const topActions = rect('.top-actions');
+
+    return {
+      currentDrugChip,
+      heroBadge,
+      heroClass,
+      heroEyebrow,
+      heroLeft,
+      heroName,
+      heroRight,
+      intersections: {
+        nameBadge: intersects(heroName, heroBadge),
+        nameCompare: intersects(heroName, compareButton),
+        nameFav: intersects(heroName, favButton),
+        nameRight: intersects(heroName, heroRight),
+        nameSchedule: intersects(heroName, heroSchedule),
+        topbarChipActions: intersects(currentDrugChip, topActions),
+      },
+      viewportWidth: window.innerWidth,
+    };
+  });
+
+  for (const target of [result.heroLeft, result.heroName, result.heroEyebrow, result.heroClass]) {
+    expect(target, `${context}: ${target?.selector ?? 'hero text'} exists`).not.toBeNull();
+    if (!target) continue;
+    expect(target.scrollWidth, `${context}: ${target.selector} has no internal overflow (${target.text})`).toBeLessThanOrEqual(target.clientWidth + 1);
+    expect(target.left, `${context}: ${target.selector} left edge`).toBeGreaterThanOrEqual(-1);
+    expect(target.right, `${context}: ${target.selector} right edge`).toBeLessThanOrEqual(result.viewportWidth + 1);
+  }
+
+  expect(result.intersections.nameRight, `${context}: hero title must not intersect hero controls`).toBe(false);
+  expect(result.intersections.nameBadge, `${context}: hero title must not intersect hero tag`).toBe(false);
+  expect(result.intersections.nameSchedule, `${context}: hero title must not intersect schedule`).toBe(false);
+  expect(result.intersections.nameCompare, `${context}: hero title must not intersect compare button`).toBe(false);
+  expect(result.intersections.nameFav, `${context}: hero title must not intersect favourite button`).toBe(false);
+  expect(result.intersections.topbarChipActions, `${context}: topbar current-drug chip must not intersect actions`).toBe(false);
+}
+
+async function waitForPanelFit(page: Page, selector: string): Promise<void> {
+  await page.waitForFunction((panelSelector) => {
+    const el = document.querySelector(panelSelector);
+    if (!el) return false;
+    const rect = el.getBoundingClientRect();
+    return rect.left >= -1 && rect.right <= window.innerWidth + 1 && rect.width > 0 && rect.height > 0;
+  }, selector);
+}
+
+async function applyPatientEgfr(page: Page, egfr: string): Promise<void> {
+  await page.locator('#patientBtn').click();
+  await page.locator('#ppEgfr').fill(egfr);
+  await page.locator('#ppApply').click();
+  await expect(page.locator('#patientPanel')).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('#patientAlertBanner')).toBeVisible();
+}
+
+async function applyPatientScr(page: Page, scr: string): Promise<void> {
+  await page.locator('#patientBtn').click();
+  await page.locator('#ppScr').fill(scr);
+  await page.locator('#ppApply').click();
+  await expect(page.locator('#patientPanel')).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('#patientAlertBanner')).toBeVisible();
+}
+
+async function expectPatientAlertGeometry(page: Page, context: string): Promise<void> {
+  await page.evaluate(() => {
+    const main = document.getElementById('main');
+    if (main) main.scrollTop = 0;
+  });
+  const geometry = await page.locator('#patientAlertBanner').evaluate((el) => {
+    const px = (value: number): number => Math.round(value * 100) / 100;
+    const rect = (node: Element | null): RectInfo | null => {
+      if (!node) return null;
+      const box = node.getBoundingClientRect();
+      return {
+        top: Math.round(box.top),
+        bottom: Math.round(box.bottom),
+        left: Math.round(box.left),
+        right: Math.round(box.right),
+        width: Math.round(box.width),
+        height: Math.round(box.height),
+      };
+    };
+    const banner = rect(el);
+    const region = rect(document.getElementById('patientAlertRegion'));
+    const nav = rect(document.querySelector('.section-nav-wrap'));
+    const statsBar = rect(document.querySelector('.stats-bar'));
+    const action = rect(el.querySelector('.pa-section-link'));
+    const main = rect(el.querySelector('.pa-main'));
+    const styles = getComputedStyle(el);
+    const regionStyles = getComputedStyle(document.getElementById('patientAlertRegion') as HTMLElement);
+    const legacyCount = document.querySelectorAll('.pa-icon, .pa-body, .pa-list, .pa-links').length;
+
+    return {
+      action,
+      banner,
+      gapAlertToStats: banner && statsBar ? px(statsBar.top - banner.bottom) : null,
+      gapNavToAlert: banner && nav ? px(banner.top - nav.bottom) : null,
+      legacyCount,
+      main,
+      marginBottom: styles.marginBottom,
+      marginTop: styles.marginTop,
+      region,
+      regionPaddingBottom: regionStyles.paddingBottom,
+      regionPaddingTop: regionStyles.paddingTop,
+      statsBar,
+      viewportWidth: window.innerWidth,
+    };
+  });
+
+  expect(geometry.legacyCount, `${context}: no legacy patient alert markup`).toBe(0);
+  expect(geometry.banner, `${context}: alert banner exists`).not.toBeNull();
+  expect(geometry.region, `${context}: alert region exists`).not.toBeNull();
+  expect(geometry.marginTop, `${context}: banner should not own outer top spacing`).toBe('0px');
+  expect(geometry.marginBottom, `${context}: banner should not own outer bottom spacing`).toBe('0px');
+  expect(geometry.gapNavToAlert, `${context}: alert should not attach to section nav`).toBeGreaterThan(0);
+  expect(geometry.gapAlertToStats, `${context}: alert should not attach to stats row`).toBeGreaterThan(0);
+  expect(
+    Math.abs((geometry.gapNavToAlert ?? 0) - (geometry.gapAlertToStats ?? 0)),
+    `${context}: alert top and bottom spacing should be balanced`,
+  ).toBeLessThanOrEqual(3);
+  expect(geometry.regionPaddingTop, `${context}: region top padding set`).not.toBe('0px');
+  expect(geometry.regionPaddingBottom, `${context}: region bottom padding set`).not.toBe('0px');
+
+  if (geometry.banner && geometry.action) {
+    expect(geometry.action.left, `${context}: action stays inside alert left edge`).toBeGreaterThanOrEqual(geometry.banner.left - 1);
+    expect(geometry.action.right, `${context}: action stays inside alert right edge`).toBeLessThanOrEqual(geometry.banner.right + 1);
+  }
+  if (geometry.banner && geometry.viewportWidth <= 430) {
+    expect(geometry.banner.width, `${context}: mobile alert remains viewport-contained`).toBeLessThanOrEqual(geometry.viewportWidth - 20);
+  }
+  if (geometry.main && geometry.action && geometry.viewportWidth >= 700) {
+    expect(geometry.action.left - geometry.main.right, `${context}: action should not detach from alert text`).toBeLessThanOrEqual(360);
+  }
+}
+
+test.beforeEach(async ({ page }) => {
+  const errors: string[] = [];
+  await page.addInitScript(() => window.localStorage.clear());
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  page.on('pageerror', (error) => errors.push(error.message));
+  pageErrors.set(page, errors);
+});
+
+test.afterEach(async ({ page }, testInfo: TestInfo) => {
+  await expectNoPageOverflow(page, `${testInfo.project.name} ${testInfo.title}`);
+  expect(pageErrors.get(page) ?? [], `${testInfo.project.name}: browser console/page errors`).toEqual([]);
+});
+
+test('patient alert keeps balanced spacing and attached controls', async ({ page }, testInfo) => {
+  const cases = [
+    { kind: 'egfr', value: '3', slug: 'hydrochlorothiazide' },
+    { kind: 'scr', value: '121', slug: 'acamprosate' },
+  ];
+
+  for (const testCase of cases) {
+    await test.step(testCase.slug, async () => {
+      await loadDrug(page, testCase.slug);
+      if (testCase.kind === 'scr') await applyPatientScr(page, testCase.value);
+      else await applyPatientEgfr(page, testCase.value);
+      await expectPatientAlertGeometry(page, `${testInfo.project.name} ${testCase.slug}`);
+      await page.locator('.pa-section-link').click();
+      await expect(page.locator('.section').filter({ hasText: 'Contraindications' }).first()).toBeVisible();
+    });
+  }
+});
+
+test('hidden and visible surfaces do not reserve stale space', async ({ page }, testInfo) => {
+  await loadDrug(page, 'hydrochlorothiazide');
+  const hiddenState = await page.evaluate(() => {
+    const region = document.getElementById('patientAlertRegion')?.getBoundingClientRect();
+    const banner = document.getElementById('patientAlertBanner')?.getBoundingClientRect();
+    const nav = document.querySelector('.section-nav-wrap')?.getBoundingClientRect();
+    const stats = document.querySelector('.stats-bar')?.getBoundingClientRect();
+    return {
+      bannerHeight: banner?.height ?? 0,
+      gapNavToStats: nav && stats ? Math.round(stats.top - nav.bottom) : null,
+      regionHeight: region?.height ?? 0,
+    };
+  });
+  expect(hiddenState.regionHeight, `${testInfo.project.name}: hidden alert region height`).toBe(0);
+  expect(hiddenState.bannerHeight, `${testInfo.project.name}: hidden alert banner height`).toBe(0);
+  expect(hiddenState.gapNavToStats, `${testInfo.project.name}: hidden alert leaves no spacer`).toBeLessThanOrEqual(1);
+
+  await applyPatientEgfr(page, '3');
+  await expectPatientAlertGeometry(page, `${testInfo.project.name} visible alert`);
+});
+
+test('palette, patient panel, and compare surfaces remain viewport-contained', async ({ page }, testInfo) => {
+  await loadDrug(page, 'acamprosate');
+
+  await page.locator('#paletteBtn').click();
+  await expect(page.locator('#palette')).toHaveAttribute('aria-hidden', 'false');
+  await expectNoPageOverflow(page, `${testInfo.project.name} palette open`);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#palette')).toHaveAttribute('aria-hidden', 'true');
+
+  await page.locator('#patientBtn').click();
+  await expect(page.locator('#patientPanel')).toHaveAttribute('aria-hidden', 'false');
+  await waitForPanelFit(page, '#patientPanelContent');
+  await expectNoPageOverflow(page, `${testInfo.project.name} patient panel open`);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#patientPanel')).toHaveAttribute('aria-hidden', 'true');
+
+  await page.goto('/#compare=acamprosate,bupropion-sr');
+  await expect(page.locator('#compareView')).toHaveAttribute('aria-hidden', 'false', { timeout: 15_000 });
+  await expectNoPageOverflow(page, `${testInfo.project.name} compare open`);
+  const compareGeometry = await page.evaluate(() => {
+    const view = document.getElementById('compareView');
+    const tabBar = document.querySelector<HTMLElement>('#compareTable .cv-mobile-tabs');
+    const firstUnscopedTabBar = document.querySelector<HTMLElement>('.cv-mobile-tabs');
+    const close = document.getElementById('compareClose')?.getBoundingClientRect();
+    const header = document.querySelector('#compareView .cv-header')?.getBoundingClientRect();
+    const activeHeaders = Array.from(document.querySelectorAll<HTMLElement>('#compareTable .cv-drug-header'))
+      .filter((el) => getComputedStyle(el).display !== 'none').length;
+    return {
+      closeInsideHeader: !!close && !!header && close.left >= header.left && close.right <= header.right && close.top >= header.top && close.bottom <= header.bottom,
+      firstTabIsScoped: !firstUnscopedTabBar || firstUnscopedTabBar === tabBar,
+      hasAmbiguousClass: view?.classList.contains('cv-mobile-tabs') ?? false,
+      hasMobileMode: view?.classList.contains('cv-mobile-tab-mode') ?? false,
+      activeHeaders,
+      width: window.innerWidth,
+    };
+  });
+  expect(compareGeometry.hasAmbiguousClass, `${testInfo.project.name}: #compareView must not use tab-bar class`).toBe(false);
+  expect(compareGeometry.closeInsideHeader, `${testInfo.project.name}: compare close button remains inside header`).toBe(true);
+  if (compareGeometry.width <= 600) {
+    expect(compareGeometry.firstTabIsScoped, `${testInfo.project.name}: only scoped compare tab bar should use .cv-mobile-tabs`).toBe(true);
+    expect(compareGeometry.hasMobileMode, `${testInfo.project.name}: mobile tab state class applied`).toBe(true);
+    expect(compareGeometry.activeHeaders, `${testInfo.project.name}: mobile compare shows one active drug card`).toBe(1);
+  } else {
+    expect(compareGeometry.hasMobileMode, `${testInfo.project.name}: desktop compare has no stale mobile state`).toBe(false);
+  }
+  await page.locator('#compareClose').click();
+  await expect(page.locator('#compareView')).toHaveAttribute('aria-hidden', 'true');
+});
+
+test('core drug page surfaces have sane placement after navigation', async ({ page }, testInfo) => {
+  for (const slug of ['hydrochlorothiazide', 'acamprosate', 'nicotine-inhalator']) {
+    await test.step(slug, async () => {
+      await loadDrug(page, slug);
+      await expectCoreSurfacesSane(page, `${testInfo.project.name} ${slug}`);
+      await expectNoPageOverflow(page, `${testInfo.project.name} ${slug}`);
+    });
+  }
+});
+
+test('hero titles and controls do not collide on representative long-name drugs', async ({ page }, testInfo) => {
+  for (const slug of [
+    'hydrochlorothiazide',
+    'diphenhydramine',
+    'adrenaline-epinephrine',
+    'lignocaine-lidocaine-sc',
+    'nicotine-sublingual-tablet',
+    'buprenorphine-naloxone',
+  ]) {
+    await test.step(slug, async () => {
+      await loadDrug(page, slug);
+      await expectHeroTextAndControlsFit(page, `${testInfo.project.name} ${slug}`);
+    });
+  }
+});

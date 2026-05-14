@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-12T10:44:00.059Z",
+  "group": "sedatives-acute-calming",
+  "mode": "appraise",
+  "drugSlug": "oxazepam",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "oxazepam-tga-search-2026-05-12",
+      "drugSlug": "oxazepam",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Oxazepam",
+      "url": "https://www.tga.gov.au/search?keywords=Oxazepam",
+      "cachePath": "reports/source-cache/oxazepam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Oxazepam",
+      "supports": [
+        "slug:oxazepam"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "oxazepam-pbs-search-2026-05-12",
+      "drugSlug": "oxazepam",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: oxazepam",
+      "url": "https://www.pbs.gov.au/pbs/search?term=oxazepam",
+      "cachePath": "reports/source-cache/oxazepam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "PBS oxazepam",
+      "supports": [
+        "slug:oxazepam",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "oxazepam-tga-artg-174675-2026-05-12",
+      "drugSlug": "oxazepam",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 174675: SEREPAX oxazepam 15 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/174675",
+      "cachePath": "reports/source-cache/oxazepam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Serepax oxazepam ARTG 174675",
+      "supports": [
+        "slug:oxazepam",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "oxazepam-tga-pi-artg-174675-2026-05-12",
+      "drugSlug": "oxazepam",
+      "sourceType": "tga-pi",
+      "title": "SEREPAX Australian PI linked from ARTG 174675",
+      "url": "https://www.tga.gov.au/resources/artg/174675",
+      "cachePath": "reports/source-cache/oxazepam/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Serepax oxazepam Australian Product Information",
+      "supports": [
+        "slug:oxazepam",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "benzodiazepine dosing and dependence/withdrawal warnings",
+        "respiratory depression and CNS depressant interaction warnings",
+        "pregnancy/category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

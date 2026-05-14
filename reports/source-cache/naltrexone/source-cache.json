@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-05-10T13:18:54.787Z",
+  "group": "addiction",
+  "mode": "appraise",
+  "drugSlug": "naltrexone",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "naltrexone-tga-artg-386566-2026-05-10",
+      "drugSlug": "naltrexone",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 386566: NALTREXONE SXP naltrexone hydrochloride 50 mg tablet blister pack",
+      "url": "https://www.tga.gov.au/resources/artg/386566",
+      "cachePath": "reports/source-cache/naltrexone/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "naltrexone hydrochloride ARTG 386566",
+      "supports": [
+        "slug:naltrexone",
+        "Australian ARTG entry",
+        "product identity",
+        "PI/CMI links available"
+      ],
+      "limitations": [
+        "Batch source pack metadata only. Do not change clinical or regulatory content from this source without exact before/after evidence review."
+      ]
+    },
+    {
+      "sourceId": "naltrexone-pbs-8370m-2026-05-10",
+      "drugSlug": "naltrexone",
+      "sourceType": "pbs",
+      "title": "PBS item 8370M: NALTREXONE naltrexone hydrochloride 50 mg tablet",
+      "url": "https://www.pbs.gov.au/medicine/item/8370M",
+      "cachePath": "reports/source-cache/naltrexone/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS 8370M naltrexone hydrochloride 50 mg tablet",
+      "supports": [
+        "slug:naltrexone",
+        "PBS item 8370M",
+        "Authority Required (STREAMLINED)",
+        "Alcohol dependence and relapse-prevention restrictions"
+      ],
+      "limitations": [
+        "PBS supports access/restriction wording; clinical precautions use Product Information."
+      ]
+    },
+    {
+      "sourceId": "naltrexone-tga-artg-386568-2026-05-10",
+      "drugSlug": "naltrexone",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 386568: ARX-NALTREXONE naltrexone hydrochloride 50 mg tablet bottle",
+      "url": "https://www.tga.gov.au/resources/artg/386568",
+      "cachePath": "reports/source-cache/naltrexone/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "naltrexone ARTG 386568 ARX-NALTREXONE",
+      "supports": [
+        "slug:naltrexone",
+        "Australian registered naltrexone hydrochloride 50 mg tablet product"
+      ],
+      "limitations": [
+        "ARTG confirms product identity; dosing and contraindications use Product Information."
+      ]
+    },
+    {
+      "sourceId": "naltrexone-tga-pi-arx-2026-05-10",
+      "drugSlug": "naltrexone",
+      "sourceType": "tga-pi",
+      "title": "ARX-NALTREXONE Australian Product Information",
+      "url": "https://www.ebs.tga.gov.au/ebs/picmi/picmirepository.nsf/pdf?OpenAgent&id=CP-2024-PI-01545-1",
+      "cachePath": "reports/source-cache/naltrexone/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "ARX-NALTREXONE Product Information naltrexone hydrochloride",
+      "supports": [
+        "reviewed-full-entry",
+        "Alcohol dependence indication within comprehensive treatment program",
+        "Adjunctive therapy in maintenance of formerly opioid-dependent patients who have ceased opioids",
+        "Alcohol dependence dose 50 mg once daily",
+        "Opioid-dependence relapse-prevention initiation requires opioid-free 7-10 days, no withdrawal signs, and urine/naloxone challenge if uncertain",
+        "Contraindications include opioid analgesics, current opioid dependence, acute opioid withdrawal, failed naloxone challenge or positive opioid screen, acute hepatitis or liver failure, and hypersensitivity",
+        "Caution in renal impairment because naltrexone and metabolite are primarily excreted in urine",
+        "Hepatic exposure increases in compensated and decompensated cirrhosis; active liver disease requires careful consideration",
+        "Pregnancy category B3 and use only if benefit justifies risk; nursing caution because excretion in human milk is unknown",
+        "Opioid blockade can lead to fatal overdose if patients try to overcome blockade; after stopping naltrexone, lower opioid doses may be dangerous",
+        "Emergency opioid analgesia may require higher doses and deeper/prolonged respiratory depression",
+        "Half-life about 4 hours for naltrexone and 13 hours for 6-beta-naltrexol"
+      ],
+      "limitations": [
+        "Public PI PDF requires the TGA PI/CMI licence flow; cache stores metadata and short claim summaries only."
+      ]
+    },
+    {
+      "sourceId": "naltrexone-matod-guidelines-2026-05-10",
+      "drugSlug": "naltrexone",
+      "sourceType": "australian-guideline",
+      "title": "National guidelines for medication-assisted treatment of opioid dependence",
+      "url": "https://www.health.gov.au/sites/default/files/national-guidelines-for-medication-assisted-treatment-of-opioid-dependence_0.pdf",
+      "cachePath": "reports/source-cache/naltrexone/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Australian MATOD guidelines oral naltrexone opioid dependence",
+      "supports": [
+        "slug:naltrexone",
+        "Oral naltrexone is not recommended for routine opioid-dependence maintenance because retention/compliance are poor",
+        "May be considered only for selected highly motivated patients with supervision"
+      ],
+      "limitations": [
+        "Guideline context refines clinical-place wording; exact product contraindications use PI."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 0
+}

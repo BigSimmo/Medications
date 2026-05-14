@@ -1,0 +1,111 @@
+{
+  "generatedAt": "2026-05-12T05:10:09.634Z",
+  "group": "remaining-general",
+  "mode": "appraise",
+  "drugSlug": "psyllium",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "psyllium-tga-search-2026-05-12",
+      "drugSlug": "psyllium",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Psyllium",
+      "url": "https://www.tga.gov.au/search?keywords=Psyllium",
+      "cachePath": "reports/source-cache/psyllium/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Psyllium",
+      "supports": [
+        "slug:psyllium"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "psyllium-pbs-search-2026-05-12",
+      "drugSlug": "psyllium",
+      "sourceType": "pbs",
+      "title": "PBS search: Psyllium",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Psyllium",
+      "cachePath": "reports/source-cache/psyllium/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "Psyllium",
+      "supports": [
+        "slug:psyllium"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "psyllium-state-health-seslhd-psyllium-2026-05-12",
+      "drugSlug": "psyllium",
+      "sourceType": "state-health",
+      "title": "SESLHD constipation prevention and management guideline: psyllium bulk-forming laxatives",
+      "url": "https://www.seslhd.health.nsw.gov.au/sites/default/files/documents/SESLHDGL%20098%20-%20Constipation%20-%20Prevention%20and%20Management.pdf",
+      "cachePath": "reports/source-cache/psyllium/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "SESLHD psyllium bulk-forming laxative adequate fluid",
+      "supports": [
+        "slug:psyllium",
+        "reviewed-full-entry",
+        "Australian state-health bulk-forming laxative guidance",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "psyllium-state-health-pch-fibre-2026-05-12",
+      "drugSlug": "psyllium",
+      "sourceType": "state-health",
+      "title": "Perth Children's Hospital constipation in children health facts: fibre guidance",
+      "url": "https://pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Patients-and-Families/Health-facts/Constipation-in-children.pdf",
+      "cachePath": "reports/source-cache/psyllium/source-cache.json",
+      "checkedAt": "2026-05-12",
+      "lookupTerm": "PCH constipation children fibre psyllium",
+      "supports": [
+        "slug:psyllium",
+        "reviewed-full-entry",
+        "Australian paediatric fibre guidance",
+        "identity",
+        "formulation/access",
+        "dose",
+        "maximum dose",
+        "renal/hepatic advice",
+        "pregnancy/lactation",
+        "contraindications/populations",
+        "interactions",
+        "monitoring/cautions",
+        "patient-context metadata",
+        "GI motility/acid suppression warnings",
+        "bowel preparation/constipation indications",
+        "fluid and electrolyte warnings",
+        "IBD treatment and monitoring",
+        "rectal/oral formulation distinctions"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 2
+}

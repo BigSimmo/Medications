@@ -1,0 +1,129 @@
+{
+  "generatedAt": "2026-05-13T03:44:30.891Z",
+  "group": "high-risk-general",
+  "mode": "appraise",
+  "drugSlug": "clotrimazole",
+  "appraised": true,
+  "appraisalStatus": "edited",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "clotrimazole-tga-search-2026-05-13",
+      "drugSlug": "clotrimazole",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Clotrimazole",
+      "url": "https://www.tga.gov.au/search?keywords=Clotrimazole",
+      "cachePath": "reports/source-cache/clotrimazole/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Clotrimazole",
+      "supports": [
+        "slug:clotrimazole"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "clotrimazole-pbs-search-2026-05-13",
+      "drugSlug": "clotrimazole",
+      "sourceType": "pbs",
+      "title": "PBS search: Clotrimazole",
+      "url": "https://www.pbs.gov.au/pbs/search?term=Clotrimazole",
+      "cachePath": "reports/source-cache/clotrimazole/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Clotrimazole",
+      "supports": [
+        "slug:clotrimazole"
+      ],
+      "limitations": [
+        "Search URL only. Exact PBS item/restriction evidence must be recorded before PBS/access edits."
+      ]
+    },
+    {
+      "sourceId": "clotrimazole-tga-artg-18704-2026-05-13",
+      "drugSlug": "clotrimazole",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 18704: CANESTEN CLOTRIMAZOLE THRUSH 3 DAY CREAM",
+      "url": "https://www.tga.gov.au/resources/artg/18704",
+      "cachePath": "reports/source-cache/clotrimazole/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Canesten clotrimazole ARTG 18704",
+      "supports": [
+        "slug:clotrimazole",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "clotrimazole-acsqhc-canesten-cmi-2026-05-13",
+      "drugSlug": "clotrimazole",
+      "sourceType": "tga-cmi",
+      "title": "Australian CMI: Canesten Clotrimazole Thrush 1 Day Cream",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/canesten-clotrimazole-thrush-treatment-once-cream-10",
+      "cachePath": "reports/source-cache/clotrimazole/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "Canesten clotrimazole Australian CMI",
+      "supports": [
+        "slug:clotrimazole",
+        "reviewed-full-entry",
+        "Australian Consumer Medicine Information",
+        "antimicrobial indication/access",
+        "dose and formulation review",
+        "contraindications/populations",
+        "renal/hepatic safety warnings",
+        "pregnancy/lactation status",
+        "interactions, monitoring and counselling"
+      ],
+      "limitations": [
+        "CMI is used where a current public PI was not identified; re-open the linked CMI and relevant ARTG page before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "clotrimazole-tga-clotrimazole-scheduling-pregnancy-2026-05-13",
+      "drugSlug": "clotrimazole",
+      "sourceType": "tga-safety-alert",
+      "title": "TGA scheduling/public consultation evidence: clotrimazole pregnancy category and low systemic absorption",
+      "url": "https://www.tga.gov.au/sites/default/files/notice-interim-decisions-proposed-amendments-poisons-standard-acms-and-joint-acms-accs-meetings-june-2020.pdf",
+      "cachePath": "reports/source-cache/clotrimazole/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "TGA clotrimazole scheduling pregnancy category A vaginal clotrimazole",
+      "supports": [
+        "slug:clotrimazole",
+        "reviewed-full-entry",
+        "pregnancy category",
+        "low systemic absorption",
+        "topical/vaginal formulation context"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "clotrimazole-pbs-not-listed-checked-2026-05-13",
+      "drugSlug": "clotrimazole",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: clotrimazole",
+      "url": "https://www.pbs.gov.au/pbs/search?term=clotrimazole",
+      "cachePath": "reports/source-cache/clotrimazole/source-cache.json",
+      "checkedAt": "2026-05-13",
+      "lookupTerm": "PBS clotrimazole",
+      "supports": [
+        "slug:clotrimazole",
+        "reviewed-full-entry",
+        "pbs-not-listed-checked"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 1,
+  "searchOnlySourceCount": 2
+}

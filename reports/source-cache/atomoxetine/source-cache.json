@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-05-10T15:08:49.162Z",
+  "group": "adhd-stimulants",
+  "mode": "appraise",
+  "drugSlug": "atomoxetine",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "atomoxetine-tga-search-2026-05-10",
+      "drugSlug": "atomoxetine",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Atomoxetine",
+      "url": "https://www.tga.gov.au/search?keywords=Atomoxetine",
+      "cachePath": "reports/source-cache/atomoxetine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Atomoxetine",
+      "supports": [
+        "slug:atomoxetine"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "atomoxetine-pbs-search-2026-05-10",
+      "drugSlug": "atomoxetine",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: atomoxetine",
+      "url": "https://www.pbs.gov.au/pbs/search?term=atomoxetine",
+      "cachePath": "reports/source-cache/atomoxetine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS atomoxetine",
+      "supports": [
+        "slug:atomoxetine",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "atomoxetine-tga-artg-238366-2026-05-10",
+      "drugSlug": "atomoxetine",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 238366: ATOMOXETINE SANDOZ atomoxetine 10 mg capsule",
+      "url": "https://www.tga.gov.au/resources/artg/238366",
+      "cachePath": "reports/source-cache/atomoxetine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Atomoxetine Sandoz ARTG 238366",
+      "supports": [
+        "slug:atomoxetine",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "atomoxetine-tga-pi-artg-238366-2026-05-10",
+      "drugSlug": "atomoxetine",
+      "sourceType": "tga-pi",
+      "title": "ATOMOXETINE SANDOZ Australian PI linked from ARTG 238366",
+      "url": "https://www.tga.gov.au/resources/artg/238366",
+      "cachePath": "reports/source-cache/atomoxetine/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Atomoxetine Australian Product Information",
+      "supports": [
+        "slug:atomoxetine",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "atomoxetine dosing and CYP2D6 interaction cautions",
+        "hepatic impairment dose adjustment and severe hepatic warning",
+        "suicidal ideation, cardiovascular, and pregnancy cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}

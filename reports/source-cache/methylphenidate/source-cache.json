@@ -1,0 +1,132 @@
+{
+  "generatedAt": "2026-05-10T15:08:49.162Z",
+  "group": "adhd-stimulants",
+  "mode": "appraise",
+  "drugSlug": "methylphenidate",
+  "appraised": true,
+  "appraisalStatus": "already-current",
+  "cacheRule": "Metadata cache only. It records exact public source locations and review limitations; it is not a reproduced PI/PBS text cache.",
+  "sources": [
+    {
+      "sourceId": "methylphenidate-tga-search-2026-05-10",
+      "drugSlug": "methylphenidate",
+      "sourceType": "tga-artg",
+      "title": "TGA search: Methylphenidate",
+      "url": "https://www.tga.gov.au/search?keywords=Methylphenidate",
+      "cachePath": "reports/source-cache/methylphenidate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Methylphenidate",
+      "supports": [
+        "slug:methylphenidate"
+      ],
+      "limitations": [
+        "Search URL only. Exact ARTG entry and Australian PI/CMI source must be recorded before clinical or regulatory edits."
+      ]
+    },
+    {
+      "sourceId": "methylphenidate-pbs-search-2026-05-10",
+      "drugSlug": "methylphenidate",
+      "sourceType": "pbs",
+      "title": "PBS listing search checked: methylphenidate",
+      "url": "https://www.pbs.gov.au/pbs/search?term=methylphenidate",
+      "cachePath": "reports/source-cache/methylphenidate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "PBS methylphenidate",
+      "supports": [
+        "slug:methylphenidate",
+        "reviewed-full-entry",
+        "pbs-item"
+      ],
+      "limitations": [
+        "PBS search/source status is used for access-status appraisal. Recheck item pages and restrictions before prescribing or syncing production data.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "methylphenidate-tga-artg-11052-2026-05-10",
+      "drugSlug": "methylphenidate",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 11052: RITALIN 10 methylphenidate 10 mg tablet",
+      "url": "https://www.tga.gov.au/resources/artg/11052",
+      "cachePath": "reports/source-cache/methylphenidate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Ritalin methylphenidate ARTG 11052",
+      "supports": [
+        "slug:methylphenidate",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "methylphenidate-tga-pi-artg-11052-2026-05-10",
+      "drugSlug": "methylphenidate",
+      "sourceType": "tga-pi",
+      "title": "RITALIN 10 Australian PI linked from ARTG 11052",
+      "url": "https://www.tga.gov.au/resources/artg/11052",
+      "cachePath": "reports/source-cache/methylphenidate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Ritalin methylphenidate Australian Product Information",
+      "supports": [
+        "slug:methylphenidate",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "immediate-release methylphenidate dosing",
+        "cardiovascular, psychiatric, growth/appetite, misuse/diversion, and MAOI warnings",
+        "pregnancy category and population cautions"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "methylphenidate-tga-artg-93863-2026-05-10",
+      "drugSlug": "methylphenidate",
+      "sourceType": "tga-artg",
+      "title": "TGA ARTG 93863: CONCERTA methylphenidate 36 mg modified-release tablet",
+      "url": "https://www.tga.gov.au/resources/artg/93863",
+      "cachePath": "reports/source-cache/methylphenidate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Concerta methylphenidate ARTG 93863",
+      "supports": [
+        "slug:methylphenidate",
+        "reviewed-full-entry",
+        "Australian ARTG entry",
+        "product identity",
+        "schedule/formulation anchor"
+      ],
+      "limitations": [
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    },
+    {
+      "sourceId": "methylphenidate-tga-pi-artg-93863-2026-05-10",
+      "drugSlug": "methylphenidate",
+      "sourceType": "tga-pi",
+      "title": "CONCERTA Australian PI linked from ARTG 93863",
+      "url": "https://www.tga.gov.au/resources/artg/93863",
+      "cachePath": "reports/source-cache/methylphenidate/source-cache.json",
+      "checkedAt": "2026-05-10",
+      "lookupTerm": "Concerta methylphenidate Australian Product Information",
+      "supports": [
+        "slug:methylphenidate",
+        "reviewed-full-entry",
+        "Australian Product Information linked from ARTG entry",
+        "extended-release methylphenidate dosing/formulation",
+        "do-not-crush modified-release formulation advice",
+        "cardiovascular and growth monitoring warnings"
+      ],
+      "limitations": [
+        "ARTG page is used as the durable public anchor for the current PI/CMI download links; re-open the linked PDF before production prescribing reliance.",
+        "Human clinical review remains required before real-world prescribing reliance."
+      ]
+    }
+  ],
+  "proposedEditCount": 0,
+  "searchOnlySourceCount": 1
+}
