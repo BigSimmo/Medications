@@ -7,7 +7,7 @@ Use this workflow whenever you want to send local app changes to GitHub.
 From PowerShell:
 
 ```powershell
-cd "C:\Users\joshs\Documents\clinical-drug-guide-smart-intake"
+cd "C:\Users\joshs\OneDrive\Documents\Medication-App-Clean"
 .\scripts\publish-to-github.ps1 -Message "Describe what changed"
 ```
 
@@ -36,7 +36,7 @@ This is an explicit publish action. The project is not configured to push after 
 The script will:
 
 1. initialise Git if needed
-2. connect the repo to `https://github.com/BigSimmo/prescribing.git`
+2. connect the repo to `https://github.com/BigSimmo/medication-app-clean.git`
 3. run `pnpm run verify` or, in the local Codex/Windows shell, `node scripts/run-local-checks.mjs verify`
 4. stage changed files
 5. block database dumps and secret-like files
@@ -68,7 +68,7 @@ This project can automatically push after a successful local Git commit.
 Enable it:
 
 ```powershell
-cd "C:\Users\joshs\Documents\clinical-drug-guide-smart-intake"
+cd "C:\Users\joshs\OneDrive\Documents\Medication-App-Clean"
 .\scripts\enable-auto-push.ps1
 ```
 

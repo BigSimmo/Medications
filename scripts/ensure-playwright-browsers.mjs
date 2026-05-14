@@ -18,7 +18,10 @@ if (!playwrightBin) {
 }
 
 const command = isWindows ? process.env.ComSpec || "cmd.exe" : playwrightBin;
-const args = isWindows ? ["/d", "/c", playwrightBin, "install", "chromium"] : ["install", "chromium"];
+const installArgs = process.env.GITHUB_ACTIONS === "true" && process.platform === "linux"
+  ? ["install", "--with-deps", "chromium"]
+  : ["install", "chromium"];
+const args = isWindows ? ["/d", "/c", playwrightBin, ...installArgs] : installArgs;
 const result = spawnSync(command, args, {
   cwd: ROOT,
   env: process.env,

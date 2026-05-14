@@ -4,9 +4,9 @@ Generated: 2026-05-13T10:28:19.225Z
 
 ## Source And Destination
 
-- Source: `C:\Users\joshs\Documents\clinical-drug-guide-smart-intake`
+- Current clean repository: `C:\Users\joshs\OneDrive\Documents\Medication-App-Clean`
 - Reference zip inspected: `C:\Users\joshs\Downloads\prescribing-main.zip`
-- Destination: `C:\Users\joshs\Documents\Medication-App-Clean`
+- Original clean export destination: `C:\Users\joshs\Documents\Medication-App-Clean`
 
 ## Application Identity
 

@@ -1,6 +1,6 @@
 param(
   [string]$Message = "",
-  [string]$RemoteUrl = "https://github.com/BigSimmo/prescribing.git",
+  [string]$RemoteUrl = "https://github.com/BigSimmo/medication-app-clean.git",
   [string]$Branch = "main",
   [switch]$SkipVerify,
   [switch]$AllowDatabaseFiles

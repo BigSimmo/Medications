@@ -2,9 +2,9 @@
 
 Clean standalone export of the Medication App / Clinical Drug Guide.
 
-This project was isolated from the chat-refined source repo at:
+This repository is the clean standalone source tree at:
 
-`C:\Users\joshs\Documents\clinical-drug-guide-smart-intake`
+`C:\Users\joshs\OneDrive\Documents\Medication-App-Clean`
 
 The older zip export at `C:\Users\joshs\Downloads\prescribing-main.zip` was inspected but not used as the source of truth because it lacks the newer source-backed content workflow and appraiser system.
 
@@ -25,7 +25,10 @@ The older zip export at `C:\Users\joshs\Downloads\prescribing-main.zip` was insp
 
 ## Install
 
+`npm ci` is the recommended clean install path for GitHub Actions and final local preflight checks. `pnpm install` remains supported for local workspace development.
+
 ```powershell
+npm ci
 pnpm install
 ```
 
@@ -53,6 +56,9 @@ pnpm run db:sync-local -- --write
 ## Core Checks
 
 ```powershell
+npm run final:preflight
+npm run check
+npm run test:ui
 pnpm run identity:audit
 pnpm run content:coverage
 pnpm run content:verify
