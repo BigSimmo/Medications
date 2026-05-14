@@ -12,11 +12,6 @@ $AssertProject = Join-Path $ScriptDir "assert-project-boundary.ps1"
 $EnsurePort = Join-Path $ScriptDir "ensure-project-port.ps1"
 $AssertLocalApp = Join-Path $ScriptDir "assert-local-app.ps1"
 
-function Escape-SingleQuotedPowerShell {
-  param([string]$Value)
-  return $Value.Replace("'", "''")
-}
-
 Push-Location $ProjectRoot
 try {
   & $AssertProject
@@ -44,17 +39,11 @@ try {
   Set-Content -LiteralPath $OutLog -Value "" -Encoding UTF8
   Set-Content -LiteralPath $ErrLog -Value "" -Encoding UTF8
 
-  $ChildCommand = @"
-`$ErrorActionPreference = 'Stop'
-Set-Location -LiteralPath '$(Escape-SingleQuotedPowerShell $ProjectRoot)'
-`$env:PORT = '$ExpectedPort'
-`$env:FIXTURE_MODE = '1'
-`$env:API_UPSTREAM = ''
-& '$(Escape-SingleQuotedPowerShell $Node)' '$(Escape-SingleQuotedPowerShell $ServerScript)' 1>> '$(Escape-SingleQuotedPowerShell $OutLog)' 2>> '$(Escape-SingleQuotedPowerShell $ErrLog)'
-"@
-  $EncodedCommand = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($ChildCommand))
-  $Launcher = (Get-Command powershell.exe -ErrorAction Stop).Source
-  $CommandLine = "`"$Launcher`" -NoProfile -ExecutionPolicy Bypass -EncodedCommand $EncodedCommand"
+  $ComSpec = $env:ComSpec
+  if ([string]::IsNullOrWhiteSpace($ComSpec)) {
+    $ComSpec = (Get-Command cmd.exe -ErrorAction Stop).Source
+  }
+  $CommandLine = "`"$ComSpec`" /d /s /c `"`"$Node`" `"$ServerScript`" --port $ExpectedPort --fixture 1>> `"$OutLog`" 2>> `"$ErrLog`"`""
 
   try {
     $Startup = ([WmiClass]"Win32_ProcessStartup").CreateInstance()
@@ -71,10 +60,10 @@ Set-Location -LiteralPath '$(Escape-SingleQuotedPowerShell $ProjectRoot)'
     $OldFixtureMode = $env:FIXTURE_MODE
     $OldApiUpstream = $env:API_UPSTREAM
     try {
-      $env:PORT = [string]$ExpectedPort
-      $env:FIXTURE_MODE = "1"
-      $env:API_UPSTREAM = ""
-      $Proc = Start-Process -FilePath $Node -ArgumentList @($ServerScript) -WorkingDirectory $ProjectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput $OutLog -RedirectStandardError $ErrLog
+      $env:PORT = $null
+      $env:FIXTURE_MODE = $null
+      $env:API_UPSTREAM = $null
+      $Proc = Start-Process -FilePath $Node -ArgumentList @($ServerScript, "--port", [string]$ExpectedPort, "--fixture") -WorkingDirectory $ProjectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput $OutLog -RedirectStandardError $ErrLog
       $StartedPid = $Proc.Id
     }
     finally {

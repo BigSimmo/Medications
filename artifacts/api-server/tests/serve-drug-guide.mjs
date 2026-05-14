@@ -6,9 +6,16 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ID = 'medication-app-clean';
 const APP_TITLE = 'Clinical Drug Guide — WA Health';
-const PORT = parseInt(process.env.PORT || '19556', 10);
-const API_UPSTREAM = process.env.API_UPSTREAM || '';
-const FIXTURE_MODE = process.env.FIXTURE_MODE === '1';
+
+function cliValue(name) {
+  const index = process.argv.indexOf(name);
+  if (index === -1 || index + 1 >= process.argv.length) return '';
+  return process.argv[index + 1];
+}
+
+const PORT = parseInt(cliValue('--port') || process.env.PORT || '19556', 10);
+const API_UPSTREAM = cliValue('--api-upstream') || process.env.API_UPSTREAM || '';
+const FIXTURE_MODE = process.argv.includes('--fixture') || process.env.FIXTURE_MODE === '1';
 const HTML_PATH = path.resolve(__dirname, '../clinical-drug-guide.html');
 const STATIC_DIR = path.resolve(__dirname, '../static');
 const SNAPSHOT_PATH = path.resolve(__dirname, '../../../scripts/src/drugs-snapshot.json');

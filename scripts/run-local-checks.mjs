@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { performance } from "node:perf_hooks";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -11,6 +12,7 @@ const DB_DIR = path.join(ROOT, "lib", "db");
 const isWindows = process.platform === "win32";
 const PROJECT_ID = "medication-app-clean";
 const DISPLAY_NAME = "Clinical Drug Guide — WA Health";
+const REPORTS_DIR = path.join(ROOT, "reports");
 
 function bin(packageDir, name) {
   const binaryName = isWindows ? `${name}.CMD` : name;
@@ -252,6 +254,8 @@ const checks = {
   },
 };
 
+const checkNames = new Map(Object.entries(checks).map(([name, fn]) => [fn, name]));
+
 const modes = {
   audit: [checks.audit],
   "design:audit": [checks.designAudit],
@@ -300,6 +304,25 @@ const modes = {
     checks.designBugs,
     checks.allDrugs,
   ],
+  quick: [
+    checks.audit,
+    checks.designAudit,
+    checks.typecheck,
+    checks.unit,
+    checks.smoke,
+    checks.diagnostic,
+    checks.designBugs,
+  ],
+  changed: [
+    checks.audit,
+    checks.designAudit,
+    checks.typecheck,
+    checks.unit,
+    checks.smoke,
+    checks.diagnostic,
+    checks.designBugs,
+    checks.editedDrugs,
+  ],
   fast: [
     checks.audit,
     checks.designAudit,
@@ -330,12 +353,78 @@ const modes = {
     checks.allDrugs,
     checks.build,
   ],
+  full: [
+    checks.audit,
+    checks.designAudit,
+    checks.typecheck,
+    checks.unit,
+    checks.contentCoverage,
+    checks.contentReview,
+    checks.contentApplyDryRun,
+    checks.validateSnapshot,
+    checks.badgeAudit,
+    checks.patientContextAudit,
+    checks.smoke,
+    checks.diagnostic,
+    checks.design,
+    checks.designBugs,
+    checks.allDrugs,
+    checks.build,
+  ],
+  preflight: [
+    checks.audit,
+    checks.designAudit,
+    checks.typecheck,
+    checks.unit,
+    checks.contentCoverage,
+    checks.contentReview,
+    checks.contentApplyDryRun,
+    checks.validateSnapshot,
+    checks.badgeAudit,
+    checks.patientContextAudit,
+    checks.smoke,
+    checks.diagnostic,
+    checks.design,
+    checks.designBugs,
+    checks.allDrugs,
+    checks.build,
+  ],
 };
+
+function formatDuration(ms) {
+  if (ms < 1000) return `${Math.round(ms)}ms`;
+  const seconds = ms / 1000;
+  if (seconds < 60) return `${seconds.toFixed(1)}s`;
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = Math.round(seconds % 60);
+  return `${minutes}m ${remainingSeconds}s`;
+}
+
+async function writeTimingReport({ mode, startedAt, endedAt, totalMs, status, error, checks }) {
+  await mkdir(REPORTS_DIR, { recursive: true });
+  const report = {
+    projectId: PROJECT_ID,
+    displayName: DISPLAY_NAME,
+    mode,
+    status,
+    startedAt,
+    endedAt,
+    totalMs: Math.round(totalMs),
+    total: formatDuration(totalMs),
+    error,
+    checks,
+  };
+  await writeFile(path.join(REPORTS_DIR, "local-check-timings.json"), `${JSON.stringify(report, null, 2)}\n`);
+}
 
 function printUsage() {
   console.log(`Usage: node scripts/run-local-checks.mjs <mode>
 
 Modes:
+  quick         Everyday patch gate: audits, typecheck, unit, fixture smoke, diagnostic, and design-bug guard.
+  changed       Quick gate plus edited-drug layout sweep.
+  full          Exhaustive local verification, including content gates, full UI, all-drugs, and build.
+  preflight     Release/CI-grade de-duplicated final preflight.
   fast          High-yield local checks: audits, typecheck, unit, fixture smoke, and design-bug guard.
   core          Alias for fast.
   smoke         Fixture Playwright smoke suite; no DATABASE_URL needed.
@@ -364,9 +453,63 @@ if (mode === "--help" || mode === "-h" || !modes[mode]) {
 }
 
 try {
+  const runStarted = performance.now();
+  const startedAt = new Date().toISOString();
+  const timingRecords = [];
+  let status = "passed";
+  let errorMessage = null;
+
   for (const check of modes[mode]) {
-    await check();
+    const checkName = checkNames.get(check) ?? "unknown";
+    const checkStarted = performance.now();
+    const checkStartedAt = new Date().toISOString();
+    try {
+      await check();
+      const durationMs = performance.now() - checkStarted;
+      const record = {
+        name: checkName,
+        status: "passed",
+        startedAt: checkStartedAt,
+        endedAt: new Date().toISOString(),
+        durationMs: Math.round(durationMs),
+        duration: formatDuration(durationMs),
+      };
+      timingRecords.push(record);
+      console.log(`[local-checks] timing ${checkName}: ${record.duration}`);
+    } catch (err) {
+      const durationMs = performance.now() - checkStarted;
+      const record = {
+        name: checkName,
+        status: "failed",
+        startedAt: checkStartedAt,
+        endedAt: new Date().toISOString(),
+        durationMs: Math.round(durationMs),
+        duration: formatDuration(durationMs),
+      };
+      timingRecords.push(record);
+      status = "failed";
+      errorMessage = err instanceof Error ? err.message : String(err);
+      await writeTimingReport({
+        mode,
+        startedAt,
+        endedAt: new Date().toISOString(),
+        totalMs: performance.now() - runStarted,
+        status,
+        error: errorMessage,
+        checks: timingRecords,
+      });
+      throw err;
+    }
   }
+  await writeTimingReport({
+    mode,
+    startedAt,
+    endedAt: new Date().toISOString(),
+    totalMs: performance.now() - runStarted,
+    status,
+    error: errorMessage,
+    checks: timingRecords,
+  });
   console.log(`\n[local-checks] ${mode} complete.`);
 } catch (err) {
   console.error(`\n[local-checks] ${mode} failed.`);

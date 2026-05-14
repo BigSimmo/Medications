@@ -5,12 +5,14 @@ import path from 'path';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const guideServerScript = path.join(__dirname, 'tests/serve-drug-guide.mjs');
 const chromium = devices['Desktop Chrome'];
+const parsedWorkers = Number(process.env.ALL_DRUG_WORKERS ?? 4);
+const workers = Number.isFinite(parsedWorkers) && parsedWorkers > 0 ? Math.floor(parsedWorkers) : 4;
 
 export default defineConfig({
   testDir: './tests',
   testMatch: '**/all-drugs-layout.spec.ts',
   fullyParallel: true,
-  workers: 2,
+  workers,
   retries: 0,
   timeout: 20_000,
   reporter: [

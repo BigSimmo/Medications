@@ -72,12 +72,16 @@ npm run clean:local-artifacts
 Use the safe command variants for local work when you want fail-fast protection before checks:
 
 ```powershell
+npm run check:quick
+npm run check:changed
+npm run check:full
 npm run check:safe
 npm run test:ui:safe
 npm run final:preflight:safe
 ```
 
 Generated Playwright reports are cleared before each local Playwright run and receive a `project-identity.json` file with the tested URL, project id, display name, command, and timestamp.
+Local check timings are written to `reports/local-check-timings.json` after every `scripts/run-local-checks.mjs` mode.
 
 To open only this project folder in VS Code:
 
@@ -98,6 +102,9 @@ pnpm run db:sync-local -- --write
 
 ```powershell
 npm run assert:project
+npm run check:quick
+npm run check:changed
+npm run check:full
 npm run final:preflight
 npm run final:preflight:safe
 npm run check

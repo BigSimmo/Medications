@@ -42,6 +42,7 @@ reports/badge-audit.*
 reports/full-drug-content-review.*
 reports/patient-context-review.*
 reports/proposed-drug-snapshot-edits.json
+reports/local-check-timings.json
 reports/source-cache-manifest.json
 reports/source-review-apply.json
 reports/unresolved-source-gaps.md

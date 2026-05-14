@@ -11,10 +11,24 @@ const candidates = [
   path.join(ROOT, "artifacts", "api-server", "node_modules", ".bin", binaryName),
 ];
 const playwrightBin = candidates.find((candidate) => existsSync(candidate));
+const forceInstall = process.argv.includes("--force") || process.env.PLAYWRIGHT_FORCE_INSTALL === "1";
 
 if (!playwrightBin) {
   console.error("Playwright is not installed. Run npm ci or pnpm install before running browser checks.");
   process.exit(1);
+}
+
+if (!forceInstall) {
+  try {
+    const { chromium } = await import("playwright");
+    const executablePath = chromium.executablePath();
+    if (executablePath && existsSync(executablePath)) {
+      console.log(`[playwright] Chromium already installed at ${executablePath}`);
+      process.exit(0);
+    }
+  } catch {
+    // Fall through to the CLI install path when the package cannot be imported.
+  }
 }
 
 const command = isWindows ? process.env.ComSpec || "cmd.exe" : playwrightBin;

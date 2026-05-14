@@ -14,7 +14,17 @@ interface DrugFixture {
 }
 
 const drugs = JSON.parse(readFileSync(snapshotPath, 'utf8')) as DrugFixture[];
+const parsedChunkSize = Number(process.env.ALL_DRUG_CHUNK_SIZE ?? 16);
+const chunkSize = Number.isFinite(parsedChunkSize) && parsedChunkSize > 0 ? Math.floor(parsedChunkSize) : 16;
 const pageErrors = new WeakMap<Page, string[]>();
+
+function chunkDrugs<T>(items: T[], size: number): T[][] {
+  const chunks: T[][] = [];
+  for (let index = 0; index < items.length; index += size) {
+    chunks.push(items.slice(index, index + size));
+  }
+  return chunks;
+}
 
 async function expectNoHorizontalOverflow(page: Page, context: string): Promise<void> {
   const result = await page.evaluate(() => {
@@ -83,26 +93,28 @@ test.afterEach(async ({ page }, testInfo: TestInfo) => {
   expect(pageErrors.get(page) ?? [], `${testInfo.project.name}: browser console/page errors`).toEqual([]);
 });
 
-test('all drug pages render without badge or layout defects', async ({ page }, testInfo) => {
-  test.setTimeout(600_000);
+for (const [chunkIndex, drugChunk] of chunkDrugs(drugs, chunkSize).entries()) {
+  test(`all drug pages render without badge or layout defects (${chunkIndex + 1})`, async ({ page }, testInfo) => {
+    test.setTimeout(180_000);
 
-  await page.goto(`/#${drugs[0].slug}`);
-  await expect(page.locator('.hero-name')).toContainText(drugs[0].name, { timeout: 15_000 });
+    await page.goto(`/#${drugChunk[0].slug}`);
+    await expect(page.locator('.hero-name')).toContainText(drugChunk[0].name, { timeout: 15_000 });
 
-  for (const drug of drugs) {
-    await test.step(`${drug.slug}`, async () => {
-      await loadDrugFromHash(page, drug);
-      await expect(page.locator('.hero-badge')).toBeVisible();
-      await expect(page.locator('.hero-schedule')).toBeVisible();
-      await expect(page.locator('.stat-item')).toHaveCount(drug.stats.length);
+    for (const drug of drugChunk) {
+      await test.step(`${drug.slug}`, async () => {
+        await loadDrugFromHash(page, drug);
+        await expect(page.locator('.hero-badge')).toBeVisible();
+        await expect(page.locator('.hero-schedule')).toBeVisible();
+        await expect(page.locator('.stat-item')).toHaveCount(drug.stats.length);
 
-      const expectedSections = drug.sections.filter((section) => section.rows.length > 0).length;
-      await expect(page.locator('.section')).toHaveCount(expectedSections);
-      await expect(page.locator('.sec-nav-strip')).toBeVisible();
-      await expect(page.locator('.sec-nav-chip').first()).toBeVisible();
+        const expectedSections = drug.sections.filter((section) => section.rows.length > 0).length;
+        await expect(page.locator('.section')).toHaveCount(expectedSections);
+        await expect(page.locator('.sec-nav-strip')).toBeVisible();
+        await expect(page.locator('.sec-nav-chip').first()).toBeVisible();
 
-      await expectBadgeFit(page, `${testInfo.project.name} ${drug.slug}`);
-      await expectNoHorizontalOverflow(page, `${testInfo.project.name} ${drug.slug}`);
-    });
-  }
-});
+        await expectBadgeFit(page, `${testInfo.project.name} ${drug.slug}`);
+        await expectNoHorizontalOverflow(page, `${testInfo.project.name} ${drug.slug}`);
+      });
+    }
+  });
+}
