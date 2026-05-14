@@ -179,6 +179,7 @@ function checkStaleReferences() {
 
   for (const file of files) {
     const normalized = file.replace(/\\/g, "/");
+    if (normalized === ".project-boundary.json") continue;
     if (!isTextCandidate(normalized)) continue;
     const fullPath = path.join(PROJECT_ROOT, file);
     if (!existsSync(fullPath) || statSync(fullPath).size > 2_000_000) continue;

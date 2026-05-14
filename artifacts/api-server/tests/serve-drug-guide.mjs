@@ -4,8 +4,10 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PROJECT_ID = 'medication-app-clean';
+const APP_TITLE = 'Clinical Drug Guide — WA Health';
 const PORT = parseInt(process.env.PORT || '19556', 10);
-const API_UPSTREAM = process.env.API_UPSTREAM || 'http://localhost:8080';
+const API_UPSTREAM = process.env.API_UPSTREAM || '';
 const FIXTURE_MODE = process.env.FIXTURE_MODE === '1';
 const HTML_PATH = path.resolve(__dirname, '../clinical-drug-guide.html');
 const STATIC_DIR = path.resolve(__dirname, '../static');
@@ -18,6 +20,14 @@ const MIME_TYPES = {
 };
 
 let fixtureDrugs = null;
+const socketsWithErrorHandler = new WeakSet();
+
+if (!FIXTURE_MODE && !API_UPSTREAM) {
+  console.error(
+    '[serve-drug-guide] Refusing to proxy to an implicit localhost API. Set FIXTURE_MODE=1 or provide API_UPSTREAM explicitly.',
+  );
+  process.exit(2);
+}
 
 function sendJson(res, statusCode, payload) {
   if (res.destroyed) return;
@@ -61,7 +71,12 @@ function buildFixtureCategories() {
 function serveFixtureApi(urlPath, res) {
   try {
     if (urlPath === '/api/healthz') {
-      sendJson(res, 200, { status: 'ok', source: 'fixture' });
+      sendJson(res, 200, {
+        status: 'ok',
+        source: 'fixture',
+        projectId: PROJECT_ID,
+        appTitle: APP_TITLE,
+      });
       return true;
     }
     if (urlPath === '/api/drugs/categories') {
@@ -110,6 +125,14 @@ process.on('unhandledRejection', (reason) => {
 });
 
 function proxyApiRequest(req, res) {
+  if (!API_UPSTREAM) {
+    sendJson(res, 502, {
+      error: 'API upstream is not configured for proxy mode',
+      projectId: PROJECT_ID,
+    });
+    return;
+  }
+
   const target = new URL(req.url, API_UPSTREAM);
   const options = {
     hostname: target.hostname,
@@ -141,9 +164,25 @@ function proxyApiRequest(req, res) {
   req.pipe(proxyReq, { end: true });
 }
 
+function serveHtml(res) {
+  fs.readFile(HTML_PATH, (err, data) => {
+    if (err) {
+      if (!res.destroyed) { res.writeHead(500, { 'Content-Type': 'text/plain' }); res.end('Error loading Clinical Drug Guide'); }
+      return;
+    }
+    if (!res.destroyed) {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+      res.end(data);
+    }
+  });
+}
+
 const server = http.createServer((req, res) => {
   // Suppress socket-level errors from abruptly disconnected Playwright pages.
-  req.socket.on('error', () => {});
+  if (!socketsWithErrorHandler.has(req.socket)) {
+    req.socket.on('error', () => {});
+    socketsWithErrorHandler.add(req.socket);
+  }
   res.on('error', () => {});
 
   const urlPath = new URL(req.url, `http://localhost:${PORT}`).pathname;
@@ -168,22 +207,25 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (urlPath === '/api' || urlPath === '/api/') {
+    serveHtml(res);
+    return;
+  }
+
   if (urlPath.startsWith('/api/')) {
-    if (FIXTURE_MODE && serveFixtureApi(urlPath, res)) return;
+    if (FIXTURE_MODE) {
+      if (serveFixtureApi(urlPath, res)) return;
+      sendJson(res, 404, {
+        error: 'Fixture API route not found',
+        projectId: PROJECT_ID,
+      });
+      return;
+    }
     proxyApiRequest(req, res);
     return;
   }
 
-  fs.readFile(HTML_PATH, (err, data) => {
-    if (err) {
-      if (!res.destroyed) { res.writeHead(500, { 'Content-Type': 'text/plain' }); res.end('Error loading Clinical Drug Guide'); }
-      return;
-    }
-    if (!res.destroyed) {
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
-      res.end(data);
-    }
-  });
+  serveHtml(res);
 });
 
 server.on('error', (err) => {
@@ -192,5 +234,5 @@ server.on('error', (err) => {
 
 server.listen(PORT, '127.0.0.1', () => {
   const mode = FIXTURE_MODE ? `fixture data: ${SNAPSHOT_PATH}` : `API upstream: ${API_UPSTREAM}`;
-  console.log(`Drug guide test server listening on http://localhost:${PORT} (${mode})`);
+  console.log(`${APP_TITLE} (${PROJECT_ID}) listening on http://127.0.0.1:${PORT} (${mode})`);
 });

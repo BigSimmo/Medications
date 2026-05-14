@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Medication App: Assert Project Boundary",
+      "type": "shell",
+      "command": "npm run assert:project",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Medication App: Safe Dev Server",
+      "type": "shell",
+      "command": "npm run dev:safe",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Medication App: Safe Final Preflight",
+      "type": "shell",
+      "command": "npm run final:preflight:safe",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+[CmdletBinding()]
+param()
+
+$ErrorActionPreference = "Stop"
+
+$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$ProjectRoot = Split-Path -Parent $ScriptDir
+$ConfigPath = Join-Path $ProjectRoot ".project-boundary.json"
+$AssertProject = Join-Path $ScriptDir "assert-project-boundary.ps1"
+
+function Redact-CommandLine {
+  param([string]$CommandLine)
+  if ([string]::IsNullOrWhiteSpace($CommandLine)) { return "" }
+  $Redacted = $CommandLine -replace '(?i)(token|secret|password|passwd|pwd|api[_-]?key|connection[_-]?string)=("[^"]*"|\S+)', '$1=[REDACTED]'
+  $Redacted = $Redacted -replace '(?i)(Bearer\s+)[A-Za-z0-9._~+/=-]+', '$1[REDACTED]'
+  return $Redacted
+}
+
+function Add-CacheBuster {
+  param([string]$Url)
+  $Suffix = "identityCheck=$([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())"
+  if ($Url.Contains("?")) { return "$Url&$Suffix" }
+  return "$Url`?$Suffix"
+}
+
+Push-Location $ProjectRoot
+try {
+  & $AssertProject
+  $Config = Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
+  $ExpectedPort = [int]$Config.expectedDevPort
+
+  $Listeners = @(Get-NetTCPConnection -LocalPort $ExpectedPort -State Listen -ErrorAction SilentlyContinue)
+  if ($Listeners.Count -eq 0) {
+    throw "[local-app] No listener found on expected port $ExpectedPort. Start this project with: npm run dev:safe"
+  }
+
+  foreach ($ProcessId in @($Listeners | Select-Object -ExpandProperty OwningProcess -Unique)) {
+    $Proc = Get-CimInstance Win32_Process -Filter "ProcessId=$ProcessId" -ErrorAction SilentlyContinue
+    if ($Proc) {
+      Write-Host "[local-app] Port $ExpectedPort listener PID ${ProcessId}: $(Redact-CommandLine $Proc.CommandLine)"
+    } else {
+      Write-Host "[local-app] Port $ExpectedPort listener PID ${ProcessId}: process details unavailable"
+    }
+  }
+
+  try {
+    $Health = Invoke-RestMethod -Uri (Add-CacheBuster $Config.expectedHealthUrl) -TimeoutSec 10
+  } catch {
+    throw "[local-app] Expected health endpoint is not reachable at $($Config.expectedHealthUrl). Start the app from $($Config.expectedRoot)."
+  }
+
+  if ($Health.status -ne $Config.expectedHealthStatus) {
+    throw "[local-app] Health endpoint status '$($Health.status)' does not match expected '$($Config.expectedHealthStatus)'."
+  }
+  if ($Health.source -ne $Config.expectedHealthSource) {
+    throw "[local-app] Health endpoint source '$($Health.source)' does not match expected '$($Config.expectedHealthSource)'."
+  }
+  if ($Health.projectId -ne $Config.projectId) {
+    throw "[local-app] Health endpoint projectId '$($Health.projectId)' does not match expected '$($Config.projectId)'."
+  }
+
+  try {
+    $Page = Invoke-WebRequest -Uri (Add-CacheBuster $Config.expectedLocalUrl) -UseBasicParsing -TimeoutSec 10
+  } catch {
+    throw "[local-app] Expected app shell is not reachable at $($Config.expectedLocalUrl)."
+  }
+
+  $Content = [string]$Page.Content
+  if (-not $Content.Contains($Config.projectId)) {
+    throw "[local-app] App shell at $($Config.expectedLocalUrl) does not contain project marker '$($Config.projectId)'."
+  }
+  if (-not $Content.Contains($Config.displayName)) {
+    throw "[local-app] App shell at $($Config.expectedLocalUrl) does not contain display name '$($Config.displayName)'."
+  }
+
+  $DrugsUrl = "http://$($Config.expectedDevHost):$ExpectedPort/api/drugs"
+  try {
+    $Drugs = Invoke-RestMethod -Uri (Add-CacheBuster $DrugsUrl) -TimeoutSec 10
+  } catch {
+    throw "[local-app] Expected drugs endpoint is not reachable at $DrugsUrl."
+  }
+
+  $DrugCount = @($Drugs).Count
+  if ($DrugCount -ne [int]$Config.expectedDrugCount) {
+    throw "[local-app] Drug count '$DrugCount' does not match expected '$($Config.expectedDrugCount)'."
+  }
+
+  Write-Host "[local-app] OK: $($Config.displayName) ($($Config.projectId)) is running at $($Config.expectedLocalUrl) with $DrugCount drugs."
+}
+finally {
+  Pop-Location
+}

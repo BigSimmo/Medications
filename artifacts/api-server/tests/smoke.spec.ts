@@ -5,6 +5,8 @@ import { test, expect, type Page } from '@playwright/test';
 /** Navigate to root and wait for the palette button to be ready. */
 async function goHome(page: Page): Promise<void> {
   await page.goto('/');
+  await expect(page).toHaveTitle(/Clinical Drug Guide/);
+  await expect(page.locator('html')).toHaveAttribute('data-project-id', 'medication-app-clean');
   await page.locator('#paletteBtn').waitFor({ state: 'visible', timeout: 15_000 });
 }
 

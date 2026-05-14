@@ -36,7 +36,7 @@ export default defineConfig({
           // Live API server, used only when DATABASE_URL is explicitly set.
           command: `"${process.execPath}" "${path.join(__dirname, 'dev.mjs')}"`,
           port: 8080,
-          reuseExistingServer: true,
+          reuseExistingServer: false,
           env: { PORT: '8080' },
           timeout: 30_000,
           stdout: 'pipe',
@@ -45,7 +45,7 @@ export default defineConfig({
         {
           command: `"${process.execPath}" "${guideServerScript}"`,
           port: 19556,
-          reuseExistingServer: true,
+          reuseExistingServer: false,
           env: {
             PORT: '19556',
             API_UPSTREAM: 'http://localhost:8080',

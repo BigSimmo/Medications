@@ -34,7 +34,21 @@ pnpm install
 
 ## Run The App
 
-Fixture browser tests do not need a database. The live API server requires PostgreSQL via `DATABASE_URL`.
+For local browser review, use the guarded fixture server. It binds only to `127.0.0.1:8081`, checks the repository boundary first, refuses a wrong app on the port, and verifies the Clinical Drug Guide identity before reporting success.
+
+```powershell
+npm run dev:safe
+```
+
+Open: http://127.0.0.1:8081/
+
+If a stale wrong local dev server is occupying the project port, stop only a clearly local dev process and restart this project with:
+
+```powershell
+npm run dev:safe:stop-wrong
+```
+
+The live API server requires PostgreSQL via `DATABASE_URL` and an explicit `ADMIN_API_KEY`.
 
 ```powershell
 $env:DATABASE_URL = "postgresql://postgres:postgres@localhost:5432/clinical_drug_guide"
@@ -43,6 +57,33 @@ pnpm --filter @workspace/api-server run dev
 ```
 
 Open: http://localhost:8080/api/
+
+## Repository And Runtime Guardrails
+
+The active standalone root is pinned in `.project-boundary.json` and checked by the guard scripts in `scripts/`.
+
+```powershell
+npm run assert:project
+npm run ensure:port
+npm run assert:local-app
+npm run clean:local-artifacts
+```
+
+Use the safe command variants for local work when you want fail-fast protection before checks:
+
+```powershell
+npm run check:safe
+npm run test:ui:safe
+npm run final:preflight:safe
+```
+
+Generated Playwright reports are cleared before each local Playwright run and receive a `project-identity.json` file with the tested URL, project id, display name, command, and timestamp.
+
+To open only this project folder in VS Code:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\open-project.ps1
+```
 
 ## Load Local Database From Snapshot
 
@@ -56,9 +97,13 @@ pnpm run db:sync-local -- --write
 ## Core Checks
 
 ```powershell
+npm run assert:project
 npm run final:preflight
+npm run final:preflight:safe
 npm run check
+npm run check:safe
 npm run test:ui
+npm run test:ui:safe
 npm run repo:audit
 pnpm run identity:audit
 pnpm run content:coverage

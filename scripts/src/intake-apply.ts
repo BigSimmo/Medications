@@ -23,7 +23,7 @@ interface CliOpts {
 function parseArgs(argv: string[]): CliOpts {
   const opts: CliOpts = {
     file: null,
-    apiUrl: process.env.API_BASE_URL ?? "http://localhost:8080",
+    apiUrl: process.env.API_BASE_URL ?? "",
     apiKey: process.env.ADMIN_API_KEY ?? "",
     apply: false,
   };
@@ -57,6 +57,18 @@ async function fetchTargetId(apiUrl: string, slug: string): Promise<number> {
   return drug.id;
 }
 
+async function assertApiIdentity(apiUrl: string): Promise<void> {
+  const health = await apiJson<{ status?: string; projectId?: string; serviceName?: string }>(`${apiUrl}/api/healthz`, {
+    method: "GET",
+  });
+  if (health.status !== "ok" || health.projectId !== "medication-app-clean") {
+    throw new Error(
+      `Refusing to write to ${apiUrl}: /api/healthz did not identify medication-app-clean. ` +
+        `Check --api-url and make sure the intended Clinical Drug Guide API is running.`,
+    );
+  }
+}
+
 async function main(): Promise<void> {
   const opts = parseArgs(process.argv.slice(2));
   if (!opts.file) {
@@ -85,7 +97,7 @@ async function main(): Promise<void> {
 
   const candidate = result.candidate;
   const payload = candidate.payload;
-  const apiUrl = opts.apiUrl.replace(/\/+$/, "");
+  const apiUrl = opts.apiUrl.trim().replace(/\/+$/, "");
 
   if (!opts.apply) {
     console.log(
@@ -99,6 +111,12 @@ async function main(): Promise<void> {
     console.error("--api-key or ADMIN_API_KEY is required when --apply is used.");
     process.exit(2);
   }
+  if (!apiUrl) {
+    console.error("--api-url or API_BASE_URL is required when --apply is used. Refusing to default to localhost.");
+    process.exit(2);
+  }
+
+  await assertApiIdentity(apiUrl);
 
   const headers = {
     "Content-Type": "application/json",

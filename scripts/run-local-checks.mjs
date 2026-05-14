@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -8,6 +9,8 @@ const API_DIR = path.join(ROOT, "artifacts", "api-server");
 const SCRIPTS_DIR = path.join(ROOT, "scripts");
 const DB_DIR = path.join(ROOT, "lib", "db");
 const isWindows = process.platform === "win32";
+const PROJECT_ID = "medication-app-clean";
+const DISPLAY_NAME = "Clinical Drug Guide — WA Health";
 
 function bin(packageDir, name) {
   const binaryName = isWindows ? `${name}.CMD` : name;
@@ -62,6 +65,35 @@ function run(label, command, args, options = {}) {
       else reject(new Error(`${label} failed with exit code ${code}`));
     });
   });
+}
+
+async function removeUnder(parentDir, relativePath) {
+  const target = path.resolve(parentDir, relativePath);
+  const normalizedParent = path.resolve(parentDir);
+  if (target !== normalizedParent && !target.startsWith(`${normalizedParent}${path.sep}`)) {
+    throw new Error(`Refusing to remove path outside ${normalizedParent}: ${target}`);
+  }
+  await rm(target, { recursive: true, force: true });
+}
+
+async function prepareApiReport(label, reportFolder) {
+  console.log(`[local-checks] clearing stale Playwright artifacts for ${label}`);
+  await removeUnder(API_DIR, reportFolder);
+  await removeUnder(API_DIR, "test-results");
+}
+
+async function writeApiReportMetadata(label, reportFolder, testedUrl) {
+  const reportDir = path.join(API_DIR, reportFolder);
+  await mkdir(reportDir, { recursive: true });
+  const metadata = {
+    projectId: PROJECT_ID,
+    displayName: DISPLAY_NAME,
+    check: label,
+    testedUrl,
+    generatedAt: new Date().toISOString(),
+    sourceCommand: `node scripts/run-local-checks.mjs ${mode}`,
+  };
+  await writeFile(path.join(reportDir, "project-identity.json"), `${JSON.stringify(metadata, null, 2)}\n`);
 }
 
 function editedDrugSlugsEnv() {
@@ -123,45 +155,57 @@ const checks = {
   },
 
   async smoke() {
+    await prepareApiReport("fixture Playwright smoke", "playwright-report-smoke");
     await run("fixture Playwright smoke", tools.apiPlaywright, ["test"], { cwd: API_DIR });
+    await writeApiReportMetadata("fixture Playwright smoke", "playwright-report-smoke", "http://localhost:19558");
   },
 
   async design() {
+    await prepareApiReport("fixture Playwright design", "playwright-report-design");
     await run("fixture Playwright design", tools.apiPlaywright, ["test", "--config", "playwright.design.config.ts"], {
       cwd: API_DIR,
     });
+    await writeApiReportMetadata("fixture Playwright design", "playwright-report-design", "http://localhost:19560");
   },
 
   async designBugs() {
+    await prepareApiReport("fixture Playwright design-bug guard", "playwright-report-layout-bugs");
     await run("fixture Playwright design-bug guard", tools.apiPlaywright, [
       "test",
       "--config",
       "playwright.layout-bugs.config.ts",
     ], { cwd: API_DIR });
+    await writeApiReportMetadata("fixture Playwright design-bug guard", "playwright-report-layout-bugs", "http://localhost:19561");
   },
 
   async diagnostic() {
+    await prepareApiReport("fixture Playwright diagnostic smoke screen", "playwright-report-diagnostic");
     await run("fixture Playwright diagnostic smoke screen", tools.apiPlaywright, [
       "test",
       "--config",
       "playwright.diagnostic.config.ts",
     ], { cwd: API_DIR });
+    await writeApiReportMetadata("fixture Playwright diagnostic smoke screen", "playwright-report-diagnostic", "http://localhost:19562");
   },
 
   async allDrugs() {
+    await prepareApiReport("fixture Playwright all-drugs layout", "playwright-report-all-drugs");
     await run("fixture Playwright all-drugs layout", tools.apiPlaywright, [
       "test",
       "--config",
       "playwright.all-drugs.config.ts",
     ], { cwd: API_DIR });
+    await writeApiReportMetadata("fixture Playwright all-drugs layout", "playwright-report-all-drugs", "http://localhost:19559");
   },
 
   async editedDrugs() {
+    await prepareApiReport("fixture Playwright edited-drugs layout", "playwright-report-edited-drugs");
     await run("fixture Playwright edited-drugs layout", tools.apiPlaywright, [
       "test",
       "--config",
       "playwright.edited-drugs.config.ts",
     ], { cwd: API_DIR, env: editedDrugSlugsEnv() });
+    await writeApiReportMetadata("fixture Playwright edited-drugs layout", "playwright-report-edited-drugs", "http://localhost:19561");
   },
 
   async contentWorkflowUnit() {

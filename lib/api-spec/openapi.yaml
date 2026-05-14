@@ -220,6 +220,12 @@ components:
       properties:
         status:
           type: string
+        projectId:
+          type: string
+          description: Non-secret project identity marker for local runtime checks.
+        serviceName:
+          type: string
+          description: Non-secret service identity marker for local runtime checks.
       required: [status]
     ApiError:
       type: object

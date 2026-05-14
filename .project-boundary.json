@@ -1,0 +1,22 @@
+{
+  "projectName": "Medication App",
+  "projectId": "medication-app-clean",
+  "displayName": "Clinical Drug Guide — WA Health",
+  "packageName": "medication-app",
+  "expectedRepository": "https://github.com/BigSimmo/medication-app-clean.git",
+  "expectedBranch": "main",
+  "expectedRoot": "C:\\Dev\\Apps\\Medication-App-Clean",
+  "expectedDevHost": "127.0.0.1",
+  "expectedDevPort": 8081,
+  "expectedLocalUrl": "http://127.0.0.1:8081/",
+  "expectedHealthUrl": "http://127.0.0.1:8081/api/healthz",
+  "expectedHealthStatus": "ok",
+  "expectedHealthSource": "fixture",
+  "expectedDrugCount": 328,
+  "knownForeignProjectPaths": [
+    "C:\\Users\\joshs\\OneDrive\\Documents\\Medication-App-Clean",
+    "C:\\Users\\joshs\\OneDrive\\Documents\\Medication-App-Clean-github-sync",
+    "C:\\Users\\joshs\\OneDrive\\Documents\\New project"
+  ],
+  "rootPolicy": "exact"
+}
