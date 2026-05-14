@@ -2,97 +2,54 @@
 
 Use this workflow whenever you want to send local app changes to GitHub.
 
+The only active working copy is:
+
+```powershell
+C:\Dev\Apps\Medication-App-Clean
+```
+
+The GitHub remote must be:
+
+```text
+https://github.com/BigSimmo/medication-app-clean.git
+```
+
 ## Standard Publish
 
 From PowerShell:
 
 ```powershell
-cd "C:\Users\joshs\OneDrive\Documents\Medication-App-Clean"
+cd "C:\Dev\Apps\Medication-App-Clean"
 .\scripts\publish-to-github.ps1 -Message "Describe what changed"
 ```
 
-You can also run the same process through pnpm:
+The publish script is intentionally guarded. It refuses to:
 
-```powershell
-pnpm run github:push -- -Message "Describe what changed"
-```
+- initialise a new Git repository
+- change the configured remote
+- publish from outside `C:\Dev\Apps\Medication-App-Clean`
+- publish from any branch other than `main`
+- publish if `main` is not tracking `origin/main`
+- commit secret-like files, database dumps, build output, or test output
 
-## Codex Request Shortcut
-
-In this Codex thread, say:
-
-```text
-push to git
-```
-
-Codex should then run:
-
-```powershell
-.\scripts\push-to-git.ps1 -Message "Update clinical drug guide app"
-```
-
-This is an explicit publish action. The project is not configured to push after every file save or every commit.
-
-The script will:
-
-1. initialise Git if needed
-2. connect the repo to `https://github.com/BigSimmo/medication-app-clean.git`
-3. run `pnpm run verify` or, in the local Codex/Windows shell, `node scripts/run-local-checks.mjs verify`
-4. stage changed files
-5. block database dumps and secret-like files
-6. create a commit
-7. push to the `main` branch
-
-## Faster Publish When You Already Verified
+## Faster Publish When Already Verified
 
 ```powershell
 .\scripts\publish-to-github.ps1 -Message "Describe what changed" -SkipVerify
 ```
 
-Use this only after you have already run:
+Use `-SkipVerify` only after the current checkout has already passed:
 
 ```powershell
-pnpm run verify
+npm run repo:audit
+npm run check
 ```
 
-If global `pnpm` is not available in the local shell, run the equivalent local verification command:
+## Manual Only
 
-```powershell
-node .\scripts\run-local-checks.mjs verify
-```
+This repository does not use auto-push hooks. Publishing requires an explicit run of `scripts/publish-to-github.ps1`.
 
-## Optional Auto-Push After Commits
-
-This project can automatically push after a successful local Git commit.
-
-Enable it:
-
-```powershell
-cd "C:\Users\joshs\OneDrive\Documents\Medication-App-Clean"
-.\scripts\enable-auto-push.ps1
-```
-
-Or through pnpm:
-
-```powershell
-pnpm run github:auto-push:on
-```
-
-Disable it:
-
-```powershell
-.\scripts\disable-auto-push.ps1
-```
-
-Or:
-
-```powershell
-pnpm run github:auto-push:off
-```
-
-Important: auto-push does not create commits by itself. It only pushes after a commit has already succeeded. This is safer than auto-committing every file change because it avoids publishing broken intermediate work.
-
-Current default: auto-push after commit is disabled. Use the explicit publish command or ask Codex to "push to git".
+If a `.git/hooks/post-commit`, `.git/hooks/post-merge`, or `.git/hooks/pre-push` file appears, `npm run repo:audit` will fail until the hook is removed.
 
 ## What Not To Put In GitHub
 
@@ -101,18 +58,14 @@ Do not commit:
 - `.env` files
 - Railway/Postgres URLs
 - `ADMIN_API_KEY`
-- database dump files such as `.sql`, `.sql.gz`, `.dump`, `.backup`
+- database dump files such as `.sql.gz`, `.dump`, `.backup`
 - local Playwright reports and screenshots
+- `node_modules`, `.tools`, `dist`, coverage, or TypeScript build cache files
 
 Database imports should be loaded into PostgreSQL separately, not stored in the GitHub source repository.
 
-## If The First Push Is Rejected
+## First Push Or Rejected Pushes
 
-If GitHub already has unrelated files on `main`, run:
+This repository has already been created and connected. Do not use unrelated-history merges for this project.
 
-```powershell
-git pull origin main --allow-unrelated-histories
-pnpm run github:push -- -Message "Merge local app source"
-```
-
-If Git reports merge conflicts, fix the conflicted files first, then run the publish command again.
+If a push is rejected, stop and inspect `git status`, `git fetch origin main`, and `git log --oneline --decorate --graph --max-count=12 --all` before attempting a pull or rebase.

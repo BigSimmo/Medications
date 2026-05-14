@@ -12,6 +12,7 @@
   ],
   "scripts": {
     "preinstall": "node ./scripts/ensure-pnpm.mjs",
+    "repo:audit": "node ./scripts/repo-isolation-audit.mjs",
     "final:preflight": "node ./scripts/ensure-playwright-browsers.mjs && node ./scripts/run-local-checks.mjs verify && node ./scripts/run-local-checks.mjs content-full",
     "check": "node ./scripts/ensure-playwright-browsers.mjs && node ./scripts/run-local-checks.mjs verify",
     "test:ui": "node ./scripts/ensure-playwright-browsers.mjs && node ./scripts/run-local-checks.mjs design && node ./scripts/run-local-checks.mjs all-drugs",

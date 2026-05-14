@@ -4,9 +4,9 @@ Clean standalone export of the Medication App / Clinical Drug Guide.
 
 This repository is the clean standalone source tree at:
 
-`C:\Users\joshs\OneDrive\Documents\Medication-App-Clean`
+`C:\Dev\Apps\Medication-App-Clean`
 
-The older zip export at `C:\Users\joshs\Downloads\prescribing-main.zip` was inspected but not used as the source of truth because it lacks the newer source-backed content workflow and appraiser system.
+This is the only active working copy. Old OneDrive copies are archival after quarantine and must not be used for Git or app server work.
 
 ## What This Contains
 
@@ -20,7 +20,7 @@ The older zip export at `C:\Users\joshs\Downloads\prescribing-main.zip` was insp
 
 - Placeholder React frontend and mockup sandbox app roots.
 - `node_modules`, `.git`, build outputs, test outputs, logs, database dumps, and generated audit reports.
-- GitHub auto-push and remote database sync helper scripts.
+- Auto-push hooks, database dumps, generated outputs, and local-only secrets.
 - Legacy AI/batch content pipeline implementation files.
 
 ## Install
@@ -59,6 +59,7 @@ pnpm run db:sync-local -- --write
 npm run final:preflight
 npm run check
 npm run test:ui
+npm run repo:audit
 pnpm run identity:audit
 pnpm run content:coverage
 pnpm run content:verify
