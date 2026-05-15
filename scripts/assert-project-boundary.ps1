@@ -66,13 +66,15 @@ if ($Package.name -ne $Config.packageName) {
 }
 
 $RemoteNames = @((& git -C $ProjectRoot remote) -split '\r?\n' | Where-Object { $_ })
-if ($RemoteNames.Count -ne 1 -or $RemoteNames[0] -ne "origin") {
-  Fail-Boundary "Expected exactly one Git remote named origin; found '$($RemoteNames -join ', ')'."
-}
-
-$RemoteUrl = (& git -C $ProjectRoot remote get-url origin 2>$null)
-if ((Normalize-RemoteValue $RemoteUrl) -ne (Normalize-RemoteValue $Config.expectedRepository)) {
-  Fail-Boundary "origin remote '$RemoteUrl' does not match expected '$($Config.expectedRepository)'."
+if ($RemoteNames.Count -eq 0) {
+  Write-Warning "[project-boundary] No Git remote is configured yet. Add origin '$($Config.expectedRepository)' before the first push."
+} elseif ($RemoteNames.Count -ne 1 -or $RemoteNames[0] -ne "origin") {
+  Fail-Boundary "Expected either no Git remote or exactly one Git remote named origin; found '$($RemoteNames -join ', ')'."
+} else {
+  $RemoteUrl = (& git -C $ProjectRoot remote get-url origin 2>$null)
+  if ((Normalize-RemoteValue $RemoteUrl) -ne (Normalize-RemoteValue $Config.expectedRepository)) {
+    Fail-Boundary "origin remote '$RemoteUrl' does not match expected '$($Config.expectedRepository)'."
+  }
 }
 
 if (-not $SkipBranchCheck) {
@@ -81,9 +83,13 @@ if (-not $SkipBranchCheck) {
     Fail-Boundary "Current branch '$Branch' does not match expected branch '$($Config.expectedBranch)'."
   }
 
-  $Upstream = (& git -C $ProjectRoot rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>$null)
-  if ($Upstream -ne "origin/$($Config.expectedBranch)") {
-    Fail-Boundary "Current branch upstream '$Upstream' does not match expected 'origin/$($Config.expectedBranch)'."
+  if ($RemoteNames.Count -eq 0) {
+    Write-Warning "[project-boundary] Branch '$Branch' has no upstream yet. Set origin/$($Config.expectedBranch) after the GitHub repository is created."
+  } else {
+    $Upstream = (& git -C $ProjectRoot rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>$null)
+    if ($Upstream -ne "origin/$($Config.expectedBranch)") {
+      Fail-Boundary "Current branch upstream '$Upstream' does not match expected 'origin/$($Config.expectedBranch)'."
+    }
   }
 }
 
@@ -145,7 +151,7 @@ $StalePatterns = @(
   ("BigSimmo" + "/" + "prescribing"),
   ("prescribing" + ".git"),
   ("prescribing-main" + ".zip"),
-  ("Medication-App-Clean" + "-github-sync"),
+  ("github" + "-sync"),
   ("clinical-drug-guide" + "-smart-intake")
 )
 

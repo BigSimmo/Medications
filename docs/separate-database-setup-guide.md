@@ -49,16 +49,16 @@ API:   http://127.0.0.1:8080/api/drugs
 DB:    127.0.0.1:55432, database clinical_drug_guide
 ```
 
-Restart:
+Start the current safe fixture server from the verified repository root:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File ".\.tools\start-local.ps1"
+npm run dev:safe
 ```
 
-Stop:
+Verify the running local app identity:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File ".\.tools\stop-local.ps1"
+npm run assert:local-app
 ```
 
 ## 3. Database Model

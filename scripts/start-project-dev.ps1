@@ -34,8 +34,9 @@ try {
   $ServerScript = Join-Path $ProjectRoot "artifacts\api-server\tests\serve-drug-guide.mjs"
   $TmpDir = Join-Path $ProjectRoot "tmp"
   New-Item -ItemType Directory -Force -Path $TmpDir | Out-Null
-  $OutLog = Join-Path $TmpDir "local-dev-8081.out.log"
-  $ErrLog = Join-Path $TmpDir "local-dev-8081.err.log"
+  $LogPrefix = "local-dev-$($Config.projectId)-$ExpectedPort"
+  $OutLog = Join-Path $TmpDir "$LogPrefix.out.log"
+  $ErrLog = Join-Path $TmpDir "$LogPrefix.err.log"
   Set-Content -LiteralPath $OutLog -Value "" -Encoding UTF8
   Set-Content -LiteralPath $ErrLog -Value "" -Encoding UTF8
 

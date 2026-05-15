@@ -3,15 +3,16 @@ import { existsSync, readFileSync } from "node:fs";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const require = createRequire(import.meta.url);
+const { LOCAL_DEV_CONFIG } = require("./local-dev-config.cjs");
 const API_DIR = path.join(ROOT, "artifacts", "api-server");
 const SCRIPTS_DIR = path.join(ROOT, "scripts");
 const DB_DIR = path.join(ROOT, "lib", "db");
 const isWindows = process.platform === "win32";
-const PROJECT_ID = "medication-app-clean";
-const DISPLAY_NAME = "Clinical Drug Guide — WA Health";
 const REPORTS_DIR = path.join(ROOT, "reports");
 
 function bin(packageDir, name) {
@@ -45,6 +46,9 @@ const tools = {
   apiVitest: requireFile(bin(API_DIR, "vitest")),
   apiPlaywright: requireFile(bin(API_DIR, "playwright")),
 };
+
+const PROJECT_ID = LOCAL_DEV_CONFIG.projectId;
+const DISPLAY_NAME = LOCAL_DEV_CONFIG.displayName;
 
 function run(label, command, args, options = {}) {
   const cwd = options.cwd ?? ROOT;
@@ -90,6 +94,7 @@ async function writeApiReportMetadata(label, reportFolder, testedUrl) {
   const metadata = {
     projectId: PROJECT_ID,
     displayName: DISPLAY_NAME,
+    identityEndpoint: LOCAL_DEV_CONFIG.identityEndpointPath,
     check: label,
     testedUrl,
     generatedAt: new Date().toISOString(),
@@ -159,7 +164,7 @@ const checks = {
   async smoke() {
     await prepareApiReport("fixture Playwright smoke", "playwright-report-smoke");
     await run("fixture Playwright smoke", tools.apiPlaywright, ["test"], { cwd: API_DIR });
-    await writeApiReportMetadata("fixture Playwright smoke", "playwright-report-smoke", "http://localhost:19558");
+    await writeApiReportMetadata("fixture Playwright smoke", "playwright-report-smoke", LOCAL_DEV_CONFIG.fixtureUrls.smoke);
   },
 
   async design() {
@@ -167,7 +172,7 @@ const checks = {
     await run("fixture Playwright design", tools.apiPlaywright, ["test", "--config", "playwright.design.config.ts"], {
       cwd: API_DIR,
     });
-    await writeApiReportMetadata("fixture Playwright design", "playwright-report-design", "http://localhost:19560");
+    await writeApiReportMetadata("fixture Playwright design", "playwright-report-design", LOCAL_DEV_CONFIG.fixtureUrls.design);
   },
 
   async designBugs() {
@@ -177,7 +182,7 @@ const checks = {
       "--config",
       "playwright.layout-bugs.config.ts",
     ], { cwd: API_DIR });
-    await writeApiReportMetadata("fixture Playwright design-bug guard", "playwright-report-layout-bugs", "http://localhost:19561");
+    await writeApiReportMetadata("fixture Playwright design-bug guard", "playwright-report-layout-bugs", LOCAL_DEV_CONFIG.fixtureUrls.layoutBugs);
   },
 
   async diagnostic() {
@@ -187,7 +192,7 @@ const checks = {
       "--config",
       "playwright.diagnostic.config.ts",
     ], { cwd: API_DIR });
-    await writeApiReportMetadata("fixture Playwright diagnostic smoke screen", "playwright-report-diagnostic", "http://localhost:19562");
+    await writeApiReportMetadata("fixture Playwright diagnostic smoke screen", "playwright-report-diagnostic", LOCAL_DEV_CONFIG.fixtureUrls.diagnostic);
   },
 
   async allDrugs() {
@@ -197,7 +202,7 @@ const checks = {
       "--config",
       "playwright.all-drugs.config.ts",
     ], { cwd: API_DIR });
-    await writeApiReportMetadata("fixture Playwright all-drugs layout", "playwright-report-all-drugs", "http://localhost:19559");
+    await writeApiReportMetadata("fixture Playwright all-drugs layout", "playwright-report-all-drugs", LOCAL_DEV_CONFIG.fixtureUrls.allDrugs);
   },
 
   async editedDrugs() {
@@ -207,7 +212,7 @@ const checks = {
       "--config",
       "playwright.edited-drugs.config.ts",
     ], { cwd: API_DIR, env: editedDrugSlugsEnv() });
-    await writeApiReportMetadata("fixture Playwright edited-drugs layout", "playwright-report-edited-drugs", "http://localhost:19561");
+    await writeApiReportMetadata("fixture Playwright edited-drugs layout", "playwright-report-edited-drugs", LOCAL_DEV_CONFIG.fixtureUrls.editedDrugs);
   },
 
   async contentWorkflowUnit() {

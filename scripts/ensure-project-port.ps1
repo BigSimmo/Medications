@@ -34,6 +34,12 @@ function Test-ExpectedAppIdentity {
     if ($Config.expectedHealthSource -and $Health.source -ne $Config.expectedHealthSource) { return $false }
     if ($Health.projectId -ne $Config.projectId) { return $false }
 
+    $IdentityUrl = "http://$($Config.expectedDevHost):$($Config.expectedDevPort)/__app-identity.json"
+    $Identity = Invoke-RestMethod -Uri (Add-CacheBuster $IdentityUrl) -TimeoutSec 5
+    if ($Identity.projectId -ne $Config.projectId) { return $false }
+    if ($Identity.packageName -ne $Config.packageName) { return $false }
+    if ([int]$Identity.port -ne [int]$Config.expectedDevPort) { return $false }
+
     $Page = Invoke-WebRequest -Uri (Add-CacheBuster $Config.expectedLocalUrl) -UseBasicParsing -TimeoutSec 5
     $Content = [string]$Page.Content
     if (-not ($Content.Contains($Config.projectId) -and $Content.Contains($Config.displayName))) { return $false }

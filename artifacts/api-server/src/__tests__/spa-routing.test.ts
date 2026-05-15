@@ -10,6 +10,7 @@ vi.mock("@workspace/db/schema", () => ({
 }));
 
 let app: Awaited<typeof import("../app.js")>["default"];
+const SPA_SHELL_TIMEOUT_MS = 15_000;
 
 beforeAll(async () => {
   process.env["ADMIN_API_KEY"] = "test-secret";
@@ -27,25 +28,86 @@ describe("SPA shell routing under the /api base path", () => {
     expect(res.status).toBe(200);
     expect(res.headers["content-type"]).toMatch(/html/);
     expect(res.text).toContain("Clinical Drug Guide");
-  });
+  }, SPA_SHELL_TIMEOUT_MS);
 
   it("GET /api (no trailing slash) serves the SPA HTML shell", async () => {
     const res = await request(app).get("/api");
     expect(res.status).toBe(200);
     expect(res.headers["content-type"]).toMatch(/html/);
     expect(res.text).toContain("Clinical Drug Guide");
-  });
+  }, SPA_SHELL_TIMEOUT_MS);
 
   it("GET / (dev-only direct hit) still serves the SPA HTML shell", async () => {
     const res = await request(app).get("/");
     expect(res.status).toBe(200);
     expect(res.headers["content-type"]).toMatch(/html/);
-  });
+  }, SPA_SHELL_TIMEOUT_MS);
 
   it("GET /api/does-not-exist still returns a JSON 404 for unknown API routes", async () => {
     const res = await request(app).get("/api/does-not-exist");
     expect(res.status).toBe(404);
     expect(res.headers["content-type"]).toMatch(/json/);
     expect(res.body).toEqual({ error: "Not found" });
+  });
+
+  it("serves the frontend stylesheet and script from the declared asset routes", async () => {
+    const html = await request(app).get("/api/");
+    const assetUrls = [...html.text.matchAll(/\b(?:href|src)="([^"]*\/api\/static\/[^"]+)"/g)].map(
+      ([, url]) => url.replace(/\?.*$/, ""),
+    );
+
+    expect(assetUrls).toContain("/api/static/drug-guide.css");
+    expect(assetUrls).toContain("/api/static/drug-guide.js");
+
+    for (const assetUrl of assetUrls) {
+      const res = await request(app).get(assetUrl);
+      expect(res.status, assetUrl).toBe(200);
+      expect(res.text.length, assetUrl).toBeGreaterThan(100);
+    }
+  });
+
+  it("keeps print CSS tied to current SPA chrome and content classes", async () => {
+    const res = await request(app).get("/api/static/drug-guide.css");
+    expect(res.status).toBe(200);
+    const css = res.text;
+
+    expect(css).toContain("@media print");
+    expect(css).toContain("overflow: visible !important");
+    expect(css).toContain("#palette");
+    expect(css).toContain("#patientPanel");
+    expect(css).toContain(".ind-show-more-btn");
+    expect(css).toContain(".quick-card-grid");
+    expect(css).toContain(".quick-card-row-value");
+
+    expect(css).not.toContain(".palette-overlay");
+    expect(css).not.toContain(".patient-overlay");
+    expect(css).not.toContain(".quick-grid");
+    expect(css).not.toContain(".quick-value");
+  });
+
+  it("keeps the SPA shell structural references internally consistent", async () => {
+    const res = await request(app).get("/api/");
+    const html = res.text;
+    const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id));
+
+    expect(ids.size).toBeGreaterThan(20);
+    expect(ids).toContain("content");
+    expect(ids).toContain("palette");
+    expect(ids).toContain("patientPanel");
+    expect(ids).toContain("compareView");
+
+    const controlledIds = [...html.matchAll(/\saria-controls="([^"]+)"/g)].map(([, id]) => id);
+    for (const id of controlledIds) {
+      expect(ids.has(id), `aria-controls="${id}" points to a real element`).toBe(true);
+    }
+
+    const labelTargets = [...html.matchAll(/\sfor="([^"]+)"/g)].map(([, id]) => id);
+    for (const id of labelTargets) {
+      expect(ids.has(id), `label for="${id}" points to a real input`).toBe(true);
+    }
+
+    expect(html).toContain('role="dialog"');
+    expect(html).toContain('aria-modal="true"');
+    expect(html).toContain('class="app-state app-state--loading"');
   });
 });

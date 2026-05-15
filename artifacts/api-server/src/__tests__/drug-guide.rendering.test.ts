@@ -8,6 +8,15 @@ const __dirname = path.dirname(__filename);
 type DrugGuideUtils = {
   escHtml: (s: unknown) => string;
   slugify: (value: unknown) => string;
+  decodeHashFragment: (hash: unknown) => string;
+  renderAppState: (options?: {
+    tone?: string;
+    title?: string;
+    message?: string;
+    actionLabel?: string;
+    actionId?: string;
+    accent?: string;
+  }) => string;
   parseMarkdown: (s: string) => string;
   formatDose: (text: string) => string;
   formatClinicalText: (text: string, sectionType?: string) => string;
@@ -100,6 +109,72 @@ describe("slugify", () => {
 
   it("handles slash-separated names", () => {
     expect(utils.slugify("Co-amoxiclav / Augmentin")).toBe("co-amoxiclav-augmentin");
+  });
+});
+
+// ─────────────────────────────────────────────
+// decodeHashFragment
+// ─────────────────────────────────────────────
+
+describe("decodeHashFragment", () => {
+  it("decodes normal hash fragments without the leading #", () => {
+    expect(utils.decodeHashFragment("#compare=drug%201,drug%202")).toBe("compare=drug 1,drug 2");
+  });
+
+  it("does not throw on malformed URI escape sequences", () => {
+    expect(() => utils.decodeHashFragment("#%E0%A4%A")).not.toThrow();
+    expect(utils.decodeHashFragment("#%E0%A4%A")).toBe("%E0%A4%A");
+  });
+});
+
+// ─────────────────────────────────────────────
+// renderAppState
+// ─────────────────────────────────────────────
+
+describe("renderAppState", () => {
+  it("renders an accessible loading state", () => {
+    const result = utils.renderAppState({
+      tone: "loading",
+      title: "Loading medications...",
+      message: "Preparing the clinical guide.",
+    });
+
+    expect(result).toContain('class="app-state app-state--loading"');
+    expect(result).toContain('role="status"');
+    expect(result).toContain('aria-busy="true"');
+    expect(result).toContain("Loading medications...");
+  });
+
+  it("renders an alert for error states with an optional action", () => {
+    const result = utils.renderAppState({
+      tone: "error",
+      title: "Medication data unavailable",
+      message: "Refresh the page.",
+      actionLabel: "Refresh",
+      actionId: "reloadMedicationData",
+    });
+
+    expect(result).toContain('class="app-state app-state--error"');
+    expect(result).toContain('role="alert"');
+    expect(result).toContain('id="reloadMedicationData"');
+    expect(result).toContain(">Refresh<");
+  });
+
+  it("escapes rendered state content", () => {
+    const result = utils.renderAppState({
+      tone: "error",
+      title: "<script>alert(1)</script>",
+      message: "\"quoted\"",
+      actionLabel: "<Retry>",
+      actionId: "retry",
+      accent: "red; color:<bad>",
+    });
+
+    expect(result).not.toContain("<script>");
+    expect(result).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
+    expect(result).toContain("&quot;quoted&quot;");
+    expect(result).toContain("&lt;Retry&gt;");
+    expect(result).not.toContain("style=");
   });
 });
 

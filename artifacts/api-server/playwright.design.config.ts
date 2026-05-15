@@ -1,15 +1,16 @@
 import { defineConfig, devices } from '@playwright/test';
-import { fileURLToPath } from 'url';
-import path from 'path';
+import { createRequire } from 'module';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const guideServerScript = path.join(__dirname, 'tests/serve-drug-guide.mjs');
+const require = createRequire(import.meta.url);
+const { LOCAL_DEV_CONFIG, fixtureCommand, fixtureEnv } = require('./playwright.local-config.cjs');
+const designPort = LOCAL_DEV_CONFIG.fixturePorts.design;
 
 const chromium = devices['Desktop Chrome'];
 
 export default defineConfig({
   testDir: './tests',
   testMatch: '**/design.spec.ts',
+  globalSetup: './tests/assert-fixture-identity.mjs',
   fullyParallel: true,
   workers: 2,
   retries: 1,
@@ -19,7 +20,7 @@ export default defineConfig({
     ['html', { open: 'never', outputFolder: 'playwright-report-design' }],
   ],
   use: {
-    baseURL: 'http://localhost:19560',
+    baseURL: LOCAL_DEV_CONFIG.fixtureUrls.design,
     headless: true,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
@@ -35,13 +36,12 @@ export default defineConfig({
     { name: '1440', use: { ...chromium, viewport: { width: 1440, height: 900 } } },
   ],
   webServer: {
-    command: `"${process.execPath}" "${guideServerScript}"`,
-    port: 19560,
+    command: fixtureCommand(designPort),
+    port: designPort,
     reuseExistingServer: false,
-    env: {
-      PORT: '19560',
+    env: fixtureEnv(designPort, {
       FIXTURE_MODE: '1',
-    },
+    }),
     timeout: 15_000,
     stdout: 'pipe',
     stderr: 'pipe',

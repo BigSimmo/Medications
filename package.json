@@ -1,7 +1,11 @@
 {
-  "name": "medication-app",
+  "name": "medications",
   "version": "0.0.0",
   "license": "MIT",
+  "packageManager": "pnpm@11.1.1",
+  "engines": {
+    "node": ">=24"
+  },
   "workspaces": [
     "artifacts/api-server",
     "lib/api-spec",
@@ -12,22 +16,26 @@
   ],
   "scripts": {
     "preinstall": "node ./scripts/ensure-pnpm.mjs",
+    "audit:workspace": "node ./scripts/audit-workspace-sanity.mjs && node ./scripts/audit-local-port-isolation.cjs",
+    "audit:ports": "node ./scripts/audit-local-port-isolation.cjs",
     "repo:audit": "node ./scripts/repo-isolation-audit.mjs",
-    "assert:project": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/assert-project-boundary.ps1",
+    "assert:boundary": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/assert-project-boundary.ps1",
+    "assert:project": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/assert-project-boundary.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/assert-local-app.ps1",
     "ensure:port": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/ensure-project-port.ps1",
     "assert:local-app": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/assert-local-app.ps1",
-    "dev:safe": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/start-project-dev.ps1",
+    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/start-project-dev.ps1",
+    "dev:safe": "npm run audit:workspace && npm run ensure:port && node scripts/assert-project-identity.cjs && node scripts/check-dev-server-ownership.cjs && node scripts/check-cross-project-refs.cjs && powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/start-project-dev.ps1",
     "dev:safe:stop-wrong": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/start-project-dev.ps1 -StopWrongLocalDevServer",
     "clean:local-artifacts": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/clean-local-artifacts.ps1",
     "check:safe": "npm run assert:project && npm run check",
     "test:ui:safe": "npm run assert:project && npm run test:ui",
     "final:preflight:safe": "npm run clean:local-artifacts && npm run assert:project && npm run final:preflight",
-    "final:preflight": "node ./scripts/ensure-playwright-browsers.mjs && node ./scripts/run-local-checks.mjs preflight",
+    "final:preflight": "node scripts/assert-project-identity.cjs && npm run audit:workspace && npm run ensure:port && node scripts/check-cross-project-refs.cjs && node ./scripts/ensure-playwright-browsers.mjs && node ./scripts/run-local-checks.mjs preflight",
     "check": "npm run check:quick",
-    "check:quick": "node ./scripts/ensure-playwright-browsers.mjs && node ./scripts/run-local-checks.mjs quick",
-    "check:changed": "node ./scripts/ensure-playwright-browsers.mjs && node ./scripts/run-local-checks.mjs changed",
-    "check:full": "node ./scripts/ensure-playwright-browsers.mjs && node ./scripts/run-local-checks.mjs full",
-    "test:ui": "node ./scripts/ensure-playwright-browsers.mjs && node ./scripts/run-local-checks.mjs design && node ./scripts/run-local-checks.mjs all-drugs",
+    "check:quick": "npm run audit:ports && node ./scripts/ensure-playwright-browsers.mjs && node ./scripts/run-local-checks.mjs quick",
+    "check:changed": "npm run audit:ports && node ./scripts/ensure-playwright-browsers.mjs && node ./scripts/run-local-checks.mjs changed",
+    "check:full": "npm run audit:ports && node ./scripts/ensure-playwright-browsers.mjs && node ./scripts/run-local-checks.mjs full",
+    "test:ui": "npm run audit:ports && node ./scripts/ensure-playwright-browsers.mjs && node ./scripts/run-local-checks.mjs design && node ./scripts/run-local-checks.mjs all-drugs",
     "audit": "pnpm --filter @workspace/scripts run project:audit && pnpm --filter @workspace/scripts run identity:audit",
     "badge:audit": "pnpm --filter @workspace/scripts run badge:audit",
     "badge:apply": "pnpm --filter @workspace/scripts run badge:apply",
@@ -59,21 +67,35 @@
     "check:fast": "node ./scripts/run-local-checks.mjs fast",
     "verify:fast": "node ./scripts/run-local-checks.mjs fast",
     "verify:local": "node ./scripts/run-local-checks.mjs verify",
+    "lint": "npm run audit && npm run typecheck",
+    "format:check": "prettier --check package.json pnpm-workspace.yaml README.md AGENTS.md \".github/**/*.md\" \".github/**/*.yml\"",
+    "format": "prettier --write package.json pnpm-workspace.yaml README.md AGENTS.md \".github/**/*.md\" \".github/**/*.yml\"",
     "build": "pnpm run typecheck && pnpm -r --if-present run build",
+    "preview": "pnpm run build && pnpm --filter @workspace/api-server run start",
+    "start": "pnpm --filter @workspace/api-server run start",
     "test": "pnpm --filter @workspace/scripts run test && pnpm --filter @workspace/api-server run test:unit",
+    "test:watch": "pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run test:watch",
     "typecheck:libs": "tsc --build",
     "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck",
     "verify": "pnpm run audit && pnpm run design:audit && pnpm run design:bugs && pnpm run typecheck && pnpm run test && pnpm run design:e2e && pnpm run build",
     "admin:key": "powershell -ExecutionPolicy Bypass -File ./scripts/generate-admin-api-key.ps1",
-    "identity:audit": "pnpm --filter @workspace/scripts run identity:audit"
+    "db:backup": "powershell -NoProfile -ExecutionPolicy Bypass -File ./deploy/backup-db.ps1",
+    "db:restore": "powershell -NoProfile -ExecutionPolicy Bypass -File ./deploy/restore-db.ps1",
+    "identity:audit": "pnpm --filter @workspace/scripts run identity:audit",
+    "setup:root-lock": "node scripts/setup-project-root-lock.cjs",
+    "check:identity": "node scripts/assert-project-identity.cjs",
+    "check:server-owner": "node scripts/check-dev-server-ownership.cjs",
+    "check:browser-preview": "node scripts/check-browser-preview-identity.cjs",
+    "check:cross-project-refs": "node scripts/check-cross-project-refs.cjs",
+    "doctor": "node scripts/project-doctor.cjs",
+    "predev": "node scripts/assert-project-identity.cjs && node scripts/check-dev-server-ownership.cjs && node scripts/check-cross-project-refs.cjs",
+    "prebuild": "node scripts/assert-project-identity.cjs && node scripts/check-cross-project-refs.cjs",
+    "pretest": "node scripts/assert-project-identity.cjs && node scripts/check-cross-project-refs.cjs"
   },
   "private": true,
   "devDependencies": {
-    "typescript": "~5.9.2",
-    "prettier": "^3.8.1"
+    "prettier": "^3.8.1",
+    "typescript": "~5.9.2"
   },
-  "optionalDependencies": {
-    "@rolldown/binding-linux-x64-gnu": "1.0.0"
-  },
-  "description": "Clean standalone Medication App / Clinical Drug Guide workspace."
+  "description": "Clean standalone Medications / Clinical Drug Guide workspace."
 }

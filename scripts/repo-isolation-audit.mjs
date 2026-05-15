@@ -3,8 +3,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const EXPECTED_ROOT = "C:\\Dev\\Apps\\Medication-App-Clean";
-const EXPECTED_REMOTE = "https://github.com/BigSimmo/medication-app-clean.git";
+const EXPECTED_ROOT = "C:\\Dev\\Apps\\Medications";
+const EXPECTED_REMOTE = "https://github.com/BigSimmo/Medications.git";
 const EXPECTED_BRANCH = "main";
 
 const PROJECT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -43,6 +43,10 @@ function git(args, options = {}) {
 }
 
 function checkRepositoryShape() {
+  if (normalizePath(process.cwd()) !== normalizePath(EXPECTED_ROOT)) {
+    fail(`Current directory must be ${EXPECTED_ROOT}; found ${process.cwd()}.`);
+  }
+
   const repoRoot = git(["rev-parse", "--show-toplevel"]);
   if (normalizePath(repoRoot) !== normalizePath(PROJECT_ROOT)) {
     fail(`Git root ${repoRoot} does not match script project root ${PROJECT_ROOT}.`);
@@ -57,12 +61,15 @@ function checkRepositoryShape() {
   }
 
   const remotes = git(["remote"]).split(/\r?\n/).filter(Boolean);
-  if (remotes.length !== 1 || remotes[0] !== "origin") {
-    fail(`Expected exactly one remote named origin; found ${remotes.length ? remotes.join(", ") : "none"}.`);
+  const hasRemote = remotes.length > 0;
+  if (!hasRemote) {
+    warn(`No Git remote is configured yet. Add origin ${EXPECTED_REMOTE} before the first push.`);
+  } else if (remotes.length !== 1 || remotes[0] !== "origin") {
+    fail(`Expected either no remote or exactly one remote named origin; found ${remotes.join(", ")}.`);
   }
 
-  const remoteUrl = git(["remote", "get-url", "origin"], { allowFailure: true });
-  if (normalizeRemote(remoteUrl) !== normalizeRemote(EXPECTED_REMOTE)) {
+  const remoteUrl = hasRemote ? git(["remote", "get-url", "origin"], { allowFailure: true }) : "";
+  if (hasRemote && normalizeRemote(remoteUrl) !== normalizeRemote(EXPECTED_REMOTE)) {
     fail(`origin must be ${EXPECTED_REMOTE}; found ${remoteUrl || "none"}.`);
   }
 
@@ -72,7 +79,9 @@ function checkRepositoryShape() {
   }
 
   const upstream = git(["rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}"], { allowFailure: true });
-  if (upstream !== `origin/${EXPECTED_BRANCH}`) {
+  if (!hasRemote && !upstream) {
+    warn(`Branch ${EXPECTED_BRANCH} has no upstream yet. Set origin/${EXPECTED_BRANCH} after the GitHub repository is created.`);
+  } else if (upstream !== `origin/${EXPECTED_BRANCH}`) {
     fail(`Branch upstream must be origin/${EXPECTED_BRANCH}; found ${upstream || "none"}.`);
   }
 }
@@ -170,9 +179,8 @@ function checkStaleReferences() {
     ["BigSimmo", "/", "prescribing"].join(""),
     ["prescribing", "\\.git"].join(""),
     ["prescribing-main", "\\.zip"].join(""),
-    ["Medication-App-Clean", "github", "sync"].join("-"),
+    ["github", "sync"].join("-"),
     ["clinical-drug-guide", "smart-intake"].join("-"),
-    ["C:", "\\\\", "Users", "\\\\", "joshs", "\\\\", "OneDrive", "\\\\", "Documents", "\\\\", "Medication-App-Clean"].join(""),
   ];
   const stalePatterns = stalePatternSources.map((source) => new RegExp(source, "i"));
   const findings = [];

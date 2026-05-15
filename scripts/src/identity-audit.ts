@@ -30,12 +30,12 @@ function walk(dir: string, acc: string[] = []): string[] {
 
 for (const dir of ["artifacts/drug-guide", "artifacts/mockup-sandbox"]) {
   const abs = resolve(ROOT, dir);
-  if (existsSync(abs)) fail(abs, "Excluded app root is present in the clean Medication App export.");
+  if (existsSync(abs)) fail(abs, "Excluded app root is present in the clean Medications export.");
 }
 
 for (const file of [".replit", ".replitignore", "replit.nix", "replit.md", "database-dump.sql.gz", ".pnpm-debug.log"]) {
   const abs = resolve(ROOT, file);
-  if (existsSync(abs)) fail(abs, "Excluded source/export artifact is present in the clean Medication App export.");
+  if (existsSync(abs)) fail(abs, "Excluded source/export artifact is present in the clean Medications export.");
 }
 
 const blockedPatterns = [
@@ -60,4 +60,4 @@ if (findings.length > 0) {
   process.exit(1);
 }
 
-console.log("Identity audit passed: clean Medication App export contains no known unrelated app roots or markers.");
+console.log("Identity audit passed: clean Medications export contains no known unrelated app roots or markers.");

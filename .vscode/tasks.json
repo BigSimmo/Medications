@@ -4,7 +4,7 @@
     {
       "label": "Medication App: Assert Project Boundary",
       "type": "shell",
-      "command": "npm run assert:project",
+      "command": "npm run assert:boundary",
       "options": {
         "cwd": "${workspaceFolder}"
       },

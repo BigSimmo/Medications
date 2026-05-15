@@ -1,14 +1,20 @@
 import { defineConfig, devices } from '@playwright/test';
 import { fileURLToPath } from 'url';
 import path from 'path';
+import { createRequire } from 'module';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const guideServerScript = path.join(__dirname, 'tests/serve-drug-guide.mjs');
+const require = createRequire(import.meta.url);
+const { LOCAL_DEV_CONFIG, fixtureCommand, fixtureEnv } = require('./playwright.local-config.cjs');
 const hasDatabaseUrl = Boolean(process.env.DATABASE_URL?.trim());
+const apiPort = LOCAL_DEV_CONFIG.apiPort;
+const liveProxyPort = LOCAL_DEV_CONFIG.fixturePorts.liveProxy;
+const apiUpstream = `http://${LOCAL_DEV_CONFIG.host}:${apiPort}`;
 
 export default defineConfig({
   testDir: './tests',
   testMatch: hasDatabaseUrl ? '**/smoke.spec.ts' : '**/live-db-missing.spec.ts',
+  globalSetup: hasDatabaseUrl ? './tests/assert-fixture-identity.mjs' : undefined,
   fullyParallel: true,
   workers: 2,
   retries: 1,
@@ -19,7 +25,7 @@ export default defineConfig({
   ],
   reportSlowTests: { max: 5, threshold: 3_000 },
   use: {
-    baseURL: 'http://localhost:19556',
+    baseURL: LOCAL_DEV_CONFIG.fixtureUrls.liveProxy,
     headless: true,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
@@ -35,21 +41,20 @@ export default defineConfig({
         {
           // Live API server, used only when DATABASE_URL is explicitly set.
           command: `"${process.execPath}" "${path.join(__dirname, 'dev.mjs')}"`,
-          port: 8080,
+          port: apiPort,
           reuseExistingServer: false,
-          env: { PORT: '8080' },
+          env: { PORT: String(apiPort) },
           timeout: 30_000,
           stdout: 'pipe',
           stderr: 'pipe',
         },
         {
-          command: `"${process.execPath}" "${guideServerScript}"`,
-          port: 19556,
+          command: fixtureCommand(liveProxyPort, { fixture: false, apiUpstream }),
+          port: liveProxyPort,
           reuseExistingServer: false,
-          env: {
-            PORT: '19556',
-            API_UPSTREAM: 'http://localhost:8080',
-          },
+          env: fixtureEnv(liveProxyPort, {
+            API_UPSTREAM: apiUpstream,
+          }),
           timeout: 15_000,
           stdout: 'pipe',
           stderr: 'pipe',

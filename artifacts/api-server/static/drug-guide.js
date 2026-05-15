@@ -19,6 +19,42 @@ const slugify = (value) => {
   return slug || "drug";
 };
 
+const decodeHashFragment = (hash) => {
+  const rawHash = String(hash || "").replace(/^#/, "");
+  try {
+    return decodeURIComponent(rawHash);
+  } catch {
+    return rawHash;
+  }
+};
+
+const sanitizeCssColor = (value) => {
+  const text = String(value || "").trim();
+  return /^#[0-9a-f]{3,8}$/i.test(text) ? text : "";
+};
+
+const renderAppState = ({
+  tone = "loading",
+  title = "",
+  message = "",
+  actionLabel = "",
+  actionId = "",
+  accent = "",
+} = {}) => {
+  const normalizedTone = ["loading", "error", "empty"].includes(tone) ? tone : "loading";
+  const role = normalizedTone === "error" ? "alert" : "status";
+  const busyAttr = normalizedTone === "loading" ? ' aria-busy="true"' : "";
+  const safeAccent = sanitizeCssColor(accent);
+  const styleAttr = safeAccent ? ` style="--accent:${safeAccent}"` : "";
+  const icon = normalizedTone === "loading"
+    ? '<div class="app-state-spinner" aria-hidden="true"></div>'
+    : `<div class="app-state-icon" aria-hidden="true">${normalizedTone === "error" ? "!" : "0"}</div>`;
+  const action = actionLabel && actionId
+    ? `<button type="button" class="app-state-action" id="${escHtml(actionId)}">${escHtml(actionLabel)}</button>`
+    : "";
+  return `<div class="app-state app-state--${normalizedTone}" role="${role}" aria-live="polite"${busyAttr}${styleAttr}>${icon}<div class="app-state-title">${escHtml(title)}</div>${message ? `<div class="app-state-message">${escHtml(message)}</div>` : ""}${action}</div>`;
+};
+
 const parseMarkdown = (s) => s ? s.replace(/\*\*(.*?)\*\*/g, "<b>$1</b>").replace(/!!(.*?)!!/g, "<strong class='text-rose-600'>$1</strong>") : "";
 
 const numRegexStr = "(?:\\d+(?:\\.\\d+)?)(?:\\s*[–-]\\s*(?:\\d+(?:\\.\\d+)?))?";
@@ -815,6 +851,8 @@ if (typeof document !== 'undefined') (() => {
   let currentDrug = null;
   let sidebarCache = [];
   let searchDebounce = null;
+  let paletteFocusTimer = null;
+  let paletteSeedTimer = null;
   let headerObserver = null;
   let sectionObserver = null;
   let sectionNavScrollCleanup = null;
@@ -917,13 +955,13 @@ if (typeof document !== 'undefined') (() => {
   };
 
   const getDrugFromHash = () => {
-    const rawHash = decodeURIComponent(location.hash.slice(1));
+    const rawHash = decodeHashFragment(location.hash);
     if (!rawHash || rawHash.startsWith('compare=')) return null;
     return getDrugById(rawHash);
   };
 
   const getCompareSlugsFromHash = () => {
-    const rawHash = decodeURIComponent(location.hash.slice(1));
+    const rawHash = decodeHashFragment(location.hash);
     if (!rawHash.startsWith('compare=')) return null;
     return rawHash.slice('compare='.length).split(',').map(s => s.trim()).filter(Boolean);
   };
@@ -1005,6 +1043,8 @@ if (typeof document !== 'undefined') (() => {
   };
 
   const openPalette = () => {
+    if (paletteFocusTimer) clearTimeout(paletteFocusTimer);
+    if (paletteSeedTimer) clearTimeout(paletteSeedTimer);
     _prevFocused = document.activeElement;
     DOM.palette.classList.add('open');
     DOM.palette.setAttribute('aria-hidden', 'false');
@@ -1017,7 +1057,10 @@ if (typeof document !== 'undefined') (() => {
     buildClassChips();
     handleSearch('');
     focusedPaletteIndex = -1;
-    setTimeout(() => DOM.paletteInput.focus(), 30);
+    paletteFocusTimer = setTimeout(() => {
+      paletteFocusTimer = null;
+      if (DOM.palette.classList.contains('open')) DOM.paletteInput.focus();
+    }, 30);
     document.body.style.overflow = 'hidden';
   };
 
@@ -1030,6 +1073,14 @@ if (typeof document !== 'undefined') (() => {
   };
 
   const closePalette = () => {
+    if (paletteFocusTimer) {
+      clearTimeout(paletteFocusTimer);
+      paletteFocusTimer = null;
+    }
+    if (paletteSeedTimer) {
+      clearTimeout(paletteSeedTimer);
+      paletteSeedTimer = null;
+    }
     DOM.palette.classList.remove('open');
     DOM.palette.setAttribute('aria-hidden', 'true');
     DOM.palette.setAttribute('inert', '');
@@ -1286,13 +1337,28 @@ if (typeof document !== 'undefined') (() => {
     if (!drug.sections) {
       let cached = drugFullCache.get(drugId);
       if (!cached) {
-        DOM.content.innerHTML = `<div class="drug-loading" style="--accent:${drug.accent}"><div class="drug-loading-spinner"></div><div class="drug-loading-name">${escHtml(drug.name)}</div></div>`;
+        DOM.content.innerHTML = renderAppState({
+          tone: "loading",
+          title: drug.name,
+          message: "Loading medication details...",
+          accent: drug.accent,
+        });
         if (opts.scroll !== false) DOM.main.scrollTop = 0;
         try {
           cached = await fetchDrug(drugId);
         } catch(e) {
           if (currentDrug.id === drugId) {
-            DOM.content.innerHTML = '<div style="padding:3rem 2rem;text-align:center;color:var(--muted);font-family:Inter,sans-serif">Failed to load drug data. Please try again.</div>';
+            DOM.content.innerHTML = renderAppState({
+              tone: "error",
+              title: "Medication details unavailable",
+              message: `${drug.name} could not be loaded. Try selecting it again.`,
+              actionLabel: "Try again",
+              actionId: "retryDrugLoad",
+              accent: drug.accent,
+            });
+            DOM.content.querySelector("#retryDrugLoad")?.addEventListener("click", () => {
+              showDrug(drug, { ...opts, force: true });
+            }, { once: true });
           }
           return;
         }
@@ -2356,7 +2422,11 @@ if (typeof document !== 'undefined') (() => {
     const cvBody = tableEl.closest('.cv-body');
     const savedScrollLeft = cvBody ? cvBody.scrollLeft : 0;
     const savedScrollTop  = cvBody ? cvBody.scrollTop  : 0;
-    tableEl.innerHTML = `<div class="cv-loading"><div class="cv-loading-spinner"></div><div style="font-family:'Inter',sans-serif;font-size:0.82rem;color:var(--muted)">Loading drug data…</div></div>`;
+    tableEl.innerHTML = renderAppState({
+      tone: "loading",
+      title: "Loading comparison...",
+      message: "Fetching selected medication details.",
+    });
 
     let drugs;
     try {
@@ -2367,7 +2437,11 @@ if (typeof document !== 'undefined') (() => {
         return fetchDrug(d.slug || id);
       }));
     } catch(e) {
-      tableEl.innerHTML = `<div style="padding:3rem;text-align:center;color:var(--muted);font-family:'Inter',sans-serif">Failed to load drug data. Please try again.</div>`;
+      tableEl.innerHTML = renderAppState({
+        tone: "error",
+        title: "Comparison unavailable",
+        message: "One or more selected medications could not be loaded.",
+      });
       return;
     }
 
@@ -2653,17 +2727,45 @@ if (typeof document !== 'undefined') (() => {
 
     // Show loading indicator while fetching drug index
     const contentEl = document.getElementById('content');
-    if (contentEl) contentEl.innerHTML = '<div class="drug-index-loading">Loading medications…</div>';
+    if (contentEl) {
+      contentEl.innerHTML = renderAppState({
+        tone: "loading",
+        title: "Loading medications...",
+        message: "Preparing the clinical guide.",
+      });
+    }
 
     let categoriesData;
     try {
       categoriesData = await fetchDrugCategories();
     } catch(e) {
-      if (contentEl) contentEl.innerHTML = '<div style="padding:3rem 2rem;text-align:center;color:var(--muted);font-family:Inter,sans-serif">Failed to load medication data. Please refresh the page.</div>';
+      console.error("Clinical Drug Guide failed to load medication index", e);
+      if (contentEl) {
+        contentEl.innerHTML = renderAppState({
+          tone: "error",
+          title: "Medication data unavailable",
+          message: "Refresh the page or check that the local API is running.",
+          actionLabel: "Refresh",
+          actionId: "reloadMedicationData",
+        });
+        contentEl.querySelector("#reloadMedicationData")?.addEventListener("click", () => {
+          location.reload();
+        }, { once: true });
+      }
       return;
     }
 
     const database = normalizeDatabase(categoriesData.flatMap(g => g.drugs));
+    if (!database.length) {
+      if (contentEl) {
+        contentEl.innerHTML = renderAppState({
+          tone: "empty",
+          title: "No medications available",
+          message: "The API returned an empty medication index.",
+        });
+      }
+      return;
+    }
     database.forEach(d => drugMap.set(d.slug, d));
 
     // Build indication inverted index: token → Set of drugIds
@@ -2854,8 +2956,10 @@ if (typeof document !== 'undefined') (() => {
         ) {
           openPalette();
           // Seed the input with the pressed character after the palette opens
-          setTimeout(() => {
-            if (DOM.paletteInput) {
+          if (paletteSeedTimer) clearTimeout(paletteSeedTimer);
+          paletteSeedTimer = setTimeout(() => {
+            paletteSeedTimer = null;
+            if (DOM.palette.classList.contains('open') && DOM.paletteInput) {
               DOM.paletteInput.value = e.key;
               if (DOM.paletteClear) DOM.paletteClear.style.display = 'flex';
               handleSearch(e.key);
@@ -3167,7 +3271,7 @@ if (typeof document !== 'undefined') (() => {
 //   await import('./drug-guide.js');
 //   export const { escHtml, ... } = globalThis.drugGuideUtils;
 // ═══════════════════════════════════════════════════════════════════════════
-const _drugGuideUtils = { escHtml, slugify, parseMarkdown, formatDose, formatClinicalText, classifySeverityLabel, getRiskStyle, renderRisk, getPatientAlerts, normalizePatientContext, indTagsHTML, MECHANISM_SYNONYMS, mergeMechanismSynonyms };
+const _drugGuideUtils = { escHtml, slugify, decodeHashFragment, renderAppState, parseMarkdown, formatDose, formatClinicalText, classifySeverityLabel, getRiskStyle, renderRisk, getPatientAlerts, normalizePatientContext, indTagsHTML, MECHANISM_SYNONYMS, mergeMechanismSynonyms };
 if (typeof document === 'undefined') {
   globalThis.drugGuideUtils = _drugGuideUtils;
 }

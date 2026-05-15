@@ -53,6 +53,11 @@ ADMIN_API_KEY=<long random admin key>
 ALLOWED_ORIGINS=https://guide.yourdomain.com
 ```
 
+The template also includes `DATABASE_URL` and `PORT` for direct/local API runs.
+For Docker Compose, the `api` service sets `DATABASE_URL` to the internal
+`db:5432` service address and runs on container port `8080`; Caddy exposes the
+public site on ports `80` and `443`.
+
 ## 3. First Start
 
 Run:
@@ -119,11 +124,22 @@ Copy backups off the server regularly.
 
 ## 7. Restore A Backup
 
+Windows PowerShell from the project root:
+
+```powershell
+$backup = Get-ChildItem -Path ".\data\backups" -Filter "database-backup-*.sql.gz" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+powershell -ExecutionPolicy Bypass -File ".\deploy\restore-db.ps1" -DumpPath $backup.FullName -ConfirmRestore
+```
+
+Linux shell:
+
 ```bash
+docker compose exec -T db psql -U postgres -d postgres -c "DROP DATABASE IF EXISTS clinical_drug_guide;"
+docker compose exec -T db psql -U postgres -d postgres -c "CREATE DATABASE clinical_drug_guide;"
 gunzip -c database-backup.sql.gz | docker compose exec -T db psql -U postgres -d clinical_drug_guide
 ```
 
-For a full replacement, drop and recreate the database first.
+Restore is a destructive full replacement. Verify the dump path and take a fresh backup first.
 
 ## 8. Important Notes
 

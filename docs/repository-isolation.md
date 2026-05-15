@@ -1,23 +1,23 @@
 # Repository Isolation
 
-The active Medication App repository is:
+The active Medications repository is:
 
 ```powershell
-C:\Dev\Apps\Medication-App-Clean
+C:\Dev\Apps\Medications
 ```
 
-The active GitHub remote is:
+The expected future GitHub remote is:
 
 ```text
-https://github.com/BigSimmo/medication-app-clean.git
+https://github.com/BigSimmo/Medications.git
 ```
 
-Run this audit after cloning, before publishing, and after any folder move:
+Run this audit after cloning, before the first push, and after any folder move:
 
 ```powershell
 npm run repo:audit
 ```
 
-The audit checks the active folder, Git remote, branch tracking, worktrees, submodules, nested repositories, active Git hooks, tracked artifact files, and stale old-repository references.
+The audit checks the active folder, optional Git remote, branch tracking once a remote exists, worktrees, submodules, nested repositories, active Git hooks, tracked artifact files, and stale old-repository references. A missing remote is valid before the first GitHub connection; a wrong remote is not.
 
-OneDrive copies are archival only after quarantine. Do not run app servers, Git commands, or publish scripts from archived OneDrive folders.
+Do not run app servers, tests, Git commands, or Codex work from copied, cloud-synced, archive, or sibling folders. The active root above is the only supported local project path.

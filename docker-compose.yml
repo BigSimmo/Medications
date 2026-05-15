@@ -1,4 +1,4 @@
-name: medication-app-clean
+name: medications
 
 services:
   db:

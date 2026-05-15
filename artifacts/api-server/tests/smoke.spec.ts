@@ -6,7 +6,7 @@ import { test, expect, type Page } from '@playwright/test';
 async function goHome(page: Page): Promise<void> {
   await page.goto('/');
   await expect(page).toHaveTitle(/Clinical Drug Guide/);
-  await expect(page.locator('html')).toHaveAttribute('data-project-id', 'medication-app-clean');
+  await expect(page.locator('html')).toHaveAttribute('data-project-id', 'medications');
   await page.locator('#paletteBtn').waitFor({ state: 'visible', timeout: 15_000 });
 }
 
@@ -99,6 +99,30 @@ test.describe('Drug search and section load', () => {
     await expect(page.locator('#palette')).not.toHaveClass(/open/);
     await page.locator('.hero-right').waitFor({ state: 'attached', timeout: 10_000 });
     await expect(page.locator('.stat-item').first()).toBeVisible();
+  });
+
+  test('rapid palette open and close does not move focus back into the hidden palette', async ({ page }) => {
+    await goHome(page);
+
+    await page.locator('#paletteBtn').click();
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => document.getElementById('palette')?.getAttribute('aria-hidden') === 'true');
+    await page.waitForTimeout(80);
+
+    const activeId = await page.evaluate(() => (document.activeElement as HTMLElement | null)?.id ?? '');
+    expect(activeId).not.toBe('paletteInput');
+    await expect(page.locator('#palette')).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('malformed hash fragments do not crash initial rendering', async ({ page }) => {
+    const pageErrors: string[] = [];
+    page.on('pageerror', (error) => pageErrors.push(error.message));
+
+    await page.goto('/#%E0%A4%A');
+
+    await page.locator('.hero-name').waitFor({ state: 'visible', timeout: 15_000 });
+    await expect(page.locator('.stat-item').first()).toBeVisible();
+    expect(pageErrors).toEqual([]);
   });
 
   test('typing a search term filters drugs and clicking the result loads it', async ({ page }) => {

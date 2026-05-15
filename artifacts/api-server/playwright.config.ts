@@ -1,14 +1,15 @@
 import { defineConfig, devices } from '@playwright/test';
-import { fileURLToPath } from 'url';
-import path from 'path';
+import { createRequire } from 'module';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const guideServerScript = path.join(__dirname, 'tests/serve-drug-guide.mjs');
+const require = createRequire(import.meta.url);
+const { LOCAL_DEV_CONFIG, fixtureCommand, fixtureEnv } = require('./playwright.local-config.cjs');
+const smokePort = LOCAL_DEV_CONFIG.fixturePorts.smoke;
 
 export default defineConfig({
   testDir: './tests',
   testMatch: '**/smoke.spec.ts',
   testIgnore: '**/live-db-missing.spec.ts',
+  globalSetup: './tests/assert-fixture-identity.mjs',
   fullyParallel: true,
   workers: 2,
   retries: 2,
@@ -19,7 +20,7 @@ export default defineConfig({
   ],
   reportSlowTests: { max: 5, threshold: 3_000 },
   use: {
-    baseURL: 'http://localhost:19558',
+    baseURL: LOCAL_DEV_CONFIG.fixtureUrls.smoke,
     headless: true,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
@@ -33,13 +34,12 @@ export default defineConfig({
   webServer: {
     // Fixture HTML + API server. This is the default Playwright path so local
     // smoke tests do not require DATABASE_URL.
-    command: `"${process.execPath}" "${guideServerScript}"`,
-    port: 19558,
+    command: fixtureCommand(smokePort),
+    port: smokePort,
     reuseExistingServer: false,
-    env: {
-      PORT: '19558',
+    env: fixtureEnv(smokePort, {
       FIXTURE_MODE: '1',
-    },
+    }),
     timeout: 15_000,
     stdout: 'pipe',
     stderr: 'pipe',

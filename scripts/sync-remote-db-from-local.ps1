@@ -45,6 +45,11 @@ function Require-DatabaseUrl {
 $ProjectRoot = Get-ProjectRoot
 Set-Location $ProjectRoot
 
+$AssertProject = Join-Path $ProjectRoot "scripts\assert-project-boundary.ps1"
+if (Test-Path -LiteralPath $AssertProject) {
+  & $AssertProject
+}
+
 Require-DatabaseUrl
 
 $Node = Resolve-Node

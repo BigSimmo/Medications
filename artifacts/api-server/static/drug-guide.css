@@ -1468,6 +1468,77 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
 @keyframes spin { to { transform:rotate(360deg); } }
 .drug-loading-name { font-family:'Inter',sans-serif; font-size:0.9rem; color:var(--muted); }
 .drug-index-loading { display:flex; align-items:center; justify-content:center; height:100%; color:var(--muted); font-family:'Inter',sans-serif; font-size:0.9rem; }
+.app-state {
+  min-height: min(62vh, 520px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 3rem 1.5rem;
+  color: var(--muted);
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+}
+.app-state-spinner {
+  width: 38px;
+  height: 38px;
+  border: 3px solid rgba(0,0,0,0.08);
+  border-top-color: var(--accent,#6366f1);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+.app-state-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: #fff;
+  color: var(--muted);
+  font-family: 'Geist Mono', monospace;
+  font-weight: 800;
+}
+.app-state--error .app-state-icon {
+  border-color: rgba(190,18,60,0.2);
+  background: rgba(190,18,60,0.08);
+  color: #be123c;
+}
+.app-state--empty .app-state-icon {
+  border-color: rgba(2,132,199,0.18);
+  background: rgba(2,132,199,0.08);
+  color: #0284c7;
+}
+.app-state-title {
+  max-width: 32rem;
+  color: var(--ink);
+  font-size: 0.98rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.app-state-message {
+  max-width: 34rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+.app-state-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 0.95rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+.app-state-action:hover { background: #1e293b; }
+.app-state-action:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
 
 /* ══════════════════════════════════════════════════
    CLEAR SEARCH BUTTON
@@ -2412,34 +2483,52 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
 @media print {
   /* Reset page margins and remove screen background */
   @page { margin: 14mm 12mm; }
-  html, body { background: #fff !important; color: #000 !important; }
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+  body { display: block !important; }
 
   /* Hide all interactive / out-of-flow chrome that has no print value.
      Note: `.sticky-header` is intentionally NOT hidden — it wraps `.hero`
      (drug name + class + badges), which is the print page identity. We
      unstick it below instead. */
   #appBar,
-  .top-app-bar,
-  .palette-overlay,
+  #palette,
   .scroll-top-btn,
   #compareView,
-  .compare-fab,
   .compare-bar,
-  .patient-overlay,
-  .pp-overlay,
+  #patientPanel,
   .sec-nav-strip,
   .hero-compare-btn,
   .fav-btn,
   .siblings-panel,
-  .show-more-btn,
+  .ind-show-more-btn,
   .toast,
   .empty-state,
   [aria-hidden="true"][role="dialog"] { display: none !important; }
 
   /* Restore content to the natural document flow */
   .sticky-header { position: static !important; box-shadow: none !important; }
-  .hero, .stats, .quick-card, .section, .summary-section { box-shadow: none !important; }
-  #main { padding: 0 !important; max-width: none !important; }
+  .hero, .stats, .quick-card, .section { box-shadow: none !important; }
+  #main {
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  #content-wrapper,
+  .drug-page {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
   .hero { padding: 0 0 0.4cm 0 !important; }
 
   /* Force every section to its expanded state — collapsed cards must
@@ -2450,23 +2539,23 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   .section-body > .sec-grid,
   .section-body > table { overflow: visible !important; }
   .section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 0.4cm !important; }
-  .quick-card, .summary-section { break-inside: avoid; page-break-inside: avoid; }
+  .quick-card { break-inside: avoid; page-break-inside: avoid; }
 
   /* Two-column section bodies become single-column for narrower print width */
-  .sec-grid, .quick-grid { grid-template-columns: 1fr !important; }
+  .sec-grid, .quick-card-grid { grid-template-columns: 1fr !important; }
 
   /* Type sizing tuned for print legibility */
   .hero-name { font-size: 22pt !important; }
   .hero-eyebrow { font-size: 8pt !important; }
   .hero-class { font-size: 10pt !important; }
-  .stat-label, .sec-cell-label, .quick-label { font-size: 7.5pt !important; }
-  .stat-value, .sec-cell-value, .quick-value { font-size: 10pt !important; }
+  .stat-label, .sec-cell-label, .quick-card-row-label { font-size: 7.5pt !important; }
+  .stat-value, .sec-cell-value, .quick-card-row-value { font-size: 10pt !important; }
 
   /* Strip subtle background tints — they read as muddy grey on most
      office printers.  Keep the coloured accent bar so section identity
      remains visible. */
-  .sec-cell, .quick-cell { background: transparent !important; }
-  .section, .quick-card, .summary-section { background: #fff !important; border: 1px solid #ccc !important; }
+  .sec-cell, .quick-card-row { background: transparent !important; }
+  .section, .quick-card { background: #fff !important; border: 1px solid #ccc !important; }
 
   /* Print URLs after links so paper readers can follow them */
   a[href]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #555; }

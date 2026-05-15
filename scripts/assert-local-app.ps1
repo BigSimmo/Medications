@@ -59,6 +59,22 @@ try {
     throw "[local-app] Health endpoint projectId '$($Health.projectId)' does not match expected '$($Config.projectId)'."
   }
 
+  $IdentityUrl = "http://$($Config.expectedDevHost):$ExpectedPort/__app-identity.json"
+  try {
+    $Identity = Invoke-RestMethod -Uri (Add-CacheBuster $IdentityUrl) -TimeoutSec 10
+  } catch {
+    throw "[local-app] Expected app identity endpoint is not reachable at $IdentityUrl."
+  }
+  if ($Identity.projectId -ne $Config.projectId) {
+    throw "[local-app] Identity endpoint projectId '$($Identity.projectId)' does not match expected '$($Config.projectId)'."
+  }
+  if ($Identity.packageName -ne $Config.packageName) {
+    throw "[local-app] Identity endpoint packageName '$($Identity.packageName)' does not match expected '$($Config.packageName)'."
+  }
+  if ([int]$Identity.port -ne $ExpectedPort) {
+    throw "[local-app] Identity endpoint port '$($Identity.port)' does not match expected '$ExpectedPort'."
+  }
+
   try {
     $Page = Invoke-WebRequest -Uri (Add-CacheBuster $Config.expectedLocalUrl) -UseBasicParsing -TimeoutSec 10
   } catch {

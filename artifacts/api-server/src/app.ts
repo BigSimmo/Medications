@@ -11,6 +11,9 @@ import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const PROJECT_ID = "medications";
+const DISPLAY_NAME = "Clinical Drug Guide — WA Health";
+const PACKAGE_NAME = "medications";
 
 const app: Express = express();
 
@@ -88,9 +91,10 @@ function getAllowedOrigins(): Set<string> {
       ? [
           "http://localhost",
           "http://localhost:80",
-          "http://localhost:3000",
-          "http://localhost:5173",
           "http://localhost:8080",
+          "http://localhost:8081",
+          "http://127.0.0.1:8080",
+          "http://127.0.0.1:8081",
         ]
       : []),
   ]);
@@ -116,6 +120,16 @@ app.use(
 
 app.use(express.json({ limit: "50kb" }));
 app.use(express.urlencoded({ extended: true, limit: "50kb" }));
+
+app.get("/__app-identity.json", (_req, res) => {
+  res.json({
+    projectId: PROJECT_ID,
+    packageName: PACKAGE_NAME,
+    displayName: DISPLAY_NAME,
+    appTitle: DISPLAY_NAME,
+    source: "api-server",
+  });
+});
 
 // Rate limit: 120 requests per minute per IP — scoped to /api only.
 // Rate limiting is a production safeguard and is disabled in development so that

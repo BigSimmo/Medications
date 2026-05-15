@@ -1,14 +1,15 @@
 import { defineConfig, devices } from '@playwright/test';
-import { fileURLToPath } from 'url';
-import path from 'path';
+import { createRequire } from 'module';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const guideServerScript = path.join(__dirname, 'tests/serve-drug-guide.mjs');
+const require = createRequire(import.meta.url);
+const { LOCAL_DEV_CONFIG, fixtureCommand, fixtureEnv } = require('./playwright.local-config.cjs');
+const layoutBugsPort = LOCAL_DEV_CONFIG.fixturePorts.layoutBugs;
 const chromium = devices['Desktop Chrome'];
 
 export default defineConfig({
   testDir: './tests',
   testMatch: '**/layout-bugs.spec.ts',
+  globalSetup: './tests/assert-fixture-identity.mjs',
   fullyParallel: true,
   workers: 2,
   retries: 0,
@@ -18,7 +19,7 @@ export default defineConfig({
     ['html', { open: 'never', outputFolder: 'playwright-report-layout-bugs' }],
   ],
   use: {
-    baseURL: 'http://localhost:19561',
+    baseURL: LOCAL_DEV_CONFIG.fixtureUrls.layoutBugs,
     headless: true,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
@@ -32,13 +33,12 @@ export default defineConfig({
     { name: 'desktop-1280', use: { ...chromium, viewport: { width: 1280, height: 800 } } },
   ],
   webServer: {
-    command: `"${process.execPath}" "${guideServerScript}"`,
-    port: 19561,
+    command: fixtureCommand(layoutBugsPort),
+    port: layoutBugsPort,
     reuseExistingServer: false,
-    env: {
-      PORT: '19561',
+    env: fixtureEnv(layoutBugsPort, {
       FIXTURE_MODE: '1',
-    },
+    }),
     timeout: 15_000,
     stdout: 'pipe',
     stderr: 'pipe',

@@ -1,0 +1,77 @@
+{
+  "identityVersion": 1,
+  "projectId": "medications",
+  "packageName": "medications",
+  "displayName": "Clinical Drug Guide — WA Health",
+  "expectedPackageManager": "pnpm",
+  "expectedFramework": "node-workspace",
+  "expectedSourceRoot": ".",
+  "expectedRootName": "Medications",
+  "allowMonorepo": true,
+  "remoteContains": "BigSimmo/Medications",
+  "devServer": {
+    "host": "127.0.0.1",
+    "port": 8081,
+    "url": "http://127.0.0.1:8081/",
+    "strictPort": true
+  },
+  "localIdentity": {
+    "healthPath": "/api/healthz",
+    "drugsPath": "/api/drugs",
+    "expectedHealthStatus": "ok",
+    "expectedHealthSource": "fixture",
+    "expectedDrugCount": 328
+  },
+  "localPorts": {
+    "http": 80,
+    "api": 8080,
+    "database": 55432,
+    "postgresDefaultExample": 5432,
+    "playwrightFixtures": {
+      "liveProxy": 19556,
+      "smoke": 19558,
+      "allDrugs": 19559,
+      "design": 19560,
+      "layoutBugs": 19561,
+      "editedDrugs": 19561,
+      "diagnostic": 19562
+    }
+  },
+  "allowedLocalPorts": [
+    80,
+    5432,
+    55432,
+    8080,
+    8081,
+    19556,
+    19558,
+    19559,
+    19560,
+    19561,
+    19562
+  ],
+  "commonDefaultPorts": [
+    3000,
+    4173,
+    5000,
+    5001,
+    5173,
+    5174,
+    8000
+  ],
+  "safeLocalUrlExceptions": [
+    {
+      "file": "artifacts/api-server/src/__tests__/cors.test.ts",
+      "port": 5173,
+      "contains": "http://localhost:5173",
+      "reason": "Negative local-port isolation test proving the common Vite default is rejected."
+    }
+  ],
+  "browserIdentityPath": "/__app-identity.json",
+  "blockedRootPathFragments": [
+    "Repository-Quarantine",
+    "Documents"
+  ],
+  "createdBy": "fail-closed-project-identity-standard",
+  "purpose": "Codex project identity guardrail. This committed file defines what this repo is; .local/project-root.lock defines where this machine may run it from."
+}

@@ -6,7 +6,7 @@ const router: IRouter = Router();
 router.get("/healthz", (_req, res) => {
   const data = HealthCheckResponse.parse({
     status: "ok",
-    projectId: "medication-app-clean",
+    projectId: "medications",
     serviceName: "Clinical Drug Guide API",
   });
   res.json(data);

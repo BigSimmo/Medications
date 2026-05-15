@@ -68,4 +68,25 @@ describe("CORS origin configuration", () => {
     expect(res.status).toBeGreaterThanOrEqual(400);
     expect(res.headers["access-control-allow-origin"]).toBeUndefined();
   });
+
+  it("uses the guarded local app port instead of common frontend defaults", async () => {
+    const app = await loadAppWithEnv({
+      NODE_ENV: "development",
+      ADMIN_API_KEY: "test-secret",
+    });
+
+    const allowed = await request(app)
+      .get("/api/healthz")
+      .set("Origin", "http://127.0.0.1:8081");
+
+    expect(allowed.status).toBe(200);
+    expect(allowed.headers["access-control-allow-origin"]).toBe("http://127.0.0.1:8081");
+
+    const rejected = await request(app)
+      .get("/api/healthz")
+      .set("Origin", "http://localhost:5173");
+
+    expect(rejected.status).toBeGreaterThanOrEqual(400);
+    expect(rejected.headers["access-control-allow-origin"]).toBeUndefined();
+  });
 });

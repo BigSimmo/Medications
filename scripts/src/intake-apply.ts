@@ -61,9 +61,9 @@ async function assertApiIdentity(apiUrl: string): Promise<void> {
   const health = await apiJson<{ status?: string; projectId?: string; serviceName?: string }>(`${apiUrl}/api/healthz`, {
     method: "GET",
   });
-  if (health.status !== "ok" || health.projectId !== "medication-app-clean") {
+  if (health.status !== "ok" || health.projectId !== "medications") {
     throw new Error(
-      `Refusing to write to ${apiUrl}: /api/healthz did not identify medication-app-clean. ` +
+      `Refusing to write to ${apiUrl}: /api/healthz did not identify medications. ` +
         `Check --api-url and make sure the intended Clinical Drug Guide API is running.`,
     );
   }

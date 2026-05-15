@@ -1,9 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
-import { fileURLToPath } from 'url';
-import path from 'path';
+import { createRequire } from 'module';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const guideServerScript = path.join(__dirname, 'tests/serve-drug-guide.mjs');
+const require = createRequire(import.meta.url);
+const { LOCAL_DEV_CONFIG, fixtureCommand, fixtureEnv } = require('./playwright.local-config.cjs');
+const allDrugsPort = LOCAL_DEV_CONFIG.fixturePorts.allDrugs;
 const chromium = devices['Desktop Chrome'];
 const parsedWorkers = Number(process.env.ALL_DRUG_WORKERS ?? 4);
 const workers = Number.isFinite(parsedWorkers) && parsedWorkers > 0 ? Math.floor(parsedWorkers) : 4;
@@ -11,6 +11,7 @@ const workers = Number.isFinite(parsedWorkers) && parsedWorkers > 0 ? Math.floor
 export default defineConfig({
   testDir: './tests',
   testMatch: '**/all-drugs-layout.spec.ts',
+  globalSetup: './tests/assert-fixture-identity.mjs',
   fullyParallel: true,
   workers,
   retries: 0,
@@ -20,7 +21,7 @@ export default defineConfig({
     ['html', { open: 'never', outputFolder: 'playwright-report-all-drugs' }],
   ],
   use: {
-    baseURL: 'http://localhost:19559',
+    baseURL: LOCAL_DEV_CONFIG.fixtureUrls.allDrugs,
     headless: true,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
@@ -31,13 +32,12 @@ export default defineConfig({
     { name: 'desktop-1280', use: { ...chromium, viewport: { width: 1280, height: 800 } } },
   ],
   webServer: {
-    command: `"${process.execPath}" "${guideServerScript}"`,
-    port: 19559,
+    command: fixtureCommand(allDrugsPort),
+    port: allDrugsPort,
     reuseExistingServer: false,
-    env: {
-      PORT: '19559',
+    env: fixtureEnv(allDrugsPort, {
       FIXTURE_MODE: '1',
-    },
+    }),
     timeout: 15_000,
     stdout: 'pipe',
     stderr: 'pipe',

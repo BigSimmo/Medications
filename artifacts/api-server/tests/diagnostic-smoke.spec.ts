@@ -356,7 +356,7 @@ test('fixture API, assets, and initial render are coherent', async ({ page }, te
   const health = await page.request.get('/api/healthz');
   expect(health.ok(), 'fixture health endpoint').toBe(true);
   const healthPayload = await health.json();
-  expect(healthPayload.projectId, 'fixture project identity').toBe('medication-app-clean');
+  expect(healthPayload.projectId, 'fixture project identity').toBe('medications');
   expect(healthPayload.source, 'fixture source identity').toBe('fixture');
 
   const categories = await page.request.get('/api/drugs/categories');

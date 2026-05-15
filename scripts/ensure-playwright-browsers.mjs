@@ -1,14 +1,16 @@
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const API_DIR = path.join(ROOT, "artifacts", "api-server");
 const isWindows = process.platform === "win32";
 const binaryName = isWindows ? "playwright.CMD" : "playwright";
 const candidates = [
+  path.join(API_DIR, "node_modules", ".bin", binaryName),
   path.join(ROOT, "node_modules", ".bin", binaryName),
-  path.join(ROOT, "artifacts", "api-server", "node_modules", ".bin", binaryName),
 ];
 const playwrightBin = candidates.find((candidate) => existsSync(candidate));
 const forceInstall = process.argv.includes("--force") || process.env.PLAYWRIGHT_FORCE_INSTALL === "1";
@@ -18,16 +20,39 @@ if (!playwrightBin) {
   process.exit(1);
 }
 
+function loadChromium() {
+  const bases = [API_DIR, ROOT];
+  for (const base of bases) {
+    try {
+      const requireFromPackage = createRequire(path.join(base, "package.json"));
+      const playwrightTest = requireFromPackage("@playwright/test");
+      if (playwrightTest?.chromium) return playwrightTest.chromium;
+    } catch {
+      // Try the next package boundary.
+    }
+  }
+
+  for (const base of bases) {
+    try {
+      const requireFromPackage = createRequire(path.join(base, "package.json"));
+      const playwright = requireFromPackage("playwright");
+      if (playwright?.chromium) return playwright.chromium;
+    } catch {
+      // Try the next package boundary.
+    }
+  }
+
+  return null;
+}
+
 if (!forceInstall) {
-  try {
-    const { chromium } = await import("playwright");
+  const chromium = loadChromium();
+  if (chromium) {
     const executablePath = chromium.executablePath();
     if (executablePath && existsSync(executablePath)) {
       console.log(`[playwright] Chromium already installed at ${executablePath}`);
       process.exit(0);
     }
-  } catch {
-    // Fall through to the CLI install path when the package cannot be imported.
   }
 }
 

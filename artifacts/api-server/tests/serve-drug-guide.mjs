@@ -2,10 +2,13 @@ import http from 'http';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { createRequire } from 'module';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PROJECT_ID = 'medication-app-clean';
-const APP_TITLE = 'Clinical Drug Guide — WA Health';
+const require = createRequire(import.meta.url);
+const { LOCAL_DEV_CONFIG, identityPayload } = require('../../../scripts/local-dev-config.cjs');
+const PROJECT_ID = LOCAL_DEV_CONFIG.projectId;
+const APP_TITLE = LOCAL_DEV_CONFIG.displayName;
 
 function cliValue(name) {
   const index = process.argv.indexOf(name);
@@ -13,7 +16,25 @@ function cliValue(name) {
   return process.argv[index + 1];
 }
 
-const PORT = parseInt(cliValue('--port') || process.env.PORT || '19556', 10);
+function parseRequiredPort() {
+  const rawPort = cliValue('--port') || process.env.PORT || '';
+  if (!rawPort) {
+    console.error('[serve-drug-guide] Refusing to start without an explicit --port or PORT value from local-dev-config.');
+    process.exit(2);
+  }
+  const parsed = Number(rawPort);
+  if (!Number.isInteger(parsed) || parsed <= 0 || parsed > 65535) {
+    console.error(`[serve-drug-guide] Invalid port "${rawPort}".`);
+    process.exit(2);
+  }
+  if (!LOCAL_DEV_CONFIG.allowedLocalPorts.includes(parsed)) {
+    console.error(`[serve-drug-guide] Refusing unregistered local port ${parsed}. Update .project-identity.json and scripts/local-dev-config.cjs if this port is intentional.`);
+    process.exit(2);
+  }
+  return parsed;
+}
+
+const PORT = parseRequiredPort();
 const API_UPSTREAM = cliValue('--api-upstream') || process.env.API_UPSTREAM || '';
 const FIXTURE_MODE = process.argv.includes('--fixture') || process.env.FIXTURE_MODE === '1';
 const HTML_PATH = path.resolve(__dirname, '../clinical-drug-guide.html');
@@ -83,6 +104,8 @@ function serveFixtureApi(urlPath, res) {
         source: 'fixture',
         projectId: PROJECT_ID,
         appTitle: APP_TITLE,
+        packageName: LOCAL_DEV_CONFIG.packageName,
+        port: PORT,
       });
       return true;
     }
@@ -192,7 +215,15 @@ const server = http.createServer((req, res) => {
   }
   res.on('error', () => {});
 
-  const urlPath = new URL(req.url, `http://localhost:${PORT}`).pathname;
+  const urlPath = new URL(req.url, `http://${LOCAL_DEV_CONFIG.host}:${PORT}`).pathname;
+
+  if (urlPath === LOCAL_DEV_CONFIG.identityEndpointPath) {
+    sendJson(res, 200, identityPayload({
+      source: FIXTURE_MODE ? 'fixture' : 'proxy',
+      port: PORT,
+    }));
+    return;
+  }
 
   if (urlPath.startsWith('/api/static/')) {
     const filename = urlPath.replace('/api/static/', '');
@@ -239,7 +270,7 @@ server.on('error', (err) => {
   console.error('[serve-drug-guide] server error:', err.message);
 });
 
-server.listen(PORT, '127.0.0.1', () => {
+server.listen(PORT, LOCAL_DEV_CONFIG.host, () => {
   const mode = FIXTURE_MODE ? `fixture data: ${SNAPSHOT_PATH}` : `API upstream: ${API_UPSTREAM}`;
-  console.log(`${APP_TITLE} (${PROJECT_ID}) listening on http://127.0.0.1:${PORT} (${mode})`);
+  console.log(`${APP_TITLE} (${PROJECT_ID}) listening on http://${LOCAL_DEV_CONFIG.host}:${PORT} (${mode})`);
 });

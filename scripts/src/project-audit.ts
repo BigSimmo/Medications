@@ -202,7 +202,7 @@ function auditSourceBackedContentReview(): void {
     "scripts/src/deprecated/legacy-content-pipeline/manifest.json",
   ]) {
     if (existsSync(resolve(ROOT, removedPath))) {
-      fail(resolve(ROOT, removedPath), "Legacy content pipeline files are intentionally excluded from the clean Medication App export.");
+      fail(resolve(ROOT, removedPath), "Legacy content pipeline files are intentionally excluded from the clean Medications export.");
     }
   }
   if (!text(batchSeeder).includes("manifest.json") || !text(batchSeeder).includes("addiction")) {
@@ -296,12 +296,118 @@ function auditSourceBackedContentReview(): void {
 function auditRestoreScript(): void {
   const file = resolve(ROOT, "deploy/restore-db.ps1");
   if (!requireFile(file)) return;
-  const firstMeaningful = text(file)
+  const body = text(file);
+  const firstMeaningful = body
     .split(/\r?\n/)
     .map((line) => line.trim())
     .find((line) => line && !line.startsWith("#"));
   if (firstMeaningful !== "param(") {
     fail(file, "PowerShell param block must be the first meaningful statement.");
+  }
+  if (!body.includes("ConfirmRestore")) {
+    fail(file, "Restore script must require an explicit ConfirmRestore safety switch before dropping the database.");
+  }
+}
+
+function auditMaintenanceScriptSafety(): void {
+  const ensurePnpm = resolve(ROOT, "scripts/ensure-pnpm.mjs");
+  const ensurePlaywright = resolve(ROOT, "scripts/ensure-playwright-browsers.mjs");
+  const syncRemote = resolve(ROOT, "scripts/sync-remote-db-from-local.ps1");
+  const codexGuard = resolve(ROOT, "scripts/codex-project-guard.cjs");
+
+  if (requireFile(ensurePnpm) && text(ensurePnpm).includes("rm(")) {
+    fail(ensurePnpm, "Package-manager guard must not silently delete lockfiles.");
+  }
+  if (requireFile(ensurePlaywright) && !text(ensurePlaywright).includes("API_DIR")) {
+    fail(ensurePlaywright, "Playwright browser setup must prefer the API workspace Playwright install.");
+  }
+  if (requireFile(syncRemote) && !text(syncRemote).includes("assert-project-boundary.ps1")) {
+    fail(syncRemote, "Remote database sync must assert the repository boundary before touching DATABASE_URL.");
+  }
+  if (requireFile(codexGuard) && !text(codexGuard).includes("Trusted GitHub Actions checkout detected")) {
+    fail(codexGuard, "Codex project guard must allow trusted GitHub Actions checkouts without requiring the ignored local root lock.");
+  }
+  if (requireFile(codexGuard)) {
+    const guardBody = text(codexGuard);
+    if (!guardBody.includes("GITHUB_REPOSITORY") || !guardBody.includes("normalizeRepoIdentifier")) {
+      fail(codexGuard, "Codex project guard must validate a non-empty GitHub Actions repository identity before bypassing the local root lock.");
+    }
+    if (!guardBody.includes("GitHub Actions checkout is not trusted") || !guardBody.includes("require.main === module")) {
+      fail(codexGuard, "Codex project guard must fail closed for untrusted GitHub Actions envs and be directly runnable for CI simulation.");
+    }
+    if (guardBody.includes("return !repository || !expected")) {
+      fail(codexGuard, "Codex project guard must not trust CI when the GitHub repository identity is missing.");
+    }
+  }
+}
+
+function auditPortIsolationGuardrails(): void {
+  const requiredFiles = [
+    "scripts/local-dev-config.cjs",
+    "scripts/audit-local-port-isolation.cjs",
+    "scripts/check-dev-server-ownership.cjs",
+    "scripts/check-browser-preview-identity.cjs",
+    "scripts/check-cross-project-refs.cjs",
+    "artifacts/api-server/playwright.local-config.cjs",
+    "artifacts/api-server/tests/assert-fixture-identity.mjs",
+    ".project-identity.json",
+  ].map((file) => resolve(ROOT, file));
+
+  for (const file of requiredFiles) {
+    requireFile(file);
+  }
+
+  const rootPkgPath = resolve(ROOT, "package.json");
+  const identityPath = resolve(ROOT, ".project-identity.json");
+  if (!requireFile(rootPkgPath) || !requireFile(identityPath)) return;
+
+  const rootPkg = JSON.parse(text(rootPkgPath)) as { scripts?: Record<string, string> };
+  const identity = JSON.parse(text(identityPath)) as {
+    browserIdentityPath?: string;
+    devServer?: { host?: string; port?: number; strictPort?: boolean };
+    safeLocalUrlExceptions?: unknown[];
+  };
+
+  if (identity.devServer?.host !== "127.0.0.1" || identity.devServer?.port !== 8081 || identity.devServer?.strictPort !== true) {
+    fail(identityPath, "Project identity must pin the local dev server to strict 127.0.0.1:8081.");
+  }
+  if (identity.browserIdentityPath !== "/__app-identity.json") {
+    fail(identityPath, "Project identity must define the browser identity endpoint.");
+  }
+  if (!Array.isArray(identity.safeLocalUrlExceptions)) {
+    fail(identityPath, "Project identity must explicitly list any allowed local URL exceptions.");
+  }
+
+  for (const [name, fragment] of [
+    ["audit:workspace", "audit-local-port-isolation.cjs"],
+    ["audit:ports", "audit-local-port-isolation.cjs"],
+    ["ensure:port", "ensure-project-port.ps1"],
+    ["dev:safe", "ensure:port"],
+    ["final:preflight", "ensure:port"],
+    ["check:server-owner", "check-dev-server-ownership.cjs"],
+    ["check:browser-preview", "check-browser-preview-identity.cjs"],
+    ["check:cross-project-refs", "check-cross-project-refs.cjs"],
+  ] as const) {
+    if (!rootPkg.scripts?.[name]?.includes(fragment)) {
+      fail(rootPkgPath, `Root script "${name}" must include "${fragment}" for port isolation.`);
+    }
+  }
+
+  for (const config of [
+    "artifacts/api-server/playwright.config.ts",
+    "artifacts/api-server/playwright.design.config.ts",
+    "artifacts/api-server/playwright.diagnostic.config.ts",
+    "artifacts/api-server/playwright.layout-bugs.config.ts",
+    "artifacts/api-server/playwright.all-drugs.config.ts",
+    "artifacts/api-server/playwright.edited-drugs.config.ts",
+    "artifacts/api-server/playwright.live.config.ts",
+  ]) {
+    const file = resolve(ROOT, config);
+    if (!requireFile(file)) continue;
+    const body = text(file);
+    if (!body.includes("playwright.local-config.cjs") || !body.includes("assert-fixture-identity.mjs")) {
+      fail(file, "Playwright config must use the shared local-port config and fixture identity global setup.");
+    }
   }
 }
 
@@ -375,6 +481,8 @@ auditNoStaleLocalhostDefaults();
 auditNoSilentTruncation();
 auditSourceBackedContentReview();
 auditRestoreScript();
+auditMaintenanceScriptSafety();
+auditPortIsolationGuardrails();
 auditOpenApiCoverage();
 auditSecretDocumentation();
 auditIntakeExample();
