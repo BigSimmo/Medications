@@ -204,6 +204,7 @@ test.describe('Patient context', () => {
 
     // Patient button label must reflect the eGFR value
     await expect(page.locator('#patientBtnText')).toContainText('eGFR 30');
+    await expect.poll(async () => page.evaluate(() => window.localStorage.getItem('cg_patient_ctx'))).toBeNull();
   });
 
   test('setting pregnancy status and applying updates the patient button label', async ({ page }) => {
@@ -216,6 +217,7 @@ test.describe('Patient context', () => {
 
     await expect(page.locator('#patientPanel')).toHaveAttribute('aria-hidden', 'true');
     await expect(page.locator('#patientBtnText')).toContainText('Pregnant');
+    await expect.poll(async () => page.evaluate(() => window.localStorage.getItem('cg_patient_ctx'))).toBeNull();
   });
 
   test('applying serum creatinine context highlights renal-relevant section rows', async ({ page }) => {
@@ -235,6 +237,7 @@ test.describe('Patient context', () => {
     // Panel closes and button label updates
     await expect(page.locator('#patientPanel')).toHaveAttribute('aria-hidden', 'true');
     await expect(page.locator('#patientBtnText')).toContainText('SCr 121');
+    await expect.poll(async () => page.evaluate(() => window.localStorage.getItem('cg_patient_ctx'))).toBeNull();
 
     // At least one renal cell should be highlighted for the SCr context.
     await expect(page.locator('.pc-row-egfr').first()).toBeAttached();

@@ -15,6 +15,14 @@ const DB_DIR = path.join(ROOT, "lib", "db");
 const isWindows = process.platform === "win32";
 const REPORTS_DIR = path.join(ROOT, "reports");
 
+const skipBrowserChecks = process.env.PLAYWRIGHT_ALLOW_DOWNLOAD_FAILURE === "1";
+
+function maybeSkipBrowserCheck(label) {
+  if (!skipBrowserChecks) return false;
+  console.log(`\n[local-checks] ${label} skipped: PLAYWRIGHT_ALLOW_DOWNLOAD_FAILURE=1 in restricted environment.`);
+  return true;
+}
+
 function bin(packageDir, name) {
   const binaryName = isWindows ? `${name}.CMD` : name;
   const localBin = path.join(packageDir, "node_modules", ".bin", binaryName);
@@ -162,12 +170,25 @@ const checks = {
   },
 
   async smoke() {
+    if (maybeSkipBrowserCheck("fixture Playwright smoke")) return;
     await prepareApiReport("fixture Playwright smoke", "playwright-report-smoke");
     await run("fixture Playwright smoke", tools.apiPlaywright, ["test"], { cwd: API_DIR });
     await writeApiReportMetadata("fixture Playwright smoke", "playwright-report-smoke", LOCAL_DEV_CONFIG.fixtureUrls.smoke);
   },
 
+  async smokeCritical() {
+    if (maybeSkipBrowserCheck("critical fixture Playwright smoke")) return;
+    await prepareApiReport("critical fixture Playwright smoke", "playwright-report-smoke-critical");
+    await run("critical fixture Playwright smoke", tools.apiPlaywright, [
+      "test",
+      "--config",
+      "playwright.smoke-critical.config.ts",
+    ], { cwd: API_DIR });
+    await writeApiReportMetadata("critical fixture Playwright smoke", "playwright-report-smoke-critical", LOCAL_DEV_CONFIG.fixtureUrls.smoke);
+  },
+
   async design() {
+    if (maybeSkipBrowserCheck("fixture Playwright design")) return;
     await prepareApiReport("fixture Playwright design", "playwright-report-design");
     await run("fixture Playwright design", tools.apiPlaywright, ["test", "--config", "playwright.design.config.ts"], {
       cwd: API_DIR,
@@ -176,6 +197,7 @@ const checks = {
   },
 
   async designBugs() {
+    if (maybeSkipBrowserCheck("fixture Playwright designBugs")) return;
     await prepareApiReport("fixture Playwright design-bug guard", "playwright-report-layout-bugs");
     await run("fixture Playwright design-bug guard", tools.apiPlaywright, [
       "test",
@@ -185,7 +207,45 @@ const checks = {
     await writeApiReportMetadata("fixture Playwright design-bug guard", "playwright-report-layout-bugs", LOCAL_DEV_CONFIG.fixtureUrls.layoutBugs);
   },
 
+  async designBugsRepresentative() {
+    if (maybeSkipBrowserCheck("representative fixture Playwright designBugs")) return;
+    await prepareApiReport("representative fixture Playwright design-bug guard", "playwright-report-layout-bugs");
+    await run("representative fixture Playwright design-bug guard", tools.apiPlaywright, [
+      "test",
+      "--config",
+      "playwright.layout-bugs.config.ts",
+      "--project",
+      "mobile-390",
+      "--project",
+      "desktop-1280",
+    ], { cwd: API_DIR });
+    await writeApiReportMetadata("representative fixture Playwright design-bug guard", "playwright-report-layout-bugs", LOCAL_DEV_CONFIG.fixtureUrls.layoutBugs);
+  },
+
+  async designBugsFast() {
+    if (maybeSkipBrowserCheck("fast fixture Playwright designBugs")) return;
+    await prepareApiReport("fast fixture Playwright design-bug guard", "playwright-report-layout-bugs-fast");
+    await run("fast fixture Playwright design-bug guard", tools.apiPlaywright, [
+      "test",
+      "--config",
+      "playwright.layout-bugs-fast.config.ts",
+    ], { cwd: API_DIR });
+    await writeApiReportMetadata("fast fixture Playwright design-bug guard", "playwright-report-layout-bugs-fast", LOCAL_DEV_CONFIG.fixtureUrls.layoutBugs);
+  },
+
+  async designBugsCritical() {
+    if (maybeSkipBrowserCheck("critical fixture Playwright designBugs")) return;
+    await prepareApiReport("critical fixture Playwright design-bug guard", "playwright-report-layout-bugs-critical");
+    await run("critical fixture Playwright design-bug guard", tools.apiPlaywright, [
+      "test",
+      "--config",
+      "playwright.layout-bugs-critical.config.ts",
+    ], { cwd: API_DIR });
+    await writeApiReportMetadata("critical fixture Playwright design-bug guard", "playwright-report-layout-bugs-critical", LOCAL_DEV_CONFIG.fixtureUrls.layoutBugs);
+  },
+
   async diagnostic() {
+    if (maybeSkipBrowserCheck("fixture Playwright diagnostic")) return;
     await prepareApiReport("fixture Playwright diagnostic smoke screen", "playwright-report-diagnostic");
     await run("fixture Playwright diagnostic smoke screen", tools.apiPlaywright, [
       "test",
@@ -196,6 +256,7 @@ const checks = {
   },
 
   async allDrugs() {
+    if (maybeSkipBrowserCheck("fixture Playwright allDrugs")) return;
     await prepareApiReport("fixture Playwright all-drugs layout", "playwright-report-all-drugs");
     await run("fixture Playwright all-drugs layout", tools.apiPlaywright, [
       "test",
@@ -206,6 +267,7 @@ const checks = {
   },
 
   async editedDrugs() {
+    if (maybeSkipBrowserCheck("fixture Playwright editedDrugs")) return;
     await prepareApiReport("fixture Playwright edited-drugs layout", "playwright-report-edited-drugs");
     await run("fixture Playwright edited-drugs layout", tools.apiPlaywright, [
       "test",
@@ -248,6 +310,7 @@ const checks = {
   },
 
   async live() {
+    if (maybeSkipBrowserCheck("fixture Playwright live")) return;
     if (!process.env.DATABASE_URL?.trim()) {
       console.log("\n[local-checks] live API/database E2E skipped: DATABASE_URL is not set.");
       console.log("[local-checks] Set DATABASE_URL, then rerun: node scripts/run-local-checks.mjs live");
@@ -265,10 +328,14 @@ const modes = {
   audit: [checks.audit],
   "design:audit": [checks.designAudit],
   smoke: [checks.smoke],
+  "smoke:critical": [checks.smokeCritical],
   diagnostic: [checks.diagnostic],
   "smoke:diagnostic": [checks.diagnostic],
   design: [checks.design],
   "design-bugs": [checks.designBugs],
+  "design-bugs:fast": [checks.designBugsFast],
+  "design-bugs:critical": [checks.designBugsCritical],
+  "design-bugs:representative": [checks.designBugsRepresentative],
   "all-drugs": [checks.allDrugs],
   "edited-drugs": [checks.editedDrugs],
   unit: [checks.unit],
@@ -333,18 +400,16 @@ const modes = {
     checks.designAudit,
     checks.typecheck,
     checks.unit,
-    checks.smoke,
-    checks.diagnostic,
-    checks.designBugs,
+    checks.smokeCritical,
+    checks.designBugsFast,
   ],
   core: [
     checks.audit,
     checks.designAudit,
     checks.typecheck,
     checks.unit,
-    checks.smoke,
-    checks.diagnostic,
-    checks.designBugs,
+    checks.smokeCritical,
+    checks.designBugsFast,
   ],
   verify: [
     checks.audit,
@@ -430,12 +495,16 @@ Modes:
   changed       Quick gate plus edited-drug layout sweep.
   full          Exhaustive local verification, including content gates, full UI, all-drugs, and build.
   preflight     Release/CI-grade de-duplicated final preflight.
-  fast          High-yield local checks: audits, typecheck, unit, fixture smoke, and design-bug guard.
+  fast          High-yield local checks: audits, typecheck, unit, critical fixture smoke, and critical design-bug guard.
   core          Alias for fast.
   smoke         Fixture Playwright smoke suite; no DATABASE_URL needed.
+  smoke:critical Critical fixture smoke suite for fast local iteration.
   diagnostic    Diagnostic smoke screen for structural causes behind design-looking bugs.
   design        Fixture design Playwright suite; no DATABASE_URL needed.
-  design-bugs   Fast geometry guard for design-like structural bugs.
+  design-bugs   Full geometry guard for design-like structural bugs.
+  design-bugs:fast  Fast two-viewport combined geometry guard for daily local iteration.
+  design-bugs:critical  Critical two-viewport geometry guard for fast local iteration.
+  design-bugs:representative  Two-viewport run of the full geometry guard for broader diagnostics.
   all-drugs     Fixture all-drug layout sweep; no DATABASE_URL needed.
   edited-drugs  Fixture layout sweep for recently edited drugs; no DATABASE_URL needed.
   unit          Scripts and API unit tests.

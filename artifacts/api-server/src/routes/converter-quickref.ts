@@ -75,6 +75,23 @@ function buildHtml(): string {
   main.qr {
     max-width: 880px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem;
   }
+  .qr-toc {
+    position: sticky; top: 52px; z-index: 5;
+    max-width: 880px; margin: 0 auto; padding: 0.55rem 1.5rem;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .qr-toc-title {
+    font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.62rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.35rem;
+  }
+  .qr-toc-list { display: flex; gap: 0.35rem; overflow-x: auto; scrollbar-width: none; }
+  .qr-toc-list::-webkit-scrollbar { display: none; }
+  .qr-toc-list a {
+    flex: 0 0 auto; color: var(--ink-soft); text-decoration: none; font-size: 0.78rem; font-weight: 600;
+    border: 1px solid var(--rule); border-radius: 999px; padding: 0.26rem 0.65rem; background: var(--rule-soft);
+  }
+  .qr-toc-list a:hover { color: var(--accent); border-color: rgba(37,99,235,0.28); text-decoration: none; }
   main.qr h1 {
     font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.55rem; font-weight: 800;
     letter-spacing: -0.02em; margin: 0.25rem 0 1rem; color: var(--ink);
@@ -103,11 +120,19 @@ function buildHtml(): string {
     padding: 0.08em 0.35em; border-radius: 4px; border: 1px solid var(--rule);
   }
   main.qr pre {
+    position: relative;
     background: var(--code-bg); color: var(--code-ink);
     padding: 0.65rem 0.85rem; border-radius: 7px; border: 1px solid var(--rule);
     overflow-x: auto; font-size: 0.78rem; line-height: 1.45;
     margin: 0.5rem 0 0.8rem;
   }
+  .qr-copy {
+    position: absolute; top: 0.4rem; right: 0.45rem;
+    border: 1px solid var(--rule); border-radius: 6px; background: #fff; color: var(--ink-soft);
+    font-family: 'Inter', system-ui, sans-serif; font-size: 0.72rem; font-weight: 700;
+    padding: 0.18rem 0.5rem; cursor: pointer;
+  }
+  .qr-copy:hover { border-color: rgba(37,99,235,0.35); color: var(--accent); }
   main.qr pre code { background: transparent; border: none; padding: 0; font-size: 1em; }
   main.qr hr { border: 0; border-top: 1px solid var(--rule); margin: 1.2rem 0; }
   main.qr a { color: var(--accent); text-decoration: none; }
@@ -120,6 +145,7 @@ function buildHtml(): string {
     main.qr { padding: 1rem 1rem 2rem; }
     main.qr h1 { font-size: 1.3rem; }
     main.qr pre { font-size: 0.72rem; }
+    .qr-toc { top: 47px; padding: 0.5rem 1rem; }
     .qr-topbar { padding: 0.55rem 0.85rem; }
     .qr-topbar .qr-wordmark { font-size: 0.85rem; }
   }
@@ -128,6 +154,7 @@ function buildHtml(): string {
   @media print {
     @page { size: A4; margin: 12mm; }
     .qr-topbar { display: none !important; }
+    .qr-toc, .qr-copy { display: none !important; }
     html, body { background: #fff !important; color: #000 !important; }
     main.qr { max-width: none; margin: 0; padding: 0; font-size: 9pt; line-height: 1.35; }
     main.qr h1 { font-size: 14pt; margin: 0 0 0.4rem; }

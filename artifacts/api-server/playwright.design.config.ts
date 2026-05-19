@@ -19,6 +19,7 @@ export default defineConfig({
     ['list'],
     ['html', { open: 'never', outputFolder: 'playwright-report-design' }],
   ],
+  reportSlowTests: { max: 5, threshold: 3_000 },
   use: {
     baseURL: LOCAL_DEV_CONFIG.fixtureUrls.design,
     headless: true,
@@ -29,6 +30,9 @@ export default defineConfig({
     { name: '320', use: { ...chromium, viewport: { width: 320, height: 568 } } },
     { name: '375', use: { ...chromium, viewport: { width: 375, height: 812 } } },
     { name: '390', use: { ...chromium, viewport: { width: 390, height: 844 } } },
+    { name: '414', use: { ...chromium, viewport: { width: 414, height: 896 } } },
+    { name: '430', use: { ...chromium, viewport: { width: 430, height: 844 } } },
+    { name: '600', use: { ...chromium, viewport: { width: 600, height: 900 } } },
     { name: '768', use: { ...chromium, viewport: { width: 768, height: 1024 } } },
     { name: '834', use: { ...chromium, viewport: { width: 834, height: 1112 } } },
     { name: '1024', use: { ...chromium, viewport: { width: 1024, height: 768 } } },

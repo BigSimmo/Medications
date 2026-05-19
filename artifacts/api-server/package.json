@@ -14,8 +14,12 @@
     "test:e2e": "playwright test",
     "test:e2e:fixture": "playwright test",
     "test:e2e:live": "playwright test --config playwright.live.config.ts",
+    "test:smoke-critical": "playwright test --config playwright.smoke-critical.config.ts",
+    "test:accessibility": "playwright test --config playwright.accessibility.config.ts",
     "test:design": "playwright test --config playwright.design.config.ts",
     "test:diagnostic": "playwright test --config playwright.diagnostic.config.ts",
+    "test:layout-bugs-fast": "playwright test --config playwright.layout-bugs-fast.config.ts",
+    "test:layout-bugs-critical": "playwright test --config playwright.layout-bugs-critical.config.ts",
     "test:layout-bugs": "playwright test --config playwright.layout-bugs.config.ts",
     "test:all-drugs-layout": "playwright test --config playwright.all-drugs.config.ts",
     "test:edited-drugs-layout": "playwright test --config playwright.edited-drugs.config.ts"
@@ -35,6 +39,7 @@
     "zod": "3.25.76"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.11.3",
     "@playwright/test": "^1.59.1",
     "@types/compression": "^1.7.5",
     "@types/cors": "^2.8.19",

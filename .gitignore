@@ -2,20 +2,33 @@
 
 # compiled output
 dist
+build
 tmp
 out-tsc
 *.tsbuildinfo
 .expo
 .expo-shared
+.next/
+.nuxt/
+artifacts/**/dist/
+lib/**/dist/
+scripts/dist/
 
 # dependencies
 node_modules
 .tools/
+.pnpm-store/
 
 # local environment and secrets
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.enc
 
 # database exports and backups
 *.sql
@@ -23,6 +36,9 @@ node_modules
 *.sql.gz
 *.dump
 *.backup
+*.sqlite
+*.sqlite3
+*.db
 database-dump.sql.gz
 data/backups/
 
@@ -31,6 +47,9 @@ playwright-report/
 playwright-report-*/
 playwright-report-design/
 test-results/
+coverage/
+.nyc_output/
+.vitest/
 artifacts/**/playwright-report/
 artifacts/**/playwright-report-*/
 artifacts/**/playwright-report-design/
@@ -49,12 +68,14 @@ reports/unresolved-source-gaps.md
 
 # IDEs and editors
 /.idea
+.vs/
 .project
 .classpath
 .c9/
 *.launch
 .settings/
 *.sublime-workspace
+.history/
 
 # IDE - VSCode
 .vscode/*
@@ -66,13 +87,18 @@ reports/unresolved-source-gaps.md
 # misc
 /.sass-cache
 /connect.lock
-/coverage
 /libpeerconnection.log
 npm-debug.log
 yarn-error.log
 .pnpm-debug.log
+pnpm-debug.log
+*.log
 testem.log
 /typings
+.turbo/
+.vite/
+.parcel-cache/
+.eslintcache
 
 # System Files
 .DS_Store

@@ -90,6 +90,25 @@ const INLINE_BADGE_CLASSES = Object.keys(INLINE_BADGE_CLASS_LIMITS);
 const INLINE_BADGE_CONSERVATIVE_CLASSES = ["dose-max", "dose-amt", "lab-badge", "pop-badge"];
 const INLINE_BADGE_NONE_SECTIONS = new Set(["src"]);
 const INLINE_BADGE_CONSERVATIVE_SECTIONS = new Set(["summary", "ind", "pearl", "sel", "comp", "evid"]);
+const INLINE_BADGE_CLASS_PATTERN = [
+  "dose-amt",
+  "dose-max",
+  "time-badge",
+  "route-badge",
+  "lab-badge",
+  "mech-badge",
+  "pop-badge",
+  "dose-freq",
+  "risk-pill",
+  "ind-tag",
+].join("|");
+const INLINE_BADGE_SPAN_PATTERN = `<span\\s+class="[^"]*(?:${INLINE_BADGE_CLASS_PATTERN})[^"]*"[^>]*>[^<]*<\\/span>`;
+const parentheticalBadgeRegex = new RegExp(`\\(([^()]*${INLINE_BADGE_SPAN_PATTERN}[^()]*)\\)`, "g");
+const badgeTrailingFullStopRegex = new RegExp(`(${INLINE_BADGE_SPAN_PATTERN})\\s*\\.`, "g");
+
+const cleanBadgeWrapperPunctuation = (html) => String(html || "")
+  .replace(parentheticalBadgeRegex, "$1")
+  .replace(badgeTrailingFullStopRegex, "$1");
 
 const SEVERITY_STYLE_BUCKETS = [
   {
@@ -202,7 +221,7 @@ const formatDoseWithClasses = (text, allowedClasses = INLINE_BADGE_CLASSES, tota
     out = out.replace(`\x01${i}\x02`, () => replacement);
   });
 
-  return parseMarkdown(out);
+  return cleanBadgeWrapperPunctuation(parseMarkdown(out));
 };
 
 const formatDose = (text) => formatDoseWithClasses(text, INLINE_BADGE_CLASSES);
@@ -842,6 +861,210 @@ if (typeof document !== 'undefined') (() => {
     src:     `<svg class="sec-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h9l2 2v10H3z"/><line x1="6" y1="7" x2="11" y2="7"/><line x1="6" y1="10" x2="11" y2="10"/><line x1="6" y1="13" x2="9" y2="13"/></svg>`
   };
   const pearlIconSVG = `<svg class="pearl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
+  const copyIconSVG = `<svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+  const jumpIconSVG = `<svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>`;
+
+  const plainClinicalText = (value) => String(value || '')
+    .replace(/\*\*(.*?)\*\*/g, '$1')
+    .replace(/!!(.*?)!!/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const copyClinicalText = (value) => String(value || '')
+    .replace(/\*\*(.*?)\*\*/g, '$1')
+    .replace(/!!(.*?)!!/g, '$1')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n[ \t]+/g, '\n')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
+
+  const rowPlainText = (row) => {
+    const key = plainClinicalText(row?.key || '');
+    const val = plainClinicalText(row?.val || '');
+    return key && val ? `${key}: ${val}` : key || val;
+  };
+
+  const sectionPlainText = (sec) => {
+    if (!sec) return '';
+    const rows = (sec.rows || []).map(rowPlainText).filter(Boolean);
+    return [`${sec.title || SEC_NAV_LABELS[sec.type] || sec.type}`, ...rows].join('\n');
+  };
+
+  const renderCopyButton = (text, label = 'Copy', extraClass = '') => {
+    const value = copyClinicalText(text);
+    if (!value) return '';
+    const safeLabel = escHtml(label);
+    return `<button type="button" class="copy-action ${extraClass}" data-copy-text="${escHtml(value)}" data-copy-label="${safeLabel}" aria-label="${safeLabel}" title="${safeLabel}">${copyIconSVG}</button>`;
+  };
+
+  const copyFromButton = (copyBtn) => {
+    if (!copyBtn) return;
+    const text = copyBtn.getAttribute('data-copy-text') || '';
+    const finish = (ok) => {
+      const original = copyBtn.getAttribute('data-copy-label') || copyBtn.getAttribute('aria-label') || 'Copy';
+      copyBtn.classList.toggle('copied', ok);
+      copyBtn.setAttribute('aria-label', ok ? 'Copied' : 'Copy failed');
+      copyBtn.setAttribute('title', ok ? 'Copied' : 'Copy failed');
+      setTimeout(() => {
+        copyBtn.setAttribute('aria-label', original);
+        copyBtn.setAttribute('title', original);
+        copyBtn.classList.remove('copied');
+      }, 1400);
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(() => finish(true)).catch(() => finish(false));
+    } else {
+      finish(false);
+    }
+  };
+
+  const getFirstSectionIndex = (drug, sectionTypes) => {
+    if (!drug?.sections) return -1;
+    return drug.sections.findIndex(sec => sectionTypes.includes(sec.type));
+  };
+
+  const getFirstSection = (drug, sectionTypes) => {
+    const idx = getFirstSectionIndex(drug, sectionTypes);
+    return idx >= 0 ? { section: drug.sections[idx], index: idx } : null;
+  };
+
+  const getPriorityRow = (section) => {
+    if (!section?.rows?.length) return null;
+    const warn = section.rows.find(row => /^\s*(CRITICAL|ABSOLUTE|AVOID|CONTRAINDICATED|DO\s+NOT\s+USE|HIGH|MANDATORY|WARNING|CAUTION)\b/i.test(String(row.val || row.key || '')));
+    return warn || section.rows[0];
+  };
+
+  const buildClinicalSnapshotItems = (drug) => {
+    const items = [];
+    const addFromTask = (label, sectionTypes) => {
+      const match = getFirstSection(drug, sectionTypes);
+      const row = getPriorityRow(match?.section);
+      const text = rowPlainText(row);
+      if (match && text) {
+        items.push({
+          label,
+          sectionTitle: match.section.title,
+          sectionType: match.section.type,
+          sectionIndex: match.index,
+          text,
+        });
+      }
+    };
+    addFromTask('Prescribe', ['dose', 'form']);
+    addFromTask('Check safety', ['contra', 'risk', 'inter', 'safe', 'spec']);
+    addFromTask('Monitor', ['mon']);
+    return items.slice(0, 4);
+  };
+
+  const renderClinicalSnapshot = (drug) => {
+    const items = buildClinicalSnapshotItems(drug);
+    if (!items.length) return '';
+    const noteText = [
+      drug.name,
+      ...items.map(item => `${item.label} - ${item.text}`),
+      'Review full section content before prescribing.',
+    ].join('\n');
+    const itemHtml = items.map(item => `
+      <button type="button" class="clinical-brief-item" data-sec-type="${escHtml(item.sectionType)}" data-sec-idx="${item.sectionIndex}">
+        <span class="clinical-brief-label">${escHtml(item.label)}</span>
+        <span class="clinical-brief-text">${escHtml(item.text)}</span>
+        <span class="clinical-brief-source">${escHtml(item.sectionTitle)}</span>
+      </button>`).join('');
+    return `<section class="clinical-brief" style="--accent:${escHtml(drug.accent)}" aria-label="What matters now">
+      <div class="clinical-brief-head">
+        <div>
+          <div class="clinical-brief-title">What matters now</div>
+          <div class="clinical-brief-subtitle">Pulled from existing drug sections. Check the full source rows before acting.</div>
+        </div>
+        ${renderCopyButton(noteText, 'Copy note', 'clinical-copy')}
+      </div>
+      <div class="clinical-brief-grid">${itemHtml}</div>
+    </section>`;
+  };
+
+  const renderTopStats = (drug) => (drug.stats || []).slice(0, 4).map(stat => {
+    const isFlagged = ['hi', 'warn', 'flagged'].includes(stat.cls) || ['hi', 'warn'].includes(stat.flag);
+    const flagClass = isFlagged ? ' flagged' : '';
+    const valueClass = stat.cls && !['flagged', 'accent'].includes(stat.cls) ? ` ${stat.cls}` : '';
+    const valueStyle = stat.cls === 'accent' ? `color:${escHtml(drug.accent)}` : '';
+    return `
+      <div class="stat-item${flagClass}" style="--accent:${escHtml(drug.accent)}">
+        <div class="stat-label">${escHtml(stat.label)}</div>
+        <div class="stat-value${valueClass}" style="${valueStyle}">${escHtml(stat.value)}</div>
+      </div>`;
+  }).join('');
+
+  const getQuickRows = (drug) => Array.isArray(drug?.quick)
+    ? drug.quick.filter(q => q && (q.label || q.value))
+    : [];
+
+  const quickCardPlainText = (drug) => {
+    const rows = getQuickRows(drug).map(q => `${plainClinicalText(q.label)}: ${plainClinicalText(q.value)}`.trim()).filter(Boolean);
+    if (!rows.length) return '';
+    return [
+      `${drug.name} - Quick prescribing card`,
+      ...rows,
+      'Review the full medication sections before prescribing.',
+    ].join('\n');
+  };
+
+  const renderQuickPrescribingRows = (drug) => getQuickRows(drug).map(q =>
+    `<div class="quick-prescribing-row">
+      <div class="quick-prescribing-row-label"><span>${escHtml(q.label)}</span></div>
+      <div class="quick-prescribing-row-content">
+        <div class="quick-prescribing-row-value">${formatClinicalText(q.value, "quick")}</div>
+        ${renderCopyButton(`${q.label}: ${q.value}`, `Copy ${q.label}`, 'cell-copy quick-prescribing-copy')}
+      </div>
+    </div>`
+  ).join("");
+
+  const renderQuickPrescribingLauncher = (drug) => {
+    const rows = getQuickRows(drug);
+    if (!rows.length) return '';
+    const highlights = rows.slice(0, 3).map(q =>
+      `<span class="quick-launch-chip">${escHtml(q.label)}</span>`
+    ).join('');
+    return `<section class="quick-prescribing-launch" style="--accent:${escHtml(drug.accent)}" aria-label="Quick prescribing card">
+      <button type="button" class="quick-prescribing-open" data-action="open-quick-prescribing" aria-haspopup="dialog" aria-expanded="false" aria-controls="quickPrescribingPanel">
+        <span class="quick-launch-icon" aria-hidden="true">${jumpIconSVG}</span>
+        <span class="quick-launch-main">
+          <span class="quick-launch-kicker">Prescribing</span>
+          <span class="quick-launch-title">Quick prescribing</span>
+          <span class="quick-launch-subtitle">Open the focused rapid reference.</span>
+        </span>
+        <span class="quick-launch-meta" aria-hidden="true">${highlights}</span>
+      </button>
+    </section>`;
+  };
+
+  const APP_GUIDE_CONTENT = [
+    {
+      title: 'Find a medicine',
+      text: 'Search by medicine, class, mechanism, or indication.',
+    },
+    {
+      title: 'Review the page',
+      text: 'Use section tabs for dosing, safety, monitoring, interactions, and sources.',
+    },
+    {
+      title: 'Use context carefully',
+      text: 'Patient context highlights matching rows temporarily. Do not enter identifiers.',
+    },
+    {
+      title: 'Save and compare',
+      text: 'Favourite frequent medicines and compare up to three medicines.',
+    },
+    {
+      title: 'Copy safely',
+      text: 'Copy text as a draft only. Review before pasting into the medical record.',
+    },
+  ];
+
+  const renderUserGuideLauncher = (drug) => `
+    <section class="user-guide-launch-panel" style="--accent:${escHtml(drug?.accent || '#4338ca')}" aria-label="User guide">
+      <button type="button" class="user-guide-open" data-action="open-user-guide" aria-haspopup="dialog" aria-expanded="false" aria-controls="userGuidePanel">
+        <span class="user-guide-launch-title">User guide</span>
+      </button>
+    </section>`;
 
   const normalizeName = (value) => String(value || "").trim().toLowerCase();
 
@@ -854,10 +1077,17 @@ if (typeof document !== 'undefined') (() => {
   let paletteFocusTimer = null;
   let paletteSeedTimer = null;
   let headerObserver = null;
+  let headerScrollRaf = null;
+  let stickyHeaderCompact = false;
   let sectionObserver = null;
   let sectionNavScrollCleanup = null;
   let sectionNavScrollTimer = null;
+  let sectionNavSettleTimer = null;
   let sectionNavUpdate = null;
+  let sectionNavActivate = null;
+  let sectionNavNavigate = null;
+  let sectionNavCancelPending = null;
+  let sectionNavPendingTargetId = null;
   let collapseAllUpdate = null;
   let isInitialized = false;
   let focusedPaletteIndex = -1;
@@ -873,13 +1103,41 @@ if (typeof document !== 'undefined') (() => {
   const narrowMQ = window.matchMedia('(max-width: 360px)');
   let mechanismIndex = new Map(); // normalized class/subclass phrase → Set of drug IDs
 
+  const STICKY_HEADER_ENTER_SCROLL = 10;
+  const STICKY_HEADER_EXIT_SCROLL = 2;
+
   const IND_STOP_WORDS = new Set([
     'for','and','or','the','a','an','in','of','to','by','as','is','are','was',
     'be','at','on','with','due','from','no','not','use','used','its','this',
     'that','may','when','via','per','up','mg','iv','po','sc','im',
   ]);
 
+  const setStickyHeaderScrolled = (scrolled) => {
+    stickyHeaderCompact = !!scrolled;
+    const header = document.getElementById('stickyHeader');
+    if (header) header.classList.toggle('scrolled', stickyHeaderCompact);
+    const nav = document.getElementById('sectionNav');
+    if (nav) nav.classList.toggle('scrolled', stickyHeaderCompact);
+  };
+
+  const syncStickyHeaderScrolled = () => {
+    headerScrollRaf = null;
+    const scrollTop = DOM.main ? DOM.main.scrollTop : 0;
+    const shouldCompact = stickyHeaderCompact
+      ? scrollTop > STICKY_HEADER_EXIT_SCROLL
+      : scrollTop > STICKY_HEADER_ENTER_SCROLL;
+    setStickyHeaderScrolled(shouldCompact);
+  };
+
+  const scheduleStickyHeaderSync = () => {
+    if (headerScrollRaf !== null) return;
+    headerScrollRaf = requestAnimationFrame(syncStickyHeaderScrolled);
+  };
+
   let _prevFocused = null;
+  let favouritesPrevFocused = null;
+  let quickPrescribingPrevFocused = null;
+  let userGuidePrevFocused = null;
 
   const legacyIdAliases = new Map();
 
@@ -991,11 +1249,11 @@ if (typeof document !== 'undefined') (() => {
   };
 
   const makeNavItemHtml = (d, isCurrent) =>
-    `<button type="button" class="nav-item${isCurrent ? ' active' : ''}" data-id="${escHtml(d.id)}"${isCurrent ? ' aria-current="true"' : ''} style="--item-acc:${escHtml(d.accent)}"><div class="nav-dot" style="background:${escHtml(d.accent)}"></div><div class="nav-name-wrap"><div class="nav-name">${escHtml(d.name)}${d.variantLabel ? ` <span class="nav-variant">(${escHtml(d.variantLabel)})</span>` : ''}</div><div class="nav-sub">${escHtml(d.subclass)}</div></div><div class="nav-tag" style="color:${escHtml(d.accent)}">${escHtml(d.tag)}</div></button>`;
+    `<button type="button" class="nav-item${isCurrent ? ' active' : ''}" data-id="${escHtml(d.id)}"${isCurrent ? ' aria-current="true"' : ''} style="--item-acc:${escHtml(d.accent)}"><div class="nav-dot" style="background:${escHtml(d.accent)}"></div><div class="nav-name-wrap"><div class="nav-name">${escHtml(d.name)}${d.variantLabel ? ` <span class="nav-variant">(${escHtml(d.variantLabel)})</span>` : ''}</div><div class="nav-sub">${escHtml(d.subclass)}</div></div><div class="nav-tag">${escHtml(d.tag)}</div></button>`;
 
   // snippetHtml must already be HTML-safe (escaped + optional <mark> tags injected).
   const makeIndicationNavItemHtml = (d, isCurrent, snippetHtml) =>
-    `<button type="button" class="nav-item${isCurrent ? ' active' : ''}" data-id="${escHtml(d.id)}"${isCurrent ? ' aria-current="true"' : ''} style="--item-acc:${escHtml(d.accent)}"><div class="nav-dot" style="background:${escHtml(d.accent)}"></div><div class="nav-name-wrap"><div class="nav-name">${escHtml(d.name)}${d.variantLabel ? ` <span class="nav-variant">(${escHtml(d.variantLabel)})</span>` : ''}</div><div class="nav-sub">${escHtml(d.subclass)}</div>${snippetHtml ? `<div class="nav-ind-snippet">${snippetHtml}</div>` : ''}</div><div class="nav-tag" style="color:${escHtml(d.accent)}">${escHtml(d.tag)}</div></button>`;
+    `<button type="button" class="nav-item${isCurrent ? ' active' : ''}" data-id="${escHtml(d.id)}"${isCurrent ? ' aria-current="true"' : ''} style="--item-acc:${escHtml(d.accent)}"><div class="nav-dot" style="background:${escHtml(d.accent)}"></div><div class="nav-name-wrap"><div class="nav-name">${escHtml(d.name)}${d.variantLabel ? ` <span class="nav-variant">(${escHtml(d.variantLabel)})</span>` : ''}</div><div class="nav-sub">${escHtml(d.subclass)}</div>${snippetHtml ? `<div class="nav-ind-snippet">${snippetHtml}</div>` : ''}</div><div class="nav-tag">${escHtml(d.tag)}</div></button>`;
 
   const renderRecents = () => {
     const ids = getRecents().filter(id => drugMap.has(id));
@@ -1020,6 +1278,250 @@ if (typeof document !== 'undefined') (() => {
       return makeNavItemHtml(d, currentDrug && currentDrug.id === id);
     }).join('');
   };
+
+  const getFavouriteDrugs = () => getFavs()
+    .map(id => drugMap.get(id))
+    .filter(Boolean);
+
+  const renderFavouritesButton = () => {
+    if (!DOM.favouritesBtn) return;
+    const count = getFavouriteDrugs().length;
+    const countText = String(count);
+    DOM.favouritesBtn.classList.toggle('has-favourites', count > 0);
+    DOM.favouritesBtn.setAttribute('aria-label', count === 1 ? 'Show 1 favourite medication' : `Show ${count} favourite medications`);
+    if (DOM.favouritesBtnCount) {
+      DOM.favouritesBtnCount.textContent = countText;
+      DOM.favouritesBtnCount.setAttribute('aria-label', count === 1 ? '1 favourite medication' : `${countText} favourite medications`);
+    }
+  };
+
+  const favouriteSearchText = (drug) =>
+    `${drug.name} ${drug.class} ${drug.subclass} ${drug.category} ${drug.tag} ${drug.variantLabel || ''}`.toLowerCase();
+
+  const makeFavouriteItemHtml = (drug) =>
+    `<div class="favourite-item${currentDrug && currentDrug.id === drug.id ? ' active' : ''}" role="listitem" style="--fav-accent:${escHtml(drug.accent)}">
+      <button type="button" class="favourite-open" data-id="${escHtml(drug.id)}" aria-label="Open ${escHtml(drug.name)}">
+        <span class="favourite-dot" aria-hidden="true"></span>
+        <span class="favourite-main">
+          <span class="favourite-name">${escHtml(drug.name)}${drug.variantLabel ? ` <span class="favourite-variant">(${escHtml(drug.variantLabel)})</span>` : ''}</span>
+          <span class="favourite-meta">${escHtml(drug.subclass || drug.class || drug.category || '')}</span>
+        </span>
+        <span class="favourite-tag">${escHtml(drug.tag || drug.category || '')}</span>
+      </button>
+      <button type="button" class="favourite-remove" data-id="${escHtml(drug.id)}" aria-label="Remove ${escHtml(drug.name)} from favourites" title="Remove from favourites">
+        <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </button>
+    </div>`;
+
+  const renderFavouritesPanel = () => {
+    if (!DOM.favouritesList || !DOM.favouritesEmpty) return;
+    const all = getFavouriteDrugs();
+    const term = (DOM.favouritesSearch?.value || '').trim().toLowerCase();
+    const filtered = term ? all.filter(drug => favouriteSearchText(drug).includes(term)) : all;
+    const hasSaved = all.length > 0;
+    const hasVisible = filtered.length > 0;
+
+    DOM.favouritesList.innerHTML = hasVisible ? filtered.map(makeFavouriteItemHtml).join('') : '';
+    DOM.favouritesList.hidden = !hasVisible;
+    DOM.favouritesEmpty.hidden = hasVisible;
+    DOM.favouritesEmpty.classList.toggle('is-filter-empty', hasSaved && !hasVisible);
+
+    const title = DOM.favouritesEmpty.querySelector('.favourites-empty-title');
+    const copy = DOM.favouritesEmpty.querySelector('.favourites-empty-copy');
+    if (title && copy) {
+      if (!hasSaved) {
+        title.textContent = 'No favourites yet';
+        copy.textContent = 'Use the star on a medication page to keep frequently used medicines within reach on this device.';
+      } else {
+        title.textContent = 'No favourites match';
+        copy.textContent = 'Clear or change the filter to see saved medicines.';
+      }
+    }
+
+    if (DOM.favouritesSummary) {
+      if (!hasSaved) DOM.favouritesSummary.textContent = 'No favourites saved';
+      else if (term) DOM.favouritesSummary.textContent = `${filtered.length} of ${all.length} shown`;
+      else DOM.favouritesSummary.textContent = all.length === 1 ? '1 favourite saved' : `${all.length} favourites saved`;
+    }
+  };
+
+  const syncFavouriteSurfaces = () => {
+    const favs = getFavs();
+    renderFavouritesButton();
+    renderFavs();
+    if (DOM.favouritesPanel?.classList.contains('open')) renderFavouritesPanel();
+    document.querySelectorAll('.fav-btn[data-id]').forEach(btn => {
+      const isFav = favs.includes(resolveDrugId(btn.getAttribute('data-id')));
+      btn.classList.toggle('active', isFav);
+      btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+      btn.setAttribute('title', isFav ? 'Remove from favourites' : 'Add to favourites');
+      const starSvg = btn.querySelector('svg');
+      if (starSvg) starSvg.setAttribute('fill', isFav ? 'currentColor' : 'none');
+    });
+  };
+
+  const closeFavouritesPanel = ({ restoreFocus = true } = {}) => {
+    if (!DOM.favouritesPanel) return;
+    DOM.favouritesPanel.classList.remove('open');
+    DOM.favouritesPanel.setAttribute('aria-hidden', 'true');
+    DOM.favouritesPanel.setAttribute('inert', '');
+    DOM.favouritesBtn?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    if (DOM.favouritesSearch) DOM.favouritesSearch.value = '';
+    if (restoreFocus) {
+      const fallback = DOM.favouritesBtn;
+      const target = favouritesPrevFocused && favouritesPrevFocused !== document.body ? favouritesPrevFocused : fallback;
+      try { target?.focus(); } catch (_) { fallback?.focus(); }
+    }
+    favouritesPrevFocused = null;
+  };
+
+  const openFavouritesPanel = () => {
+    if (!DOM.favouritesPanel) return;
+    favouritesPrevFocused = document.activeElement;
+    if (DOM.palette?.classList.contains('open')) closePalette();
+    if (DOM.userGuidePanel?.classList.contains('open')) closeUserGuidePanel({ restoreFocus: false });
+    DOM.favouritesPanel.classList.add('open');
+    DOM.favouritesPanel.setAttribute('aria-hidden', 'false');
+    DOM.favouritesPanel.removeAttribute('inert');
+    DOM.favouritesBtn?.setAttribute('aria-expanded', 'true');
+    if (DOM.favouritesSearch) DOM.favouritesSearch.value = '';
+    renderFavouritesPanel();
+    document.body.style.overflow = 'hidden';
+    const initialFavouritesFocus = DOM.favouritesSearch && getFavouriteDrugs().length
+      ? DOM.favouritesSearch
+      : (document.getElementById('favouritesPanelClose') || DOM.favouritesPanelClose);
+    initialFavouritesFocus?.focus?.({ preventScroll: true });
+    requestAnimationFrame(() => {
+      if (DOM.favouritesSearch && getFavouriteDrugs().length) DOM.favouritesSearch.focus();
+      else (document.getElementById('favouritesPanelClose') || DOM.favouritesPanelClose)?.focus();
+    });
+  };
+
+  const getFavouritesFocusables = () => getFocusableElements(DOM.favouritesPanel);
+
+  const closeQuickPrescribingPanel = ({ restoreFocus = true } = {}) => {
+    if (!DOM.quickPrescribingPanel) return;
+    DOM.quickPrescribingPanel.classList.remove('open');
+    DOM.quickPrescribingPanel.setAttribute('aria-hidden', 'true');
+    DOM.quickPrescribingPanel.setAttribute('inert', '');
+    document.body.style.overflow = '';
+    const opener = document.querySelector('[data-action="open-quick-prescribing"]');
+    opener?.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) {
+      const target = quickPrescribingPrevFocused && quickPrescribingPrevFocused !== document.body
+        ? quickPrescribingPrevFocused
+        : opener;
+      try { target?.focus(); } catch (_) { opener?.focus(); }
+    }
+    quickPrescribingPrevFocused = null;
+  };
+
+  const renderQuickPrescribingPanel = (drug) => {
+    if (!DOM.quickPrescribingHeader || !DOM.quickPrescribingBody) return false;
+    const rows = getQuickRows(drug);
+    if (!drug || !rows.length) return false;
+    const copyText = quickCardPlainText(drug);
+    DOM.quickPrescribingPanel?.style.setProperty('--accent', drug.accent || '#4338ca');
+    DOM.quickPrescribingHeader.innerHTML = `
+      <div class="quick-prescribing-head-main">
+        <div class="quick-prescribing-kicker">Rapid reference</div>
+        <div class="quick-prescribing-title">${escHtml(drug.name)}</div>
+        <div class="quick-prescribing-subtitle">${escHtml(drug.category)} · ${escHtml(drug.class)}${drug.subclass ? ` / ${escHtml(drug.subclass)}` : ''}</div>
+      </div>
+      <div class="quick-prescribing-head-actions">
+        <span class="quick-prescribing-badge">Quick prescribing</span>
+        ${renderCopyButton(copyText, 'Copy card', 'quick-prescribing-copy-card')}
+        <button id="quickPrescribingClose" class="quick-prescribing-close" type="button" aria-label="Close quick prescribing card">×</button>
+      </div>`;
+    DOM.quickPrescribingBody.innerHTML = `
+      <div class="quick-prescribing-grid">${renderQuickPrescribingRows(drug)}</div>
+      <div class="quick-prescribing-safety">Review the full medication sections before prescribing.</div>`;
+    DOM.quickPrescribingHeader.querySelector('#quickPrescribingClose')?.addEventListener('click', () => closeQuickPrescribingPanel());
+    return true;
+  };
+
+  const openQuickPrescribingPanel = () => {
+    if (!DOM.quickPrescribingPanel || !currentDrug) return;
+    if (!renderQuickPrescribingPanel(currentDrug)) return;
+    quickPrescribingPrevFocused = document.activeElement;
+    if (DOM.palette?.classList.contains('open')) closePalette();
+    if (DOM.favouritesPanel?.classList.contains('open')) closeFavouritesPanel({ restoreFocus: false });
+    if (DOM.userGuidePanel?.classList.contains('open')) closeUserGuidePanel({ restoreFocus: false });
+    if (compareViewOpen) closeCompareView();
+    DOM.quickPrescribingPanel.classList.add('open');
+    DOM.quickPrescribingPanel.setAttribute('aria-hidden', 'false');
+    DOM.quickPrescribingPanel.removeAttribute('inert');
+    document.body.style.overflow = 'hidden';
+    document.querySelector('[data-action="open-quick-prescribing"]')?.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(() => {
+      const focusables = getFocusableElements(DOM.quickPrescribingPanel);
+      (focusables[0] || DOM.quickPrescribingPanel).focus?.();
+    });
+  };
+
+  const getQuickPrescribingFocusables = () => getFocusableElements(DOM.quickPrescribingPanel);
+
+  const renderUserGuidePanel = () => {
+    if (!DOM.userGuideHeader || !DOM.userGuideBody) return false;
+    DOM.userGuideHeader.innerHTML = `
+      <div class="user-guide-head-main">
+        <div class="user-guide-kicker">App guide</div>
+        <div class="user-guide-title">Clinical Drug Guide</div>
+        <div class="user-guide-subtitle">A concise local guide for search, review, comparison, and safe copying.</div>
+      </div>
+      <button id="userGuideClose" class="user-guide-close" type="button" aria-label="Close user guide">×</button>`;
+
+    const guideRows = APP_GUIDE_CONTENT.map(item => `
+      <article class="user-guide-item">
+        <div class="user-guide-item-title">${escHtml(item.title)}</div>
+        <div class="user-guide-item-text">${escHtml(item.text)}</div>
+      </article>`).join('');
+
+    DOM.userGuideBody.innerHTML = `
+      <div class="user-guide-layout site-guide-layout">
+        ${guideRows}
+      </div>
+      <div class="user-guide-note">Do not enter patient identifiers. Patient context is temporary and not saved. Review copied text before clinical use.</div>`;
+    DOM.userGuideHeader.querySelector('#userGuideClose')?.addEventListener('click', () => closeUserGuidePanel());
+    return true;
+  };
+
+  const closeUserGuidePanel = ({ restoreFocus = true } = {}) => {
+    if (!DOM.userGuidePanel) return;
+    DOM.userGuidePanel.classList.remove('open');
+    DOM.userGuidePanel.setAttribute('aria-hidden', 'true');
+    DOM.userGuidePanel.setAttribute('inert', '');
+    document.body.style.overflow = '';
+    const opener = document.querySelector('[data-action="open-user-guide"]');
+    opener?.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) {
+      const target = userGuidePrevFocused && userGuidePrevFocused !== document.body ? userGuidePrevFocused : opener;
+      try { target?.focus(); } catch (_) { opener?.focus(); }
+    }
+    userGuidePrevFocused = null;
+  };
+
+  const openUserGuidePanel = () => {
+    if (!DOM.userGuidePanel) return;
+    if (!renderUserGuidePanel()) return;
+    userGuidePrevFocused = document.activeElement;
+    if (DOM.palette?.classList.contains('open')) closePalette();
+    if (DOM.favouritesPanel?.classList.contains('open')) closeFavouritesPanel({ restoreFocus: false });
+    if (DOM.quickPrescribingPanel?.classList.contains('open')) closeQuickPrescribingPanel({ restoreFocus: false });
+    if (compareViewOpen) closeCompareView();
+    DOM.userGuidePanel.classList.add('open');
+    DOM.userGuidePanel.setAttribute('aria-hidden', 'false');
+    DOM.userGuidePanel.removeAttribute('inert');
+    document.body.style.overflow = 'hidden';
+    document.querySelector('[data-action="open-user-guide"]')?.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(() => {
+      const focusables = getFocusableElements(DOM.userGuidePanel);
+      (focusables[0] || DOM.userGuidePanel).focus?.();
+    });
+  };
+
+  const getUserGuideFocusables = () => getFocusableElements(DOM.userGuidePanel);
 
   // Filter the recents and favs pinned sections to match a live search term.
   const filterPinnedGroups = (searchTerm) => {
@@ -1046,6 +1548,7 @@ if (typeof document !== 'undefined') (() => {
     if (paletteFocusTimer) clearTimeout(paletteFocusTimer);
     if (paletteSeedTimer) clearTimeout(paletteSeedTimer);
     _prevFocused = document.activeElement;
+    if (DOM.userGuidePanel?.classList.contains('open')) closeUserGuidePanel({ restoreFocus: false });
     DOM.palette.classList.add('open');
     DOM.palette.setAttribute('aria-hidden', 'false');
     DOM.palette.removeAttribute('inert');
@@ -1057,6 +1560,7 @@ if (typeof document !== 'undefined') (() => {
     buildClassChips();
     handleSearch('');
     focusedPaletteIndex = -1;
+    DOM.paletteInput.focus({ preventScroll: true });
     paletteFocusTimer = setTimeout(() => {
       paletteFocusTimer = null;
       if (DOM.palette.classList.contains('open')) DOM.paletteInput.focus();
@@ -1143,7 +1647,12 @@ if (typeof document !== 'undefined') (() => {
     if (sectionObserver) { sectionObserver.disconnect(); sectionObserver = null; }
     if (sectionNavScrollCleanup) { sectionNavScrollCleanup(); sectionNavScrollCleanup = null; }
     if (sectionNavScrollTimer !== null) { clearTimeout(sectionNavScrollTimer); sectionNavScrollTimer = null; }
+    if (sectionNavSettleTimer !== null) { clearTimeout(sectionNavSettleTimer); sectionNavSettleTimer = null; }
     sectionNavUpdate = null;
+    sectionNavActivate = null;
+    sectionNavNavigate = null;
+    sectionNavCancelPending = null;
+    sectionNavPendingTargetId = null;
     collapseAllUpdate = null;
     const navEl = document.getElementById('sectionNav');
     if (!navEl) return;
@@ -1170,7 +1679,46 @@ if (typeof document !== 'undefined') (() => {
     // Scroll-position-based highlight — works even when sections are collapsed,
     // because it checks the section header's position rather than intersection area.
     let activeSecId = null;
+    let navActivationLockUntil = 0;
+    let navActivationLockTimer = null;
+    const keepChipInView = (chip) => {
+      const strip = navEl.querySelector('.sec-nav-strip');
+      if (!strip || !chip) return;
+      const edgeBuffer = Math.min(32, Math.max(12, strip.clientWidth * 0.08));
+      const chipLeft = chip.offsetLeft;
+      const chipRight = chipLeft + chip.offsetWidth;
+      const stripLeft = strip.scrollLeft;
+      const stripRight = stripLeft + strip.clientWidth;
+      if (chipLeft < stripLeft + edgeBuffer) {
+        strip.scrollTo({ left: Math.max(0, chipLeft - edgeBuffer), behavior: 'smooth' });
+      } else if (chipRight > stripRight - edgeBuffer) {
+        strip.scrollTo({ left: chipRight - strip.clientWidth + edgeBuffer, behavior: 'smooth' });
+      }
+    };
+    const setActiveChip = (chip) => {
+      if (!chip) return;
+      activeSecId = chip.dataset.secId || null;
+      chips.forEach(c => c.removeAttribute('aria-current'));
+      chip.setAttribute('aria-current', 'true');
+      keepChipInView(chip);
+    };
+    const lockActiveChip = (chip, ms = 900) => {
+      setActiveChip(chip);
+      navActivationLockUntil = performance.now() + ms;
+      if (navActivationLockTimer !== null) clearTimeout(navActivationLockTimer);
+      navActivationLockTimer = setTimeout(() => {
+        navActivationLockTimer = null;
+        navActivationLockUntil = 0;
+        updateActiveChip();
+      }, ms);
+    };
     const updateActiveChip = () => {
+      if (sectionNavPendingTargetId) {
+        const pendingChip = chips.find(c => c.dataset.secId === sectionNavPendingTargetId);
+        if (pendingChip && activeSecId !== sectionNavPendingTargetId) setActiveChip(pendingChip);
+        return;
+      }
+      if (performance.now() < navActivationLockUntil) return;
       // Use the nav's actual bottom position (accounts for both sticky hero
       // height and the nav height itself, regardless of compact/expanded state).
       const cutoff = navEl.getBoundingClientRect().bottom + 16;
@@ -1182,42 +1730,45 @@ if (typeof document !== 'undefined') (() => {
         }
       }
       const newId = activePair ? activePair.chip.dataset.secId : null;
+      if (!newId) return;
       if (newId === activeSecId) return;
-      activeSecId = newId;
-      chips.forEach(c => c.removeAttribute('aria-current'));
-      if (activePair) {
-        activePair.chip.setAttribute('aria-current', 'true');
-        // Scroll the chip into view horizontally within the nav strip only.
-        // Using scrollIntoView() would also affect #main's vertical scroll
-        // position, so we manually compute the chip's horizontal bounds and
-        // scroll only the strip.
-        const strip = navEl.querySelector('.sec-nav-strip');
-        if (strip) {
-          const chipLeft = activePair.chip.offsetLeft;
-          const chipRight = chipLeft + activePair.chip.offsetWidth;
-          const stripLeft = strip.scrollLeft;
-          const stripRight = stripLeft + strip.clientWidth;
-          if (chipLeft < stripLeft + 8) {
-            strip.scrollTo({ left: chipLeft - 8, behavior: 'smooth' });
-          } else if (chipRight > stripRight - 8) {
-            strip.scrollTo({ left: chipRight - strip.clientWidth + 8, behavior: 'smooth' });
-          }
-        }
-      }
+      setActiveChip(activePair.chip);
     };
 
     sectionNavUpdate = updateActiveChip;
+    sectionNavActivate = (secId, ms = 900) => {
+      const chip = chips.find(c => c.dataset.secId === secId);
+      if (chip) lockActiveChip(chip, ms);
+    };
     DOM.main.addEventListener('scroll', updateActiveChip, { passive: true });
     sectionNavScrollCleanup = () => {
       DOM.main.removeEventListener('scroll', updateActiveChip);
       navTopObserver.disconnect();
+      sectionNavActivate = null;
+      sectionNavNavigate = null;
+      sectionNavCancelPending = null;
+      sectionNavPendingTargetId = null;
+      if (sectionNavScrollTimer !== null) {
+        clearTimeout(sectionNavScrollTimer);
+        sectionNavScrollTimer = null;
+      }
+      if (sectionNavSettleTimer !== null) {
+        clearTimeout(sectionNavSettleTimer);
+        sectionNavSettleTimer = null;
+      }
+      if (navActivationLockTimer !== null) {
+        clearTimeout(navActivationLockTimer);
+        navActivationLockTimer = null;
+      }
     };
     updateActiveChip();
 
     const collapseAllBtn = document.getElementById('collapseAllBtn');
     const updateCollapseAll = () => {
       if (!collapseAllBtn || !DOM.content) return;
-      const hasExpanded = Array.from(DOM.content.querySelectorAll('.section:not(.summary)')).some(s => !s.hasAttribute('data-collapsed'));
+      const pendingSection = sectionNavPendingTargetId ? document.getElementById(sectionNavPendingTargetId) : null;
+      const pendingExpanded = !!(pendingSection && !pendingSection.classList.contains('summary'));
+      const hasExpanded = pendingExpanded || Array.from(DOM.content.querySelectorAll('.section:not(.summary)')).some(s => !s.hasAttribute('data-collapsed'));
       collapseAllBtn.classList.toggle('visible', hasExpanded);
       collapseAllBtn.tabIndex = hasExpanded ? 0 : -1;
     };
@@ -1225,6 +1776,7 @@ if (typeof document !== 'undefined') (() => {
     updateCollapseAll();
     collapseAllBtn?.addEventListener('click', () => {
       if (!DOM.content) return;
+      if (sectionNavCancelPending) sectionNavCancelPending();
       DOM.content.querySelectorAll('.section:not(.summary)').forEach(s => {
         if (!s.hasAttribute('data-collapsed')) {
           s.setAttribute('data-collapsed', '');
@@ -1236,61 +1788,176 @@ if (typeof document !== 'undefined') (() => {
       if (sectionNavUpdate) sectionNavUpdate();
     });
 
+    const clearPendingNavigation = ({ releaseLock = false } = {}) => {
+      if (sectionNavScrollTimer !== null) {
+        clearTimeout(sectionNavScrollTimer);
+        sectionNavScrollTimer = null;
+      }
+      if (sectionNavSettleTimer !== null) {
+        clearTimeout(sectionNavSettleTimer);
+        sectionNavSettleTimer = null;
+      }
+      sectionNavPendingTargetId = null;
+      if (releaseLock) {
+        navActivationLockUntil = 0;
+        if (navActivationLockTimer !== null) {
+          clearTimeout(navActivationLockTimer);
+          navActivationLockTimer = null;
+        }
+      }
+      updateCollapseAll();
+    };
+
+    const getExpandMs = () =>
+      parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sec-expand-ms')) || 260;
+
+    const scrollTargetBelowStickyNav = (targetEl) => {
+      const currentNav = document.getElementById('sectionNav');
+      const mainRect = DOM.main.getBoundingClientRect();
+      const elRect = targetEl.getBoundingClientRect();
+      const stickyBottom = currentNav ? currentNav.getBoundingClientRect().bottom : mainRect.top;
+      const stickyH = stickyBottom - mainRect.top;
+      const top = elRect.top - mainRect.top + DOM.main.scrollTop - stickyH - 8;
+      DOM.main.scrollTo({ top, behavior: 'smooth' });
+    };
+
+    const releasePendingNavigation = (targetId) => {
+      if (sectionNavPendingTargetId !== targetId) return;
+      const targetChip = chips.find(c => c.dataset.secId === targetId);
+      sectionNavPendingTargetId = null;
+      if (navActivationLockTimer !== null) {
+        clearTimeout(navActivationLockTimer);
+        navActivationLockTimer = null;
+      }
+      if (targetChip) setActiveChip(targetChip);
+      navActivationLockUntil = performance.now() + 1800;
+      navActivationLockTimer = setTimeout(() => {
+        navActivationLockTimer = null;
+        navActivationLockUntil = 0;
+        updateActiveChip();
+      }, 1800);
+      sectionNavSettleTimer = null;
+      updateCollapseAll();
+    };
+
+    sectionNavCancelPending = () => clearPendingNavigation({ releaseLock: true });
+    sectionNavNavigate = (targetId, { flash = true } = {}) => {
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl || !DOM.main) return;
+      const section = targetEl.classList.contains('section') ? targetEl : targetEl.closest('.section');
+      if (!section) return;
+
+      clearPendingNavigation();
+      sectionNavPendingTargetId = targetId;
+      const chip = chips.find(c => c.dataset.secId === targetId);
+      const wasCollapsed = section.hasAttribute('data-collapsed');
+      const expandMs = getExpandMs();
+      if (chip) lockActiveChip(chip, (wasCollapsed ? expandMs : 0) + 1800);
+
+      if (wasCollapsed) {
+        section.removeAttribute('data-collapsed');
+        const head = section.querySelector('.section-head');
+        if (head) head.setAttribute('aria-expanded', 'true');
+      }
+      updateCollapseAll();
+
+      const doScroll = () => {
+        sectionNavScrollTimer = null;
+        const freshTarget = document.getElementById(targetId);
+        if (!freshTarget || !DOM.main) return;
+        scrollTargetBelowStickyNav(freshTarget);
+        if (flash) {
+          freshTarget.classList.add('sec-flash');
+          setTimeout(() => freshTarget.classList.remove('sec-flash'), 900);
+        }
+        sectionNavSettleTimer = setTimeout(() => releasePendingNavigation(targetId), 1600);
+      };
+
+      sectionNavScrollTimer = setTimeout(doScroll, wasCollapsed ? expandMs + 60 : 0);
+    };
+
     navEl.addEventListener('click', (e) => {
       const chip = e.target.closest('.sec-nav-chip');
       if (!chip) return;
       e.preventDefault();
       const targetId = chip.dataset.secId;
-      const targetEl = document.getElementById(targetId);
-      if (!targetEl || !DOM.main) return;
-
-      // Auto-expand the section if it is currently collapsed
-      const section = targetEl.classList.contains('section') ? targetEl : targetEl.closest('.section');
-      const wasCollapsed = !!(section && section.hasAttribute('data-collapsed'));
-      if (wasCollapsed) {
-        section.removeAttribute('data-collapsed');
-        const head = section.querySelector('.section-head');
-        if (head) head.setAttribute('aria-expanded', 'true');
-        if (collapseAllUpdate) collapseAllUpdate();
-      }
-
-      // Defer scroll until after the grid-template-rows transition (260ms) when
-      // the section was just expanded — otherwise getBoundingClientRect returns the
-      // pre-expansion position and the scroll lands at the wrong spot.
-      const doScroll = () => {
-        const el = document.getElementById(targetId);
-        if (!el || !DOM.main) return;
-        const navEl2 = document.getElementById('sectionNav');
-        const mainRect = DOM.main.getBoundingClientRect();
-        const elRect = el.getBoundingClientRect();
-        // Subtract the total sticky area (hero + nav strip) from the top so the
-        // section lands just below the nav strip, not hidden under it.
-        const stickyBottom = navEl2 ? navEl2.getBoundingClientRect().bottom : mainRect.top;
-        const stickyH = stickyBottom - mainRect.top;
-        const offset = elRect.top - mainRect.top + DOM.main.scrollTop - stickyH - 8;
-        DOM.main.scrollTo({ top: offset, behavior: 'smooth' });
-        el.classList.add('sec-flash');
-        setTimeout(() => el.classList.remove('sec-flash'), 900);
-      };
-
-      // Cancel any pending deferred scroll from a previous chip click before
-      // starting a new one — prevents stale timers from jumping the scroll
-      // position mid-sequence when the user taps chips in rapid succession.
-      if (sectionNavScrollTimer !== null) {
-        clearTimeout(sectionNavScrollTimer);
-        sectionNavScrollTimer = null;
-      }
-
-      if (wasCollapsed) {
-        const expandMs = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sec-expand-ms')) || 260;
-        sectionNavScrollTimer = setTimeout(() => {
-          sectionNavScrollTimer = null;
-          doScroll();
-        }, expandMs);
-      } else {
-        doScroll();
-      }
+      if (targetId && sectionNavNavigate) sectionNavNavigate(targetId);
     }, { passive: false });
+  };
+
+  const jumpToClinicalSection = (secType, secIdx) => {
+    const targetId = `sec-${secType}-${secIdx}`;
+    if (sectionNavNavigate) {
+      sectionNavNavigate(targetId);
+      return;
+    }
+    const targetEl = document.getElementById(targetId);
+    if (!targetEl || !DOM.main) return;
+    const section = targetEl.classList.contains('section') ? targetEl : targetEl.closest('.section');
+    const wasCollapsed = !!(section && section.hasAttribute('data-collapsed'));
+    const expandMs = wasCollapsed
+      ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sec-expand-ms')) || 260)
+      : 0;
+    if (wasCollapsed) {
+      section.removeAttribute('data-collapsed');
+      const secHead = section.querySelector('.section-head');
+      if (secHead) secHead.setAttribute('aria-expanded', 'true');
+      if (collapseAllUpdate) collapseAllUpdate();
+    }
+    setTimeout(() => {
+      const navEl = document.getElementById('sectionNav');
+      const mainRect = DOM.main.getBoundingClientRect();
+      const stickyBottom = navEl ? navEl.getBoundingClientRect().bottom : mainRect.top;
+      const offset = (stickyBottom - mainRect.top) + 8;
+      const top = targetEl.getBoundingClientRect().top + DOM.main.scrollTop - offset;
+      DOM.main.scrollTo({ top, behavior: 'smooth' });
+      targetEl.classList.add('sec-flash');
+      setTimeout(() => targetEl.classList.remove('sec-flash'), 900);
+    }, expandMs ? expandMs + 60 : 0);
+  };
+
+  const setupHorizontalDragScroll = (root = document) => {
+    root.querySelectorAll('.sec-nav-strip, .stats-inner, .siblings-cards, .quick-launch-meta, .cv-mode-bar, .compare-bar-drugs').forEach(rail => {
+      if (rail.dataset.dragScrollReady === 'true') return;
+      rail.dataset.dragScrollReady = 'true';
+      let startX = 0;
+      let startLeft = 0;
+      let dragged = false;
+      let pointerId = null;
+      rail.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 || rail.scrollWidth <= rail.clientWidth + 2) return;
+        pointerId = e.pointerId;
+        startX = e.clientX;
+        startLeft = rail.scrollLeft;
+        dragged = false;
+        rail.classList.add('is-drag-ready');
+      });
+      rail.addEventListener('pointermove', (e) => {
+        if (pointerId !== e.pointerId) return;
+        const delta = e.clientX - startX;
+        if (Math.abs(delta) < 5) return;
+        dragged = true;
+        rail.classList.add('is-dragging');
+        rail.scrollLeft = startLeft - delta;
+      });
+      const finish = (e) => {
+        if (pointerId !== e.pointerId) return;
+        pointerId = null;
+        rail.classList.remove('is-drag-ready', 'is-dragging');
+        if (dragged) {
+          rail.dataset.dragSuppressClick = 'true';
+          setTimeout(() => { delete rail.dataset.dragSuppressClick; }, 0);
+        }
+      };
+      rail.addEventListener('pointerup', finish);
+      rail.addEventListener('pointercancel', finish);
+      rail.addEventListener('click', (e) => {
+        if (rail.dataset.dragSuppressClick === 'true') {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+    });
   };
 
   const renderSiblingsPanel = (siblings, drug) => {
@@ -1312,7 +1979,7 @@ if (typeof document !== 'undefined') (() => {
         <span class="siblings-panel-title">Also in this class</span>
         <button type="button" class="siblings-panel-class siblings-panel-class-btn" data-filter-class="${escHtml(classLabel)}" title="Filter palette by this class" aria-label="Show all ${escHtml(classLabel)} drugs">${escHtml(classLabel)}</button>
       </div>
-      <div class="siblings-cards" role="list">${cardsHTML}</div>
+      <div class="siblings-cards">${cardsHTML}</div>
     </div>`;
   };
 
@@ -1368,23 +2035,9 @@ if (typeof document !== 'undefined') (() => {
       currentDrug = drug;
     }
 
-    const statsHTML = (drug.stats || []).map(s => {
-      const isFlagged = ["hi", "warn", "flagged"].includes(s.cls) || ["hi", "warn"].includes(s.flag);
-      const flagClass = isFlagged ? " flagged" : "";
-      const valClass = (s.cls && s.cls !== "flagged" && s.cls !== "accent") ? ` ${s.cls}` : "";
-      return `
-        <div class="stat-item${flagClass}" style="--accent:${drug.accent}">
-          <div class="stat-label">${escHtml(s.label)}</div>
-          <div class="stat-value${valClass}" style="${s.cls === 'accent' ? 'color:' + drug.accent : ''}">${escHtml(s.value)}</div>
-        </div>`;
-    }).join("");
+    const statsHTML = renderTopStats(drug);
 
-    const quickCardHTML = drug.quick ? (() => {
-      const rowsHTML = drug.quick.map(q =>
-        `<div class="quick-card-row"><div class="quick-card-row-label">${escHtml(q.label)}</div><div class="quick-card-row-value">${formatClinicalText(q.value, "quick")}</div></div>`
-      ).join("");
-      return `<div class="quick-card" style="--accent:${drug.accent}"><div class="quick-card-inner"><div class="quick-card-head"><div class="quick-card-head-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="quick-card-head-title">Quick Prescribing Card</div><div class="quick-card-head-badge">Rapid Reference</div></div><div class="quick-card-grid">${rowsHTML}</div></div></div>`;
-    })() : '';
+    const quickPrescribingLauncherHTML = renderQuickPrescribingLauncher(drug);
 
     const favs = getFavs();
     const isFav = favs.includes(drug.id);
@@ -1402,14 +2055,14 @@ if (typeof document !== 'undefined') (() => {
         } else {
           valHTML = formatClinicalText(row.val, sec.type);
         }
-        return `<div class="sec-cell${warnCls}" data-sec-idx="${secIndex}" data-row-idx="${rowIndex}"><div class="sec-cell-label">${escHtml(row.key)}</div><div class="sec-cell-value">${sec.type === "pearl" ? pearlIconSVG : ''}${valHTML}</div></div>`;
+        return `<div class="sec-cell${warnCls}" data-sec-idx="${secIndex}" data-row-idx="${rowIndex}"><div class="sec-cell-label"><span>${escHtml(row.key)}</span></div><div class="sec-cell-value">${sec.type === "pearl" ? pearlIconSVG : ''}${valHTML}</div>${renderCopyButton(rowPlainText(row), `Copy ${row.key}`, 'cell-copy')}</div>`;
       }).join("");
 
       const secClass = SEC_CLS[sec.type] || 'default';
       const typeLabel = SEC_NAV_LABELS[sec.type] || sec.type;
       const summaryBadge = sec.type === "summary" ? '<span class="summary-start-badge">Start Here</span>' : '';
       const isOpen = sec.type === 'summary';
-      return `<div class="section ${secClass}"${isOpen ? '' : ' data-collapsed'} id="sec-${escHtml(sec.type)}-${secIndex}"><button type="button" class="section-head" aria-expanded="${isOpen ? 'true' : 'false'}" aria-controls="section-body-${secIndex}"><span class="sec-type-label">${SEC_ICONS[sec.type] || ''}${escHtml(typeLabel)}</span><div class="section-title">${escHtml(sec.title)}</div>${summaryBadge}<svg class="section-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="section-body" id="section-body-${secIndex}"><div class="sec-grid">${rowsHTML}</div></div></div>`;
+      return `<div class="section ${secClass}"${isOpen ? '' : ' data-collapsed'} id="sec-${escHtml(sec.type)}-${secIndex}"><button type="button" class="section-head" aria-expanded="${isOpen ? 'true' : 'false'}" aria-controls="section-body-${secIndex}"><span class="sec-type-label">${SEC_ICONS[sec.type] || ''}${escHtml(typeLabel)}</span><div class="section-title">${escHtml(sec.title)}</div>${summaryBadge}<svg class="section-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="section-body" id="section-body-${secIndex}"><div class="section-body-inner"><div class="sec-grid">${rowsHTML}</div></div></div></div>`;
     }).join("");
 
     if (headerObserver) headerObserver.disconnect();
@@ -1439,7 +2092,11 @@ if (typeof document !== 'undefined') (() => {
           <div id="patientAlertBanner" class="patient-alert-banner" hidden></div>
         </div>
         <div class="stats-bar" style="--accent:${drug.accent}"><div class="stats-inner">${statsHTML}</div></div>
-        <div class="sections" style="--accent:${drug.accent}">${quickCardHTML}${sectionsHTML}</div>
+        <div class="sections" style="--accent:${drug.accent}">
+          ${quickPrescribingLauncherHTML}
+          ${sectionsHTML}
+          ${renderClinicalSnapshot(drug)}
+        </div>
       </div>`;
 
     // Append siblings panel if there are related drugs
@@ -1451,6 +2108,15 @@ if (typeof document !== 'undefined') (() => {
       if (drugPage) drugPage.appendChild(sibPanel.firstElementChild);
     }
 
+    const footer = document.querySelector('.clinical-footer');
+    footer?.querySelector('.user-guide-launch-panel')?.remove();
+    const guideHost = footer || DOM.content.querySelector('.drug-page');
+    if (guideHost) {
+      const guidePanel = document.createElement('div');
+      guidePanel.innerHTML = renderUserGuideLauncher(drug);
+      guideHost.appendChild(guidePanel.firstElementChild);
+    }
+
     if (opts.scroll !== false) DOM.main.scrollTop = 0;
 
     applyPatientContext();
@@ -1460,7 +2126,9 @@ if (typeof document !== 'undefined') (() => {
       requestAnimationFrame(() => {
         const sentinel = document.getElementById('scroll-sentinel');
         if (sentinel && headerObserver) headerObserver.observe(sentinel);
+        syncStickyHeaderScrolled();
         setupSectionNav();
+        setupHorizontalDragScroll(DOM.content);
       });
     });
 
@@ -1780,15 +2448,22 @@ if (typeof document !== 'undefined') (() => {
   const PC_KEY = 'cg_patient_ctx';
   let patientCtx = { weight: '', egfr: '', pregnancy: 'none', hepatic: 'normal', age: '', allergies: [], sex: '', scr: '', qtc: '' };
 
-  const loadPatientCtx = () => {
+  const hasStoredPatientCtx = () => {
     try {
-      const s = JSON.parse(localStorage.getItem(PC_KEY) || 'null');
-      if (s && typeof s === 'object') patientCtx = { ...patientCtx, ...s };
-    } catch(e) {
-      console.warn('Clinical Drug Guide: failed to load patient context', e);
+      return window.localStorage.getItem(PC_KEY) != null;
+    } catch (_) {
+      return false;
     }
   };
-  const savePatientCtx = () => localStorage.setItem(PC_KEY, JSON.stringify(patientCtx));
+
+  const removeStoredPatientCtx = () => {
+    try {
+      window.localStorage.removeItem(PC_KEY);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  };
 
   const isPatientCtxActive = () =>
     normalizePatientContext(patientCtx).active;
@@ -1834,6 +2509,35 @@ if (typeof document !== 'undefined') (() => {
     el.innerHTML = chips.length
       ? chips.map(chip => `<span class="pp-active-chip">${escHtml(chip)}</span>`).join('')
       : '<span class="pp-active-empty">No active patient parameters</span>';
+  };
+
+  const renderPatientDraftPreview = (draft) => {
+    const el = document.getElementById('ppLivePreview');
+    if (!el) return;
+    const ctx = normalizePatientContext(draft);
+    if (!ctx.active) {
+      el.className = 'pp-live-preview';
+      el.innerHTML = '<div class="pp-live-title">Changes to check</div><div class="pp-live-text">No active patient parameters yet.</div>';
+      return;
+    }
+    const chips = [];
+    if (ctx.manualEgfr != null) chips.push(`eGFR ${Math.round(ctx.manualEgfr)}`);
+    else if (ctx.crcl != null) chips.push(`CrCl ${Math.round(ctx.crcl)}`);
+    if (ctx.qtc != null) chips.push(`QTc ${Math.round(ctx.qtc)}`);
+    if (ctx.age != null && ctx.age >= 65) chips.push('older adult rows');
+    if (ctx.age != null && ctx.age < 18) chips.push('paediatric rows');
+    if (ctx.pregnancy !== 'none') chips.push(ctx.pregnancy === 'pregnant' ? 'pregnancy rows' : 'lactation rows');
+    if (ctx.hepatic !== 'normal') chips.push('hepatic rows');
+    if (ctx.allergies.length) chips.push('allergy rows');
+    const alerts = currentDrug?.sections ? getPatientAlerts(currentDrug, draft) : [];
+    const dangerCount = alerts.filter(a => a.severity === 'danger').length;
+    const cautionCount = alerts.filter(a => a.severity === 'caution').length;
+    const previewRows = alerts.slice(0, 3).map(a => `<li><span>${escHtml(a.label || a.factor)}</span>${escHtml(a.sectionTitle)}</li>`).join('');
+    const summary = alerts.length
+      ? `${alerts.length} matching row${alerts.length === 1 ? '' : 's'} for the current drug${dangerCount ? `, including ${dangerCount} contraindication flag${dangerCount === 1 ? '' : 's'}` : cautionCount ? `, including ${cautionCount} caution flag${cautionCount === 1 ? '' : 's'}` : ''}.`
+      : currentDrug ? 'No matching rows found for the current drug.' : 'Select a drug to preview matching rows.';
+    el.className = `pp-live-preview${dangerCount ? ' has-danger' : alerts.length ? ' has-matches' : ''}`;
+    el.innerHTML = `<div class="pp-live-title">Changes to check</div><div class="pp-live-text">${escHtml(summary)}</div>${chips.length ? `<div class="pp-live-chips">${chips.map(c => `<span>${escHtml(c)}</span>`).join('')}</div>` : ''}${previewRows ? `<ul class="pp-live-list">${previewRows}</ul>` : ''}`;
   };
 
   const getAgeLabel = (v) => {
@@ -1990,7 +2694,6 @@ if (typeof document !== 'undefined') (() => {
   };
 
   const initPatientPanel = () => {
-    loadPatientCtx();
     updatePatientBadge();
     const patientBtn = document.getElementById('patientBtn');
     const panel = document.getElementById('patientPanel');
@@ -2015,7 +2718,14 @@ if (typeof document !== 'undefined') (() => {
     const ppAllergyFluoro = document.getElementById('ppAllergyFluoro');
     const ppValidation = document.getElementById('ppValidation');
     const ppApply = document.getElementById('ppApply');
+    const ppStorageNotice = document.getElementById('ppStorageNotice');
+    const ppRemoveStored = document.getElementById('ppRemoveStored');
     const sexBtns = panel.querySelectorAll('.pp-sex-btn');
+
+    const syncStoredPatientNotice = () => {
+      if (!ppStorageNotice) return;
+      ppStorageNotice.hidden = !hasStoredPatientCtx();
+    };
 
     const getDraftContext = () => {
       const allergies = [];
@@ -2040,12 +2750,15 @@ if (typeof document !== 'undefined') (() => {
     };
 
     const syncValidation = () => {
-      const errors = validatePatientDraft(getDraftContext());
+      const draft = getDraftContext();
+      const errors = validatePatientDraft(draft);
       if (ppValidation) {
+        ppValidation.classList.remove('pp-validation-info');
         ppValidation.hidden = errors.length === 0;
         ppValidation.innerHTML = errors.map(e => `<div>${escHtml(e)}</div>`).join('');
       }
       if (ppApply) ppApply.disabled = errors.length > 0;
+      renderPatientDraftPreview(draft);
       return errors;
     };
 
@@ -2102,6 +2815,7 @@ if (typeof document !== 'undefined') (() => {
     };
 
     const openPanel = () => {
+      syncStoredPatientNotice();
       syncFields();
       panel.classList.add('open');
       panel.setAttribute('aria-hidden', 'false');
@@ -2171,7 +2885,6 @@ if (typeof document !== 'undefined') (() => {
     ppApply?.addEventListener('click', () => {
       if (syncValidation().length > 0) return;
       patientCtx = getDraftContext();
-      savePatientCtx();
       updatePatientBadge();
       renderActiveChips();
       closePanel();
@@ -2180,7 +2893,6 @@ if (typeof document !== 'undefined') (() => {
 
     document.getElementById('ppClear')?.addEventListener('click', () => {
       patientCtx = { weight: '', egfr: '', pregnancy: 'none', hepatic: 'normal', age: '', allergies: [], sex: '', scr: '', qtc: '' };
-      savePatientCtx();
       syncFields();
       updatePatientBadge();
       renderActiveChips();
@@ -2188,6 +2900,20 @@ if (typeof document !== 'undefined') (() => {
       renderPatientAlertBanner([]);
       syncMatchCount();
     });
+
+    ppRemoveStored?.addEventListener('click', () => {
+      const removed = removeStoredPatientCtx();
+      syncStoredPatientNotice();
+      if (ppValidation) {
+        ppValidation.hidden = false;
+        ppValidation.classList.toggle('pp-validation-info', removed);
+        ppValidation.innerHTML = removed
+          ? '<div>Stored patient context was removed from this browser.</div>'
+          : '<div>Stored patient context could not be removed in this browser.</div>';
+      }
+    });
+
+    syncStoredPatientNotice();
 
     panel.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { closePanel(); patientBtn.focus(); }
@@ -2217,6 +2943,7 @@ if (typeof document !== 'undefined') (() => {
   let cvResizeObserver = null;
   let cvSwipeCleanup = null;
   let compareStacked = localStorage.getItem('cg_compare_stacked') === 'true';
+  let compareTaskMode = localStorage.getItem('cg_compare_mode') || 'differences';
 
   const isInCompare = (id) => compareList.includes(id);
 
@@ -2377,6 +3104,18 @@ if (typeof document !== 'undefined') (() => {
     { key: 'safe',    label: 'Class Safety' },
     { key: 'src',     label: 'Sources' },
   ];
+  const CV_TASK_MODES = [
+    { id: 'differences', label: 'Differences', sectionTypes: null },
+    { id: 'dosing', label: 'Dosing', sectionTypes: ['dose', 'form'] },
+    { id: 'safety', label: 'Safety', sectionTypes: ['contra', 'risk', 'inter', 'safe', 'spec'] },
+    { id: 'monitoring', label: 'Monitoring', sectionTypes: ['mon'] },
+    { id: 'all', label: 'All sections', sectionTypes: 'all' },
+  ];
+
+  const normalizeCompareMode = () => {
+    if (!CV_TASK_MODES.some(mode => mode.id === compareTaskMode)) compareTaskMode = 'differences';
+    return compareTaskMode;
+  };
 
   const getCompareGridTemplates = (count) => ({
     colsDrugValue: `repeat(${count}, minmax(0, 1fr))`,
@@ -2393,7 +3132,7 @@ if (typeof document !== 'undefined') (() => {
       <div class="cv-drug-header" style="background:${drug.accent}14">
         <div class="cv-drug-accent-bar" style="background:linear-gradient(90deg,${drug.accent} 0%,${drug.accent}bb 100%)"></div>
         <button class="cv-drug-remove-btn" data-remove="${escHtml(drug.slug)}" aria-label="Remove ${escHtml(drug.name)}" title="Remove ${escHtml(drug.name)}">×</button>
-        <div class="cv-drug-tag" style="color:${drug.accent};border-color:${drug.accent}60;background:${drug.accent}14">${escHtml(drug.tag)}</div>
+        <div class="cv-drug-tag" style="border-color:${drug.accent}60;background:${drug.accent}14">${escHtml(drug.tag)}</div>
         <div class="cv-drug-name">${escHtml(drug.name)}</div>
         <div class="cv-drug-sub">${escHtml(drug.class)} · ${escHtml(drug.subclass)}</div>
       </div>`;
@@ -2492,7 +3231,7 @@ if (typeof document !== 'undefined') (() => {
     }).join('');
 
     // ── Clinical section cells with DL layout + diff highlighting ───────────
-    const secHtml = CV_SECTIONS.map(({ key, label }) => {
+    const sectionRows = CV_SECTIONS.map(({ key, label }) => {
       if (!drugs.some(d => (d.sections || []).some(s => s.type === key))) return '';
       const headerBg = CV_SECTION_COLOURS[key] || '#1e293b';
 
@@ -2504,22 +3243,79 @@ if (typeof document !== 'undefined') (() => {
       const diffBadge = hasDiff ? '<span class="cv-diff-badge" aria-label="Differences found">Diff</span>' : '<span class="cv-same-badge" aria-label="No major differences">Same</span>';
       const cells = drugs.map(d => renderCompareSectionCell(d, key)).join('');
 
-      return `<div class="cv-section-row${hasDiff ? ' has-diff' : ' is-same'}" data-section-type="${key}">
+      return {
+        key,
+        label,
+        hasDiff,
+        html: `<div class="cv-section-row${hasDiff ? ' has-diff' : ' is-same'}" data-section-type="${key}">
         <div class="cv-section-title-row"><div class="cv-section-title-cell" style="background:${headerBg}">${escHtml(label)}${diffBadge}</div></div>
         <div class="cv-section-cells" style="${colsDrug}">${cells}</div>
-      </div>`;
-    }).filter(Boolean).join('');
+      </div>`,
+      };
+    }).filter(Boolean);
+
+    const mode = normalizeCompareMode();
+    const activeMode = CV_TASK_MODES.find(m => m.id === mode) || CV_TASK_MODES[0];
+    const visibleSectionRows = sectionRows.filter(row => {
+      if (mode === 'all') return true;
+      if (mode === 'differences') return row.hasDiff;
+      return Array.isArray(activeMode.sectionTypes) && activeMode.sectionTypes.includes(row.key);
+    });
+    const secHtml = visibleSectionRows.length
+      ? visibleSectionRows.map(row => row.html).join('')
+      : `<div class="cv-empty-mode">No ${escHtml(activeMode.label.toLowerCase())} differences found in the selected drug records.</div>`;
+    const modeButtons = CV_TASK_MODES.map(modeDef =>
+      `<button type="button" class="cv-mode-chip${modeDef.id === mode ? ' active' : ''}" data-cv-mode="${escHtml(modeDef.id)}" aria-pressed="${modeDef.id === mode ? 'true' : 'false'}">${escHtml(modeDef.label)}</button>`
+    ).join('');
+    const diffLabels = sectionRows.filter(row => row.hasDiff).map(row => row.label);
+    const statDiffCount = allLabels.filter(lbl => {
+      const values = drugs.map(d => {
+        const s = (d.stats || []).find(x => x.label === lbl);
+        return s ? s.value : null;
+      });
+      return new Set(values.map(v => v ?? '__missing__')).size > 1;
+    }).length;
+    const compareNote = [
+      `Comparison: ${drugs.map(d => d.name).join(' vs ')}`,
+      `Mode: ${activeMode.label}`,
+      `Differing sections: ${diffLabels.length ? diffLabels.join(', ') : 'None found'}`,
+      `Differing key stats: ${statDiffCount}`,
+      'Review each full source row before changing management.',
+    ].join('\n');
+    const summaryItems = [
+      diffLabels.length ? `${diffLabels.length} clinical section${diffLabels.length === 1 ? '' : 's'} differ: ${diffLabels.slice(0, 5).join(', ')}${diffLabels.length > 5 ? '...' : ''}.` : 'No differing clinical sections detected by exact row comparison.',
+      statDiffCount ? `${statDiffCount} key stat${statDiffCount === 1 ? '' : 's'} differ.` : 'Key stats are unchanged or unavailable for comparison.',
+      mode === 'differences' ? 'Showing only rows with detected differences.' : `Showing ${activeMode.label.toLowerCase()} rows.`,
+    ];
+    const summaryHtml = `<section class="cv-decision-summary" aria-label="Comparison summary">
+      <div class="cv-summary-head">
+        <div>
+          <div class="cv-summary-title">What changes between these drugs</div>
+          <div class="cv-summary-subtitle">Exact row comparison from the selected records, not a recommendation.</div>
+        </div>
+        ${renderCopyButton(compareNote, 'Copy comparison', 'cv-copy')}
+      </div>
+      <div class="cv-summary-list">${summaryItems.map(item => `<div class="cv-summary-item">${escHtml(item)}</div>`).join('')}</div>
+    </section>`;
 
     tableEl.innerHTML = `
       ${tabsHtml}
+      <div class="cv-mode-bar" role="group" aria-label="Comparison focus">${modeButtons}</div>
+      ${summaryHtml}
       <div class="cv-drug-headers cv-sticky-headers" style="${colsDrug}">${headersHtml}</div>
       <div class="cv-section-heading">Key Stats</div>
       <div class="cv-stats-grid">${statsHtml}</div>
-      <div class="cv-section-heading">Clinical Sections</div>
+      <div class="cv-section-heading">Clinical Sections · ${escHtml(activeMode.label)}</div>
       <div class="cv-sections-grid">${secHtml}</div>`;
 
     tableEl.querySelectorAll('.cv-drug-remove-btn').forEach(btn =>
       btn.addEventListener('click', () => removeFromCompare(btn.getAttribute('data-remove'))));
+    tableEl.querySelectorAll('.cv-mode-chip').forEach(btn =>
+      btn.addEventListener('click', () => {
+        compareTaskMode = btn.getAttribute('data-cv-mode') || 'differences';
+        localStorage.setItem('cg_compare_mode', compareTaskMode);
+        renderCompareTable();
+      }));
 
     // ── Mobile tab switching — true single-column view ───────────────────────
     let activeMobileTab = 0;
@@ -2808,14 +3604,34 @@ if (typeof document !== 'undefined') (() => {
     DOM.paletteInput = document.getElementById('paletteInput');
     DOM.paletteBtn = document.getElementById('paletteBtn');
     DOM.currentDrugChip = document.getElementById('currentDrugChip');
+    DOM.favouritesBtn = document.getElementById('favouritesBtn');
+    DOM.favouritesBtnCount = document.getElementById('favouritesBtnCount');
+    DOM.favouritesPanel = document.getElementById('favouritesPanel');
+    DOM.favouritesBackdrop = document.getElementById('favouritesBackdrop');
+    DOM.favouritesPanelContent = document.getElementById('favouritesPanelContent');
+    DOM.favouritesPanelClose = document.getElementById('favouritesPanelClose');
+    DOM.favouritesSearch = document.getElementById('favouritesSearch');
+    DOM.favouritesSummary = document.getElementById('favouritesSummary');
+    DOM.favouritesList = document.getElementById('favouritesList');
+    DOM.favouritesEmpty = document.getElementById('favouritesEmpty');
+    DOM.favouritesSearchOpen = document.getElementById('favouritesSearchOpen');
+    DOM.quickPrescribingPanel = document.getElementById('quickPrescribingPanel');
+    DOM.quickPrescribingBackdrop = document.getElementById('quickPrescribingBackdrop');
+    DOM.quickPrescribingContent = document.getElementById('quickPrescribingContent');
+    DOM.quickPrescribingHeader = document.getElementById('quickPrescribingHeader');
+    DOM.quickPrescribingBody = document.getElementById('quickPrescribingBody');
+    DOM.userGuidePanel = document.getElementById('userGuidePanel');
+    DOM.userGuideBackdrop = document.getElementById('userGuideBackdrop');
+    DOM.userGuideContent = document.getElementById('userGuideContent');
+    DOM.userGuideHeader = document.getElementById('userGuideHeader');
+    DOM.userGuideBody = document.getElementById('userGuideBody');
 
     headerObserver = new IntersectionObserver(([e]) => {
-      const scrolled = !e.isIntersecting;
-      const header = document.getElementById('stickyHeader');
-      if (header) header.classList.toggle('scrolled', scrolled);
-      const nav = document.getElementById('sectionNav');
-      if (nav) nav.classList.toggle('scrolled', scrolled);
+      const scrollTop = DOM.main ? DOM.main.scrollTop : 0;
+      setStickyHeaderScrolled(!e.isIntersecting || scrollTop > STICKY_HEADER_ENTER_SCROLL);
     }, { root: DOM.main, threshold: 0, rootMargin: '0px' });
+    DOM.main?.addEventListener('scroll', scheduleStickyHeaderSync, { passive: true });
+    window.addEventListener('resize', scheduleStickyHeaderSync, { passive: true });
 
     sidebarCache = [];
     const categories = categoriesData.map(g => g.category);
@@ -2907,6 +3723,41 @@ if (typeof document !== 'undefined') (() => {
 
     DOM.paletteBtn.addEventListener('click', openPalette);
     DOM.paletteBackdrop.addEventListener('click', closePalette);
+    DOM.favouritesBtn?.addEventListener('click', openFavouritesPanel);
+    DOM.favouritesBackdrop?.addEventListener('click', () => closeFavouritesPanel());
+    DOM.favouritesPanelClose?.addEventListener('click', () => closeFavouritesPanel());
+    DOM.favouritesSearch?.addEventListener('input', renderFavouritesPanel);
+    DOM.quickPrescribingBackdrop?.addEventListener('click', () => closeQuickPrescribingPanel());
+    DOM.quickPrescribingPanel?.addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('.copy-action');
+      if (!copyBtn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      copyFromButton(copyBtn);
+    });
+    DOM.userGuideBackdrop?.addEventListener('click', () => closeUserGuidePanel());
+    DOM.favouritesSearchOpen?.addEventListener('click', () => {
+      closeFavouritesPanel({ restoreFocus: false });
+      openPalette();
+    });
+    DOM.favouritesList?.addEventListener('click', (e) => {
+      const removeBtn = e.target.closest('.favourite-remove');
+      if (removeBtn) {
+        const id = removeBtn.getAttribute('data-id');
+        if (id && getFavs().includes(resolveDrugId(id))) toggleFav(id);
+        syncFavouriteSurfaces();
+        return;
+      }
+      const openBtn = e.target.closest('.favourite-open');
+      if (!openBtn) return;
+      const drugId = openBtn.getAttribute('data-id');
+      const d = getDrugById(drugId);
+      if (d) {
+        closeFavouritesPanel({ restoreFocus: false });
+        showDrug(d);
+      }
+    });
+    syncFavouriteSurfaces();
 
     DOM.paletteList.addEventListener('click', (e) => {
       const item = e.target.closest('.nav-item');
@@ -2934,9 +3785,15 @@ if (typeof document !== 'undefined') (() => {
         const activeEl = document.activeElement;
 
         const isPaletteOpen = DOM.palette.classList.contains('open');
+        const isFavouritesOpen = DOM.favouritesPanel?.classList.contains('open');
+        const isQuickPrescribingOpen = DOM.quickPrescribingPanel?.classList.contains('open');
+        const isUserGuideOpen = DOM.userGuidePanel?.classList.contains('open');
 
         if ((e.key === 'k' && (e.metaKey || e.ctrlKey))) {
           e.preventDefault();
+          if (isUserGuideOpen) closeUserGuidePanel({ restoreFocus: false });
+          if (isQuickPrescribingOpen) closeQuickPrescribingPanel({ restoreFocus: false });
+          if (isFavouritesOpen) closeFavouritesPanel({ restoreFocus: false });
           if (isPaletteOpen) { closePalette(); } else { openPalette(); }
         }
 
@@ -2947,6 +3804,9 @@ if (typeof document !== 'undefined') (() => {
         // palette AND fire a drug action simultaneously.
         if (
           !isPaletteOpen &&
+          !isFavouritesOpen &&
+          !isQuickPrescribingOpen &&
+          !isUserGuideOpen &&
           e.key.length === 1 &&
           !e.metaKey && !e.ctrlKey && !e.altKey &&
           activeEl.tagName !== 'INPUT' &&
@@ -2972,6 +3832,21 @@ if (typeof document !== 'undefined') (() => {
           closePalette();
         }
 
+        if (e.key === 'Escape' && isFavouritesOpen) {
+          e.preventDefault();
+          closeFavouritesPanel();
+        }
+
+        if (e.key === 'Escape' && isQuickPrescribingOpen) {
+          e.preventDefault();
+          closeQuickPrescribingPanel();
+        }
+
+        if (e.key === 'Escape' && isUserGuideOpen) {
+          e.preventDefault();
+          closeUserGuidePanel();
+        }
+
         // Escape closes any open hero schedule explainer tooltip
         if (e.key === 'Escape') {
           const openSched = document.querySelector('.hero-schedule[aria-expanded="true"]');
@@ -2984,7 +3859,7 @@ if (typeof document !== 'undefined') (() => {
         }
 
         // Drug-level shortcuts: f = favourite, c = compare (palette must be closed)
-        if (!isPaletteOpen && !e.metaKey && !e.ctrlKey && !e.altKey &&
+        if (!isPaletteOpen && !isFavouritesOpen && !isQuickPrescribingOpen && !isUserGuideOpen && !e.metaKey && !e.ctrlKey && !e.altKey &&
             activeEl.tagName !== 'INPUT' && activeEl.tagName !== 'TEXTAREA' && !activeEl.isContentEditable) {
           if (e.key === 'f') {
             const btn = document.getElementById('favBtn');
@@ -3031,12 +3906,52 @@ if (typeof document !== 'undefined') (() => {
             focusables[nextIdx].focus();
           }
         }
+
+        if (isFavouritesOpen && e.key === 'Tab') {
+          e.preventDefault();
+          const focusables = getFavouritesFocusables();
+          if (!focusables.length) return;
+          const curIdx = focusables.indexOf(document.activeElement);
+          const nextIdx = e.shiftKey
+            ? (curIdx - 1 + focusables.length) % focusables.length
+            : (curIdx + 1) % focusables.length;
+          focusables[nextIdx].focus();
+        }
+
+        if (isQuickPrescribingOpen && e.key === 'Tab') {
+          e.preventDefault();
+          const focusables = getQuickPrescribingFocusables();
+          if (!focusables.length) return;
+          const curIdx = focusables.indexOf(document.activeElement);
+          const nextIdx = e.shiftKey
+            ? (curIdx - 1 + focusables.length) % focusables.length
+            : (curIdx + 1) % focusables.length;
+          focusables[nextIdx].focus();
+        }
+
+        if (isUserGuideOpen && e.key === 'Tab') {
+          e.preventDefault();
+          const focusables = getUserGuideFocusables();
+          if (!focusables.length) return;
+          const curIdx = focusables.indexOf(document.activeElement);
+          const nextIdx = e.shiftKey
+            ? (curIdx - 1 + focusables.length) % focusables.length
+            : (curIdx + 1) % focusables.length;
+          focusables[nextIdx].focus();
+        }
       }, { signal: _eventsController.signal });
 
       // Outside-click closes any open hero schedule explainer tooltip.  Bound
       // on document with the same AbortController signal so hot-reload re-init
       // cleanly removes the previous listener (no duplicate handler leaks).
       document.addEventListener('click', e => {
+        const userGuideBtn = e.target.closest('[data-action="open-user-guide"]');
+        if (userGuideBtn) {
+          e.preventDefault();
+          openUserGuidePanel();
+          return;
+        }
+
         const openSched = document.querySelector('.hero-schedule[aria-expanded="true"]');
         if (!openSched) return;
         if (openSched.contains(e.target)) return;
@@ -3048,27 +3963,43 @@ if (typeof document !== 'undefined') (() => {
 
     // Content click delegation: fav button + section collapse + pa-section-link
     DOM.content.addEventListener('click', e => {
+      const copyBtn = e.target.closest('.copy-action');
+      if (copyBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        copyFromButton(copyBtn);
+        return;
+      }
+
+      const quickPrescribingBtn = e.target.closest('[data-action="open-quick-prescribing"]');
+      if (quickPrescribingBtn) {
+        e.preventDefault();
+        openQuickPrescribingPanel();
+        return;
+      }
+
+      const userGuideBtn = e.target.closest('[data-action="open-user-guide"]');
+      if (userGuideBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        openUserGuidePanel();
+        return;
+      }
+
+      const taskJump = e.target.closest('.clinical-brief-item');
+      if (taskJump) {
+        const secType = taskJump.getAttribute('data-sec-type');
+        const secIdx = taskJump.getAttribute('data-sec-idx');
+        if (secType != null && secIdx != null) jumpToClinicalSection(secType, secIdx);
+        return;
+      }
+
       // Patient-alert banner "See <Section>" buttons: expand collapsed section then scroll.
       const paLink = e.target.closest('.pa-section-link');
       if (paLink) {
         const secType = paLink.getAttribute('data-sec-type');
         const secIdx  = paLink.getAttribute('data-sec-idx');
-        const targetEl = document.getElementById(`sec-${secType}-${secIdx}`);
-        if (targetEl && DOM.main) {
-          const section = targetEl.classList.contains('section') ? targetEl : targetEl.closest('.section');
-          if (section && section.hasAttribute('data-collapsed')) {
-            section.removeAttribute('data-collapsed');
-            const secHead = section.querySelector('.section-head');
-            if (secHead) secHead.setAttribute('aria-expanded', 'true');
-            if (collapseAllUpdate) collapseAllUpdate();
-          }
-          const navEl = document.getElementById('sectionNav');
-          const mainRect2 = DOM.main.getBoundingClientRect();
-          const stickyBottom2 = navEl ? navEl.getBoundingClientRect().bottom : mainRect2.top;
-          const offset = (stickyBottom2 - mainRect2.top) + 8;
-          const top = targetEl.getBoundingClientRect().top + DOM.main.scrollTop - offset;
-          DOM.main.scrollTo({ top, behavior: 'smooth' });
-        }
+        jumpToClinicalSection(secType, secIdx);
         return;
       }
       // Hero tag pill: open palette pre-filled with the tag string so the user
@@ -3103,12 +4034,8 @@ if (typeof document !== 'undefined') (() => {
       const favBtn = e.target.closest('.fav-btn');
       if (favBtn) {
         const id = favBtn.getAttribute('data-id');
-        const isNowFav = toggleFav(id);
-        favBtn.classList.toggle('active', isNowFav);
-        favBtn.setAttribute('aria-pressed', isNowFav ? 'true' : 'false');
-        favBtn.setAttribute('title', isNowFav ? 'Remove from favourites' : 'Add to favourites');
-        const starSvg = favBtn.querySelector('svg');
-        if (starSvg) starSvg.setAttribute('fill', isNowFav ? 'currentColor' : 'none');
+        toggleFav(id);
+        syncFavouriteSurfaces();
         favBtn.classList.remove('pop');
         void favBtn.offsetWidth;
         favBtn.classList.add('pop');
@@ -3138,6 +4065,7 @@ if (typeof document !== 'undefined') (() => {
       if (head) {
         const section = head.closest('.section');
         if (section) {
+          if (sectionNavCancelPending) sectionNavCancelPending();
           const isCollapsed = section.toggleAttribute('data-collapsed');
           head.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
           if (sectionNavUpdate) sectionNavUpdate();

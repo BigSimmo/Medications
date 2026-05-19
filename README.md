@@ -48,6 +48,10 @@ npm ci
 pnpm install
 ```
 
+For local runtime secrets, copy `.env.example` to `.env` and replace the placeholder values only on your machine. Do not commit `.env` or real database/admin credentials.
+
+See `SETUP.md` for the concise local setup, environment, and troubleshooting guide. Run `npm run check:env` to verify the local environment before starting new work.
+
 ## Run The App
 
 For local browser review, use the guarded fixture server. It binds only to `127.0.0.1:8081`, checks the repository boundary first, refuses a wrong app on the port, and verifies the Clinical Drug Guide identity before reporting success.
@@ -59,6 +63,26 @@ npm run dev
 Open: http://127.0.0.1:8081/
 
 Identity endpoint: http://127.0.0.1:8081/__app-identity.json
+
+To verify and print the app link before sharing it:
+
+```powershell
+npm run app:link
+```
+
+For a specific medicine page:
+
+```powershell
+npm run app:link -- -Slug acamprosate
+```
+
+To start the guarded fixture app if needed, verify the identity, and print the app link in one command:
+
+```powershell
+npm run app:run -- -Slug acamprosate
+```
+
+Use this `app:run` flow for Codex requests such as “run”, “show me”, “generate link”, or “app link”. Codex should not trust an already-open browser tab until `npm run app:link` or `npm run app:run` confirms the repository boundary, port ownership, app identity, health endpoint, drug count, and local address.
 
 `npm run dev` is the conventional alias for the guarded local fixture app. `npm run dev:safe` remains available and runs the same guard sequence explicitly.
 
@@ -150,6 +174,7 @@ npm run db:restore -- -DumpPath "<path-to-backup.sql>" -ConfirmRestore
 
 ```powershell
 npm run assert:project
+npm run check:env
 npm run check:quick
 npm run check:changed
 npm run check:full
@@ -176,7 +201,25 @@ pnpm --filter @workspace/api-server run test:unit
 
 ## GitHub Preparation
 
-This workspace is ready to connect to a new private GitHub repository, but no remote is required for local development.
+This workspace is already a Git repository on `main`. Confirm the remote before pushing:
+
+```powershell
+git status --short --branch
+git remote -v
+```
+
+The current expected remote is:
+
+```text
+https://github.com/BigSimmo/Medications.git
+```
+
+If this clone ever needs to be connected to a different empty GitHub repository, update the remote intentionally:
+
+```powershell
+git remote set-url origin <new-repository-url>
+git remote -v
+```
 
 Recommended repository:
 
@@ -185,7 +228,7 @@ Recommended repository:
 - Default branch: `main`
 - Description: `Clinical Drug Guide and medication content review workspace`
 
-After creating an empty GitHub repository, connect and push with ordinary Git commands:
+If starting from a fresh local folder with no remote, connect with ordinary Git commands:
 
 ```powershell
 git remote add origin https://github.com/BigSimmo/Medications.git
@@ -193,7 +236,7 @@ git remote -v
 git push -u origin main
 ```
 
-Do not use custom publish scripts. Before the first push, run:
+Do not use custom publish scripts. Before pushing GitHub-facing changes, run:
 
 ```powershell
 npm run audit:workspace
@@ -204,6 +247,12 @@ npm run final:preflight
 
 The GitHub Actions workflow runs `npm ci`, `npm audit --audit-level=moderate`, and `npm run final:preflight`.
 Keep `pnpm-lock.yaml` for local workspace installs and `package-lock.json` for CI compatibility.
+
+Troubleshooting:
+
+- If `npm run dev` reports the port is occupied, use `npm run dev:safe:stop-wrong` only after confirming the process is a local dev server for this project.
+- If browser checks cannot install Playwright browsers in a restricted environment, set `PLAYWRIGHT_ALLOW_DOWNLOAD_FAILURE=1` only for that constrained run and note that browser coverage was skipped.
+- If identity or boundary checks fail, stop and verify this is the active root at `C:\Dev\Apps\Medications` before running tests or starting servers.
 
 ## Contribution Workflow
 
@@ -228,3 +277,19 @@ pnpm run content:verify:full
 ```
 
 No database sync or production write is part of content editing.
+
+## Shared local app guard
+
+This project participates in the shared `C:\Dev\Apps\.local-dev` local app guard. Use these common commands for Codex preview work:
+
+```powershell
+npm run app:run
+npm run app:guard
+npm run audit:local-apps
+```
+
+- `app:run` starts or reuses this project's verified local app and prints the safe URL.
+- `app:guard` verifies that an already-running local app belongs to this project before relying on a browser tab.
+- `audit:local-apps` checks the shared registry for duplicate ports, denied default ports, missing runnable projects, and identity drift.
+
+For a new direct child project under `C:\Dev\Apps`, run `node ..\.local-dev\register-project.mjs` from the new project root before trusting any localhost URL.

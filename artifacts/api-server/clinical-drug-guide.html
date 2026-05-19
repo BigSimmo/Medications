@@ -11,17 +11,21 @@
 <meta name="app-package" content="medications">
 <meta name="medications-project-id" content="medications">
 <title>Clinical Drug Guide — WA Health</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230f172a'/%3E%3Cpath d='M12 6v12M6 12h12' stroke='%2360a5fa' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/api/static/drug-guide.css?v=20260509-mobile-hero-layout">
+<link rel="stylesheet" href="/api/static/drug-guide.css?v=20260519-a11y-fast-polish">
 </head>
 <body>
 
 <header id="appBar">
   <span class="appbar-wordmark">Clinical Drug Guide</span>
   <div id="currentDrugChip" aria-live="polite">Select a drug ›</div>
+  <button id="favouritesBtn" aria-label="Show favourite medications" aria-haspopup="dialog" aria-expanded="false" aria-controls="favouritesPanel">
+    <span class="favourites-btn-icon" aria-hidden="true">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    </span>
+    <span id="favouritesBtnText">Favourites</span>
+    <span id="favouritesBtnCount" class="favourites-count" aria-label="0 favourite medications">0</span>
+  </button>
   <button id="patientBtn" aria-label="Set patient context" aria-haspopup="dialog" aria-expanded="false" aria-controls="patientPanel">
     <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
     <span id="patientBtnText">Patient</span>
@@ -32,6 +36,39 @@
     <span class="palette-btn-kbd">⌘K</span>
   </button>
 </header>
+
+<div id="favouritesPanel" role="dialog" aria-modal="true" aria-label="Favourite medications" aria-hidden="true" inert>
+  <div id="favouritesBackdrop"></div>
+  <div id="favouritesPanelContent">
+    <div class="favourites-panel-head">
+      <div>
+        <div class="favourites-panel-kicker">Local list</div>
+        <div class="favourites-panel-title">Favourite medications</div>
+      </div>
+      <button id="favouritesPanelClose" class="favourites-close" aria-label="Close favourites">×</button>
+    </div>
+    <div class="favourites-toolbar">
+      <div class="favourites-search-wrap">
+        <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input id="favouritesSearch" type="text" placeholder="Filter favourites…" aria-label="Filter favourite medications" autocomplete="off" spellcheck="false">
+      </div>
+      <div id="favouritesSummary" class="favourites-summary" aria-live="polite">No favourites saved</div>
+    </div>
+    <div id="favouritesList" class="favourites-list" role="list"></div>
+    <div id="favouritesEmpty" class="favourites-empty" hidden>
+      <div class="favourites-empty-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="favourites-empty-title">No favourites yet</div>
+      <p class="favourites-empty-copy">Use the star on a medication page to keep frequently used medicines within reach on this device.</p>
+      <button id="favouritesSearchOpen" type="button" class="favourites-empty-action">Search medications</button>
+    </div>
+    <div class="favourites-privacy">
+      <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-5"/></svg>
+      Stored in this browser only. No patient information is saved.
+    </div>
+  </div>
+</div>
 
 <div id="palette" role="dialog" aria-modal="true" aria-label="Search medications" aria-hidden="true" inert>
   <div id="paletteBackdrop"></div>
@@ -73,16 +110,24 @@
   <div id="patientPanelBackdrop"></div>
   <div id="patientPanelContent">
     <div class="pp-header">
-      <div class="pp-title">Patient Context</div>
+      <div class="pp-title">Clinical Context</div>
       <button id="patientPanelClose" class="pp-close" aria-label="Close">×</button>
     </div>
     <div class="pp-body">
-      <p class="pp-intro">Set patient parameters to highlight dose adjustments, contraindications, and monitoring requirements throughout the guide.</p>
+      <p class="pp-intro">Enter only the clinical parameters needed for this medication check. Matching rows are highlighted temporarily; this is not a prescribing recommendation.</p>
+      <div class="pp-storage-notice" id="ppStorageNotice" hidden>
+        <div class="pp-storage-notice-text">Previously saved patient context was found. It is no longer loaded automatically.</div>
+        <button type="button" id="ppRemoveStored" class="pp-storage-remove">Remove stored context from this browser</button>
+      </div>
       <div class="pp-match-count" id="ppMatchCount">Set parameters to highlight relevant entries</div>
       <div class="pp-active-chips" id="ppActiveChips" aria-live="polite"></div>
-      <div class="pp-validation" id="ppValidation" aria-live="polite" hidden></div>
+      <div class="pp-validation" id="ppValidation" role="alert" aria-live="polite" hidden></div>
+      <div class="pp-live-preview" id="ppLivePreview" aria-live="polite">
+        <div class="pp-live-title">Changes to check</div>
+        <div class="pp-live-text">No active patient parameters yet.</div>
+      </div>
 
-      <div class="pp-section-header">Demographics</div>
+      <div class="pp-section-header">Who is this for?</div>
       <div class="pp-field">
         <label>Sex</label>
         <div class="pp-sex-toggle" id="ppSexToggle" role="group" aria-label="Sex">
@@ -102,22 +147,22 @@
       </div>
 
       <div class="pp-divider"></div>
-      <div class="pp-section-header">Renal Function</div>
+      <div class="pp-section-header">Renal function</div>
       <div class="pp-field">
-        <label for="ppScr">Serum Creatinine (µmol/L)</label>
+        <label for="ppScr">Serum creatinine (µmol/L)</label>
         <input id="ppScr" type="number" min="20" max="2000" step="1" placeholder="e.g. 120">
         <div class="pp-scr-hint" id="ppScrHint"></div>
       </div>
       <div class="pp-field">
-        <label for="ppEgfr">eGFR — manual override (mL/min/1.73m²)</label>
+        <label for="ppEgfr">eGFR manual override (mL/min/1.73m²)</label>
         <input id="ppEgfr" type="number" min="0" max="150" step="1" placeholder="e.g. 45">
         <div class="pp-egfr-hint" id="ppEgfrHint"></div>
       </div>
 
       <div class="pp-divider"></div>
-      <div class="pp-section-header">Organ Function &amp; Reproductive</div>
+      <div class="pp-section-header">Organ function &amp; reproductive context</div>
       <div class="pp-field">
-        <label for="ppHepatic">Hepatic Function</label>
+        <label for="ppHepatic">Hepatic function</label>
         <select id="ppHepatic">
           <option value="normal">Normal</option>
           <option value="mild">Mild — Child-Pugh A</option>
@@ -135,7 +180,7 @@
       </div>
 
       <div class="pp-divider"></div>
-      <div class="pp-section-header">Cardiac Risk</div>
+      <div class="pp-section-header">Cardiac risk</div>
       <div class="pp-field">
         <label for="ppQtc">Baseline QTc (ms)</label>
         <input id="ppQtc" type="number" min="200" max="700" step="1" placeholder="e.g. 460">
@@ -143,7 +188,7 @@
       </div>
 
       <div class="pp-divider"></div>
-      <div class="pp-section-header">Known Allergies</div>
+      <div class="pp-section-header">Known allergy flags</div>
       <div class="pp-allergy-grid">
         <label class="pp-checkbox-row">
           <input type="checkbox" id="ppAllergyPcn" value="pcn">
@@ -173,10 +218,26 @@
 
       <div class="pp-actions">
         <button id="ppClear" class="pp-btn-secondary">Clear</button>
-        <button id="ppApply" class="pp-btn-primary">Apply Context</button>
+        <button id="ppApply" class="pp-btn-primary">Apply context</button>
       </div>
     </div>
-    <div class="pp-disclaimer">Patient context is stored in this browser only and is never transmitted. Clinical judgment always takes precedence.</div>
+    <div class="pp-disclaimer">Patient context is temporary for this page session, is not saved, and is never transmitted. Avoid patient identifiers. Clear the panel when the check is finished.</div>
+  </div>
+</div>
+
+<div id="quickPrescribingPanel" role="dialog" aria-modal="true" aria-label="Quick prescribing card" aria-hidden="true" inert>
+  <div id="quickPrescribingBackdrop"></div>
+  <div id="quickPrescribingContent">
+    <div id="quickPrescribingHeader"></div>
+    <div id="quickPrescribingBody"></div>
+  </div>
+</div>
+
+<div id="userGuidePanel" role="dialog" aria-modal="true" aria-label="User guide" aria-hidden="true" inert>
+  <div id="userGuideBackdrop"></div>
+  <div id="userGuideContent">
+    <div id="userGuideHeader"></div>
+    <div id="userGuideBody"></div>
   </div>
 </div>
 
@@ -228,6 +289,6 @@
   <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 
-<script src="/api/static/drug-guide.js?v=20260509-compare-overhaul"></script>
+<script src="/api/static/drug-guide.js?v=20260519-a11y-fast-polish"></script>
 </body>
 </html>

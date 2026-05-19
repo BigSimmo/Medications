@@ -125,7 +125,7 @@ async function collectDiagnostics(page: Page, label: string): Promise<Diagnostic
       });
     }
 
-    for (const selector of ['.hero', '.hero-name', '.section-nav-wrap', '.stats-bar', '.sections', '.quick-card']) {
+    for (const selector of ['.hero', '.hero-name', '.section-nav-wrap', '.stats-bar', '.sections', '.quick-prescribing-launch']) {
       const target = box(selector);
       if (!target || target.width <= 0 || target.height <= 0) {
         add({

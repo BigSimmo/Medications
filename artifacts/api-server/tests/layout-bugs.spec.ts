@@ -87,7 +87,7 @@ async function expectCoreSurfacesSane(page: Page, context: string): Promise<void
         rectOf('.section-nav-wrap'),
         rectOf('.stats-bar'),
         rectOf('.sections'),
-        rectOf('.quick-card'),
+        rectOf('.quick-prescribing-launch'),
       ],
     };
   });
@@ -201,6 +201,58 @@ async function applyPatientScr(page: Page, scr: string): Promise<void> {
   await page.locator('#ppApply').click();
   await expect(page.locator('#patientPanel')).toHaveAttribute('aria-hidden', 'true');
   await expect(page.locator('#patientAlertBanner')).toBeVisible();
+}
+
+async function expectStableSectionNavigation(
+  page: Page,
+  context: string,
+  targetId: string,
+  trigger: () => Promise<void>,
+): Promise<void> {
+  await trigger();
+  await page.waitForFunction((id) => {
+    const section = document.getElementById(id);
+    const head = section?.querySelector<HTMLElement>('.section-head');
+    const body = section?.querySelector<HTMLElement>('.section-body');
+    return !!section
+      && !section.hasAttribute('data-collapsed')
+      && head?.getAttribute('aria-expanded') === 'true'
+      && (body?.getBoundingClientRect().height ?? 0) > 20;
+  }, targetId, { timeout: 1_500 });
+
+  const samples = [];
+  for (let i = 0; i < 8; i += 1) {
+    samples.push(await page.evaluate((id) => {
+      const section = document.getElementById(id);
+      const head = section?.querySelector<HTMLElement>('.section-head');
+      const body = section?.querySelector<HTMLElement>('.section-body');
+      const collapseAll = document.getElementById('collapseAllBtn');
+      const activeChip = document.querySelector<HTMLElement>('.sec-nav-chip[aria-current="true"]');
+      return {
+        exists: !!section,
+        collapsed: section?.hasAttribute('data-collapsed') ?? null,
+        expanded: head?.getAttribute('aria-expanded') ?? null,
+        bodyHeight: body ? Math.round(body.getBoundingClientRect().height) : null,
+        activeId: activeChip?.dataset.secId ?? null,
+        activeCount: document.querySelectorAll('.sec-nav-chip[aria-current="true"]').length,
+        collapseVisible: collapseAll?.classList.contains('visible') ?? null,
+        isSummary: section?.classList.contains('summary') ?? false,
+      };
+    }, targetId));
+    await page.waitForTimeout(190);
+  }
+
+  for (const [index, sample] of samples.entries()) {
+    expect(sample.exists, `${context}: sample ${index} target exists`).toBe(true);
+    expect(sample.collapsed, `${context}: sample ${index} target must not collapse during navigation`).toBe(false);
+    expect(sample.expanded, `${context}: sample ${index} target aria-expanded remains true`).toBe('true');
+    expect(sample.bodyHeight ?? 0, `${context}: sample ${index} target body remains open`).toBeGreaterThan(20);
+    expect(sample.activeCount, `${context}: sample ${index} has one active nav chip`).toBe(1);
+    expect(sample.activeId, `${context}: sample ${index} active nav chip remains on target`).toBe(targetId);
+    if (!sample.isSummary) {
+      expect(sample.collapseVisible, `${context}: sample ${index} collapse-all remains visible`).toBe(true);
+    }
+  }
 }
 
 async function expectPatientAlertGeometry(page: Page, context: string): Promise<void> {
@@ -386,6 +438,51 @@ test('core drug page surfaces have sane placement after navigation', async ({ pa
       await expectNoPageOverflow(page, `${testInfo.project.name} ${slug}`);
     });
   }
+});
+
+test('section navigator keeps the selected chip visible during smooth jumps', async ({ page }, testInfo) => {
+  await loadDrug(page, 'acamprosate');
+  const strip = page.locator('.sec-nav-strip');
+  await strip.waitFor({ state: 'visible', timeout: 10_000 });
+  const targetChip = strip.locator('.sec-nav-chip[data-sec-type="dose"]').first();
+  await targetChip.waitFor({ state: 'visible', timeout: 5_000 });
+  const targetId = await targetChip.getAttribute('data-sec-id');
+  expect(targetId, `${testInfo.project.name}: dose navigator target exists`).toBeTruthy();
+
+  await expectStableSectionNavigation(
+    page,
+    `${testInfo.project.name}: section nav chip`,
+    targetId as string,
+    async () => {
+      await targetChip.click();
+    },
+  );
+});
+
+test('clinical section jumps stay open from available navigation surfaces', async ({ page }, testInfo) => {
+  testInfo.setTimeout(45_000);
+  const context = testInfo.project.name;
+
+  await loadDrug(page, 'acamprosate');
+  const briefItem = page.locator('.clinical-brief-item[data-sec-type="dose"], .clinical-brief-item[data-sec-type="risk"], .clinical-brief-item[data-sec-type="mon"]').first();
+  const briefTarget = `sec-${await briefItem.getAttribute('data-sec-type')}-${await briefItem.getAttribute('data-sec-idx')}`;
+  await expectStableSectionNavigation(page, `${context}: clinical brief item`, briefTarget, async () => {
+    await briefItem.click();
+  });
+
+  await loadDrug(page, 'acamprosate');
+  await applyPatientScr(page, '121');
+  const alertLink = page.locator('.pa-section-link').first();
+  const alertTarget = `sec-${await alertLink.getAttribute('data-sec-type')}-${await alertLink.getAttribute('data-sec-idx')}`;
+  await expectStableSectionNavigation(page, `${context}: patient alert link`, alertTarget, async () => {
+    await alertLink.click();
+  });
+
+  await loadDrug(page, 'acamprosate');
+  await page.locator('#paletteBtn').click();
+  await expect(page.locator('#palette')).toHaveAttribute('aria-hidden', 'false');
+  await expect(page.locator('#paletteTaskChips')).toHaveCount(0);
+  await expect(page.locator('#palette .clinical-task-chip')).toHaveCount(0);
 });
 
 test('hero titles and controls do not collide on representative long-name drugs', async ({ page }, testInfo) => {

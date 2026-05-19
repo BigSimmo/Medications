@@ -381,14 +381,16 @@ function auditPortIsolationGuardrails(): void {
   for (const [name, fragment] of [
     ["audit:workspace", "audit-local-port-isolation.cjs"],
     ["audit:ports", "audit-local-port-isolation.cjs"],
-    ["ensure:port", "ensure-project-port.ps1"],
+    ["ensure:port", "ensure-project-port.ps1|ensure-project-port.cjs"],
     ["dev:safe", "ensure:port"],
     ["final:preflight", "ensure:port"],
     ["check:server-owner", "check-dev-server-ownership.cjs"],
     ["check:browser-preview", "check-browser-preview-identity.cjs"],
     ["check:cross-project-refs", "check-cross-project-refs.cjs"],
   ] as const) {
-    if (!rootPkg.scripts?.[name]?.includes(fragment)) {
+    const scriptValue = rootPkg.scripts?.[name] ?? "";
+    const fragments = fragment.split("|");
+    if (!fragments.some((entry) => scriptValue.includes(entry))) {
       fail(rootPkgPath, `Root script "${name}" must include "${fragment}" for port isolation.`);
     }
   }

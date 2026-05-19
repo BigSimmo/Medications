@@ -7,7 +7,7 @@ const smokePort = LOCAL_DEV_CONFIG.fixturePorts.smoke;
 
 export default defineConfig({
   testDir: './tests',
-  testMatch: '**/smoke.spec.ts',
+  testMatch: '**/smoke-full.spec.ts',
   testIgnore: '**/live-db-missing.spec.ts',
   globalSetup: './tests/assert-fixture-identity.mjs',
   fullyParallel: true,

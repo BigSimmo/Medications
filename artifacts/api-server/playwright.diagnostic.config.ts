@@ -18,6 +18,7 @@ export default defineConfig({
     ['list'],
     ['html', { open: 'never', outputFolder: 'playwright-report-diagnostic' }],
   ],
+  reportSlowTests: { max: 5, threshold: 3_000 },
   use: {
     baseURL: LOCAL_DEV_CONFIG.fixtureUrls.diagnostic,
     headless: true,
