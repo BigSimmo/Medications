@@ -3169,6 +3169,13 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.pa-inferred-note {
+  display: inline;
+  margin-left: 0.35rem;
+  color: #64748b;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
 .pa-actions {
   display: flex;
   flex-wrap: wrap;
@@ -9547,6 +9554,292 @@ textarea:focus-visible {
 .quick-prescribing-row-label,
 .quick-prescribing-row-label > span {
   color: #334155;
+}
+
+/* ══════════════════════════════════════════════════
+   SOURCE PROVENANCE STATUS
+   ──────────────────────────────────────────────────
+   Derived from the existing Sources section. This stays visually quiet while
+   making review status visible before clinical use.
+══════════════════════════════════════════════════ */
+.drug-provenance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.38rem 0.55rem;
+  max-width: min(980px, calc(100% - 2rem));
+  margin: 0.55rem auto 0.15rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid rgba(203, 213, 225, 0.78);
+  border-radius: 999px;
+  background: rgba(248, 250, 252, 0.78);
+  color: #475569;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.drug-provenance-status {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.drug-provenance-date,
+.drug-provenance-detail {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.drug-provenance-caution {
+  border-color: rgba(245, 158, 11, 0.34);
+  background: rgba(255, 251, 235, 0.76);
+}
+
+.drug-provenance-missing,
+.drug-provenance-unknown {
+  border-color: rgba(244, 63, 94, 0.28);
+  background: rgba(255, 241, 242, 0.62);
+}
+
+.drug-provenance-missing .drug-provenance-status,
+.drug-provenance-unknown .drug-provenance-status {
+  color: #9f1239;
+}
+
+.search-clear[hidden],
+#favsGroup[hidden],
+#recentGroup[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .drug-provenance {
+    justify-content: flex-start;
+    max-width: calc(100% - 1rem);
+    margin-top: 0.45rem;
+    border-radius: 14px;
+    padding: 0.48rem 0.65rem;
+    font-size: 0.74rem;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   MOBILE BROWSER AND TOUCH OPTIMISATION
+   ──────────────────────────────────────────────────
+   Small, late overrides for phone-browser chrome, native touch scrolling,
+   and overlay containment. These preserve the internal #main scroller.
+══════════════════════════════════════════════════ */
+@supports (height: 100dvh) {
+  html,
+  body {
+    height: 100dvh;
+    min-height: 100dvh;
+  }
+}
+
+#appBar {
+  min-height: calc(52px + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
+}
+
+#favouritesBtn,
+#patientBtn,
+#paletteBtn,
+.hero-right > .hero-badge,
+.hero-right > .hero-schedule,
+.hero-right > .hero-compare-btn,
+.hero-right > .fav-btn,
+.section-head,
+.sec-nav-chip,
+.copy-action,
+.cell-copy,
+.search-clear,
+.palette-chip,
+.palette-class-chip,
+#palettePanel .nav-item,
+.favourite-remove,
+.favourites-empty-action,
+.pp-sex-toggle button,
+.pp-btn-primary,
+.pp-btn-secondary,
+.pp-storage-remove,
+.pp-checkbox-row,
+.quick-prescribing-open,
+.quick-prescribing-close,
+.user-guide-open,
+.user-guide-close,
+.compare-bar-btn-primary,
+.compare-bar-btn-secondary,
+.compare-bar-chip-remove,
+.cv-close,
+.cv-mobile-tab,
+.cv-drug-remove-btn,
+.scroll-top-btn {
+  touch-action: manipulation;
+}
+
+.sec-nav-strip,
+.stats-inner,
+.hero-right,
+.siblings-cards,
+.quick-launch-meta,
+#paletteChips,
+#paletteClassChips,
+.cv-mode-bar,
+.compare-bar-drugs,
+.cv-mobile-tabs {
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
+}
+
+#palettePanel,
+#favouritesPanelContent,
+#patientPanelContent,
+#quickPrescribingContent,
+#userGuideContent,
+#compareView.open,
+#palettePanel #paletteList,
+.favourites-list,
+.pp-body,
+#quickPrescribingBody,
+#userGuideBody,
+.cv-body {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@supports (height: 100dvh) {
+  #favouritesPanelContent {
+    top: max(0.85rem, calc(7dvh + env(safe-area-inset-top)));
+    max-height: min(78dvh, calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  }
+
+  #palettePanel {
+    top: max(1rem, calc(10dvh + env(safe-area-inset-top)));
+    max-height: min(76dvh, calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  }
+
+  #quickPrescribingContent,
+  #userGuideContent {
+    max-height: min(82dvh, calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  }
+
+  #compareView.open {
+    min-height: 100dvh;
+    max-height: 100dvh;
+  }
+}
+
+@media (max-width: 768px) {
+  @supports (height: 100dvh) {
+    #palettePanel {
+      max-height: min(86dvh, calc(100dvh - 1rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  #paletteInput,
+  #paletteInput:focus,
+  #favouritesSearch,
+  .pp-field input,
+  .pp-field select,
+  .pp-field textarea,
+  #patientPanel input,
+  #patientPanel select,
+  #patientPanel textarea,
+  #favouritesPanel input,
+  #favouritesPanel select,
+  #quickPrescribingPanel input,
+  #userGuidePanel input,
+  #compareView input,
+  #compareView select,
+  #compareView textarea {
+    font-size: 16px !important;
+  }
+
+  .pp-header,
+  .favourites-panel-head,
+  #quickPrescribingHeader,
+  #userGuideHeader,
+  .cv-header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+  }
+
+  #appBar,
+  #paletteBackdrop,
+  #favouritesBackdrop,
+  #patientPanelBackdrop,
+  #quickPrescribingBackdrop,
+  #userGuideBackdrop,
+  .sticky-header.scrolled .hero,
+  .section-nav-wrap,
+  .section-nav-wrap.scrolled,
+  .compare-bar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 480px) {
+  @supports (height: 100dvh) {
+    #palettePanel,
+    #patientPanelContent,
+    #quickPrescribingContent,
+    #userGuideContent {
+      max-height: calc(100dvh - 1rem);
+    }
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   MEDICAL-FIRST INTERACTION POLISH
+   ──────────────────────────────────────────────────
+   Clinical content should be immediately readable on first paint. Keep motion
+   for overlays and explicit interactions, but remove decorative entrance
+   delays from the medication page itself.
+══════════════════════════════════════════════════ */
+.drug-page,
+.hero-inner,
+.stats-bar,
+.stats-inner,
+.stat-item,
+.sections,
+.quick-prescribing-launch,
+.clinical-brief,
+.section,
+.siblings-panel,
+.clinical-footer {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.quick-launch-main {
+  gap: 0.12rem;
+}
+
+.quick-launch-subtitle {
+  display: block;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.28;
+}
+
+@media (max-width: 430px) {
+  .quick-prescribing-open {
+    align-items: center;
+    gap: 0.72rem;
+  }
+
+  .quick-launch-subtitle {
+    max-width: 18rem;
+    font-size: 0.74rem;
+  }
 }
 
 /* ══════════════════════════════════════════════════

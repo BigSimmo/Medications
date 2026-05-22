@@ -2,7 +2,7 @@
 <html lang="en" data-project-id="medications" data-app-title="Clinical Drug Guide — WA Health">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
 <meta name="description" content="Clinical Drug Guide - Ward Reference for WA Health professionals.">
 <meta name="application-name" content="Clinical Drug Guide">
@@ -12,7 +12,7 @@
 <meta name="medications-project-id" content="medications">
 <title>Clinical Drug Guide — WA Health</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230f172a'/%3E%3Cpath d='M12 6v12M6 12h12' stroke='%2360a5fa' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/api/static/drug-guide.css?v=20260519-a11y-fast-polish">
+<link rel="stylesheet" href="/api/static/drug-guide.css?v=20260522-medical-polish">
 </head>
 <body>
 
@@ -50,7 +50,7 @@
     <div class="favourites-toolbar">
       <div class="favourites-search-wrap">
         <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input id="favouritesSearch" type="text" placeholder="Filter favourites…" aria-label="Filter favourite medications" autocomplete="off" spellcheck="false">
+        <input id="favouritesSearch" type="text" placeholder="Filter favourites…" aria-label="Filter favourite medications" autocomplete="off" spellcheck="false" inputmode="search" enterkeyhint="search">
       </div>
       <div id="favouritesSummary" class="favourites-summary" aria-live="polite">No favourites saved</div>
     </div>
@@ -75,18 +75,18 @@
   <div id="palettePanel">
     <div class="palette-search-wrap">
       <svg class="palette-search-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-      <input id="paletteInput" type="text" placeholder="Search medications…" aria-label="Search medications" autocomplete="off" spellcheck="false">
-      <button id="paletteClear" class="search-clear" aria-label="Clear search" style="display:none"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      <input id="paletteInput" type="text" placeholder="Search medications…" aria-label="Search medications" autocomplete="off" spellcheck="false" inputmode="search" enterkeyhint="search">
+      <button id="paletteClear" class="search-clear" aria-label="Clear search" hidden><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
       <span class="palette-esc-hint" aria-hidden="true">esc</span>
     </div>
     <div id="paletteChips"></div>
     <div id="paletteClassChips"></div>
     <nav id="paletteList" aria-label="Medication list">
-      <div id="favsGroup" style="display:none">
+      <div id="favsGroup" hidden>
         <div class="cat-label">Favourites</div>
         <div class="favs-items"></div>
       </div>
-      <div id="recentGroup" style="display:none">
+      <div id="recentGroup" hidden>
         <div class="cat-label">Recent</div>
         <div class="recent-items"></div>
       </div>
@@ -114,7 +114,7 @@
       <button id="patientPanelClose" class="pp-close" aria-label="Close">×</button>
     </div>
     <div class="pp-body">
-      <p class="pp-intro">Enter only the clinical parameters needed for this medication check. Matching rows are highlighted temporarily; this is not a prescribing recommendation.</p>
+      <p class="pp-intro">Enter only the clinical parameters needed for this medication check. Matching rows are highlighted temporarily; this is a local review aid, not a prescribing recommendation.</p>
       <div class="pp-storage-notice" id="ppStorageNotice" hidden>
         <div class="pp-storage-notice-text">Previously saved patient context was found. It is no longer loaded automatically.</div>
         <button type="button" id="ppRemoveStored" class="pp-storage-remove">Remove stored context from this browser</button>
@@ -221,7 +221,7 @@
         <button id="ppApply" class="pp-btn-primary">Apply context</button>
       </div>
     </div>
-    <div class="pp-disclaimer">Patient context is temporary for this page session, is not saved, and is never transmitted. Avoid patient identifiers. Clear the panel when the check is finished.</div>
+    <div class="pp-disclaimer">Patient context is temporary for this page session, is not saved, and is never transmitted. Avoid patient identifiers. Review the full source rows before acting. Clear the panel when the check is finished.</div>
   </div>
 </div>
 
@@ -289,6 +289,7 @@
   <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 
-<script src="/api/static/drug-guide.js?v=20260519-a11y-fast-polish"></script>
+<script src="/api/static/drug-guide-core.js?v=20260522-medical-polish"></script>
+<script src="/api/static/drug-guide.js?v=20260522-medical-polish"></script>
 </body>
 </html>

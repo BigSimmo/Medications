@@ -23,17 +23,32 @@ type DrugGuideUtils = {
   classifySeverityLabel: (value: unknown) => { bucket: string; css: string; word: string } | null;
   getRiskStyle: (t: unknown) => { bg: string; fg: string; b: string } | null;
   renderRisk: (text: string, sectionType?: string) => string;
+  getDrugProvenance: (drug: unknown) => {
+    state: string;
+    status: string;
+    reviewDateText: string;
+    detail: string;
+  };
   getPatientAlerts: (
     drug: unknown,
     ctx: Record<string, unknown>,
-  ) => Array<{ severity: string; text: string; sectionType: string; sectionTitle: string }>;
+  ) => Array<{
+    severity: string;
+    text: string;
+    sectionType: string;
+    sectionTitle: string;
+    source?: string;
+    verificationText?: string;
+  }>;
   indTagsHTML: (tags: unknown) => string;
 };
 
 let utils: DrugGuideUtils;
 
 beforeAll(async () => {
+  const corePath = path.resolve(__dirname, "../../static/drug-guide-core.js");
   const modulePath = path.resolve(__dirname, "../../static/drug-guide.js");
+  await import(new URL(`file://${corePath}`).href);
   const moduleUrl = new URL(`file://${modulePath}`).href;
   // The module sets globalThis.drugGuideUtils when document is undefined (Node context).
   await import(moduleUrl);
@@ -509,6 +524,57 @@ describe("renderRisk", () => {
 });
 
 // ─────────────────────────────────────────────
+// getDrugProvenance
+// ─────────────────────────────────────────────
+
+describe("getDrugProvenance", () => {
+  it("derives reviewed source status and Australian date from an existing Sources row", () => {
+    const provenance = utils.getDrugProvenance({
+      sections: [{
+        type: "src",
+        title: "Sources",
+        rows: [{
+          key: "Source Review",
+          val: "Source Check — Australian PI and PBS records checked 2026-05-10 for this entry.",
+        }],
+      }],
+    });
+
+    expect(provenance.state).toBe("reviewed");
+    expect(provenance.status).toBe("Source-reviewed entry");
+    expect(provenance.reviewDateText).toBe("Checked 10/05/2026");
+    expect(provenance.detail).toBe("See Sources section for the full source row.");
+  });
+
+  it("marks pending or source-gap source rows as caveats", () => {
+    const provenance = utils.getDrugProvenance({
+      sections: [{
+        type: "src",
+        title: "Sources",
+        rows: [{
+          key: "Source Review",
+          val: "Source check pending — exact Australian PI remains a source gap.",
+        }],
+      }],
+    });
+
+    expect(provenance.state).toBe("caution");
+    expect(provenance.status).toBe("Source review caveat");
+    expect(provenance.reviewDateText).toBe("Review date not provided");
+  });
+
+  it("uses conservative source-required wording when no Sources row exists", () => {
+    const provenance = utils.getDrugProvenance({
+      sections: [{ type: "summary", title: "Rapid Summary", rows: [{ key: "Role", val: "Example." }] }],
+    });
+
+    expect(provenance.state).toBe("missing");
+    expect(provenance.status).toBe("Source and review date required before clinical use");
+    expect(provenance.reviewDateText).toBe("Review date not provided");
+  });
+});
+
+// ─────────────────────────────────────────────
 // getPatientAlerts
 // ─────────────────────────────────────────────
 
@@ -550,6 +616,10 @@ describe("getPatientAlerts", () => {
     expect(alerts[0].severity).toBe("danger");
     expect(alerts[0].text).toContain("eGFR 20");
     expect(alerts[0].sectionType).toBe("contra");
+    expect(alerts[0].source).toBe("fallback");
+    expect(alerts[0].verificationText).toBe(
+      "Inferred text match. Verify against the full row before using.",
+    );
   });
 
   it("uses structured patient metadata when present", () => {
@@ -572,6 +642,8 @@ describe("getPatientAlerts", () => {
     expect(alerts.length).toBe(1);
     expect(alerts[0].text).toContain("eGFR 30");
     expect(alerts[0].sectionType).toBe("summary");
+    expect(alerts[0].source).toBe("metadata");
+    expect(alerts[0].verificationText).toBe("");
   });
 
   it("does not fallback-highlight patient keywords in prose-only summary rows", () => {

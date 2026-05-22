@@ -1,14 +1,46 @@
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { build as esbuild } from "esbuild";
+import { build as esbuild, transform } from "esbuild";
 import esbuildPluginPino from "esbuild-plugin-pino";
-import { rm } from "node:fs/promises";
+import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 
 // Plugins (e.g. 'esbuild-plugin-pino') may use `require` to resolve dependencies
 globalThis.require = createRequire(import.meta.url);
 
 const artifactDir = path.dirname(fileURLToPath(import.meta.url));
+const minifiedStaticAssets = new Set([
+  "drug-guide-core.js",
+  "drug-guide.js",
+  "drug-guide.css",
+]);
+
+async function buildStaticAssets(distDir) {
+  const staticSourceDir = path.resolve(artifactDir, "static");
+  const staticDistDir = path.join(distDir, "static");
+  await mkdir(staticDistDir, { recursive: true });
+
+  const entries = await readdir(staticSourceDir, { withFileTypes: true });
+  for (const entry of entries) {
+    if (!entry.isFile()) continue;
+    const sourcePath = path.join(staticSourceDir, entry.name);
+    const outPath = path.join(staticDistDir, entry.name);
+    if (!minifiedStaticAssets.has(entry.name)) {
+      await copyFile(sourcePath, outPath);
+      continue;
+    }
+
+    const source = await readFile(sourcePath, "utf8");
+    const loader = entry.name.endsWith(".css") ? "css" : "js";
+    const result = await transform(source, {
+      loader,
+      minify: true,
+      legalComments: "none",
+      target: loader === "css" ? "chrome100" : "es2022",
+    });
+    await writeFile(outPath, result.code, "utf8");
+  }
+}
 
 async function buildAll() {
   const distDir = path.resolve(artifactDir, "dist");
@@ -118,6 +150,8 @@ globalThis.__dirname = __bannerPath.dirname(globalThis.__filename);
     `,
     },
   });
+
+  await buildStaticAssets(distDir);
 }
 
 buildAll().catch((err) => {

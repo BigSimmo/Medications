@@ -50,6 +50,8 @@ test-results/
 coverage/
 .nyc_output/
 .vitest/
+artifacts/**/coverage/
+scripts/coverage/
 artifacts/**/playwright-report/
 artifacts/**/playwright-report-*/
 artifacts/**/playwright-report-design/

@@ -8,6 +8,7 @@ import router from "./routes";
 import { logger } from "./lib/logger";
 import path from "path";
 import { fileURLToPath } from "url";
+import { existsSync } from "fs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -40,7 +41,7 @@ app.use(
   }),
 );
 
-// Security headers — CSP allows Google Fonts CDN + same-origin assets only.
+// Security headers — CSP allows same-origin assets only.
 // style-src retains 'unsafe-inline' because drug-guide.js injects per-drug
 // accent colours as inline style attributes via insertAdjacentHTML (CSS custom
 // properties on palette buttons, section nav, etc.).  Removing it would
@@ -52,15 +53,10 @@ app.use(
       directives: {
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'"],
-        styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
-        fontSrc: ["'self'", "https://fonts.gstatic.com"],
+        styleSrc: ["'self'", "'unsafe-inline'"],
+        fontSrc: ["'self'"],
         imgSrc: ["'self'", "data:"],
-        // same-origin API fetches + Google Fonts preconnect hints
-        connectSrc: [
-          "'self'",
-          "https://fonts.googleapis.com",
-          "https://fonts.gstatic.com",
-        ],
+        connectSrc: ["'self'"],
         // Block Flash and other legacy plugin embeds entirely
         objectSrc: ["'none'"],
         // Prevent <base> tag injection from redirecting relative URLs
@@ -98,6 +94,12 @@ function getAllowedOrigins(): Set<string> {
         ]
       : []),
   ]);
+}
+
+function resolveStaticDir(): string {
+  const bundledStaticDir = path.join(__dirname, "static");
+  if (existsSync(bundledStaticDir)) return bundledStaticDir;
+  return path.join(__dirname, "..", "static");
 }
 
 // CORS settings are a startup-time app configuration. Snapshotting the set here
@@ -162,7 +164,7 @@ app.use("/api", apiRateLimiter, requestTimeout, router);
 // Serve static assets with long-lived cache headers (ETags handle revalidation)
 app.use(
   "/api/static",
-  express.static(path.join(__dirname, "..", "static"), {
+  express.static(resolveStaticDir(), {
     maxAge: "1y",
     immutable: true,
   }),

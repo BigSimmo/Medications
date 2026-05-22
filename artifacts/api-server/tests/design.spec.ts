@@ -216,6 +216,16 @@ test.beforeEach(async ({ page }) => {
   pageErrors.set(page, errors);
 });
 
+test('drug provenance status is visible and derived from the Sources row', async ({ page }) => {
+  await loadDrug(page);
+
+  const provenance = page.locator('.drug-provenance');
+  await expect(provenance).toBeVisible();
+  await expect(provenance).toContainText('Source-reviewed entry');
+  await expect(provenance).toContainText('Checked 10/05/2026');
+  await expect(provenance).toContainText('See Sources section for the full source row.');
+});
+
 test('quick prescribing opens as a focused popup screen', async ({ page }) => {
   await loadDrug(page);
 
@@ -231,6 +241,8 @@ test('quick prescribing opens as a focused popup screen', async ({ page }) => {
   await expect(panel).toHaveAttribute('aria-hidden', 'false');
   await expect(page.locator('#quickPrescribingContent')).toBeVisible();
   await expect(page.locator('#quickPrescribingHeader')).toContainText('Acamprosate');
+  await expect(page.locator('.quick-prescribing-safety')).toContainText('Not a recommendation');
+  await expect(page.locator('.quick-prescribing-safety')).toContainText('Review before pasting into the medical record');
   await expect(page.locator('.quick-prescribing-row')).toHaveCount(10);
   await expect(page.locator('#quickPrescribingPanel .cell-copy').first()).toBeVisible();
   await expect(page.locator('#quickPrescribingPanel .cell-copy').first()).toHaveAttribute('aria-label', /Copy/);

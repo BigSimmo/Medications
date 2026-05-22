@@ -2,58 +2,22 @@
 
 // ═══════════════════════════════════════════════════════════════════════════
 // PURE UTILITY FUNCTIONS
-// Defined at module scope so they can be exported for testing / server-side
-// reuse (see feature-detect guard at the bottom of this file).
-// The IIFE below self-initialises in a plain <script src> browser context
-// with no bundler — these are accessible to it via closure.
+// Mechanical helpers live in drug-guide-core.js, which must be loaded first in
+// the browser shell and in Node-side utility tests. They remain re-exported
+// through globalThis.drugGuideUtils at the bottom of this file.
 // ═══════════════════════════════════════════════════════════════════════════
 
-const htmlEscapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-const escHtml = (s) => (s == null) ? "" : String(s).replace(/[&<>"']/g, m => htmlEscapes[m]);
-
-const slugify = (value) => {
-  const slug = String(value || "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-  return slug || "drug";
-};
-
-const decodeHashFragment = (hash) => {
-  const rawHash = String(hash || "").replace(/^#/, "");
-  try {
-    return decodeURIComponent(rawHash);
-  } catch {
-    return rawHash;
-  }
-};
-
-const sanitizeCssColor = (value) => {
-  const text = String(value || "").trim();
-  return /^#[0-9a-f]{3,8}$/i.test(text) ? text : "";
-};
-
-const renderAppState = ({
-  tone = "loading",
-  title = "",
-  message = "",
-  actionLabel = "",
-  actionId = "",
-  accent = "",
-} = {}) => {
-  const normalizedTone = ["loading", "error", "empty"].includes(tone) ? tone : "loading";
-  const role = normalizedTone === "error" ? "alert" : "status";
-  const busyAttr = normalizedTone === "loading" ? ' aria-busy="true"' : "";
-  const safeAccent = sanitizeCssColor(accent);
-  const styleAttr = safeAccent ? ` style="--accent:${safeAccent}"` : "";
-  const icon = normalizedTone === "loading"
-    ? '<div class="app-state-spinner" aria-hidden="true"></div>'
-    : `<div class="app-state-icon" aria-hidden="true">${normalizedTone === "error" ? "!" : "0"}</div>`;
-  const action = actionLabel && actionId
-    ? `<button type="button" class="app-state-action" id="${escHtml(actionId)}">${escHtml(actionLabel)}</button>`
-    : "";
-  return `<div class="app-state app-state--${normalizedTone}" role="${role}" aria-live="polite"${busyAttr}${styleAttr}>${icon}<div class="app-state-title">${escHtml(title)}</div>${message ? `<div class="app-state-message">${escHtml(message)}</div>` : ""}${action}</div>`;
-};
+const drugGuideCore = globalThis.drugGuideCore;
+if (!drugGuideCore) {
+  throw new Error("drug-guide-core.js must be loaded before drug-guide.js");
+}
+const {
+  escHtml,
+  slugify,
+  decodeHashFragment,
+  sanitizeCssColor,
+  renderAppState,
+} = drugGuideCore;
 
 const parseMarkdown = (s) => s ? s.replace(/\*\*(.*?)\*\*/g, "<b>$1</b>").replace(/!!(.*?)!!/g, "<strong class='text-rose-600'>$1</strong>") : "";
 
@@ -452,6 +416,8 @@ const patientFactorDisplay = (factor, ctxInfo) => {
   return PC_FACTOR_LABEL[factor] || factor;
 };
 
+const PATIENT_FALLBACK_NOTE = 'Inferred text match. Verify against the full row before using.';
+
 const makePatientAlert = ({ factor, row, sec, secIndex, rowIndex, severity, action, source, ctxInfo }) => {
   const factorLabel = patientFactorDisplay(factor, ctxInfo);
   const actionLabel = PC_ACTION_LABEL[action] || 'Relevant';
@@ -467,6 +433,7 @@ const makePatientAlert = ({ factor, row, sec, secIndex, rowIndex, severity, acti
     sectionTitle: sec.title,
     secIndex,
     rowIndex,
+    verificationText: source === 'fallback' ? PATIENT_FALLBACK_NOTE : '',
   };
 };
 
@@ -525,6 +492,61 @@ const getPatientAlerts = (drug, ctx) => {
     });
   });
   return alerts;
+};
+
+const plainProvenanceText = (value) => String(value || '')
+  .replace(/\*\*(.*?)\*\*/g, '$1')
+  .replace(/!!(.*?)!!/g, '$1')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+const sourceRowPlainText = (row) => {
+  const key = plainProvenanceText(row?.key || '');
+  const val = plainProvenanceText(row?.val || '');
+  return key && val ? `${key}: ${val}` : key || val;
+};
+
+const formatAustralianDate = (yyyy, mm, dd) => `${dd}/${mm}/${yyyy}`;
+
+const getDrugProvenance = (drug) => {
+  const fallback = {
+    state: 'missing',
+    status: 'Source and review date required before clinical use',
+    reviewDateText: 'Review date not provided',
+    detail: 'No source review row was found for this medicine.',
+  };
+  const sourceSection = (drug?.sections || []).find(sec =>
+    sec?.type === 'src' || /\bsource/i.test(String(sec?.title || ''))
+  );
+  const rows = sourceSection?.rows || [];
+  if (!rows.length) return fallback;
+
+  const sourceRow = rows.find(row =>
+    /source\s*(review|check)|review/i.test(String(row?.key || '')) ||
+    /source[- ]?backed|source\s+check|checked|source\s+review|source\s+gap|pending/i.test(String(row?.val || ''))
+  ) || rows[0];
+  const sourceText = sourceRowPlainText(sourceRow);
+  if (!sourceText) return fallback;
+
+  const dateMatch = sourceText.match(/\b(20\d{2})-(\d{2})-(\d{2})\b/);
+  const reviewDateText = dateMatch
+    ? `Checked ${formatAustralianDate(dateMatch[1], dateMatch[2], dateMatch[3])}`
+    : 'Review date not provided';
+  const caveat = /\b(pending|source\s+gap|source-gap|not\s+supported|do\s+not\s+rely|separately\s+source-reviewed|off-label)\b/i.test(sourceText);
+  const reviewed = /\b(source[- ]?backed|source\s+check|checked|review)\b/i.test(sourceText);
+  const state = caveat ? 'caution' : reviewed ? 'reviewed' : 'unknown';
+  const status = state === 'reviewed'
+    ? 'Source-reviewed entry'
+    : state === 'caution'
+      ? 'Source review caveat'
+      : 'Source status requires review';
+
+  return {
+    state,
+    status,
+    reviewDateText,
+    detail: 'See Sources section for the full source row.',
+  };
 };
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -889,6 +911,15 @@ if (typeof document !== 'undefined') (() => {
     return [`${sec.title || SEC_NAV_LABELS[sec.type] || sec.type}`, ...rows].join('\n');
   };
 
+  const renderDrugProvenance = (drug) => {
+    const provenance = getDrugProvenance(drug);
+    return `<div class="drug-provenance drug-provenance-${escHtml(provenance.state)}" role="note" aria-label="Source review status">
+      <span class="drug-provenance-status">${escHtml(provenance.status)}</span>
+      <span class="drug-provenance-date">${escHtml(provenance.reviewDateText)}</span>
+      <span class="drug-provenance-detail">${escHtml(provenance.detail)}</span>
+    </div>`;
+  };
+
   const renderCopyButton = (text, label = 'Copy', extraClass = '') => {
     const value = copyClinicalText(text);
     if (!value) return '';
@@ -973,7 +1004,7 @@ if (typeof document !== 'undefined') (() => {
       <div class="clinical-brief-head">
         <div>
           <div class="clinical-brief-title">What matters now</div>
-          <div class="clinical-brief-subtitle">Pulled from existing drug sections. Check the full source rows before acting.</div>
+          <div class="clinical-brief-subtitle">Pulled from existing drug sections. Check full source rows before acting or pasting.</div>
         </div>
         ${renderCopyButton(noteText, 'Copy note', 'clinical-copy')}
       </div>
@@ -1029,7 +1060,7 @@ if (typeof document !== 'undefined') (() => {
         <span class="quick-launch-main">
           <span class="quick-launch-kicker">Prescribing</span>
           <span class="quick-launch-title">Quick prescribing</span>
-          <span class="quick-launch-subtitle">Open the focused rapid reference.</span>
+          <span class="quick-launch-subtitle">Existing rows only. Review full sections.</span>
         </span>
         <span class="quick-launch-meta" aria-hidden="true">${highlights}</span>
       </button>
@@ -1259,8 +1290,12 @@ if (typeof document !== 'undefined') (() => {
     const ids = getRecents().filter(id => drugMap.has(id));
     const el = document.getElementById('recentGroup');
     if (!el) return;
-    if (!ids.length) { el.style.display = 'none'; return; }
-    el.style.display = 'block';
+    if (!ids.length) {
+      el.querySelector('.recent-items').innerHTML = '';
+      el.hidden = true;
+      return;
+    }
+    el.hidden = false;
     el.querySelector('.recent-items').innerHTML = ids.map(id => {
       const d = drugMap.get(id);
       return makeNavItemHtml(d, currentDrug && currentDrug.id === id);
@@ -1271,8 +1306,12 @@ if (typeof document !== 'undefined') (() => {
     const ids = getFavs().filter(id => drugMap.has(id));
     const el = document.getElementById('favsGroup');
     if (!el) return;
-    if (!ids.length) { el.style.display = 'none'; return; }
-    el.style.display = 'block';
+    if (!ids.length) {
+      el.querySelector('.favs-items').innerHTML = '';
+      el.hidden = true;
+      return;
+    }
+    el.hidden = false;
     el.querySelector('.favs-items').innerHTML = ids.map(id => {
       const d = drugMap.get(id);
       return makeNavItemHtml(d, currentDrug && currentDrug.id === id);
@@ -1436,7 +1475,7 @@ if (typeof document !== 'undefined') (() => {
       </div>`;
     DOM.quickPrescribingBody.innerHTML = `
       <div class="quick-prescribing-grid">${renderQuickPrescribingRows(drug)}</div>
-      <div class="quick-prescribing-safety">Review the full medication sections before prescribing.</div>`;
+      <div class="quick-prescribing-safety">Local rapid reference only. Not a recommendation. Review the full medication sections before prescribing. Review before pasting into the medical record.</div>`;
     DOM.quickPrescribingHeader.querySelector('#quickPrescribingClose')?.addEventListener('click', () => closeQuickPrescribingPanel());
     return true;
   };
@@ -1528,7 +1567,7 @@ if (typeof document !== 'undefined') (() => {
     const term = searchTerm.trim().toLowerCase();
     ['recentGroup', 'favsGroup'].forEach(groupId => {
       const group = document.getElementById(groupId);
-      if (!group || group.style.display === 'none') return;
+      if (!group || group.hidden || group.style.display === 'none') return;
       let anyVisible = false;
       group.querySelectorAll('.nav-item').forEach(btn => {
         const id = btn.getAttribute('data-id');
@@ -1554,7 +1593,7 @@ if (typeof document !== 'undefined') (() => {
     DOM.palette.removeAttribute('inert');
     DOM.paletteBtn.setAttribute('aria-expanded', 'true');
     DOM.paletteInput.value = '';
-    if (DOM.paletteClear) DOM.paletteClear.style.display = 'none';
+    if (DOM.paletteClear) DOM.paletteClear.hidden = true;
     renderRecents();
     renderFavs();
     buildClassChips();
@@ -2092,6 +2131,7 @@ if (typeof document !== 'undefined') (() => {
           <div id="patientAlertBanner" class="patient-alert-banner" hidden></div>
         </div>
         <div class="stats-bar" style="--accent:${drug.accent}"><div class="stats-inner">${statsHTML}</div></div>
+        ${renderDrugProvenance(drug)}
         <div class="sections" style="--accent:${drug.accent}">
           ${quickPrescribingLauncherHTML}
           ${sectionsHTML}
@@ -2532,7 +2572,10 @@ if (typeof document !== 'undefined') (() => {
     const alerts = currentDrug?.sections ? getPatientAlerts(currentDrug, draft) : [];
     const dangerCount = alerts.filter(a => a.severity === 'danger').length;
     const cautionCount = alerts.filter(a => a.severity === 'caution').length;
-    const previewRows = alerts.slice(0, 3).map(a => `<li><span>${escHtml(a.label || a.factor)}</span>${escHtml(a.sectionTitle)}</li>`).join('');
+    const previewRows = alerts.slice(0, 3).map(a => {
+      const inferred = a.source === 'fallback' ? ' · inferred text match' : '';
+      return `<li><span>${escHtml(a.label || a.factor)}</span>${escHtml(a.sectionTitle)}${escHtml(inferred)}</li>`;
+    }).join('');
     const summary = alerts.length
       ? `${alerts.length} matching row${alerts.length === 1 ? '' : 's'} for the current drug${dangerCount ? `, including ${dangerCount} contraindication flag${dangerCount === 1 ? '' : 's'}` : cautionCount ? `, including ${cautionCount} caution flag${cautionCount === 1 ? '' : 's'}` : ''}.`
       : currentDrug ? 'No matching rows found for the current drug.' : 'Select a drug to preview matching rows.';
@@ -2641,9 +2684,11 @@ if (typeof document !== 'undefined') (() => {
       seenIndexes.add(secIndex);
       return `<button type="button" class="pa-section-link" data-sec-type="${escHtml(a.sectionType)}" data-sec-idx="${secIndex}">See ${escHtml(a.sectionTitle)}<span aria-hidden="true">↓</span></button>`;
     }).filter(Boolean);
-    const itemsHtml = alerts.slice(0, 8).map(a =>
-      `<div class="pa-summary-item pa-item-${a.severity}"><span class="pa-factor">${escHtml(a.label || a.factor || 'Relevant')}</span><span class="pa-summary-text">${escHtml(a.text.replace(/^.*?—\s*/, ''))}</span></div>`
-    ).join('');
+    const itemsHtml = alerts.slice(0, 8).map(a => {
+      const inferredClass = a.source === 'fallback' ? ' pa-item-inferred' : '';
+      const verificationHtml = a.verificationText ? `<span class="pa-inferred-note">${escHtml(a.verificationText)}</span>` : '';
+      return `<div class="pa-summary-item pa-item-${a.severity}${inferredClass}"><span class="pa-factor">${escHtml(a.label || a.factor || 'Relevant')}</span><span class="pa-summary-text">${escHtml(a.text.replace(/^.*?—\s*/, ''))}${verificationHtml}</span></div>`;
+    }).join('');
     const moreHtml = alerts.length > 8 ? `<div class="pa-summary-item pa-item-${tier}"><span class="pa-summary-text">${alerts.length - 8} more relevant ${alerts.length - 8 === 1 ? 'row' : 'rows'}</span></div>` : '';
     if (region) region.hidden = false;
     banner.className = `patient-alert-banner pa-${tier}`;
@@ -3709,13 +3754,13 @@ if (typeof document !== 'undefined') (() => {
       if (searchDebounce) clearTimeout(searchDebounce);
       const val = e.target.value;
       searchDebounce = setTimeout(() => handleSearch(val), 150);
-      if (DOM.paletteClear) DOM.paletteClear.style.display = val ? 'flex' : 'none';
+      if (DOM.paletteClear) DOM.paletteClear.hidden = !val;
     });
     if (DOM.paletteClear) {
       DOM.paletteClear.addEventListener('click', () => {
         if (searchDebounce) clearTimeout(searchDebounce);
         DOM.paletteInput.value = '';
-        DOM.paletteClear.style.display = 'none';
+        DOM.paletteClear.hidden = true;
         handleSearch('');
         DOM.paletteInput.focus();
       });
@@ -3821,7 +3866,7 @@ if (typeof document !== 'undefined') (() => {
             paletteSeedTimer = null;
             if (DOM.palette.classList.contains('open') && DOM.paletteInput) {
               DOM.paletteInput.value = e.key;
-              if (DOM.paletteClear) DOM.paletteClear.style.display = 'flex';
+              if (DOM.paletteClear) DOM.paletteClear.hidden = false;
               handleSearch(e.key);
             }
           }, 35);
@@ -4199,7 +4244,7 @@ if (typeof document !== 'undefined') (() => {
 //   await import('./drug-guide.js');
 //   export const { escHtml, ... } = globalThis.drugGuideUtils;
 // ═══════════════════════════════════════════════════════════════════════════
-const _drugGuideUtils = { escHtml, slugify, decodeHashFragment, renderAppState, parseMarkdown, formatDose, formatClinicalText, classifySeverityLabel, getRiskStyle, renderRisk, getPatientAlerts, normalizePatientContext, indTagsHTML, MECHANISM_SYNONYMS, mergeMechanismSynonyms };
+const _drugGuideUtils = { escHtml, slugify, decodeHashFragment, renderAppState, parseMarkdown, formatDose, formatClinicalText, classifySeverityLabel, getRiskStyle, renderRisk, getPatientAlerts, getDrugProvenance, normalizePatientContext, indTagsHTML, MECHANISM_SYNONYMS, mergeMechanismSynonyms };
 if (typeof document === 'undefined') {
   globalThis.drugGuideUtils = _drugGuideUtils;
 }

@@ -136,10 +136,10 @@ function serveFixtureApi(urlPath, res) {
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Converter quick reference</title>
   <style>
-    body { margin: 0; font-family: Inter, system-ui, sans-serif; color: #172033; background: #eef4fb; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #172033; background: #eef4fb; }
     main { box-sizing: border-box; width: min(72rem, calc(100% - 2rem)); margin: 2rem auto; padding: 1.25rem; border: 1px solid #cbd8e6; border-radius: 16px; background: #fff; }
     a { color: #075985; }
     code { padding: 0.1rem 0.25rem; border-radius: 6px; background: #f1f5f9; }

@@ -126,7 +126,7 @@ function auditAccessibilityAndMotion(): void {
   if (!css.includes("env(safe-area-inset-top)") || !css.includes("env(safe-area-inset-bottom)")) {
     fail(CSS, "Missing safe-area inset handling for notched mobile devices.");
   }
-  if (!/name="viewport"\s+content="width=device-width,\s*initial-scale=1\.0"/.test(html)) {
+  if (!/name="viewport"\s+content="[^"]*\bwidth=device-width\b[^"]*\binitial-scale=1\.0\b[^"]*"/.test(html)) {
     fail(HTML, "Missing mobile viewport meta tag.");
   }
   for (const dialogId of ["palette", "patientPanel", "compareView"]) {

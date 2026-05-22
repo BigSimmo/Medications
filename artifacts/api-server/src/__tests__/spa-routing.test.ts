@@ -57,6 +57,7 @@ describe("SPA shell routing under the /api base path", () => {
     );
 
     expect(assetUrls).toContain("/api/static/drug-guide.css");
+    expect(assetUrls).toContain("/api/static/drug-guide-core.js");
     expect(assetUrls).toContain("/api/static/drug-guide.js");
 
     for (const assetUrl of assetUrls) {

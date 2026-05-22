@@ -30,24 +30,24 @@ function buildHtml(): string {
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
 <meta name="description" content="One-page quick reference for the Clinical Drug Guide universal converter.">
 <title>How to add a drug — Clinical Drug Guide</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230f172a'/%3E%3Cpath d='M12 6v12M6 12h12' stroke='%2360a5fa' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #0f172a; --ink-soft: #1e293b; --muted: #64748b;
     --rule: #e2e8f0; --rule-soft: #f1f5f9; --bg: #ffffff;
     --accent: #2563eb; --code-bg: #f8fafc; --code-ink: #0f172a;
+    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-display: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
   body {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.92rem; line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
@@ -64,7 +64,7 @@ function buildHtml(): string {
   }
   .qr-topbar a:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.25); color: #fff; }
   .qr-topbar .qr-wordmark {
-    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.95rem;
+    font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
     letter-spacing: -0.02em;
   }
   .qr-topbar .qr-print {
@@ -82,7 +82,7 @@ function buildHtml(): string {
     border-bottom: 1px solid var(--rule);
   }
   .qr-toc-title {
-    font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.62rem; font-weight: 700;
+    font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700;
     letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.35rem;
   }
   .qr-toc-list { display: flex; gap: 0.35rem; overflow-x: auto; scrollbar-width: none; }
@@ -93,16 +93,16 @@ function buildHtml(): string {
   }
   .qr-toc-list a:hover { color: var(--accent); border-color: rgba(37,99,235,0.28); text-decoration: none; }
   main.qr h1 {
-    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.55rem; font-weight: 800;
+    font-family: var(--font-display); font-size: 1.55rem; font-weight: 800;
     letter-spacing: -0.02em; margin: 0.25rem 0 1rem; color: var(--ink);
   }
   main.qr h2 {
-    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.05rem; font-weight: 700;
+    font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
     letter-spacing: -0.01em; margin: 1.4rem 0 0.5rem; color: var(--ink);
     padding-bottom: 0.25rem; border-bottom: 1px solid var(--rule);
   }
   main.qr h3 {
-    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.95rem; font-weight: 700;
+    font-family: var(--font-display); font-size: 0.95rem; font-weight: 700;
     margin: 0.9rem 0 0.35rem; color: var(--ink-soft);
   }
   main.qr p { margin: 0.4rem 0; }
@@ -115,7 +115,7 @@ function buildHtml(): string {
   }
   main.qr blockquote p { margin: 0.15rem 0; }
   main.qr code {
-    font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.82em;
+    font-family: var(--font-mono); font-size: 0.82em;
     background: var(--code-bg); color: var(--code-ink);
     padding: 0.08em 0.35em; border-radius: 4px; border: 1px solid var(--rule);
   }
@@ -129,7 +129,7 @@ function buildHtml(): string {
   .qr-copy {
     position: absolute; top: 0.4rem; right: 0.45rem;
     border: 1px solid var(--rule); border-radius: 6px; background: #fff; color: var(--ink-soft);
-    font-family: 'Inter', system-ui, sans-serif; font-size: 0.72rem; font-weight: 700;
+    font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700;
     padding: 0.18rem 0.5rem; cursor: pointer;
   }
   .qr-copy:hover { border-color: rgba(37,99,235,0.35); color: var(--accent); }

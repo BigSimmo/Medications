@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - main
+      - original-Medications
   pull_request:
     branches:
       - main
+      - original-Medications
   workflow_dispatch:
 
 permissions:
@@ -42,5 +44,21 @@ jobs:
       - name: Audit dependencies
         run: npm audit --audit-level=moderate
 
+      - name: Run fast check
+        run: npm run check:fast
+
       - name: Run final preflight
         run: npm run final:preflight
+
+      - name: Upload Playwright failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failure-artifacts
+          if-no-files-found: ignore
+          retention-days: 7
+          path: |
+            artifacts/api-server/playwright-report*/
+            artifacts/api-server/test-results/
+            playwright-report*/
+            test-results/
