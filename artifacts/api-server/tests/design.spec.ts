@@ -254,6 +254,8 @@ test('quick prescribing opens as a focused popup screen', async ({ page }) => {
     const labelRect = label?.getBoundingClientRect();
     const valueRect = value?.getBoundingClientRect();
     const copyRect = copy?.getBoundingClientRect();
+    const labelStyle = label ? getComputedStyle(label) : null;
+    const rowStyle = getComputedStyle(row);
     const before = copy ? window.getComputedStyle(copy, '::before') : null;
     const visualWidth = before ? parseFloat(before.width || '0') : 0;
     const visualHeight = before ? parseFloat(before.height || '0') : 0;
@@ -282,12 +284,24 @@ test('quick prescribing opens as a focused popup screen', async ({ page }) => {
       copyAvoidsValue: !overlapsValue,
       copyInsideRow: !!copyRect && copyRect.right <= row.getBoundingClientRect().right + 1,
       valueUsesRowWidth: !!valueRect && valueRect.width >= row.getBoundingClientRect().width - 72,
+      rowBackground: rowStyle.backgroundColor,
+      rowBackgroundImage: rowStyle.backgroundImage,
+      labelBackground: labelStyle?.backgroundColor ?? '',
+      labelBackgroundImage: labelStyle?.backgroundImage ?? '',
     };
   });
   expect(firstRowFit.copyVisualInLabel, 'quick copy icon should sit in the coloured row heading').toBe(true);
   expect(firstRowFit.copyAvoidsValue, 'quick copy icon surface should not cover quick row text').toBe(true);
   expect(firstRowFit.copyInsideRow, 'quick copy icon should stay inside the row').toBe(true);
   expect(firstRowFit.valueUsesRowWidth, 'quick row text should keep the available content width').toBe(true);
+  expect(
+    firstRowFit.rowBackground !== 'rgba(0, 0, 0, 0)' || firstRowFit.rowBackgroundImage !== 'none',
+    'quick prescribing rows should have a painted premium surface',
+  ).toBe(true);
+  expect(
+    firstRowFit.labelBackground !== 'rgba(0, 0, 0, 0)' || firstRowFit.labelBackgroundImage !== 'none',
+    'quick prescribing label bands should avoid transparent patchwork',
+  ).toBe(true);
 
   const firstFocusedId = await page.evaluate(() => document.activeElement?.id || document.activeElement?.className || '');
   expect(String(firstFocusedId)).toContain('quick');
@@ -427,14 +441,55 @@ test('bottom user guide sits inside the footer source area and opens cleanly', a
   await expect(page.locator('#userGuideHeader')).not.toContainText('workflow');
   await expect(page.locator('#userGuideContent')).not.toContainText('Detected from the tools');
   await expect(page.locator('#userGuideContent')).not.toContainText('Available now');
+  await expect(page.locator('.user-guide-status-strip')).toContainText('Local reference');
+  await expect(page.locator('.user-guide-status-strip')).toContainText('Temporary context');
+  await expect(page.locator('.user-guide-status-strip')).toContainText('Review before pasting');
+  await expect(page.locator('.user-guide-item')).toHaveCount(5);
+  await expect(page.locator('.user-guide-item-action')).toHaveCount(5);
   await expect(page.locator('#userGuideBody')).toContainText('Find a medicine');
   await expect(page.locator('#userGuideBody')).toContainText('Review the page');
   await expect(page.locator('#userGuideBody')).toContainText('Use context carefully');
   await expect(page.locator('#userGuideBody')).toContainText('Save and compare');
   await expect(page.locator('#userGuideBody')).toContainText('Copy safely');
+  await expect(page.locator('#userGuideBody')).toContainText('For local clinical use only');
   await expect(page.locator('#userGuideBody')).toContainText('Do not enter patient identifiers');
   await expect(page.locator('.user-guide-available-chip')).toHaveCount(0);
   await expect(page.locator('.user-guide-step-index')).toHaveCount(0);
+
+  const guideSurface = await page.locator('#userGuideContent').evaluate((content) => {
+    const status = content.querySelector<HTMLElement>('.user-guide-status-strip')?.getBoundingClientRect();
+    const cards = Array.from(content.querySelectorAll<HTMLElement>('.user-guide-item')).map((card) => {
+      const cardRect = card.getBoundingClientRect();
+      const style = getComputedStyle(card);
+      const title = card.querySelector<HTMLElement>('.user-guide-item-title');
+      const action = card.querySelector<HTMLElement>('.user-guide-item-action');
+      return {
+        title: title?.textContent?.trim() ?? '',
+        height: cardRect.height,
+        titleVisible: (title?.getBoundingClientRect().height ?? 0) > 0,
+        actionHeight: action?.getBoundingClientRect().height ?? 0,
+        background: style.backgroundColor,
+        backgroundImage: style.backgroundImage,
+        borderRadius: parseFloat(style.borderTopLeftRadius || '0'),
+        shadow: style.boxShadow,
+      };
+    });
+    return {
+      statusHeight: status?.height ?? 0,
+      overflow: Math.max(0, content.scrollWidth - content.clientWidth),
+      cards,
+    };
+  });
+  expect(guideSurface.overflow, 'premium guide content should not overflow horizontally').toBeLessThanOrEqual(1);
+  expect(guideSurface.statusHeight, 'premium guide should include a visible safety/status strip').toBeGreaterThan(36);
+  for (const card of guideSurface.cards) {
+    expect(card.height, `${card.title} guide card should be comfortably tappable`).toBeGreaterThanOrEqual(70);
+    expect(card.titleVisible, `${card.title} guide card title should be visible`).toBe(true);
+    expect(card.actionHeight, `${card.title} guide action should keep a touch target`).toBeGreaterThanOrEqual(34);
+    expect(card.borderRadius, `${card.title} guide card should use premium rounded corners`).toBeGreaterThanOrEqual(12);
+    expect(card.background !== 'rgba(0, 0, 0, 0)' || card.backgroundImage !== 'none').toBe(true);
+    expect(card.shadow, `${card.title} guide card should keep subtle depth`).not.toBe('none');
+  }
 
   const focusInside = await page.evaluate(() => document.getElementById('userGuidePanel')?.contains(document.activeElement));
   expect(focusInside).toBe(true);
@@ -464,6 +519,7 @@ test('bottom page polish keeps related medicines, guide, and footer compact', as
     const cards = Array.from(document.querySelectorAll<HTMLElement>('.sibling-card')).map((el) => {
       const r = el.getBoundingClientRect();
       const name = el.querySelector<HTMLElement>('.sibling-card-name');
+      const style = getComputedStyle(el);
       return {
         width: r.width,
         height: r.height,
@@ -471,6 +527,9 @@ test('bottom page polish keeps related medicines, guide, and footer compact', as
         nameScrollHeight: name?.scrollHeight ?? 0,
         nameClientHeight: name?.clientHeight ?? 0,
         right: r.right,
+        background: style.backgroundColor,
+        backgroundImage: style.backgroundImage,
+        shadow: style.boxShadow,
       };
     });
     const rail = document.querySelector<HTMLElement>('.siblings-cards');
@@ -521,6 +580,11 @@ test('bottom page polish keeps related medicines, guide, and footer compact', as
   expect(layout.cards.length).toBeGreaterThan(0);
   for (const card of layout.cards) {
     expect(card.height).toBeGreaterThanOrEqual(78);
+    expect(
+      card.background !== 'rgba(0, 0, 0, 0)' || card.backgroundImage !== 'none',
+      'related medicine cards should have a solid premium surface',
+    ).toBe(true);
+    expect(card.shadow, 'related medicine cards should keep subtle elevation').not.toBe('none');
     expect(card.nameHeight).toBeGreaterThan(0);
     expect(card.nameScrollHeight, 'related card names should not be vertically clipped').toBeLessThanOrEqual(
       card.nameClientHeight + 1,
@@ -562,6 +626,34 @@ test('user guide closes from backdrop and close control', async ({ page }) => {
   await expect(panel).toHaveAttribute('aria-hidden', 'false');
   await page.locator('#userGuideBackdrop').click({ position: { x: 8, y: 8 } });
   await expect(panel).toHaveAttribute('aria-hidden', 'true');
+});
+
+test('user guide action links reuse existing app workflows', async ({ page }) => {
+  await loadDrug(page);
+
+  await page.locator('[data-action="open-user-guide"]').click();
+  await expect(page.locator('#userGuidePanel')).toHaveAttribute('aria-hidden', 'false');
+  await page.locator('[data-guide-action="search"]').click();
+  await expect(page.locator('#userGuidePanel')).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('#palette')).toHaveClass(/open/);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#palette')).not.toHaveClass(/open/);
+
+  await page.locator('[data-action="open-user-guide"]').click();
+  await expect(page.locator('#userGuidePanel')).toHaveAttribute('aria-hidden', 'false');
+  await page.locator('[data-guide-action="context"]').click();
+  await expect(page.locator('#userGuidePanel')).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('#patientPanel')).toHaveClass(/open/);
+  await page.locator('#patientPanelClose').click();
+  await expect(page.locator('#patientPanel')).not.toHaveClass(/open/);
+
+  await page.locator('[data-action="open-user-guide"]').click();
+  await expect(page.locator('#userGuidePanel')).toHaveAttribute('aria-hidden', 'false');
+  await page.locator('[data-guide-action="favourites"]').click();
+  await expect(page.locator('#userGuidePanel')).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('#favouritesPanel')).toHaveClass(/open/);
+  await page.locator('#favouritesPanelClose').click();
+  await expect(page.locator('#favouritesPanel')).not.toHaveClass(/open/);
 });
 
 test('user guide remains viewport-contained on mobile and desktop widths', async ({ page }) => {
@@ -765,6 +857,8 @@ test('header favourites control and drawer stay within narrow mobile viewport', 
   const fit = await page.evaluate(() => {
     const header = document.getElementById('appBar')?.getBoundingClientRect();
     const panel = document.getElementById('favouritesPanelContent')?.getBoundingClientRect();
+    const title = document.querySelector<HTMLElement>('.favourites-panel-title');
+    const titleStyle = title ? getComputedStyle(title) : null;
     const docWidth = document.documentElement.scrollWidth;
     return {
       viewportWidth: window.innerWidth,
@@ -773,6 +867,9 @@ test('header favourites control and drawer stay within narrow mobile viewport', 
       headerRight: Math.round(header?.right ?? 0),
       panelLeft: Math.round(panel?.left ?? 0),
       panelRight: Math.round(panel?.right ?? 0),
+      titleText: title?.textContent?.trim() ?? '',
+      titleOpacity: titleStyle ? Number.parseFloat(titleStyle.opacity || '1') : 0,
+      titleColor: titleStyle?.color ?? '',
     };
   });
   expect(fit.docWidth, 'mobile document width').toBeLessThanOrEqual(fit.viewportWidth + 1);
@@ -780,6 +877,9 @@ test('header favourites control and drawer stay within narrow mobile viewport', 
   expect(fit.headerRight, 'header right edge').toBeLessThanOrEqual(fit.viewportWidth + 1);
   expect(fit.panelLeft, 'favourites panel left edge').toBeGreaterThanOrEqual(-1);
   expect(fit.panelRight, 'favourites panel right edge').toBeLessThanOrEqual(fit.viewportWidth + 1);
+  expect(fit.titleText, 'favourites panel title is present').toContain('Favourite medications');
+  expect(fit.titleOpacity, 'favourites panel title should not be faded into the header').toBeGreaterThanOrEqual(0.95);
+  expect(fit.titleColor, 'favourites panel title should use a visible ink colour').not.toBe('rgba(0, 0, 0, 0)');
 });
 
 test('visible mobile controls keep functional touch targets across primary surfaces', async ({ page }) => {
@@ -1034,6 +1134,50 @@ test('drug detail layout keeps hero, stats, sections, and section nav usable', a
   expect(briefHeaderFit.copyTopAligned, 'clinical brief copy icon should remain in the header action area').toBe(true);
   expect(briefHeaderFit.copyInsideHeader, 'clinical brief copy icon should not create a detached row').toBe(true);
   expect(briefHeaderFit.gridGap, 'clinical brief grid should connect to the header').toBeLessThanOrEqual(1);
+  const briefLabelFit = await page.locator('.clinical-brief').evaluate((brief) => {
+    const labels = Array.from(brief.querySelectorAll<HTMLElement>('.clinical-brief-label')).map((label) => {
+      const item = label.closest<HTMLElement>('.clinical-brief-item');
+      const labelRect = label.getBoundingClientRect();
+      const itemRect = item?.getBoundingClientRect();
+      const style = getComputedStyle(label);
+      return {
+        text: label.textContent?.trim() ?? '',
+        labelWidth: Math.round(labelRect.width),
+        itemWidth: Math.round(itemRect?.width ?? 0),
+        display: style.display,
+        color: style.color,
+        background: style.backgroundColor,
+        backgroundImage: style.backgroundImage,
+        borderRadius: parseFloat(style.borderTopLeftRadius || '0'),
+        height: Math.round(labelRect.height),
+      };
+    });
+    const briefRect = brief.getBoundingClientRect();
+    return {
+      labels,
+      overflow: Math.max(0, Math.round(brief.scrollWidth - brief.clientWidth)),
+      left: Math.round(briefRect.left),
+      right: Math.round(briefRect.right),
+      viewportWidth: window.innerWidth,
+    };
+  });
+  expect(briefLabelFit.labels.map((label) => label.text)).toEqual(['Prescribe', 'Check safety', 'Monitor']);
+  expect(briefLabelFit.overflow, 'clinical brief should not create horizontal overflow').toBeLessThanOrEqual(1);
+  expect(briefLabelFit.left, 'clinical brief left edge').toBeGreaterThanOrEqual(-1);
+  expect(briefLabelFit.right, 'clinical brief right edge').toBeLessThanOrEqual(briefLabelFit.viewportWidth + 1);
+  for (const label of briefLabelFit.labels) {
+    expect(label.display, `${label.text} should render as a compact label chip`).toBe('flex');
+    expect(label.labelWidth, `${label.text} should not span the full item width`).toBeLessThan(
+      Math.max(120, label.itemWidth * 0.62),
+    );
+    expect(label.height, `${label.text} should remain a readable metadata chip`).toBeGreaterThanOrEqual(20);
+    expect(label.borderRadius, `${label.text} should be pill-shaped`).toBeGreaterThanOrEqual(10);
+    expect(
+      label.background !== 'rgba(0, 0, 0, 0)' || label.backgroundImage !== 'none',
+      `${label.text} should have an intentional visible label surface`,
+    ).toBe(true);
+    expect(label.color, `${label.text} should not be invisible`).not.toBe('rgba(0, 0, 0, 0)');
+  }
   await expect(page.locator('.copy-action').first()).toBeVisible();
   await expect(page.locator('.copy-action').first()).toHaveAttribute('aria-label', /Copy/);
   const visibleCopyLabels = await page.locator('.copy-action').evaluateAll((buttons) =>
@@ -1250,6 +1394,30 @@ test('drug detail layout keeps hero, stats, sections, and section nav usable', a
   await expect(lastChip, 'clicked final section chip becomes active').toHaveAttribute('aria-current', 'true');
   await page.waitForTimeout(180);
   await expectStickyTopStackUsable(page, 'active final chip sticky top stack', { requireActiveChipVisible: true });
+
+  const interactionsChip = page.locator('.sec-nav-chip[data-sec-type="inter"]');
+  if ((await interactionsChip.count()) > 0) {
+    await interactionsChip.click();
+    await expect(interactionsChip, 'interactions section chip becomes active').toHaveAttribute('aria-current', 'true');
+    const activeChipSurface = await interactionsChip.evaluate((chip) => {
+      const style = getComputedStyle(chip as HTMLElement);
+      const rgb = style.backgroundColor.match(/\d+(\.\d+)?/g)?.map(Number) ?? [];
+      const icon = chip.querySelector<HTMLElement>('.sec-icon');
+      const iconStyle = icon ? getComputedStyle(icon) : null;
+      return {
+        backgroundColor: style.backgroundColor,
+        backgroundImage: style.backgroundImage,
+        red: rgb[0] ?? 0,
+        green: rgb[1] ?? 0,
+        blue: rgb[2] ?? 0,
+        iconColor: iconStyle?.color ?? '',
+      };
+    });
+    expect(activeChipSurface.red, 'active section chip background should remain light').toBeGreaterThanOrEqual(235);
+    expect(activeChipSurface.green, 'active section chip background should remain light').toBeGreaterThanOrEqual(235);
+    expect(activeChipSurface.blue, 'active section chip background should remain light').toBeGreaterThanOrEqual(235);
+    expect(activeChipSurface.iconColor, 'active section chip icon should not invert to white').not.toBe('rgb(255, 255, 255)');
+  }
 
   await expect(page.locator('#medicineFindInput')).toHaveCount(0);
 });
@@ -1503,9 +1671,14 @@ test('restrained polish keeps sticky layers, hero actions, palette, and floating
     };
     const rows = Array.from(document.querySelectorAll<HTMLElement>('#palettePanel .nav-item')).slice(0, 5).map((row) => {
       const box = row.getBoundingClientRect();
+      const style = getComputedStyle(row);
       return {
         height: Math.round(box.height),
         right: Math.round(box.right),
+        borderLeftWidth: parseFloat(style.borderLeftWidth || '0'),
+        background: style.backgroundColor,
+        backgroundImage: style.backgroundImage,
+        shadow: style.boxShadow,
       };
     });
     return {
@@ -1529,6 +1702,12 @@ test('restrained polish keeps sticky layers, hero actions, palette, and floating
   for (const row of palette.rows) {
     expect(row.height, 'palette result rows keep readable height').toBeGreaterThanOrEqual(52);
     expect(row.right, 'palette result rows stay inside the viewport').toBeLessThanOrEqual(palette.viewportWidth + 1);
+    expect(row.borderLeftWidth, 'palette result rows should not use a heavy colour rail').toBeLessThanOrEqual(2);
+    expect(
+      row.background !== 'rgba(0, 0, 0, 0)' || row.backgroundImage !== 'none',
+      'palette result rows should have a painted restrained surface',
+    ).toBe(true);
+    expect(row.shadow, 'palette result rows should avoid heavy elevation').not.toContain('32px');
   }
 });
 

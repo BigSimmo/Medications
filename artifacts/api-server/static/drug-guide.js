@@ -1069,26 +1069,62 @@ if (typeof document !== 'undefined') (() => {
 
   const APP_GUIDE_CONTENT = [
     {
+      icon: 'search',
+      action: 'search',
       title: 'Find a medicine',
       text: 'Search by medicine, class, mechanism, or indication.',
+      actionLabel: 'Open search',
     },
     {
+      icon: 'review',
+      action: 'sections',
       title: 'Review the page',
-      text: 'Use section tabs for dosing, safety, monitoring, interactions, and sources.',
+      text: 'Jump to dosing, safety, monitoring, interactions, and sources.',
+      actionLabel: 'View sections',
     },
     {
+      icon: 'context',
+      action: 'context',
       title: 'Use context carefully',
-      text: 'Patient context highlights matching rows temporarily. Do not enter identifiers.',
+      text: 'Highlights are temporary. Do not enter identifiers.',
+      actionLabel: 'Patient context',
     },
     {
+      icon: 'favourite',
+      action: 'favourites',
       title: 'Save and compare',
-      text: 'Favourite frequent medicines and compare up to three medicines.',
+      text: 'Favourite frequent medicines. Compare up to three.',
+      actionLabel: 'Open favourites',
     },
     {
+      icon: 'copy',
+      action: 'copy',
       title: 'Copy safely',
-      text: 'Copy text as a draft only. Review before pasting into the medical record.',
+      text: 'Copied text is a draft. Review before pasting.',
+      actionLabel: 'Copy guidance',
     },
   ];
+
+  const GUIDE_STATUS = [
+    { icon: 'shield', title: 'Local reference', text: 'Data remains on this device.' },
+    { icon: 'clock', title: 'Temporary context', text: 'Highlights are not saved.' },
+    { icon: 'check', title: 'Review before pasting', text: 'Copied text is a draft.' },
+  ];
+
+  const guideIconSvg = (icon) => {
+    const attrs = 'aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"';
+    const paths = {
+      search: '<circle cx="10.8" cy="10.8" r="6.4"/><path d="m16 16 4 4"/>',
+      review: '<path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 3.5V8h4"/><path d="M9 12h6M9 16h5"/>',
+      context: '<path d="M12 12.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path d="M5.2 20.2a6.8 6.8 0 0 1 13.6 0"/>',
+      favourite: '<path d="m12 3.7 2.35 4.75 5.25.77-3.8 3.7.9 5.22L12 15.67l-4.7 2.47.9-5.22-3.8-3.7 5.25-.77L12 3.7Z"/>',
+      copy: '<rect x="8" y="8" width="11" height="13" rx="2"/><path d="M5 16V5.8C5 4.8 5.8 4 6.8 4H15"/>',
+      shield: '<path d="M12 3.2 19 6v5.2c0 4.2-2.8 7.8-7 9.6-4.2-1.8-7-5.4-7-9.6V6l7-2.8Z"/><path d="m8.8 12.1 2.1 2.1 4.5-4.7"/>',
+      clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.8V12l3 2"/>',
+      check: '<circle cx="12" cy="12" r="8.5"/><path d="m8.4 12.2 2.4 2.4 4.8-5"/>',
+    };
+    return `<svg ${attrs}>${paths[icon] || paths.check}</svg>`;
+  };
 
   const renderUserGuideLauncher = (drug) => `
     <section class="user-guide-launch-panel" style="--accent:${escHtml(drug?.accent || '#4338ca')}" aria-label="User guide">
@@ -1241,6 +1277,22 @@ if (typeof document !== 'undefined') (() => {
     if (!root) return [];
     return Array.from(root.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
       .filter(el => !el.disabled && el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden');
+  };
+
+  const focusDialogTarget = (dialog, target) => {
+    const applyFocus = () => {
+      if (!dialog || dialog.getAttribute('aria-hidden') === 'true') return;
+      const next = target || getFocusableElements(dialog)[0];
+      if (next && !dialog.contains(document.activeElement)) next.focus?.({ preventScroll: true });
+    };
+    applyFocus();
+    requestAnimationFrame(applyFocus);
+    setTimeout(applyFocus, 30);
+  };
+
+  const focusTrapTarget = (target) => {
+    target?.focus?.({ preventScroll: true });
+    setTimeout(() => target?.focus?.({ preventScroll: true }), 0);
   };
 
   const getDrugFromHash = () => {
@@ -1430,11 +1482,7 @@ if (typeof document !== 'undefined') (() => {
     const initialFavouritesFocus = DOM.favouritesSearch && getFavouriteDrugs().length
       ? DOM.favouritesSearch
       : (document.getElementById('favouritesPanelClose') || DOM.favouritesPanelClose);
-    initialFavouritesFocus?.focus?.({ preventScroll: true });
-    requestAnimationFrame(() => {
-      if (DOM.favouritesSearch && getFavouriteDrugs().length) DOM.favouritesSearch.focus();
-      else (document.getElementById('favouritesPanelClose') || DOM.favouritesPanelClose)?.focus();
-    });
+    focusDialogTarget(DOM.favouritesPanel, initialFavouritesFocus);
   };
 
   const getFavouritesFocusables = () => getFocusableElements(DOM.favouritesPanel);
@@ -1493,10 +1541,7 @@ if (typeof document !== 'undefined') (() => {
     DOM.quickPrescribingPanel.removeAttribute('inert');
     document.body.style.overflow = 'hidden';
     document.querySelector('[data-action="open-quick-prescribing"]')?.setAttribute('aria-expanded', 'true');
-    requestAnimationFrame(() => {
-      const focusables = getFocusableElements(DOM.quickPrescribingPanel);
-      (focusables[0] || DOM.quickPrescribingPanel).focus?.();
-    });
+    focusDialogTarget(DOM.quickPrescribingPanel, getFocusableElements(DOM.quickPrescribingPanel)[0]);
   };
 
   const getQuickPrescribingFocusables = () => getFocusableElements(DOM.quickPrescribingPanel);
@@ -1507,23 +1552,88 @@ if (typeof document !== 'undefined') (() => {
       <div class="user-guide-head-main">
         <div class="user-guide-kicker">App guide</div>
         <div class="user-guide-title">Clinical Drug Guide</div>
-        <div class="user-guide-subtitle">A concise local guide for search, review, comparison, and safe copying.</div>
+        <div class="user-guide-subtitle">Search, review, compare, and copy safely during ward work.</div>
       </div>
       <button id="userGuideClose" class="user-guide-close" type="button" aria-label="Close user guide">×</button>`;
 
+    const guideStatus = GUIDE_STATUS.map(item => `
+      <div class="user-guide-status-item">
+        <span class="user-guide-status-icon">${guideIconSvg(item.icon)}</span>
+        <span class="user-guide-status-copy">
+          <span class="user-guide-status-title">${escHtml(item.title)}</span>
+          <span class="user-guide-status-text">${escHtml(item.text)}</span>
+        </span>
+      </div>`).join('');
+
     const guideRows = APP_GUIDE_CONTENT.map(item => `
-      <article class="user-guide-item">
-        <div class="user-guide-item-title">${escHtml(item.title)}</div>
-        <div class="user-guide-item-text">${escHtml(item.text)}</div>
+      <article class="user-guide-item" data-guide-card="${escHtml(item.action)}">
+        <span class="user-guide-item-icon">${guideIconSvg(item.icon)}</span>
+        <span class="user-guide-item-index" aria-hidden="true">${APP_GUIDE_CONTENT.indexOf(item) + 1}</span>
+        <span class="user-guide-item-main">
+          <span class="user-guide-item-title">${escHtml(item.title)}</span>
+          <span class="user-guide-item-text">${escHtml(item.text)}</span>
+        </span>
+        <button type="button" class="user-guide-item-action" data-guide-action="${escHtml(item.action)}" aria-label="${escHtml(item.actionLabel)}">
+          <span>${escHtml(item.actionLabel)}</span>
+          <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
       </article>`).join('');
 
     DOM.userGuideBody.innerHTML = `
+      <div class="user-guide-status-strip" aria-label="Guide safety notes">
+        ${guideStatus}
+      </div>
       <div class="user-guide-layout site-guide-layout">
         ${guideRows}
       </div>
-      <div class="user-guide-note">Do not enter patient identifiers. Patient context is temporary and not saved. Review copied text before clinical use.</div>`;
+      <div class="user-guide-note">
+        <span class="user-guide-note-icon" aria-hidden="true">${guideIconSvg('shield')}</span>
+        <span>
+          <strong>For local clinical use only</strong>
+          Do not enter patient identifiers. Patient context is temporary and not saved. Always review copied text before clinical use.
+        </span>
+      </div>`;
     DOM.userGuideHeader.querySelector('#userGuideClose')?.addEventListener('click', () => closeUserGuidePanel());
+    DOM.userGuideBody.querySelectorAll('[data-guide-action]').forEach(button => {
+      button.addEventListener('click', () => handleUserGuideAction(button.getAttribute('data-guide-action') || ''));
+    });
     return true;
+  };
+
+  const runAfterUserGuideClose = (callback) => {
+    closeUserGuidePanel({ restoreFocus: false });
+    setTimeout(callback, 80);
+  };
+
+  const scrollGuideTargetIntoView = (selector) => {
+    const target = document.querySelector(selector);
+    if (target && DOM.main) {
+      target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      if (target instanceof HTMLElement) target.focus?.({ preventScroll: true });
+    }
+  };
+
+  const handleUserGuideAction = (action) => {
+    if (!action) return;
+    if (action === 'search') {
+      runAfterUserGuideClose(() => openPalette());
+      return;
+    }
+    if (action === 'context') {
+      runAfterUserGuideClose(() => document.getElementById('patientBtn')?.click());
+      return;
+    }
+    if (action === 'favourites') {
+      runAfterUserGuideClose(() => DOM.favouritesBtn?.click());
+      return;
+    }
+    if (action === 'sections') {
+      runAfterUserGuideClose(() => scrollGuideTargetIntoView('#sectionNav'));
+      return;
+    }
+    if (action === 'copy') {
+      runAfterUserGuideClose(() => scrollGuideTargetIntoView('.clinical-brief, .quick-prescribing-launch, .section'));
+    }
   };
 
   const closeUserGuidePanel = ({ restoreFocus = true } = {}) => {
@@ -1554,10 +1664,7 @@ if (typeof document !== 'undefined') (() => {
     DOM.userGuidePanel.removeAttribute('inert');
     document.body.style.overflow = 'hidden';
     document.querySelector('[data-action="open-user-guide"]')?.setAttribute('aria-expanded', 'true');
-    requestAnimationFrame(() => {
-      const focusables = getFocusableElements(DOM.userGuidePanel);
-      (focusables[0] || DOM.userGuidePanel).focus?.();
-    });
+    focusDialogTarget(DOM.userGuidePanel, getFocusableElements(DOM.userGuidePanel)[0]);
   };
 
   const getUserGuideFocusables = () => getFocusableElements(DOM.userGuidePanel);
@@ -3987,7 +4094,7 @@ if (typeof document !== 'undefined') (() => {
             const nextIdx = e.shiftKey
               ? (curIdx - 1 + focusables.length) % focusables.length
               : (curIdx + 1) % focusables.length;
-            focusables[nextIdx].focus();
+            focusTrapTarget(focusables[nextIdx]);
           }
         }
 
@@ -4010,7 +4117,7 @@ if (typeof document !== 'undefined') (() => {
             const nextIdx = e.shiftKey
               ? (curIdx - 1 + focusables.length) % focusables.length
               : (curIdx + 1) % focusables.length;
-            focusables[nextIdx].focus();
+            focusTrapTarget(focusables[nextIdx]);
           }
         }
 
@@ -4022,7 +4129,7 @@ if (typeof document !== 'undefined') (() => {
           const nextIdx = e.shiftKey
             ? (curIdx - 1 + focusables.length) % focusables.length
             : (curIdx + 1) % focusables.length;
-          focusables[nextIdx].focus();
+          focusTrapTarget(focusables[nextIdx]);
         }
 
         if (isQuickPrescribingOpen && e.key === 'Tab') {
@@ -4033,7 +4140,7 @@ if (typeof document !== 'undefined') (() => {
           const nextIdx = e.shiftKey
             ? (curIdx - 1 + focusables.length) % focusables.length
             : (curIdx + 1) % focusables.length;
-          focusables[nextIdx].focus();
+          focusTrapTarget(focusables[nextIdx]);
         }
 
         if (isUserGuideOpen && e.key === 'Tab') {
@@ -4044,7 +4151,7 @@ if (typeof document !== 'undefined') (() => {
           const nextIdx = e.shiftKey
             ? (curIdx - 1 + focusables.length) % focusables.length
             : (curIdx + 1) % focusables.length;
-          focusables[nextIdx].focus();
+          focusTrapTarget(focusables[nextIdx]);
         }
       }, { signal: _eventsController.signal });
 

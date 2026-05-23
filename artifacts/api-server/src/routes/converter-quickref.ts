@@ -31,21 +31,30 @@ function buildHtml(): string {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#f8fbff">
 <meta name="description" content="One-page quick reference for the Clinical Drug Guide universal converter.">
 <title>How to add a drug — Clinical Drug Guide</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230f172a'/%3E%3Cpath d='M12 6v12M6 12h12' stroke='%2360a5fa' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root {
-    --ink: #0f172a; --ink-soft: #1e293b; --muted: #64748b;
-    --rule: #e2e8f0; --rule-soft: #f1f5f9; --bg: #ffffff;
+    --ink: #07111f; --ink-soft: #24344d; --muted: #60748e;
+    --rule: rgba(190, 203, 220, 0.68); --rule-soft: #f1f6fc; --bg: #f4f8fd;
+    --surface: #ffffff; --surface-soft: #fbfdff;
     --accent: #2563eb; --code-bg: #f8fafc; --code-ink: #0f172a;
+    --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.028), 0 14px 34px rgba(15, 23, 42, 0.055);
+    --shadow-chrome: 0 14px 38px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255,255,255,0.9);
     --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-display: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  html, body {
+    margin: 0; padding: 0; color: var(--ink);
+    background:
+      radial-gradient(circle at 16% -10%, rgba(255,255,255,0.98) 0, rgba(255,255,255,0) 31rem),
+      radial-gradient(circle at 88% 0%, rgba(219,234,254,0.7) 0, rgba(219,234,254,0) 28rem),
+      linear-gradient(180deg, #fbfdff 0%, var(--bg) 58%, #eaf2fb 100%);
+  }
   body {
     font-family: var(--font-sans);
     font-size: 0.92rem; line-height: 1.55;
@@ -53,33 +62,47 @@ function buildHtml(): string {
   }
   .qr-topbar {
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    padding: 0.65rem 1.25rem; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    color: #fff; box-shadow: 0 1px 0 rgba(255,255,255,0.06), 0 4px 16px rgba(0,0,0,0.35);
+    padding: calc(0.62rem + env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) 0.62rem max(1.25rem, env(safe-area-inset-left));
+    background-color: #fbfdff;
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(248,251,255,0.94) 100%);
+    color: var(--ink); box-shadow: 0 1px 0 rgba(255,255,255,0.92), 0 12px 30px rgba(15,23,42,0.07);
+    border-bottom: 1px solid rgba(203,213,225,0.72);
+    backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15);
     position: sticky; top: 0; z-index: 10;
   }
+  .qr-actions { display: flex; gap: 0.5rem; align-items: center; }
   .qr-topbar a {
-    color: #cbd5e1; text-decoration: none; font-size: 0.82rem; font-weight: 500;
-    padding: 0.35rem 0.7rem; border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 7px; background: rgba(255,255,255,0.06);
+    color: var(--ink-soft); text-decoration: none; font-size: 0.82rem; font-weight: 650;
+    padding: 0.38rem 0.78rem; border: 1px solid var(--rule);
+    border-radius: 999px; background: rgba(255,255,255,0.72);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
   }
-  .qr-topbar a:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.25); color: #fff; }
+  .qr-topbar a:hover { background: #fff; border-color: rgba(37,99,235,0.28); color: var(--accent); text-decoration: none; }
   .qr-topbar .qr-wordmark {
-    font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display); font-weight: 820; font-size: 0.95rem;
+    letter-spacing: -0.035em;
   }
   .qr-topbar .qr-print {
-    background: #2563eb; color: #fff; border-color: #2563eb;
+    background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border-color: #2563eb;
     cursor: pointer; font: inherit;
+    border-radius: 999px; padding: 0.38rem 0.78rem;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.05), 0 9px 20px rgba(37,99,235,0.18);
   }
-  .qr-topbar .qr-print:hover { background: #1d4ed8; border-color: #1d4ed8; }
+  .qr-topbar .qr-print:hover { background: linear-gradient(180deg, #1d4ed8 0%, #1e40af 100%); border-color: #1d4ed8; }
   main.qr {
-    max-width: 880px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem;
+    max-width: 900px; margin: 1.25rem auto 3rem; padding: 1.45rem 1.55rem 2.2rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
   }
   .qr-toc {
-    position: sticky; top: 52px; z-index: 5;
-    max-width: 880px; margin: 0 auto; padding: 0.55rem 1.5rem;
-    background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--rule);
+    position: sticky; top: calc(52px + env(safe-area-inset-top)); z-index: 5;
+    max-width: 900px; margin: 0.8rem auto 0; padding: 0.55rem 1rem;
+    background: rgba(255,255,255,0.86); backdrop-filter: blur(16px) saturate(1.12); -webkit-backdrop-filter: blur(16px) saturate(1.12);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    box-shadow: var(--shadow-chrome);
   }
   .qr-toc-title {
     font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700;
@@ -89,12 +112,12 @@ function buildHtml(): string {
   .qr-toc-list::-webkit-scrollbar { display: none; }
   .qr-toc-list a {
     flex: 0 0 auto; color: var(--ink-soft); text-decoration: none; font-size: 0.78rem; font-weight: 600;
-    border: 1px solid var(--rule); border-radius: 999px; padding: 0.26rem 0.65rem; background: var(--rule-soft);
+    border: 1px solid var(--rule); border-radius: 999px; padding: 0.28rem 0.68rem; background: rgba(255,255,255,0.76);
   }
   .qr-toc-list a:hover { color: var(--accent); border-color: rgba(37,99,235,0.28); text-decoration: none; }
   main.qr h1 {
     font-family: var(--font-display); font-size: 1.55rem; font-weight: 800;
-    letter-spacing: -0.02em; margin: 0.25rem 0 1rem; color: var(--ink);
+    letter-spacing: -0.04em; margin: 0.25rem 0 1rem; color: var(--ink);
   }
   main.qr h2 {
     font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
@@ -110,7 +133,7 @@ function buildHtml(): string {
   main.qr li { margin: 0.15rem 0; }
   main.qr blockquote {
     margin: 0.6rem 0; padding: 0.55rem 0.85rem; border-left: 3px solid var(--accent);
-    background: var(--rule-soft); color: var(--ink-soft); border-radius: 0 6px 6px 0;
+    background: var(--rule-soft); color: var(--ink-soft); border-radius: 0 10px 10px 0;
     font-size: 0.88rem;
   }
   main.qr blockquote p { margin: 0.15rem 0; }
@@ -122,13 +145,13 @@ function buildHtml(): string {
   main.qr pre {
     position: relative;
     background: var(--code-bg); color: var(--code-ink);
-    padding: 0.65rem 0.85rem; border-radius: 7px; border: 1px solid var(--rule);
+    padding: 0.65rem 0.85rem; border-radius: 10px; border: 1px solid var(--rule);
     overflow-x: auto; font-size: 0.78rem; line-height: 1.45;
     margin: 0.5rem 0 0.8rem;
   }
   .qr-copy {
     position: absolute; top: 0.4rem; right: 0.45rem;
-    border: 1px solid var(--rule); border-radius: 6px; background: #fff; color: var(--ink-soft);
+    border: 1px solid var(--rule); border-radius: 999px; background: #fff; color: var(--ink-soft);
     font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700;
     padding: 0.18rem 0.5rem; cursor: pointer;
   }
@@ -142,12 +165,27 @@ function buildHtml(): string {
   main.qr th { background: var(--rule-soft); font-weight: 700; }
 
   @media (max-width: 600px) {
-    main.qr { padding: 1rem 1rem 2rem; }
+    main.qr {
+      margin: 0.9rem 0.72rem 2rem;
+      padding: 1rem 1rem 2rem;
+      border-radius: 14px;
+    }
     main.qr h1 { font-size: 1.3rem; }
     main.qr pre { font-size: 0.72rem; }
-    .qr-toc { top: 47px; padding: 0.5rem 1rem; }
-    .qr-topbar { padding: 0.55rem 0.85rem; }
+    .qr-toc {
+      top: calc(47px + env(safe-area-inset-top));
+      margin: 0.65rem 0.72rem 0;
+      padding: 0.48rem 0.7rem;
+      border-radius: 14px;
+    }
+    .qr-topbar {
+      padding: calc(0.55rem + env(safe-area-inset-top)) max(0.85rem, env(safe-area-inset-right)) 0.55rem max(0.85rem, env(safe-area-inset-left));
+      gap: 0.6rem;
+    }
     .qr-topbar .qr-wordmark { font-size: 0.85rem; }
+    .qr-actions { gap: 0.35rem; }
+    .qr-topbar a,
+    .qr-topbar .qr-print { padding-inline: 0.62rem; }
   }
 
   /* Print: fit on one page where possible, hide topbar, tighten spacing */
@@ -176,7 +214,7 @@ function buildHtml(): string {
 <body>
 <header class="qr-topbar">
   <span class="qr-wordmark">Clinical Drug Guide — How to add a drug</span>
-  <span style="display:flex; gap:0.5rem; align-items:center;">
+  <span class="qr-actions">
     <button type="button" id="qrPrintBtn" class="qr-print">Print</button>
     <a href="/api/">Back to guide</a>
   </span>
