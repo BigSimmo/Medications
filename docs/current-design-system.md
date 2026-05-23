@@ -323,7 +323,7 @@ Historical notes and old prompt outputs are not authoritative if they disagree w
 
 Treat as stale or historical context:
 
-- `docs/extraction-report.md` references removed placeholder roots `artifacts/drug-guide` and `artifacts/mockup-sandbox`.
+- `docs/extraction-report.md` references removed placeholder roots for the old drug-guide placeholder and mockup sandbox.
 - Old CSS comments labelled "final", "premium", "polish", or "override" are historical unless the current rendered UI confirms them.
 - Generated `artifacts/api-server/dist/static/drug-guide.css` is build output, not the consolidation source.
 
