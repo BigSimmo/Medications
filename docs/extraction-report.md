@@ -2,6 +2,8 @@
 
 Generated: 2026-05-13T10:28:19.225Z
 
+Historical status: this report documents the repository extraction only. It is not a current design brief, prompt source, or UI direction. For CSS/design consolidation, use `docs/current-design-system.md` and the current rendered Clinical Drug Guide UI as the source of truth.
+
 ## Source And Destination
 
 - Current clean repository: `C:\Dev\Apps\Medications`

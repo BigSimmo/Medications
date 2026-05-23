@@ -32,9 +32,15 @@ The repository intentionally keeps both `pnpm-lock.yaml` and `package-lock.json`
 See `docs/project-structure.md` for the detailed folder boundary map and the
 long-term cleanup recommendation.
 
+## Current Design Source Of Truth
+
+For UI/CSS cleanup, use `docs/current-design-system.md` as the canonical current-state design reference. The rendered Clinical Drug Guide app is the source of truth; historical mockups, old prompt output, and earlier "premium/polish/final" notes are deprecated when they conflict with that document or the current app.
+
+Do not introduce a new visual style, palette, trend, or component language during consolidation unless the change is explicitly requested.
+
 ## What Was Excluded
 
-- Placeholder React frontend and mockup sandbox app roots.
+- Historical placeholder React frontend and mockup sandbox app roots. These were excluded during repository extraction and are not active design sources.
 - `node_modules`, build outputs, test outputs, logs, database dumps, and generated audit reports.
 - Auto-push hooks, custom publish scripts, database dumps, generated outputs, and local-only secrets.
 - Legacy AI/batch content pipeline implementation files.

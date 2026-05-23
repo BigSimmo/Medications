@@ -111,6 +111,13 @@ pnpm run build
 - Preserve `reports/source-cache/**`; it is curated source evidence, not disposable output.
 - Treat `.project-boundary.json`, `.project-identity.json`, deployment scripts, database sync/restore scripts, and authentication middleware as high-safety files. Modify them only when the requested task clearly requires it.
 
+## Design and CSS consolidation
+
+- Use `docs/current-design-system.md` as the canonical reference for the current rendered Clinical Drug Guide UI.
+- Treat the current rendered UI as the source of truth during CSS cleanup. Do not introduce a new visual style, palette, trend, component language, or design direction unless the user explicitly requests it.
+- During consolidation, mark uncertain or dynamic CSS as investigate rather than deleting it. Preserve responsive, focus, hover, active, disabled, error, loading, modal, compare, mobile dock, and accessibility states unless a specific task proves a safe change.
+- Historical mockups, old prompt output, extraction notes, and CSS comments labelled "final", "premium", or "polish" are not authoritative when they conflict with `docs/current-design-system.md` or the currently rendered app.
+
 ## Security rules
 
 - Never commit secrets.
