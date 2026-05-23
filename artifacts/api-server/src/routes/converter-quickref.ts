@@ -39,7 +39,7 @@ function buildHtml(): string {
   :root {
     --ink: #07111f; --ink-soft: #24344d; --muted: #60748e;
     --rule: rgba(190, 203, 220, 0.68); --rule-soft: #f1f6fc; --bg: #f4f8fd;
-    --surface: #ffffff; --surface-soft: #fbfdff;
+    --surface: #ffffff;
     --accent: #2563eb; --code-bg: #f8fafc; --code-ink: #0f172a;
     --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.028), 0 14px 34px rgba(15, 23, 42, 0.055);
     --shadow-chrome: 0 14px 38px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255,255,255,0.9);
