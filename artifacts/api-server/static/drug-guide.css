@@ -15,6 +15,23 @@
   --rule2:       #f1f5f9;
   --glass-rim:   rgba(255, 255, 255, 0.8);
 
+  /* Canonical current-state finish tokens. These values were moved here
+     from the final finish layer so future cleanup has one primary token home. */
+  --finish-bg: #eef5fb;
+  --finish-bg-soft: #f7fbff;
+  --finish-surface: #ffffff;
+  --finish-surface-soft: #fbfdff;
+  --finish-text: #081426;
+  --finish-muted: #60738c;
+  --finish-border: rgba(188, 202, 219, 0.7);
+  --finish-border-strong: rgba(148, 163, 184, 0.54);
+  --finish-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.035);
+  --finish-shadow-md: 0 12px 30px rgba(15, 23, 42, 0.06);
+  --finish-shadow-lg: 0 22px 56px rgba(15, 23, 42, 0.12);
+  --finish-radius: 16px;
+  --finish-radius-sm: 12px;
+  --finish-glass: rgba(255, 255, 255, 0.86);
+
   --accent:      #4338ca;
   --accent-wash: rgba(67,56,202,0.045);
 
@@ -3863,13 +3880,6 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   #paletteBtn .palette-btn-text,
   .palette-btn-kbd {
     display: none;
-  }
-  #favouritesBtn .favourites-btn-icon,
-  #patientBtn > svg,
-  #paletteBtn > svg {
-    width: 17px;
-    height: 17px;
-    flex: 0 0 auto;
   }
   #favouritesBtn .favourites-count {
     position: absolute;
@@ -9509,11 +9519,6 @@ body,
   letter-spacing: -0.012em;
 }
 
-.clinical-brief-grid,
-.section-body-inner {
-  background: #ffffff;
-}
-
 .clinical-brief-label,
 .sec-cell-label {
   color: color-mix(in srgb, var(--sec-acc, var(--accent, #4f46e5)) 74%, #334155);
@@ -10117,11 +10122,6 @@ body,
   letter-spacing: -0.018em;
 }
 
-.clinical-brief-grid,
-.section-body-inner {
-  background: #ffffff;
-}
-
 .clinical-brief-item,
 .sec-cell,
 .quick-card-row {
@@ -10242,10 +10242,6 @@ body,
       linear-gradient(#ffffff, #ffffff) 0.26rem 50% / 0.72rem 0.3rem no-repeat,
       linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
     box-shadow: 0 7px 16px rgba(225, 29, 72, 0.2);
-  }
-
-  #currentDrugChip {
-    display: none;
   }
 
   #favouritesBtn,
@@ -10372,6 +10368,8 @@ body,
 
   .hero-right {
     gap: 0.42rem;
+    width: max-content;
+    max-width: 100%;
   }
 
   .hero-right > .hero-badge,
@@ -11619,23 +11617,6 @@ body,
    guide.  It keeps clinical content on solid readable surfaces, reserves
    glass treatment for chrome, and avoids changing workflow or data output.
 ══════════════════════════════════════════════════ */
-:root {
-  --finish-bg: #eef5fb;
-  --finish-bg-soft: #f7fbff;
-  --finish-surface: #ffffff;
-  --finish-surface-soft: #fbfdff;
-  --finish-text: #081426;
-  --finish-muted: #60738c;
-  --finish-border: rgba(188, 202, 219, 0.7);
-  --finish-border-strong: rgba(148, 163, 184, 0.54);
-  --finish-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.035);
-  --finish-shadow-md: 0 12px 30px rgba(15, 23, 42, 0.06);
-  --finish-shadow-lg: 0 22px 56px rgba(15, 23, 42, 0.12);
-  --finish-radius: 16px;
-  --finish-radius-sm: 12px;
-  --finish-glass: rgba(255, 255, 255, 0.86);
-}
-
 body {
   background:
     radial-gradient(circle at 12% 8%, rgba(244, 63, 94, 0.06) 0, transparent 20rem),
@@ -12198,6 +12179,12 @@ body {
     background: #ffffff !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+  }
+}
+
+@media (max-width: 430px) {
+  .hero .hero-right {
+    gap: 0.38rem !important;
   }
 }
 
