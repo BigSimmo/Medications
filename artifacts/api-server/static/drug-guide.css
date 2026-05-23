@@ -403,8 +403,6 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
 }
 
 @media (max-width: 480px) {
-  #appBar .appbar-wordmark { display: none; }
-  #currentDrugChip { max-width: none; text-align: left; font-size: 0.76rem; }
   #favouritesBtn,
   #patientBtn,
   #paletteBtn {
@@ -908,9 +906,8 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
 .sec-grid { display: grid; grid-template-columns: 1fr 1fr; }
 .sec-cell { padding: 0 1.5rem 1.1rem; border-bottom: 1px solid var(--rule-soft); display: flex; flex-direction: column; gap: 0; background: var(--surface); transition: background-color 0.12s ease; box-shadow: inset 0 1px 0 rgba(255,255,255,0.55); }
 .sec-cell:nth-child(odd) { border-right: 1px solid var(--rule-soft); }
-.sec-cell:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: none; }
+.sec-cell:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: none; border-bottom: none; }
 .sec-cell:nth-last-child(-n+2) { border-bottom: none; }
-.sec-cell:last-child:nth-child(odd) { border-bottom: none; }
 .sec-cell:hover { background: color-mix(in srgb, var(--sec-acc, var(--accent)) 5%, var(--surface)) !important; }
 .sec-cell-label { font-family: 'Geist Mono', monospace; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.11em; color: var(--sec-acc, var(--accent)); line-height: 1.2; padding: 0.45rem 1.5rem 0.4rem; margin: 0 -1.5rem; background: color-mix(in srgb, var(--sec-acc, var(--accent)) 6%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--sec-acc, var(--accent)) 16%, transparent); display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
 .sec-cell-value { font-family: 'Inter', sans-serif; font-size: 0.875rem; font-weight: 400; color: var(--ink); line-height: 1.6; overflow-wrap: break-word; padding-top: 0.6rem; }
@@ -1575,7 +1572,6 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
     padding: 0.02rem 0.08rem 0.08rem 0;
     overscroll-behavior-x: contain;
   }
-  .hero-right::-webkit-scrollbar { display: none; }
   .hero-right > * {
     flex: 0 0 auto;
   }
@@ -1650,24 +1646,20 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
 
   /* Mobile: single-column grid */
   .section, .section-body, .sec-grid, .sec-cell { min-width: 0; }
-  .sec-grid { grid-template-columns: 1fr; }
+  .sec-grid,
+  .quick-card-grid { grid-template-columns: 1fr; }
   .sec-cell:nth-child(odd) { border-right: none; }
-  .sec-cell:last-child:nth-child(odd) { grid-column: auto; }
-  .sec-cell:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule-soft); }
+  .sec-cell:last-child:nth-child(odd),
+  .quick-card-row:nth-child(odd):last-child { grid-column: auto; }
+  .sec-cell:nth-last-child(-n+2),
+  .quick-card-row:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule-soft); }
   .sec-cell:last-child { border-bottom: none !important; }
   .sec-cell { padding: 0 1.1rem 0.8rem; box-shadow: none; }
   .sec-cell-label { font-size: 0.67rem; letter-spacing: 0.09em; padding: 0.4rem 1.1rem 0.35rem; margin: 0 -1.1rem; }
   .sec-cell-value { font-size: 0.9rem; overflow-wrap: anywhere; padding-top: 0.5rem; }
 
-  /* Mobile warning rows */
-  .sec-cell.warn-row { background: rgba(225,29,72,0.04) !important; border-left: 3px solid #e11d48; }
-
   /* QPC inside .sections — no extra padding override needed */
-  .quick-card-grid { grid-template-columns: 1fr; }
   .quick-card-row { border-right: none !important; padding: 0 1.1rem 0.8rem; box-shadow: none; }
-  .quick-card-row:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule-soft); }
-  .quick-card-row:last-child { border-bottom: none !important; }
-  .quick-card-row:nth-child(odd):last-child { grid-column: auto; }
   .quick-card-head { padding: 0.8rem 1.1rem; gap: 0.5rem; }
   .quick-card-head-title { font-size: 0.85rem; }
   .quick-card-row-label { font-size: 0.67rem; letter-spacing: 0.09em; padding: 0.4rem 1.1rem 0.35rem; margin: 0 -1.1rem; }
@@ -1924,7 +1916,6 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   /* Hero header: keep the right-side badges in a compact scroll-safe row. */
   .hero { padding: 1rem 1.25rem 0.9rem; }
   .hero-inner { align-items: flex-start; gap: 1rem; }
-  .hero-left { min-width: 0; flex: 1 1 auto; }
   .hero-right {
     flex-direction: row; align-items: center; gap: 0.4rem;
     flex: 0 1 auto; max-width: min(42vw, 360px);
@@ -1932,7 +1923,6 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
     overflow-x: auto; overflow-y: hidden;
     scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
-  .hero-right::-webkit-scrollbar { display: none; }
   .hero-right > * { flex: 0 0 auto; }
   /* Smooth badge/pill: 0.65rem (mob @768px) → 0.75rem (desk @901px).
      Interpolate: 0.063rem + 0.0763vw gives 0.65rem @769px and 0.75rem @900px. */
@@ -1963,10 +1953,13 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
 
   /* Section grid: switch to single-column with tablet padding */
   .section, .section-body, .sec-grid, .sec-cell { min-width: 0; }
-  .sec-grid { grid-template-columns: 1fr; }
+  .sec-grid,
+  .quick-card-grid { grid-template-columns: 1fr; }
   .sec-cell:nth-child(odd) { border-right: none; }
-  .sec-cell:last-child:nth-child(odd) { grid-column: auto; }
-  .sec-cell:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule-soft); }
+  .sec-cell:last-child:nth-child(odd),
+  .quick-card-row:nth-child(odd):last-child { grid-column: auto; }
+  .sec-cell:nth-last-child(-n+2),
+  .quick-card-row:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule-soft); }
   .sec-cell:last-child { border-bottom: none !important; }
   .sec-cell { padding: 0 1.25rem 1rem; }
   .sec-cell-label { font-size: 0.68rem; letter-spacing: 0.095em; padding: 0.42rem 1.25rem 0.38rem; margin: 0 -1.25rem; }
@@ -1977,15 +1970,8 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   .sec-type-label { font-size: 0.58rem; }
   /* section-head padding and section-title size are handled by clamp() on the base rules */
 
-  /* Tablet warning rows */
-  .sec-cell.warn-row { background: rgba(225,29,72,0.04) !important; border-left: 3px solid #e11d48; }
-
   /* QPC tablet: single-column with tablet-appropriate spacing */
-  .quick-card-grid { grid-template-columns: 1fr; }
   .quick-card-row { border-right: none !important; padding: 0 1.25rem 1rem; box-shadow: none; }
-  .quick-card-row:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule-soft); }
-  .quick-card-row:last-child { border-bottom: none !important; }
-  .quick-card-row:nth-child(odd):last-child { grid-column: auto; }
   .quick-card-head { padding: 0.82rem 1.25rem; gap: 0.5rem; }
   .quick-card-head-title { font-size: 0.87rem; }
   .quick-card-row-label { font-size: 0.68rem; letter-spacing: 0.095em; padding: 0.42rem 1.25rem 0.38rem; margin: 0 -1.25rem; }
@@ -9335,6 +9321,1268 @@ textarea:focus-visible {
 }
 
 /* ══════════════════════════════════════════════════
+   ULTRA-PREMIUM CLINICAL MINIMAL LAYER
+   ──────────────────────────────────────────────────
+   Final visual direction: solid clinical content with subtle liquid-glass
+   chrome. Behaviour, clinical content, and navigation semantics are unchanged.
+══════════════════════════════════════════════════ */
+:root {
+  --premium-bg: #eef4fb;
+  --premium-bg-2: #f6f9fd;
+  --premium-ink: #08111f;
+  --premium-ink-2: #25364d;
+  --premium-muted: #5b6e89;
+  --premium-rule: rgba(186, 199, 216, 0.64);
+  --premium-rule-strong: rgba(148, 163, 184, 0.42);
+  --premium-glass: rgba(255, 255, 255, 0.78);
+  --premium-glass-dark: rgba(15, 23, 42, 0.92);
+  --premium-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.035), 0 12px 32px rgba(15, 23, 42, 0.065);
+  --premium-shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.035), 0 8px 20px rgba(15, 23, 42, 0.045);
+  --premium-shadow-chrome: 0 12px 34px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --premium-radius: 12px;
+  --premium-radius-sm: 9px;
+}
+
+html,
+body,
+#main {
+  background:
+    radial-gradient(circle at 50% -12%, rgba(255, 255, 255, 0.92) 0, rgba(255, 255, 255, 0) 36rem),
+    linear-gradient(180deg, var(--premium-bg-2) 0%, var(--premium-bg) 100%);
+  color: var(--premium-ink);
+}
+
+#content-wrapper {
+  background: transparent;
+}
+
+#appBar {
+  background-color: #0f172a;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 64%),
+    linear-gradient(90deg, rgba(30, 41, 59, 0.88) 0%, rgba(15, 23, 42, 0.98) 46%, rgba(17, 24, 39, 0.98) 100%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+#appBar .appbar-wordmark {
+  letter-spacing: -0.025em;
+}
+
+#currentDrugChip {
+  color: #cbd5e1;
+}
+
+#favouritesBtn,
+#patientBtn,
+#paletteBtn {
+  border-radius: 11px;
+  border-color: rgba(203, 213, 225, 0.2);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.045) 100%),
+    rgba(15, 23, 42, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 2px rgba(2, 6, 23, 0.18);
+}
+
+.sticky-header {
+  border-bottom: 1px solid rgba(203, 213, 225, 0.58);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+.hero {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 252, 255, 0.96) 100%),
+    radial-gradient(circle at 14% 0%, color-mix(in srgb, var(--accent, #4f46e5) 8%, transparent) 0, transparent 18rem);
+}
+
+.hero-eyebrow {
+  color: color-mix(in srgb, var(--accent, #4f46e5) 84%, #334155);
+  letter-spacing: 0.14em;
+}
+
+.hero-name {
+  color: var(--premium-ink);
+  letter-spacing: -0.04em;
+}
+
+.hero-class {
+  color: var(--premium-muted);
+}
+
+.hero-right > .hero-badge,
+.hero-right > .hero-schedule,
+.hero-right > .hero-compare-btn,
+.hero-right > .fav-btn {
+  min-height: 40px;
+  border-radius: 11px;
+  border-color: rgba(203, 213, 225, 0.72);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.94) 100%);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.045), 0 8px 18px rgba(15, 23, 42, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+.hero-right > .hero-badge {
+  border-color: color-mix(in srgb, var(--accent, #4f46e5) 24%, rgba(203, 213, 225, 0.72));
+}
+
+.stats-bar {
+  background: rgba(248, 251, 255, 0.78);
+  border-top: 1px solid rgba(255, 255, 255, 0.72);
+  border-bottom: 1px solid rgba(203, 213, 225, 0.64);
+}
+
+.stats-inner {
+  max-width: var(--content-max-wide);
+  width: min(var(--content-max-wide), calc(100% - 4rem));
+  margin-inline: auto;
+  border-inline: 1px solid rgba(203, 213, 225, 0.56);
+}
+
+.stat-item {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(248, 250, 252, 0.42) 100%);
+}
+
+.stat-label,
+.sec-cell-label,
+.quick-card-row-label {
+  letter-spacing: 0.105em;
+}
+
+.stat-value {
+  color: var(--premium-ink);
+  letter-spacing: -0.025em;
+}
+
+.drug-provenance {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(203, 213, 225, 0.7);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.sections {
+  gap: clamp(1rem, 2vw, 1.55rem);
+}
+
+.quick-prescribing-launch,
+.clinical-brief,
+.section,
+.siblings-panel {
+  border-color: var(--premium-rule);
+  border-radius: var(--premium-radius);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--premium-shadow-card);
+}
+
+.quick-prescribing-open {
+  border-radius: var(--premium-radius);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 251, 255, 0.96) 100%),
+    radial-gradient(circle at 4% 0%, color-mix(in srgb, var(--accent, #4f46e5) 8%, transparent) 0, transparent 12rem);
+}
+
+.quick-prescribing-open:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.045), 0 16px 32px rgba(15, 23, 42, 0.075);
+}
+
+.quick-prescribing-launch-icon,
+.clinical-brief-icon,
+.sec-type-label {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86);
+}
+
+.clinical-brief {
+  border-color: color-mix(in srgb, var(--summary-acc, #4f46e5) 32%, rgba(203, 213, 225, 0.72));
+}
+
+.clinical-brief-head,
+.section-head {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.9) 100%),
+    linear-gradient(90deg, color-mix(in srgb, var(--sec-acc, var(--accent, #4f46e5)) 5%, transparent) 0%, transparent 46%);
+}
+
+.clinical-brief-title,
+.section-title,
+.quick-prescribing-launch-title {
+  color: var(--premium-ink);
+  letter-spacing: -0.012em;
+}
+
+.clinical-brief-grid,
+.section-body-inner {
+  background: #ffffff;
+}
+
+.clinical-brief-label,
+.sec-cell-label {
+  color: color-mix(in srgb, var(--sec-acc, var(--accent, #4f46e5)) 74%, #334155);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--sec-acc, var(--accent, #4f46e5)) 6%, #f8fafc) 0%, #f8fafc 100%);
+}
+
+.clinical-brief-text,
+.sec-cell-value,
+.quick-card-row-value {
+  color: #172033;
+}
+
+.section[data-collapsed] .section-head {
+  background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+}
+
+.section:hover,
+.quick-prescribing-launch:hover,
+.clinical-brief:hover {
+  border-color: color-mix(in srgb, var(--sec-acc, var(--accent, #4f46e5)) 24%, var(--premium-rule));
+}
+
+.copy-action::before,
+.cell-copy::before,
+.quick-prescribing-copy-card::before,
+.cv-copy::before {
+  background: rgba(248, 250, 252, 0.72);
+  border: 1px solid rgba(203, 213, 225, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.copy-action:hover::before,
+.cell-copy:hover::before,
+.quick-prescribing-copy-card:hover::before,
+.cv-copy:hover::before {
+  background: #ffffff;
+  border-color: rgba(148, 163, 184, 0.64);
+}
+
+#paletteBackdrop,
+#favouritesBackdrop,
+#patientPanelBackdrop,
+#quickPrescribingBackdrop,
+#userGuideBackdrop {
+  background: rgba(15, 23, 42, 0.46);
+}
+
+#palettePanel,
+#favouritesPanelContent,
+#patientPanelContent,
+#quickPrescribingContent,
+#userGuideContent {
+  border-radius: 18px;
+  border-color: rgba(203, 213, 225, 0.68);
+  background-color: rgba(255, 255, 255, 0.985);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 251, 255, 0.9) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 28%);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(1.22);
+  -webkit-backdrop-filter: blur(18px) saturate(1.22);
+}
+
+#palettePanel .palette-search-wrap {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+.palette-chip,
+.palette-class-chip,
+#palettePanel .nav-item,
+.favourite-open {
+  border-radius: 12px;
+}
+
+#palettePanel .nav-item {
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.scroll-top-btn {
+  border: 1px solid rgba(203, 213, 225, 0.34);
+  background:
+    linear-gradient(180deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.92) 100%),
+    rgba(15, 23, 42, 0.88);
+  box-shadow: var(--premium-shadow-chrome);
+}
+
+.mobile-clinical-dock {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .drug-page {
+    padding-bottom: calc(5.6rem + env(safe-area-inset-bottom));
+  }
+
+  .hero {
+    padding-inline: 1rem;
+  }
+
+  .hero-inner {
+    gap: 0.58rem;
+  }
+
+  .section-nav-wrap {
+    background: rgba(248, 251, 255, 0.96);
+    box-shadow: 0 1px 0 rgba(203, 213, 225, 0.72);
+  }
+
+  .sec-nav-strip {
+    min-height: 44px;
+  }
+
+  .sec-nav-chip {
+    min-height: 40px;
+    border-radius: 999px;
+    font-weight: 700;
+    color: #475569;
+  }
+
+  .sec-nav-chip[aria-current="true"] {
+    color: #1e1b4b;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.045), 0 8px 18px rgba(15, 23, 42, 0.045);
+  }
+
+  .stats-bar {
+    background: rgba(248, 251, 255, 0.86);
+  }
+
+  .stats-inner {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.44);
+    border-inline: 0;
+  }
+
+  .sections {
+    padding-inline: 0.9rem;
+    gap: 1rem;
+  }
+
+  .clinical-footer {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+
+  .quick-prescribing-open,
+  .clinical-brief,
+  .section {
+    border-radius: 12px;
+  }
+
+  .mobile-clinical-dock {
+    position: fixed;
+    left: max(0.75rem, env(safe-area-inset-left));
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.72rem, env(safe-area-inset-bottom));
+    z-index: 96;
+    display: block;
+    pointer-events: none;
+    transition: transform 180ms ease, opacity 160ms ease;
+  }
+
+  .mobile-clinical-dock.compare-visible {
+    opacity: 0;
+    transform: translateY(calc(100% + 1rem));
+    pointer-events: none;
+  }
+
+  body:has(#palette.open) .mobile-clinical-dock,
+  body:has(#favouritesPanel.open) .mobile-clinical-dock,
+  body:has(#patientPanel.open) .mobile-clinical-dock,
+  body:has(#quickPrescribingPanel.open) .mobile-clinical-dock,
+  body:has(#userGuidePanel.open) .mobile-clinical-dock,
+  body:has(#compareView.open) .mobile-clinical-dock {
+    opacity: 0;
+    transform: translateY(calc(100% + 1rem));
+    pointer-events: none;
+  }
+
+  .mobile-dock-inner {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.18rem;
+    min-height: 60px;
+    padding: 0.32rem;
+    border: 1px solid rgba(203, 213, 225, 0.54);
+    border-radius: 22px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(248, 251, 255, 0.72) 100%),
+      rgba(255, 255, 255, 0.72);
+    box-shadow: 0 18px 48px rgba(15, 23, 42, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(20px) saturate(1.28);
+    -webkit-backdrop-filter: blur(20px) saturate(1.28);
+    pointer-events: auto;
+  }
+
+  .mobile-dock-item {
+    min-width: 0;
+    min-height: 50px;
+    padding: 0.34rem 0.16rem 0.3rem;
+    border: 1px solid transparent;
+    border-radius: 17px;
+    background: transparent;
+    color: #64748b;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.18rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.62rem;
+    font-weight: 750;
+    line-height: 1.05;
+    letter-spacing: -0.005em;
+    touch-action: manipulation;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease,
+      box-shadow 140ms ease,
+      transform 120ms ease;
+  }
+
+  .mobile-dock-item .sec-icon {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.8;
+  }
+
+  .mobile-dock-item:hover,
+  .mobile-dock-item:focus-visible {
+    color: #334155;
+    background: rgba(255, 255, 255, 0.58);
+  }
+
+  .mobile-dock-item:active {
+    transform: translateY(1px);
+  }
+
+  .mobile-dock-item[aria-current="page"] {
+    color: #1e1b4b;
+    border-color: color-mix(in srgb, var(--accent, #4f46e5) 18%, rgba(255, 255, 255, 0.6));
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, color-mix(in srgb, var(--accent, #4f46e5) 8%, #ffffff) 100%);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 18px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .mobile-dock-item[disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .scroll-top-btn {
+    bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 68px);
+    right: max(0.86rem, env(safe-area-inset-right));
+  }
+
+  .scroll-top-btn.compare-bar-visible {
+    bottom: 100px;
+  }
+
+  #palettePanel,
+  #favouritesPanelContent,
+  #patientPanelContent,
+  #quickPrescribingContent,
+  #userGuideContent {
+    border-radius: 20px 20px 0 0;
+  }
+}
+
+@media (max-width: 430px) {
+  #appBar {
+    padding-inline: 0.65rem;
+  }
+
+  .hero-name {
+    letter-spacing: -0.035em;
+  }
+
+  .hero-right > .hero-badge,
+  .hero-right > .hero-schedule,
+  .hero-right > .hero-compare-btn,
+  .hero-right > .fav-btn {
+    min-height: 44px;
+  }
+
+  .sticky-header.scrolled .hero-right > .hero-badge,
+  .sticky-header.scrolled .hero-right > .hero-schedule {
+    min-height: 34px;
+  }
+
+  .mobile-clinical-dock {
+    left: max(0.58rem, env(safe-area-inset-left));
+    right: max(0.58rem, env(safe-area-inset-right));
+  }
+
+  .mobile-dock-inner {
+    min-height: 58px;
+    border-radius: 21px;
+  }
+
+  .mobile-dock-item {
+    min-height: 48px;
+    border-radius: 16px;
+    font-size: 0.6rem;
+  }
+
+  .mobile-dock-item .sec-icon {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-clinical-dock {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  #palettePanel,
+  #favouritesPanelContent,
+  #patientPanelContent,
+  #quickPrescribingContent,
+  #userGuideContent,
+  .mobile-dock-inner {
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   PREMIUM FIDELITY PASS — clinical minimal glass chrome
+   ──────────────────────────────────────────────────
+   Final polish over the existing premium layer. Clinical content surfaces
+   stay solid; glass is reserved for app chrome, overlays, and controls.
+══════════════════════════════════════════════════ */
+:root {
+  --premium-bg: #eef5fc;
+  --premium-bg-2: #f8fbff;
+  --premium-ink: #07111f;
+  --premium-ink-2: #1e2f47;
+  --premium-muted: #5a6e88;
+  --premium-rule: rgba(186, 199, 216, 0.58);
+  --premium-rule-strong: rgba(148, 163, 184, 0.5);
+  --premium-glass: rgba(255, 255, 255, 0.84);
+  --premium-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.032), 0 14px 34px rgba(15, 23, 42, 0.058);
+  --premium-shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.028), 0 9px 24px rgba(15, 23, 42, 0.044);
+  --premium-shadow-chrome: 0 14px 42px rgba(15, 23, 42, 0.17), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  --premium-radius: 14px;
+  --premium-radius-sm: 10px;
+}
+
+html,
+body,
+#main {
+  background:
+    radial-gradient(circle at 18% -10%, rgba(255, 255, 255, 0.96) 0, rgba(255, 255, 255, 0) 32rem),
+    radial-gradient(circle at 88% 2%, rgba(224, 236, 251, 0.78) 0, rgba(224, 236, 251, 0) 26rem),
+    linear-gradient(180deg, #fbfdff 0%, var(--premium-bg) 76%, #e8f0f9 100%);
+}
+
+#appBar {
+  background-color: #f8fbff;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 250, 254, 0.92) 100%),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent, #4f46e5) 8%, transparent) 0%, transparent 38%, rgba(37, 99, 235, 0.035) 100%);
+  border-bottom: 1px solid rgba(203, 213, 225, 0.66);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 30px rgba(15, 23, 42, 0.078);
+}
+
+#appBar .appbar-wordmark,
+.appbar-wordmark {
+  color: #0b1526;
+  font-weight: 820;
+  letter-spacing: -0.036em;
+  text-shadow: none;
+}
+
+#currentDrugChip {
+  flex: 0 1 auto;
+  width: auto;
+  max-width: clamp(6.8rem, 10vw, 7.6rem);
+  margin-left: auto;
+  margin-right: 0.18rem;
+  text-align: right;
+  color: #64748b;
+  font-size: 0.74rem;
+  font-weight: 640;
+}
+
+#currentDrugChip.has-drug {
+  color: color-mix(in srgb, var(--accent, #4f46e5) 76%, #0f172a);
+}
+
+#currentDrugChip .chip-class {
+  color: #64748b;
+  opacity: 0.82;
+}
+
+#favouritesBtn,
+#patientBtn,
+#paletteBtn {
+  min-height: 36px;
+  border-radius: 12px;
+  border-color: rgba(203, 213, 225, 0.78);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 251, 255, 0.8) 100%),
+    rgba(255, 255, 255, 0.72);
+  color: #334155;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+#favouritesBtn:hover,
+#patientBtn:hover,
+#paletteBtn:hover,
+#favouritesBtn[aria-expanded="true"],
+#patientBtn[aria-expanded="true"],
+#paletteBtn[aria-expanded="true"] {
+  color: #0f172a;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f8fbff 100%),
+    #ffffff;
+  border-color: color-mix(in srgb, var(--accent, #4f46e5) 26%, rgba(203, 213, 225, 0.76));
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.045), 0 9px 20px rgba(15, 23, 42, 0.072), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+#favouritesBtn.has-favourites {
+  color: #92400e;
+  border-color: rgba(245, 158, 11, 0.34);
+  background: linear-gradient(180deg, rgba(255, 251, 235, 0.96) 0%, rgba(254, 243, 199, 0.62) 100%);
+}
+
+#patientBtn.has-context {
+  color: #065f46;
+  border-color: rgba(16, 185, 129, 0.34);
+  background: linear-gradient(180deg, rgba(236, 253, 245, 0.96) 0%, rgba(209, 250, 229, 0.58) 100%);
+}
+
+.palette-btn-kbd {
+  color: #475569;
+  border-color: rgba(148, 163, 184, 0.42);
+  background: rgba(241, 245, 249, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.favourites-count {
+  background: rgba(15, 23, 42, 0.08);
+  color: #334155;
+  border-color: rgba(148, 163, 184, 0.34);
+}
+
+#favouritesBtn.has-favourites .favourites-count {
+  background: #f59e0b;
+  color: #fff7ed;
+  border-color: rgba(245, 158, 11, 0.42);
+}
+
+.sticky-header {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom-color: rgba(203, 213, 225, 0.62);
+  filter: drop-shadow(0 10px 22px rgba(15, 23, 42, 0.055));
+}
+
+.sticky-header.scrolled {
+  background: rgba(255, 255, 255, 0.985);
+}
+
+.hero {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 8% -12%, color-mix(in srgb, var(--accent, #4f46e5) 10%, transparent) 0, transparent 17rem),
+    radial-gradient(circle at 92% 2%, rgba(226, 232, 240, 0.48) 0, transparent 19rem),
+    linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+}
+
+.hero-inner {
+  padding-block: clamp(1.18rem, 2.5vw, 1.85rem) clamp(1rem, 2vw, 1.45rem);
+}
+
+.hero-eyebrow {
+  color: color-mix(in srgb, var(--accent, #4f46e5) 78%, #172033);
+  font-weight: 820;
+  letter-spacing: 0.13em;
+}
+
+.hero-name {
+  color: #07111f;
+  letter-spacing: -0.046em;
+}
+
+.hero-class {
+  color: #52657e;
+  line-height: 1.46;
+}
+
+.hero-right > .hero-badge,
+.hero-right > .hero-schedule,
+.hero-right > .hero-compare-btn,
+.hero-right > .fav-btn {
+  border-radius: 13px;
+  border-color: rgba(203, 213, 225, 0.72);
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.035), 0 10px 22px rgba(15, 23, 42, 0.042), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.hero-right > .hero-compare-btn:hover,
+.hero-right > .fav-btn:hover {
+  border-color: color-mix(in srgb, var(--accent, #4f46e5) 26%, rgba(203, 213, 225, 0.72));
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.045), 0 12px 26px rgba(15, 23, 42, 0.065), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.hero-right > .hero-compare-btn,
+.hero-right > .fav-btn {
+  width: auto;
+  padding-inline: 0.82rem;
+}
+
+.hero-compare-btn::after,
+.fav-btn::after {
+  display: inline-block;
+  margin-left: 0.42rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: currentColor;
+  opacity: 1;
+}
+
+.hero-compare-btn::after {
+  content: "Add";
+}
+
+.fav-btn::after {
+  content: "Favourite";
+}
+
+.stats-bar {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(248, 251, 255, 0.86) 100%);
+}
+
+.stats-inner {
+  border-inline-color: rgba(203, 213, 225, 0.44);
+}
+
+.stat-item {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(248, 251, 255, 0.5) 100%);
+}
+
+.stat-label,
+.clinical-brief-label,
+.sec-cell-label,
+.quick-card-row-label {
+  font-weight: 820;
+  letter-spacing: 0.092em;
+}
+
+.drug-provenance {
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 251, 255, 0.76) 100%);
+}
+
+.quick-prescribing-launch,
+.clinical-brief,
+.section,
+.siblings-panel,
+.user-guide-launch-panel {
+  border-color: rgba(186, 199, 216, 0.58);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.028), 0 14px 34px rgba(15, 23, 42, 0.052);
+}
+
+.clinical-brief {
+  border-color: color-mix(in srgb, var(--summary-acc, #4f46e5) 26%, rgba(186, 199, 216, 0.6));
+}
+
+.clinical-brief-head,
+.section-head,
+.quick-prescribing-launch-head {
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f8fbff 100%),
+    linear-gradient(90deg, color-mix(in srgb, var(--sec-acc, var(--accent, #4f46e5)) 5%, transparent) 0%, transparent 50%);
+}
+
+.clinical-brief-head {
+  padding-block: 1.02rem;
+}
+
+.clinical-brief-title,
+.section-title,
+.quick-prescribing-launch-title {
+  letter-spacing: -0.018em;
+}
+
+.clinical-brief-grid,
+.section-body-inner {
+  background: #ffffff;
+}
+
+.clinical-brief-item,
+.sec-cell,
+.quick-card-row {
+  border-color: rgba(226, 232, 240, 0.88);
+}
+
+.clinical-brief-label,
+.sec-cell-label {
+  color: color-mix(in srgb, var(--sec-acc, var(--accent, #4f46e5)) 68%, #334155);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--sec-acc, var(--accent, #4f46e5)) 4%, #fbfdff) 0%, #f8fbff 100%);
+}
+
+.clinical-brief-text,
+.sec-cell-value,
+.quick-card-row-value {
+  color: #172033;
+  line-height: 1.62;
+}
+
+.copy-action::before,
+.cell-copy::before,
+.quick-prescribing-copy-card::before,
+.cv-copy::before {
+  background: rgba(241, 245, 249, 0.72);
+  border-color: rgba(203, 213, 225, 0.68);
+}
+
+.copy-action:hover::before,
+.cell-copy:hover::before,
+.quick-prescribing-copy-card:hover::before,
+.cv-copy:hover::before {
+  background: color-mix(in srgb, var(--accent, #4f46e5) 8%, #ffffff);
+  border-color: color-mix(in srgb, var(--accent, #4f46e5) 28%, rgba(203, 213, 225, 0.7));
+}
+
+#paletteBackdrop,
+#favouritesBackdrop,
+#patientPanelBackdrop,
+#quickPrescribingBackdrop,
+#userGuideBackdrop {
+  background:
+    radial-gradient(circle at 50% 8%, rgba(96, 165, 250, 0.14) 0, transparent 24rem),
+    rgba(15, 23, 42, 0.42);
+}
+
+#palettePanel,
+#favouritesPanelContent,
+#patientPanelContent,
+#quickPrescribingContent,
+#userGuideContent {
+  border-color: rgba(203, 213, 225, 0.66);
+  background-color: rgba(255, 255, 255, 0.99);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(249, 252, 255, 0.94) 100%),
+    radial-gradient(circle at 18% 0%, rgba(219, 234, 254, 0.38) 0, transparent 18rem);
+  box-shadow: 0 24px 72px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+}
+
+#palettePanel .palette-search-wrap {
+  border-color: rgba(186, 199, 216, 0.68);
+  background: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 1px 2px rgba(15, 23, 42, 0.035);
+}
+
+.palette-chip,
+.palette-class-chip {
+  border-color: rgba(203, 213, 225, 0.72);
+  background: rgba(255, 255, 255, 0.76);
+}
+
+#palettePanel .nav-item,
+.favourite-open {
+  border-color: rgba(226, 232, 240, 0.88);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86);
+}
+
+#palettePanel .nav-item:hover,
+#palettePanel .nav-item.active {
+  border-color: color-mix(in srgb, var(--accent, #4f46e5) 24%, rgba(203, 213, 225, 0.72));
+  background: #ffffff;
+}
+
+.scroll-top-btn {
+  background:
+    linear-gradient(180deg, rgba(51, 65, 85, 0.94) 0%, rgba(15, 23, 42, 0.94) 100%);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+@media (max-width: 768px) {
+  #appBar {
+    min-height: calc(54px + env(safe-area-inset-top));
+    padding-top: env(safe-area-inset-top);
+    padding-inline: max(0.82rem, env(safe-area-inset-left)) max(0.82rem, env(safe-area-inset-right));
+    gap: 0.48rem;
+  }
+
+  #appBar .appbar-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.54rem;
+    color: #0b1526;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #appBar .appbar-wordmark::before {
+    content: "";
+    width: 1.24rem;
+    height: 1.24rem;
+    border-radius: 0.42rem;
+    flex: 0 0 auto;
+    background:
+      linear-gradient(#ffffff, #ffffff) 50% 0.26rem / 0.3rem 0.72rem no-repeat,
+      linear-gradient(#ffffff, #ffffff) 0.26rem 50% / 0.72rem 0.3rem no-repeat,
+      linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+    box-shadow: 0 7px 16px rgba(225, 29, 72, 0.2);
+  }
+
+  #currentDrugChip {
+    display: none;
+  }
+
+  #favouritesBtn,
+  #patientBtn,
+  #paletteBtn {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 14px;
+  }
+
+  .hero {
+    padding-inline: 0.9rem;
+  }
+
+  .hero-inner {
+    padding-block: 1rem 0.86rem;
+    gap: 0.66rem;
+  }
+
+  .hero-content {
+    gap: 0.3rem;
+  }
+
+  .hero-name {
+    line-height: 1.04;
+  }
+
+  .hero-class {
+    font-size: 0.9rem;
+  }
+
+  .section-nav-wrap {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 251, 255, 0.96) 100%);
+    border-bottom: 1px solid rgba(203, 213, 225, 0.64);
+  }
+
+  .sec-nav-strip {
+    gap: 0.42rem;
+    padding-block: 0.38rem;
+  }
+
+  .sec-nav-chip {
+    min-height: 38px;
+    padding-inline: 0.78rem;
+    border-color: rgba(203, 213, 225, 0.6);
+    background: rgba(255, 255, 255, 0.62);
+  }
+
+  .sec-nav-chip[aria-current="true"] {
+    background: #ffffff;
+    border-color: color-mix(in srgb, var(--accent, #4f46e5) 22%, rgba(203, 213, 225, 0.72));
+  }
+
+  .stats-inner {
+    background: rgba(255, 255, 255, 0.58);
+  }
+
+  .sections {
+    padding-inline: 0.86rem;
+    gap: 1.05rem;
+  }
+
+  .clinical-brief-head,
+  .section-head,
+  .quick-prescribing-launch-head {
+    padding-inline: 0.92rem;
+  }
+
+  .clinical-brief-text,
+  .sec-cell-value,
+  .quick-card-row-value {
+    line-height: 1.58;
+  }
+
+  .mobile-dock-inner {
+    min-height: 56px;
+    padding: 0.28rem;
+    border-radius: 21px;
+    border-color: rgba(203, 213, 225, 0.52);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(248, 251, 255, 0.68) 100%),
+      rgba(255, 255, 255, 0.68);
+    box-shadow: 0 14px 42px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  }
+
+  .mobile-dock-item {
+    min-height: 46px;
+    border-radius: 16px;
+    color: #64748b;
+    font-size: 0.59rem;
+    gap: 0.16rem;
+  }
+
+  .mobile-dock-item .sec-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .mobile-dock-item[aria-current="page"] {
+    color: color-mix(in srgb, var(--accent, #4f46e5) 78%, #0f172a);
+    background:
+      linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--accent, #4f46e5) 7%, #ffffff) 100%);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.035), 0 7px 16px rgba(15, 23, 42, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  }
+
+  .drug-page {
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  }
+
+  .clinical-footer {
+    padding-bottom: calc(5.65rem + env(safe-area-inset-bottom));
+  }
+
+  .scroll-top-btn {
+    bottom: calc(max(0.72rem, env(safe-area-inset-bottom)) + 62px);
+  }
+}
+
+@media (max-width: 430px) {
+  #appBar {
+    padding-inline: max(0.62rem, env(safe-area-inset-left)) max(0.62rem, env(safe-area-inset-right));
+  }
+
+  .hero-right {
+    gap: 0.42rem;
+  }
+
+  .hero-right > .hero-badge,
+  .hero-right > .hero-schedule,
+  .hero-right > .hero-compare-btn,
+  .hero-right > .fav-btn {
+    border-radius: 12px;
+  }
+
+  .hero-right > .hero-compare-btn {
+    min-width: 74px;
+  }
+
+  .hero-right > .fav-btn {
+    min-width: 104px;
+  }
+
+  .sticky-header.scrolled .hero-compare-btn::after,
+  .sticky-header.scrolled .fav-btn::after {
+    display: none;
+  }
+
+  .mobile-clinical-dock {
+    left: max(0.5rem, env(safe-area-inset-left));
+    right: max(0.5rem, env(safe-area-inset-right));
+    bottom: max(0.56rem, env(safe-area-inset-bottom));
+  }
+
+  .mobile-dock-inner {
+    min-height: 55px;
+    border-radius: 20px;
+  }
+
+  .mobile-dock-item {
+    min-height: 45px;
+    border-radius: 15px;
+    font-size: 0.58rem;
+  }
+}
+
+@media (max-width: 360px) {
+  #appBar .appbar-wordmark {
+    font-size: 0.88rem;
+    max-width: 8rem;
+  }
+
+  .hero-compare-btn::after,
+  .fav-btn::after {
+    display: none;
+  }
+
+  .hero-right > .hero-compare-btn,
+  .hero-right > .fav-btn {
+    width: 44px;
+    min-width: 44px;
+    padding-inline: 0;
+  }
+}
+
+.clinical-footer .user-guide-launch-panel {
+  width: auto;
+  min-height: 0;
+  margin: 1.05rem auto 1.15rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.clinical-footer .user-guide-open {
+  min-height: 42px;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 251, 255, 0.72) 100%),
+    rgba(255, 255, 255, 0.72);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.045), 0 8px 20px rgba(15, 23, 42, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+@media (max-width: 768px) {
+  .clinical-footer .user-guide-launch-panel {
+    width: fit-content;
+    max-width: calc(100% - 2rem);
+    margin-top: 1.08rem;
+    margin-bottom: 1.45rem;
+    padding: 0;
+  }
+
+  .clinical-footer .user-guide-open {
+    min-width: 104px;
+    height: 42px;
+    padding-inline: 1rem;
+  }
+}
+
+/* Final compact app-bar grouping: keep the brand left and the three
+   action icons as one right-aligned cluster on mobile/tablet chrome. */
+@media (max-width: 768px) {
+  #appBar {
+    justify-content: flex-start;
+    gap: 0.38rem;
+  }
+
+  #appBar .appbar-wordmark {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+
+  #currentDrugChip {
+    display: none;
+  }
+
+  #favouritesBtn {
+    margin-left: auto;
+  }
+
+  #patientBtn,
+  #paletteBtn {
+    margin-left: 0;
+  }
+
+  #favouritesBtn,
+  #patientBtn,
+  #paletteBtn {
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+
+  #favouritesBtnText,
+  #patientBtnText,
+  #paletteBtn .palette-btn-text,
+  #paletteBtn .palette-btn-kbd {
+    display: none;
+  }
+
+  #favouritesBtn .favourites-btn-icon,
+  #patientBtn > svg,
+  #paletteBtn > svg {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+  }
+}
+
+/* Mobile edge cleanup: keep touch scrolling but remove desktop-style
+   scroll thumbs/tracks that can appear as stray grey bars in phone previews. */
+@media (max-width: 768px) {
+  html,
+  body,
+  #main,
+  .sec-nav-strip,
+  .siblings-cards,
+  .hero-right,
+  .stats-inner {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  #main::-webkit-scrollbar,
+  .sec-nav-strip::-webkit-scrollbar,
+  .siblings-cards::-webkit-scrollbar,
+  .hero-right::-webkit-scrollbar,
+  .stats-inner::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+    background: transparent;
+  }
+
+  .section-nav-wrap {
+    overflow: hidden;
+  }
+
+  .sec-nav-strip {
+    padding-inline: max(0.72rem, env(safe-area-inset-left)) max(0.72rem, env(safe-area-inset-right));
+    scroll-padding-inline: max(0.72rem, env(safe-area-inset-left)) max(0.72rem, env(safe-area-inset-right));
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .section-nav-wrap::before,
+  .section-nav-wrap::after {
+    width: 1.35rem;
+    opacity: 0.95;
+  }
+
+  .siblings-panel {
+    overflow: hidden;
+  }
+
+  .siblings-cards {
+    margin-inline: -0.08rem;
+    padding-inline: 0.08rem 0.56rem;
+    scroll-padding-inline: 0.08rem 0.56rem;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ══════════════════════════════════════════════════
    PRINT — Clinical reference output
    ──────────────────────────────────────────────────
    Doctors and pharmacists frequently print individual drug pages for
@@ -9367,6 +10615,7 @@ textarea:focus-visible {
   #quickPrescribingPanel,
   #userGuidePanel,
   .scroll-top-btn,
+  .mobile-clinical-dock,
   #compareView,
   .compare-bar,
   #patientPanel,

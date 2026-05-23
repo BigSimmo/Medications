@@ -1682,6 +1682,40 @@ if (typeof document !== 'undefined') (() => {
     return `<nav id="sectionNav" class="section-nav-wrap" aria-label="Page sections"${accentStyle}><div class="sec-nav-strip">${chips}${collapseBtn}</div></nav>`;
   };
 
+  const renderMobileClinicalDock = (sections, accent) => {
+    if (!sections || sections.length <= 3) return '';
+    const findTarget = (types) => {
+      const index = sections.findIndex(sec => types.includes(sec.type));
+      if (index < 0) return null;
+      const sec = sections[index];
+      return { id: `sec-${sec.type}-${index}`, type: sec.type };
+    };
+    const items = [
+      { key: 'summary', label: 'Summary', icon: SEC_ICONS.summary, types: ['summary'], target: findTarget(['summary']) },
+      { key: 'safety', label: 'Safety', icon: SEC_ICONS.risk, types: ['risk', 'contra', 'safe'], target: findTarget(['risk', 'contra', 'safe']) },
+      { key: 'dosing', label: 'Dosing', icon: SEC_ICONS.dose, types: ['dose'], target: findTarget(['dose']) },
+      { key: 'monitor', label: 'Monitor', icon: SEC_ICONS.mon, types: ['mon'], target: findTarget(['mon']) },
+      {
+        key: 'search',
+        label: 'Search',
+        icon: `<svg class="sec-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><circle cx="7" cy="7" r="4.8"/><line x1="10.7" y1="10.7" x2="14" y2="14"/></svg>`,
+        search: true,
+      },
+    ];
+    const buttons = items.map(item => {
+      if (item.search) {
+        return `<button type="button" class="mobile-dock-item mobile-dock-search" data-dock-key="${item.key}" data-dock-search="true" aria-label="Search medications">${item.icon}<span>${item.label}</span></button>`;
+      }
+      const disabled = !item.target;
+      const targetAttrs = disabled
+        ? ' aria-disabled="true" disabled'
+        : ` data-sec-id="${escHtml(item.target.id)}" data-dock-types="${escHtml(item.types.join(','))}" aria-label="Jump to ${escHtml(item.label)}"`;
+      return `<button type="button" class="mobile-dock-item"${targetAttrs} data-dock-key="${escHtml(item.key)}">${item.icon}<span>${escHtml(item.label)}</span></button>`;
+    }).join('');
+    const accentStyle = accent ? ` style="--accent:${escHtml(accent)};--accent-wash:${escHtml(accent)}12"` : '';
+    return `<nav id="mobileClinicalDock" class="mobile-clinical-dock" aria-label="Primary medication shortcuts"${accentStyle}><div class="mobile-dock-inner">${buttons}</div></nav>`;
+  };
+
   const setupSectionNav = () => {
     if (sectionObserver) { sectionObserver.disconnect(); sectionObserver = null; }
     if (sectionNavScrollCleanup) { sectionNavScrollCleanup(); sectionNavScrollCleanup = null; }
@@ -1697,6 +1731,8 @@ if (typeof document !== 'undefined') (() => {
     if (!navEl) return;
     const chips = Array.from(navEl.querySelectorAll('.sec-nav-chip'));
     if (!chips.length) return;
+    const mobileDock = document.getElementById('mobileClinicalDock');
+    const dockItems = mobileDock ? Array.from(mobileDock.querySelectorAll('.mobile-dock-item[data-sec-id]')) : [];
 
     const pairs = chips.map(chip => ({ chip, el: document.getElementById(chip.dataset.secId) })).filter(p => p.el);
 
@@ -1737,8 +1773,15 @@ if (typeof document !== 'undefined') (() => {
     const setActiveChip = (chip) => {
       if (!chip) return;
       activeSecId = chip.dataset.secId || null;
+      const activeType = chip.dataset.secType || '';
       chips.forEach(c => c.removeAttribute('aria-current'));
       chip.setAttribute('aria-current', 'true');
+      dockItems.forEach(item => {
+        const types = (item.dataset.dockTypes || '').split(',').filter(Boolean);
+        const matches = item.dataset.secId === activeSecId || types.includes(activeType);
+        if (matches) item.setAttribute('aria-current', 'page');
+        else item.removeAttribute('aria-current');
+      });
       keepChipInView(chip);
     };
     const lockActiveChip = (chip, ms = 900) => {
@@ -1769,7 +1812,10 @@ if (typeof document !== 'undefined') (() => {
         }
       }
       const newId = activePair ? activePair.chip.dataset.secId : null;
-      if (!newId) return;
+      if (!newId) {
+        if (!activeSecId) setActiveChip(chips[0]);
+        return;
+      }
       if (newId === activeSecId) return;
       setActiveChip(activePair.chip);
     };
@@ -1922,6 +1968,17 @@ if (typeof document !== 'undefined') (() => {
       const targetId = chip.dataset.secId;
       if (targetId && sectionNavNavigate) sectionNavNavigate(targetId);
     }, { passive: false });
+
+    mobileDock?.addEventListener('click', (e) => {
+      const item = e.target.closest('.mobile-dock-item');
+      if (!item) return;
+      if (item.dataset.dockSearch === 'true') {
+        openPalette();
+        return;
+      }
+      const targetId = item.dataset.secId;
+      if (targetId && sectionNavNavigate) sectionNavNavigate(targetId);
+    }, { passive: true });
   };
 
   const jumpToClinicalSection = (secType, secIdx) => {
@@ -2127,6 +2184,7 @@ if (typeof document !== 'undefined') (() => {
           </div>
         </div>
         ${renderSectionNav(drug.sections, drug.accent)}
+        ${renderMobileClinicalDock(drug.sections, drug.accent)}
         <div id="patientAlertRegion" class="patient-alert-region" hidden>
           <div id="patientAlertBanner" class="patient-alert-banner" hidden></div>
         </div>
@@ -2161,6 +2219,7 @@ if (typeof document !== 'undefined') (() => {
 
     applyPatientContext();
     updateCompareToggleBtn();
+    updateCompareBar();
 
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
@@ -2996,14 +3055,17 @@ if (typeof document !== 'undefined') (() => {
     const bar = document.getElementById('compareBar');
     if (!bar) return;
     const scrollBtn = document.getElementById('scrollTopBtn');
+    const mobileDock = document.getElementById('mobileClinicalDock');
     if (compareList.length === 0) {
       bar.classList.remove('visible');
       if (scrollBtn) scrollBtn.classList.remove('compare-bar-visible');
+      if (mobileDock) mobileDock.classList.remove('compare-visible');
       updateCompareToggleBtn();
       return;
     }
     bar.classList.add('visible');
     if (scrollBtn) scrollBtn.classList.add('compare-bar-visible');
+    if (mobileDock) mobileDock.classList.add('compare-visible');
 
     // Slot indicator dots (filled = drug added, empty = available slot)
     const slotsEl = document.getElementById('compareBarSlots');

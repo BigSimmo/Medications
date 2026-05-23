@@ -1318,6 +1318,65 @@ test('mobile sticky hero enters compact state and shrinks action icons on scroll
   expect(restored.scrolled, 'header restores expanded state at the top').toBe(false);
 });
 
+test('premium mobile dock provides primary shortcuts without obscuring overlays', async ({ page }) => {
+  await loadDrug(page, 'naltrexone');
+  const viewportWidth = page.viewportSize()?.width ?? 1280;
+  const dock = page.locator('#mobileClinicalDock');
+
+  if (viewportWidth > 768) {
+    await expect(dock).toBeHidden();
+    return;
+  }
+
+  await expect(dock).toBeVisible();
+  await expect(dock.locator('.mobile-dock-item')).toHaveCount(5);
+  await expect(dock).toContainText('Summary');
+  await expect(dock).toContainText('Safety');
+  await expect(dock).toContainText('Dosing');
+  await expect(dock).toContainText('Monitor');
+  await expect(dock).toContainText('Search');
+  await expectMobileTouchTargets(page, 'premium mobile dock', ['#mobileClinicalDock .mobile-dock-item']);
+
+  const initialDockFit = await dock.evaluate((el) => {
+    const rect = el.getBoundingClientRect();
+    const inner = el.querySelector<HTMLElement>('.mobile-dock-inner')?.getBoundingClientRect();
+    return {
+      left: Math.round(rect.left),
+      right: Math.round(rect.right),
+      bottom: Math.round(rect.bottom),
+      viewportWidth: window.innerWidth,
+      viewportHeight: window.innerHeight,
+      innerHeight: inner ? Math.round(inner.height) : 0,
+    };
+  });
+  expect(initialDockFit.left, 'dock should stay inside the left viewport edge').toBeGreaterThanOrEqual(0);
+  expect(initialDockFit.right, 'dock should stay inside the right viewport edge').toBeLessThanOrEqual(
+    initialDockFit.viewportWidth,
+  );
+  expect(initialDockFit.bottom, 'dock should stay inside the bottom viewport edge').toBeLessThanOrEqual(
+    initialDockFit.viewportHeight,
+  );
+  expect(initialDockFit.innerHeight, 'dock should remain compact').toBeLessThanOrEqual(76);
+
+  const summaryDockItem = dock.locator('[data-dock-key="summary"]');
+  await expect(summaryDockItem).toHaveAttribute('aria-current', 'page');
+
+  const dosingDockItem = dock.locator('[data-dock-key="dosing"]');
+  await dosingDockItem.click();
+  await expect(dosingDockItem).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('.sec-nav-chip[data-sec-type="dose"]')).toHaveAttribute('aria-current', 'true');
+
+  await dock.locator('[data-dock-key="search"]').click();
+  await expect(page.locator('#palette')).toHaveAttribute('aria-hidden', 'false');
+  await expect(dock, 'dock should visually yield while palette is open').toHaveCSS('opacity', '0');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#palette')).toHaveAttribute('aria-hidden', 'true');
+
+  await page.locator('#compareToggleBtn').click();
+  await expect(page.locator('#compareBar')).toHaveClass(/visible/);
+  await expect(dock).toHaveClass(/compare-visible/);
+});
+
 test('restrained polish keeps sticky layers, hero actions, palette, and floating controls readable', async ({ page }) => {
   await loadDrug(page, 'naltrexone');
 
