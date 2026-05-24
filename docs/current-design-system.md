@@ -85,15 +85,14 @@ Canonical direction:
 - Focus rings: visible, cool blue/violet, not colour-only.
 - Risk and safety colours: preserve semantic meaning; use refinement around them rather than replacing them.
 
-Current token families to investigate before consolidation:
+Current token source:
 
-- Base tokens such as `--ink`, `--surface`, `--muted`, `--rule`.
-- Premium tokens such as `--premium-*`.
-- Product tokens such as `--product-*`.
-- Finish tokens such as `--finish-*`.
-- Converter quick reference tokens such as `--cc-*`.
+- The main SPA now keeps one top-level `:root` block in `artifacts/api-server/static/drug-guide.css`.
+- New CSS should prefer base tokens such as `--ink`, `--surface`, `--muted`, `--rule`, and the current-state `--finish-*` tokens.
+- Legacy alias families such as `--premium-*`, `--product-*`, `--ui-*`, and `--cc-*` remain only for compatibility while older selectors are retired.
+- Converter quick reference tokens in `converter-quickref.ts` are isolated and should not be merged blindly.
 
-These token families overlap and should be consolidated only after computed-style baselines prove the rendered result is unchanged.
+`color-mix()` is an intentional modern-browser dependency for accent blending. Broad static fallbacks are deferred unless older hospital-managed browsers or WebViews become a supported target.
 
 ## Typography
 
