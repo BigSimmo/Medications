@@ -12,7 +12,8 @@ interface RectInfo {
 }
 
 async function loadDrug(page: Page, slug: string): Promise<void> {
-  await page.goto(`/#${slug}`);
+  await page.goto(`/#${slug}`, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('html')).toHaveAttribute('data-drug-guide-ready', 'true', { timeout: 15_000 });
   await expect(page.locator('.hero-name')).toBeVisible({ timeout: 15_000 });
   await expect(page.locator('.stat-item').first()).toBeVisible({ timeout: 10_000 });
   await page.evaluate(() => {

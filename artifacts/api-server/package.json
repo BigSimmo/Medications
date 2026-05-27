@@ -22,6 +22,7 @@
     "test:layout-bugs-fast": "playwright test --config playwright.layout-bugs-fast.config.ts",
     "test:layout-bugs-critical": "playwright test --config playwright.layout-bugs-critical.config.ts",
     "test:layout-bugs": "playwright test --config playwright.layout-bugs.config.ts",
+    "test:computed-style-baseline": "node tests/computed-style-baseline.mjs",
     "test:all-drugs-layout": "playwright test --config playwright.all-drugs.config.ts",
     "test:edited-drugs-layout": "playwright test --config playwright.edited-drugs.config.ts"
   },

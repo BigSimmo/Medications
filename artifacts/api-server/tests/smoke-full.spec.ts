@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { ensurePaletteOpen, goHome, loadDrug, loadDrugBySearch } from './smoke-helpers';
+import { ensurePaletteOpen, goHome, loadDrug, loadDrugBySearch, openPalette } from './smoke-helpers';
 
 // ─── Drug search & section load ───────────────────────────────────────────────
 
@@ -9,9 +9,7 @@ test.describe('Drug search and section load', () => {
   test('command palette opens, drug list loads, and first drug can be selected', async ({ page }) => {
     await goHome(page);
 
-    // Open palette via button
-    await page.locator('#paletteBtn').click();
-    await expect(page.locator('#palette')).toHaveAttribute('aria-hidden', 'false');
+    await openPalette(page);
 
     // Drug list must have populated from the API
     const items = page.locator('#paletteList .nav-item');

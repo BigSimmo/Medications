@@ -685,8 +685,6 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   animation: heroTooltipFade 0.14s ease-out;
 }
 .hero-tooltip[hidden] { display: none; }
-.hero-tooltip-title { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; color: #93c5fd; font-weight: 700; }
-.hero-tooltip-body { color: #e2e8f0; }
 @keyframes heroTooltipFade { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
 /* ══════════════════════════════════════════════════
@@ -2228,11 +2226,6 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   gap: 1rem;
   align-items: start;
 }
-.user-guide-items {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem;
-}
 .user-guide-item {
   min-width: 0;
   border: 1px solid rgba(226,232,240,0.9);
@@ -2310,9 +2303,6 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   .user-guide-layout {
     grid-template-columns: 1fr;
     gap: 0.82rem;
-  }
-  .user-guide-items {
-    grid-template-columns: 1fr;
   }
   .user-guide-item {
     padding: 0.72rem 0.76rem;
@@ -3950,9 +3940,6 @@ textarea:focus-visible {
   letter-spacing: 0.12em;
 }
 
-.quick-launch-tag,
-
-
 .quick-prescribing-badge,
 
 
@@ -3960,9 +3947,6 @@ textarea:focus-visible {
 
 
 .summary-start-badge,
-
-
-.drug-badge,
 
 
 .badge {
@@ -4195,8 +4179,7 @@ textarea:focus-visible {
 
 .pp-field input,
 .pp-field select,
-#paletteInput,
-#favouritesSearchInput {
+#paletteInput {
   border-color: var(--cc-border);
   border-radius: var(--cc-radius-md);
   background: #ffffff;
@@ -4219,27 +4202,16 @@ textarea:focus-visible {
 .nav-item,
 
 
-.favourite-row,
-
-
-.user-guide-item,
-
-
 .quick-prescribing-row {
   border-radius: var(--cc-radius-md);
 }
 
 .nav-item:hover,
-.favourite-row:hover,
-.user-guide-item:hover,
 .quick-prescribing-row:hover {
   background: var(--cc-surface-soft);
 }
 
-.quick-prescribing-row,
-
-
-.user-guide-item {
+.quick-prescribing-row {
   border-color: var(--cc-border);
 }
 
@@ -4408,26 +4380,6 @@ textarea:focus-visible {
     "start groups"
     "available groups";
   gap: 0.9rem;
-}
-
-.user-guide-items {
-  display: grid;
-  gap: 0.55rem;
-  padding: 0.68rem;
-}
-
-.user-guide-item {
-  padding: 0.72rem;
-  border: 1px solid var(--cc-border);
-  background: linear-gradient(180deg, #fff, #f8fafc);
-}
-
-.user-guide-item-kicker {
-  margin-bottom: 0.25rem;
-  color: var(--accent, var(--cc-primary));
-  font: 800 0.55rem 'Geist Mono', monospace;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .user-guide-note {
@@ -4887,9 +4839,7 @@ textarea:focus-visible {
 }
 
 .clinical-brief-head,
-.quick-prescribing-head-actions,
-.cv-toolbar,
-.cv-decision-summary-head {
+.quick-prescribing-head-actions {
   gap: 0.75rem;
 }
 
@@ -5038,15 +4988,6 @@ textarea:focus-visible {
 
 .user-guide-layout {
   gap: 0.72rem;
-}
-
-.user-guide-items {
-  padding: 0.56rem;
-}
-
-.user-guide-item {
-  padding: 0.56rem 0.62rem;
-  border-radius: 12px;
 }
 
 @media (max-width: 900px) {
@@ -5385,27 +5326,6 @@ textarea:focus-visible {
   gap: 0.58rem;
 }
 
-.user-guide-items {
-  padding: 0.48rem;
-  gap: 0.4rem;
-}
-
-.user-guide-item {
-  padding: 0.48rem 0.52rem;
-  border-radius: 10px;
-  background: #ffffff;
-  box-shadow: none;
-}
-
-.user-guide-item-title {
-  font-size: 0.78rem;
-}
-
-.user-guide-item-text {
-  font-size: 0.69rem;
-  line-height: 1.32;
-}
-
 .user-guide-note {
   margin-top: 0.58rem;
   padding: 0.58rem 0.66rem;
@@ -5508,10 +5428,6 @@ textarea:focus-visible {
 
   .user-guide-layout {
     gap: 0.5rem;
-  }
-
-  .user-guide-items {
-    padding: 0.42rem;
   }
 
   .user-guide-item {
@@ -5806,10 +5722,6 @@ textarea:focus-visible {
 
 #userGuideBody {
   padding: 0.62rem 0.72rem 0.74rem;
-}
-
-.user-guide-item {
-  padding: 0.44rem 0.5rem;
 }
 
 @media (min-width: 901px) {
@@ -6387,51 +6299,6 @@ textarea:focus-visible {
   align-items: start;
 }
 
-.site-guide-start {
-  grid-area: auto;
-  position: sticky;
-  top: 0;
-}
-
-.user-guide-items {
-  display: grid;
-  gap: 0.34rem;
-  padding: 0.52rem;
-}
-
-.user-guide-item {
-  padding: 0.54rem 0.58rem;
-  border: 0;
-  border-bottom: 1px solid rgba(226, 232, 240, 0.82);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.user-guide-item:last-child {
-  border-bottom: 0;
-}
-
-.user-guide-item-title {
-  font-size: 0.84rem;
-  line-height: 1.18;
-  letter-spacing: -0.012em;
-}
-
-.user-guide-item-text {
-  margin-top: 0.16rem;
-  font-size: 0.72rem;
-  line-height: 1.32;
-  color: #52637a;
-}
-
-.user-guide-item-kicker {
-  margin-bottom: 0.16rem;
-  color: #4f46e5;
-  font-size: 0.52rem;
-  letter-spacing: 0.13em;
-}
-
 .user-guide-note {
   margin-top: 0.78rem;
   padding: 0.68rem 0.78rem;
@@ -6453,9 +6320,6 @@ textarea:focus-visible {
     grid-template-areas: none;
   }
 
-  .site-guide-start {
-    position: static;
-  }
 }
 
 @media (max-width: 600px) {
@@ -6501,18 +6365,6 @@ textarea:focus-visible {
     font-size: 0.75rem;
   }
 
-  .user-guide-items {
-    gap: 0.28rem;
-    padding: 0.44rem;
-  }
-
-  .user-guide-item {
-    padding: 0.46rem 0.5rem;
-  }
-
-  .user-guide-item-text {
-    font-size: 0.69rem;
-  }
 }
 
 /* ══════════════════════════════════════════════════
@@ -6653,10 +6505,6 @@ textarea:focus-visible {
   font-size: 0.82rem;
   line-height: 1.42;
   color: #52637a;
-}
-
-.user-guide-item-kicker {
-  display: none;
 }
 
 .user-guide-note {
@@ -7800,11 +7648,6 @@ textarea:focus-visible {
   padding: 0.82rem 1rem;
 }
 
-.quick-prescribing-launch-icon {
-  flex: 0 0 auto;
-}
-
-.quick-prescribing-launch-title,
 .clinical-brief-title,
 .section-title {
   letter-spacing: 0;
@@ -8635,8 +8478,6 @@ body,
   box-shadow: 0 2px 4px rgba(15, 23, 42, 0.045), 0 16px 32px rgba(15, 23, 42, 0.075);
 }
 
-.quick-prescribing-launch-icon,
-.clinical-brief-icon,
 .sec-type-label {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86);
 }
@@ -8653,8 +8494,7 @@ body,
 }
 
 .clinical-brief-title,
-.section-title,
-.quick-prescribing-launch-title {
+.section-title {
   color: var(--premium-ink);
   letter-spacing: -0.012em;
 }
@@ -9227,8 +9067,7 @@ body,
 }
 
 .clinical-brief-head,
-.section-head,
-.quick-prescribing-launch-head {
+.section-head {
   background:
     linear-gradient(180deg, #ffffff 0%, #f8fbff 100%),
     linear-gradient(90deg, color-mix(in srgb, var(--sec-acc, var(--accent, #4f46e5)) 5%, transparent) 0%, transparent 50%);
@@ -9239,8 +9078,7 @@ body,
 }
 
 .clinical-brief-title,
-.section-title,
-.quick-prescribing-launch-title {
+.section-title {
   letter-spacing: -0.018em;
 }
 
@@ -9381,10 +9219,6 @@ body,
     gap: 0.66rem;
   }
 
-  .hero-content {
-    gap: 0.3rem;
-  }
-
   .hero-name {
     line-height: 1.04;
   }
@@ -9426,8 +9260,7 @@ body,
   }
 
   .clinical-brief-head,
-  .section-head,
-  .quick-prescribing-launch-head {
+  .section-head {
     padding-inline: 0.92rem;
   }
 
@@ -9919,7 +9752,6 @@ body,
   box-shadow: var(--product-shadow-card);
 }
 
-.quick-prescribing-launch-head,
 .clinical-brief-head,
 .section-head {
   background-color: #ffffff;
@@ -9931,7 +9763,6 @@ body,
 
 .clinical-brief-title,
 .section-title,
-.quick-prescribing-launch-title,
 .siblings-panel-title {
   color: var(--product-ink);
   letter-spacing: -0.024em;
@@ -10043,27 +9874,21 @@ body,
 }
 
 #palettePanel .palette-search-wrap,
-.favourites-search-wrap,
-.patient-context-form input,
-.patient-context-form select {
+.favourites-search-wrap {
   border-color: rgba(190, 203, 220, 0.72);
   background-color: #ffffff;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 1px 2px rgba(15, 23, 42, 0.035);
 }
 
 #palettePanel .palette-search-wrap:focus-within,
-.favourites-search-wrap:focus-within,
-.patient-context-form input:focus,
-.patient-context-form select:focus {
+.favourites-search-wrap:focus-within {
   border-color: color-mix(in srgb, var(--accent, #2563eb) 42%, rgba(190, 203, 220, 0.72));
   box-shadow: 0 0 0 3px var(--product-focus), inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
 #palettePanel .nav-item,
 .favourite-open,
-.quick-prescribing-row,
-.guide-section,
-.patient-context-section {
+.quick-prescribing-row {
   border-color: rgba(226, 232, 240, 0.9);
   background-color: rgba(255, 255, 255, 0.9);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
@@ -10228,8 +10053,7 @@ body,
   }
 
   .clinical-brief-head,
-  .section-head,
-  .quick-prescribing-launch-head {
+  .section-head {
     padding-inline: 0.9rem;
   }
 
@@ -10509,7 +10333,6 @@ body {
 .appbar-wordmark,
 .hero-name,
 .section-title,
-.quick-prescribing-launch-title,
 .quick-prescribing-title,
 .favourites-panel-title,
 .user-guide-title {
@@ -10529,12 +10352,10 @@ body {
 }
 
 .hero-schedule,
-.hero-tag,
 .hero-compare-btn,
 .fav-btn,
 .quick-prescribing-open,
 .clinical-brief,
-.provenance-strip,
 .section {
   border-color: var(--finish-border) !important;
   background:
@@ -10543,7 +10364,6 @@ body {
 }
 
 .hero-schedule,
-.hero-tag,
 .hero-compare-btn,
 .fav-btn {
   min-height: 44px;
@@ -10632,12 +10452,6 @@ body {
   padding: 1rem 1.06rem !important;
 }
 
-.quick-prescribing-launch-icon {
-  background: #ffffff !important;
-  border-color: color-mix(in srgb, var(--accent, #2563eb) 22%, var(--finish-border)) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 8px 18px rgba(15, 23, 42, 0.045) !important;
-}
-
 #quickPrescribingContent,
 #favouritesPanelContent,
 #patientPanelContent,
@@ -10673,9 +10487,7 @@ body {
   visibility: visible;
 }
 
-.quick-prescribing-header,
 .favourites-panel-head,
-.user-guide-header,
 .pp-header {
   background:
     linear-gradient(180deg, #ffffff 0%, rgba(248, 251, 255, 0.94) 100%) !important;
@@ -10761,6 +10573,7 @@ body {
   border-color: color-mix(in srgb, var(--accent, #4f46e5) 74%, #ffffff) !important;
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--accent, #4f46e5) 86%, #3557d6) 0%, color-mix(in srgb, var(--accent, #4f46e5) 92%, #2433a4) 100%) !important;
+  background-color: color-mix(in srgb, var(--accent, #4f46e5) 92%, #2433a4) !important;
   box-shadow: 0 8px 18px color-mix(in srgb, var(--accent, #4f46e5) 18%, transparent) !important;
 }
 
@@ -11772,7 +11585,6 @@ body {
   .copy-action,
   .cell-copy,
   .ind-show-more-btn,
-  .toast,
   .empty-state,
   [aria-hidden="true"][role="dialog"] { display: none !important; }
 

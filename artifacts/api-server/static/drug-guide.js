@@ -3727,6 +3727,7 @@ if (typeof document !== 'undefined') (() => {
   const bootstrapApp = async () => {
     if (isInitialized) return;
     isInitialized = true;
+    document.documentElement.dataset.drugGuideReady = 'false';
 
     // Platform-aware keyboard shortcut badge
     const kbdBadge = document.querySelector('.palette-btn-kbd');
@@ -4342,6 +4343,7 @@ if (typeof document !== 'undefined') (() => {
       if (view) view.classList.toggle('cv-stacked', narrowMQ.matches || compareStacked);
     };
     narrowMQ.addEventListener('change', syncForceStack);
+    document.documentElement.dataset.drugGuideReady = 'true';
 
     const initialCompareSlugs = getCompareSlugsFromHash();
     if (initialCompareSlugs && initialCompareSlugs.length >= 2) {

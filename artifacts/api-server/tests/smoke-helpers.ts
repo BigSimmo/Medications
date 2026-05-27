@@ -1,11 +1,26 @@
 import { expect, type Page } from '@playwright/test';
 
+export async function waitForGuideReady(page: Page): Promise<void> {
+  await expect(page.locator('html')).toHaveAttribute('data-drug-guide-ready', 'true', { timeout: 15_000 });
+}
+
 /** Navigate to root and wait for the palette button to be ready. */
 export async function goHome(page: Page): Promise<void> {
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page).toHaveTitle(/Clinical Drug Guide/);
   await expect(page.locator('html')).toHaveAttribute('data-project-id', 'medications');
   await page.locator('#paletteBtn').waitFor({ state: 'visible', timeout: 15_000 });
+  await waitForGuideReady(page);
+}
+
+export async function openPalette(page: Page): Promise<void> {
+  await waitForGuideReady(page);
+  const palette = page.locator('#palette');
+  if ((await palette.getAttribute('aria-hidden')) !== 'false') {
+    await page.locator('#paletteBtn').click();
+  }
+  await expect(palette).toHaveAttribute('aria-hidden', 'false');
+  await page.locator('#paletteList .nav-item').first().waitFor({ state: 'visible', timeout: 15_000 });
 }
 
 /**
@@ -13,12 +28,7 @@ export async function goHome(page: Page): Promise<void> {
  * Handles the case where the palette is already open.
  */
 export async function ensurePaletteOpen(page: Page): Promise<void> {
-  const palette = page.locator('#palette');
-  const isOpen = await palette.evaluate((el) => el.classList.contains('open'));
-  if (!isOpen) {
-    await page.locator('#paletteBtn').click();
-  }
-  await page.locator('#paletteList .nav-item').first().waitFor({ state: 'visible', timeout: 28_000 });
+  await openPalette(page);
 }
 
 /**

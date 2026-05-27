@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -57,25 +57,103 @@ const tools = {
 
 const PROJECT_ID = LOCAL_DEV_CONFIG.projectId;
 const DISPLAY_NAME = LOCAL_DEV_CONFIG.displayName;
+const MINUTE_MS = 60_000;
+const DEFAULT_STEP_TIMEOUT_MS = readDurationEnv("LOCAL_CHECK_STEP_TIMEOUT_MS", 20 * MINUTE_MS);
+const MODE_TIMEOUTS_MS = {
+  quick: 12 * MINUTE_MS,
+  fast: 12 * MINUTE_MS,
+  core: 12 * MINUTE_MS,
+  changed: 25 * MINUTE_MS,
+  verify: 90 * MINUTE_MS,
+  full: 90 * MINUTE_MS,
+  preflight: 90 * MINUTE_MS,
+  content: 60 * MINUTE_MS,
+  "content-edited": 40 * MINUTE_MS,
+  "content-full": 90 * MINUTE_MS,
+};
+const activeChildren = new Map();
+let modeDeadlineMs = Number.POSITIVE_INFINITY;
+
+function readDurationEnv(name, fallbackMs) {
+  const raw = process.env[name];
+  if (!raw || !raw.trim()) return fallbackMs;
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : fallbackMs;
+}
+
+function currentModeRemainingMs() {
+  return modeDeadlineMs - performance.now();
+}
+
+function terminateProcessTree(child, label, reason) {
+  if (!child.pid) return;
+  console.error(`[local-checks] terminating ${label} (pid ${child.pid}): ${reason}`);
+  if (isWindows) {
+    spawnSync("taskkill.exe", ["/pid", String(child.pid), "/t", "/f"], { stdio: "ignore" });
+    return;
+  }
+  try {
+    process.kill(-child.pid, "SIGTERM");
+  } catch {
+    try { child.kill("SIGTERM"); } catch { /* noop */ }
+  }
+  setTimeout(() => {
+    try { process.kill(-child.pid, "SIGKILL"); } catch { /* noop */ }
+  }, 5_000).unref();
+}
+
+for (const signal of ["SIGINT", "SIGTERM"]) {
+  process.on(signal, () => {
+    for (const { child, label } of activeChildren.values()) {
+      terminateProcessTree(child, label, `received ${signal}`);
+    }
+    process.exit(signal === "SIGINT" ? 130 : 143);
+  });
+}
 
 function run(label, command, args, options = {}) {
   const cwd = options.cwd ?? ROOT;
   const env = { ...process.env, ...(options.env ?? {}) };
   const invocation = commandInvocation(command, args);
+  const timeoutMs = Math.min(options.timeoutMs ?? DEFAULT_STEP_TIMEOUT_MS, currentModeRemainingMs());
+  if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
+    return Promise.reject(new Error(`${label} skipped because the ${mode} time budget is exhausted.`));
+  }
   console.log(`\n[local-checks] ${label}`);
   console.log(`[local-checks] cwd: ${cwd}`);
+  console.log(`[local-checks] timeout: ${formatDuration(timeoutMs)}`);
 
   return new Promise((resolve, reject) => {
+    let settled = false;
+    let timedOut = false;
     const child = spawn(invocation.command, invocation.args, {
       cwd,
       env,
       stdio: "inherit",
       shell: false,
+      detached: !isWindows,
     });
+    if (child.pid) activeChildren.set(child.pid, { child, label });
+    const timeout = setTimeout(() => {
+      timedOut = true;
+      terminateProcessTree(child, label, `exceeded ${formatDuration(timeoutMs)}`);
+    }, timeoutMs);
+    timeout.unref();
 
-    child.on("error", reject);
+    child.on("error", (error) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      if (child.pid) activeChildren.delete(child.pid);
+      reject(error);
+    });
     child.on("exit", (code) => {
-      if (code === 0) resolve();
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      if (child.pid) activeChildren.delete(child.pid);
+      if (timedOut) reject(new Error(`${label} timed out after ${formatDuration(timeoutMs)}`));
+      else if (code === 0) resolve();
       else reject(new Error(`${label} failed with exit code ${code}`));
     });
   });
@@ -381,18 +459,16 @@ const modes = {
     checks.designAudit,
     checks.typecheck,
     checks.unit,
-    checks.smoke,
-    checks.diagnostic,
-    checks.designBugs,
+    checks.smokeCritical,
+    checks.designBugsFast,
   ],
   changed: [
     checks.audit,
     checks.designAudit,
     checks.typecheck,
     checks.unit,
-    checks.smoke,
-    checks.diagnostic,
-    checks.designBugs,
+    checks.smokeCritical,
+    checks.designBugsFast,
     checks.editedDrugs,
   ],
   fast: [
@@ -491,8 +567,8 @@ function printUsage() {
   console.log(`Usage: node scripts/run-local-checks.mjs <mode>
 
 Modes:
-  quick         Everyday patch gate: audits, typecheck, unit, fixture smoke, diagnostic, and design-bug guard.
-  changed       Quick gate plus edited-drug layout sweep.
+  quick         Fast everyday patch gate: audits, typecheck, unit, critical smoke, and fast design-bug guard.
+  changed       Fast patch gate plus edited-drug layout sweep.
   full          Exhaustive local verification, including content gates, full UI, all-drugs, and build.
   preflight     Release/CI-grade de-duplicated final preflight.
   fast          High-yield local checks: audits, typecheck, unit, critical fixture smoke, and critical design-bug guard.
@@ -528,10 +604,13 @@ if (mode === "--help" || mode === "-h" || !modes[mode]) {
 
 try {
   const runStarted = performance.now();
+  const modeTimeoutMs = readDurationEnv("LOCAL_CHECK_MODE_TIMEOUT_MS", MODE_TIMEOUTS_MS[mode] ?? 45 * MINUTE_MS);
+  modeDeadlineMs = runStarted + modeTimeoutMs;
   const startedAt = new Date().toISOString();
   const timingRecords = [];
   let status = "passed";
   let errorMessage = null;
+  console.log(`[local-checks] ${mode} time budget: ${formatDuration(modeTimeoutMs)}`);
 
   for (const check of modes[mode]) {
     const checkName = checkNames.get(check) ?? "unknown";

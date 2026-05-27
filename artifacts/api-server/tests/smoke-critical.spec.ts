@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ensurePaletteOpen, goHome, loadDrug, loadDrugBySearch } from './smoke-helpers';
+import { ensurePaletteOpen, goHome, loadDrug, loadDrugBySearch, openPalette } from './smoke-helpers';
 
 test.describe('Critical smoke', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
@@ -7,8 +7,7 @@ test.describe('Critical smoke', () => {
   test('app identity, palette, first drug load, and search load work', async ({ page }) => {
     await goHome(page);
 
-    await page.locator('#paletteBtn').click();
-    await expect(page.locator('#palette')).toHaveAttribute('aria-hidden', 'false');
+    await openPalette(page);
     const items = page.locator('#paletteList .nav-item');
     await items.first().waitFor({ state: 'visible', timeout: 15_000 });
     expect(await items.count()).toBeGreaterThan(0);
