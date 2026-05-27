@@ -311,6 +311,17 @@ const checks = {
     await writeApiReportMetadata("fast fixture Playwright design-bug guard", "playwright-report-layout-bugs-fast", LOCAL_DEV_CONFIG.fixtureUrls.layoutBugs);
   },
 
+  async quickBrowser() {
+    if (maybeSkipBrowserCheck("quick fixture Playwright browser gate")) return;
+    await prepareApiReport("quick fixture Playwright browser gate", "playwright-report-quick");
+    await run("quick fixture Playwright browser gate", tools.apiPlaywright, [
+      "test",
+      "--config",
+      "playwright.quick.config.ts",
+    ], { cwd: API_DIR });
+    await writeApiReportMetadata("quick fixture Playwright browser gate", "playwright-report-quick", LOCAL_DEV_CONFIG.fixtureUrls.smoke);
+  },
+
   async designBugsCritical() {
     if (maybeSkipBrowserCheck("critical fixture Playwright designBugs")) return;
     await prepareApiReport("critical fixture Playwright design-bug guard", "playwright-report-layout-bugs-critical");
@@ -459,8 +470,7 @@ const modes = {
     checks.designAudit,
     checks.typecheck,
     checks.unit,
-    checks.smokeCritical,
-    checks.designBugsFast,
+    checks.quickBrowser,
   ],
   changed: [
     checks.audit,
@@ -476,16 +486,14 @@ const modes = {
     checks.designAudit,
     checks.typecheck,
     checks.unit,
-    checks.smokeCritical,
-    checks.designBugsFast,
+    checks.quickBrowser,
   ],
   core: [
     checks.audit,
     checks.designAudit,
     checks.typecheck,
     checks.unit,
-    checks.smokeCritical,
-    checks.designBugsFast,
+    checks.quickBrowser,
   ],
   verify: [
     checks.audit,

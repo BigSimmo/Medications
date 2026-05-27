@@ -97,7 +97,8 @@
     "predev": "node scripts/assert-project-identity.cjs && node scripts/check-dev-server-ownership.cjs && node scripts/check-cross-project-refs.cjs",
     "prebuild": "node scripts/assert-project-identity.cjs && node scripts/check-cross-project-refs.cjs",
     "pretest": "node scripts/assert-project-identity.cjs && node scripts/check-cross-project-refs.cjs",
-    "app:guard": "node ../.local-dev/local-app-guard.mjs --mode dev --require-running --print-url",
+    "app:guard": "node ../.local-dev/local-app-guard.mjs --project medications --mode dev --require-running --print-url",
+    "app:guard:timing": "node ../.local-dev/guard-timing-check.mjs --project medications --max-ms 5000",
     "audit:local-apps": "node ../.local-dev/audit-projects.mjs"
   },
   "private": true,
