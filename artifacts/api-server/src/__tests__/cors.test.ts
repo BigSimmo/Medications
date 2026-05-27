@@ -1,92 +1,51 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import request from "supertest";
-
-vi.mock("@workspace/db", () => ({ db: { select: vi.fn(), transaction: vi.fn() } }));
-vi.mock("@workspace/db/schema", () => ({
-  drugs: "drugs",
-  drugStats: "drugStats",
-  drugSections: "drugSections",
-  drugQuick: "drugQuick",
-}));
-
-const ORIGINAL_ENV = { ...process.env };
-
-async function loadAppWithEnv(env: NodeJS.ProcessEnv) {
-  vi.resetModules();
-  process.env = { ...ORIGINAL_ENV, ...env };
-  const mod = await import("../app.js");
-  return mod.default;
-}
-
-afterEach(() => {
-  process.env = { ...ORIGINAL_ENV };
-  vi.resetModules();
-});
+import { describe, expect, it } from "vitest";
+import { getAllowedOrigins, isCorsOriginAllowed, splitEnvList } from "../cors-config";
 
 describe("CORS origin configuration", () => {
-  it("allows explicit hosted origins from ALLOWED_ORIGINS", async () => {
-    const app = await loadAppWithEnv({
+  it("parses comma-separated environment lists defensively", () => {
+    expect(splitEnvList(" https://one.example, ,https://two.example ")).toEqual([
+      "https://one.example",
+      "https://two.example",
+    ]);
+  });
+
+  it("allows explicit hosted origins from ALLOWED_ORIGINS", () => {
+    const allowedOrigins = getAllowedOrigins({
       NODE_ENV: "production",
-      ADMIN_API_KEY: "test-secret",
       ALLOWED_ORIGINS: "https://api-server.up.railway.app, https://guide.example.com",
     });
 
-    const res = await request(app)
-      .get("/api/healthz")
-      .set("Origin", "https://api-server.up.railway.app");
+    expect(isCorsOriginAllowed("https://api-server.up.railway.app", allowedOrigins)).toBe(true);
+  });
 
-    expect(res.status).toBe(200);
-    expect(res.headers["access-control-allow-origin"]).toBe("https://api-server.up.railway.app");
-  }, 10_000);
-
-  it("keeps Replit domain origin support", async () => {
-    const app = await loadAppWithEnv({
+  it("keeps Replit domain origin support", () => {
+    const allowedOrigins = getAllowedOrigins({
       NODE_ENV: "production",
-      ADMIN_API_KEY: "test-secret",
       REPLIT_DOMAINS: "clinical-guide.example.replit.app",
     });
 
-    const res = await request(app)
-      .get("/api/healthz")
-      .set("Origin", "https://clinical-guide.example.replit.app");
-
-    expect(res.status).toBe(200);
-    expect(res.headers["access-control-allow-origin"]).toBe("https://clinical-guide.example.replit.app");
+    expect(isCorsOriginAllowed("https://clinical-guide.example.replit.app", allowedOrigins)).toBe(true);
   });
 
-  it("rejects unknown production origins", async () => {
-    const app = await loadAppWithEnv({
+  it("rejects unknown production origins", () => {
+    const allowedOrigins = getAllowedOrigins({
       NODE_ENV: "production",
-      ADMIN_API_KEY: "test-secret",
       ALLOWED_ORIGINS: "https://guide.example.com",
     });
 
-    const res = await request(app)
-      .get("/api/healthz")
-      .set("Origin", "https://unknown.example.com");
-
-    expect(res.status).toBeGreaterThanOrEqual(400);
-    expect(res.headers["access-control-allow-origin"]).toBeUndefined();
+    expect(isCorsOriginAllowed("https://unknown.example.com", allowedOrigins)).toBe(false);
   });
 
-  it("uses the guarded local app port instead of common frontend defaults", async () => {
-    const app = await loadAppWithEnv({
+  it("uses the guarded local app port instead of common frontend defaults", () => {
+    const allowedOrigins = getAllowedOrigins({
       NODE_ENV: "development",
-      ADMIN_API_KEY: "test-secret",
     });
 
-    const allowed = await request(app)
-      .get("/api/healthz")
-      .set("Origin", "http://127.0.0.1:8081");
+    expect(isCorsOriginAllowed("http://127.0.0.1:8081", allowedOrigins)).toBe(true);
+    expect(isCorsOriginAllowed("http://localhost:5173", allowedOrigins)).toBe(false);
+  });
 
-    expect(allowed.status).toBe(200);
-    expect(allowed.headers["access-control-allow-origin"]).toBe("http://127.0.0.1:8081");
-
-    const rejected = await request(app)
-      .get("/api/healthz")
-      .set("Origin", "http://localhost:5173");
-
-    expect(rejected.status).toBeGreaterThanOrEqual(400);
-    expect(rejected.headers["access-control-allow-origin"]).toBeUndefined();
+  it("allows missing origin requests for same-origin and non-browser clients", () => {
+    expect(isCorsOriginAllowed(undefined, new Set())).toBe(true);
   });
 });

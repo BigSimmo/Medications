@@ -6,6 +6,7 @@ import rateLimit from "express-rate-limit";
 import pinoHttp from "pino-http";
 import router from "./routes";
 import { logger } from "./lib/logger";
+import { getAllowedOrigins, isCorsOriginAllowed } from "./cors-config";
 import path from "path";
 import { fileURLToPath } from "url";
 import { existsSync } from "fs";
@@ -70,32 +71,6 @@ app.use(
 // Compress responses before they hit the wire
 app.use(compression());
 
-function splitEnvList(value: string | undefined): string[] {
-  return (
-    value
-      ?.split(",")
-      .map((item) => item.trim())
-      .filter(Boolean) ?? []
-  );
-}
-
-function getAllowedOrigins(): Set<string> {
-  return new Set<string>([
-    ...splitEnvList(process.env["REPLIT_DOMAINS"]).map((d) => `https://${d}`),
-    ...splitEnvList(process.env["ALLOWED_ORIGINS"]),
-    ...(process.env["NODE_ENV"] !== "production"
-      ? [
-          "http://localhost",
-          "http://localhost:80",
-          "http://localhost:8080",
-          "http://localhost:8081",
-          "http://127.0.0.1:8080",
-          "http://127.0.0.1:8081",
-        ]
-      : []),
-  ]);
-}
-
 function resolveStaticDir(): string {
   const bundledStaticDir = path.join(__dirname, "static");
   if (existsSync(bundledStaticDir)) return bundledStaticDir;
@@ -105,13 +80,14 @@ function resolveStaticDir(): string {
 // CORS settings are a startup-time app configuration. Snapshotting the set here
 // avoids cross-test/process.env races while still allowing tests to reload the
 // module with different environment values.
+// getAllowedOrigins reads process.env["ALLOWED_ORIGINS"] for hosted/custom origins.
 const allowedOrigins = getAllowedOrigins();
 const isProduction = process.env["NODE_ENV"] === "production";
 
 app.use(
   cors({
     origin(origin, cb) {
-      if (!origin || allowedOrigins.has(origin)) {
+      if (isCorsOriginAllowed(origin, allowedOrigins)) {
         cb(null, true);
       } else {
         cb(new Error("Not allowed by CORS"));

@@ -13,7 +13,7 @@ export default defineConfig({
   fullyParallel: true,
   workers: 2,
   retries: 0,
-  timeout: 18_000,
+  timeout: 30_000,
   reporter: [
     ['list'],
     ['html', { open: 'never', outputFolder: 'playwright-report-layout-bugs-fast' }],

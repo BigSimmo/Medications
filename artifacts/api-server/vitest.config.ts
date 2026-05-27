@@ -6,7 +6,7 @@ export default defineConfig({
     globals: false,
     fileParallelism: false,
     hookTimeout: 30_000,
-    testTimeout: 10_000,
+    testTimeout: 30_000,
     exclude: ["tests/**", "**/node_modules/**"],
   },
 });

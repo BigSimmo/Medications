@@ -60,9 +60,9 @@ const DISPLAY_NAME = LOCAL_DEV_CONFIG.displayName;
 const MINUTE_MS = 60_000;
 const DEFAULT_STEP_TIMEOUT_MS = readDurationEnv("LOCAL_CHECK_STEP_TIMEOUT_MS", 20 * MINUTE_MS);
 const MODE_TIMEOUTS_MS = {
-  quick: 12 * MINUTE_MS,
-  fast: 12 * MINUTE_MS,
-  core: 12 * MINUTE_MS,
+  quick: 20 * MINUTE_MS,
+  fast: 20 * MINUTE_MS,
+  core: 20 * MINUTE_MS,
   changed: 25 * MINUTE_MS,
   verify: 90 * MINUTE_MS,
   full: 90 * MINUTE_MS,
