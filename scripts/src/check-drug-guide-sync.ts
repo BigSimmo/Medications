@@ -4,9 +4,11 @@ import { resolve } from "path";
 const ROOT = resolve(import.meta.dirname, "../..");
 const HTML_PATH = resolve(ROOT, "artifacts/api-server/clinical-drug-guide.html");
 const CSS_PATH = resolve(ROOT, "artifacts/api-server/static/drug-guide.css");
+const CORE_JS_PATH = resolve(ROOT, "artifacts/api-server/static/drug-guide-core.js");
 const JS_PATH = resolve(ROOT, "artifacts/api-server/static/drug-guide.js");
 
 const EXPECTED_CSS_HREF = "/api/static/drug-guide.css";
+const EXPECTED_CORE_JS_SRC = "/api/static/drug-guide-core.js";
 const EXPECTED_JS_SRC = "/api/static/drug-guide.js";
 
 let exitCode = 0;
@@ -34,9 +36,14 @@ if (!existsSync(JS_PATH)) {
   fail(`JS engine file not found: ${JS_PATH}`);
   process.exit(1);
 }
+if (!existsSync(CORE_JS_PATH)) {
+  fail(`JS helper file not found: ${CORE_JS_PATH}`);
+  process.exit(1);
+}
 
 const html = readFileSync(HTML_PATH, "utf8");
 const css = readFileSync(CSS_PATH, "utf8");
+const coreJs = readFileSync(CORE_JS_PATH, "utf8");
 const js = readFileSync(JS_PATH, "utf8");
 
 // 1. CSS file must be non-empty
@@ -47,6 +54,11 @@ if (css.trim().length === 0) {
 }
 
 // 2. JS engine file must be non-empty
+if (coreJs.trim().length === 0) {
+  fail("External JS helper file is empty");
+} else {
+  pass("External JS helper file exists and is non-empty");
+}
 if (js.trim().length === 0) {
   fail("External JS engine file is empty");
 } else {
@@ -117,6 +129,16 @@ if (scriptSrcPattern.test(html) || altScriptSrcPattern.test(html)) {
   );
 }
 
+const coreScriptIndex = html.indexOf(EXPECTED_CORE_JS_SRC);
+const mainScriptIndex = html.indexOf(EXPECTED_JS_SRC);
+if (coreScriptIndex === -1) {
+  fail(`HTML does not contain a <script src="${EXPECTED_CORE_JS_SRC}"> reference before the main engine.`);
+} else if (mainScriptIndex !== -1 && coreScriptIndex > mainScriptIndex) {
+  fail("HTML must load drug-guide-core.js before drug-guide.js.");
+} else {
+  pass("HTML loads drug-guide-core.js before the main JS engine.");
+}
+
 // 7. HTML must NOT reference a different or self-contained stylesheet for drug guide styles
 //    (detect any <link> to a .css file that isn't our canonical one)
 const allCssLinks = [...html.matchAll(/<link[^>]+\.css["'][^>]*>/gi)].map(
@@ -141,7 +163,7 @@ const allScriptSrcs = [...html.matchAll(/<script[^>]+src=["']([^"']+)["'][^>]*>/
   (m) => m[1]
 );
 const foreignScriptSrcs = allScriptSrcs.filter(
-  (src) => !src.includes(EXPECTED_JS_SRC)
+  (src) => !src.includes(EXPECTED_JS_SRC) && !src.includes(EXPECTED_CORE_JS_SRC)
 );
 if (foreignScriptSrcs.length > 0) {
   fail(
@@ -157,7 +179,7 @@ if (foreignScriptSrcs.length > 0) {
 //    without growing the HTML payload).
 //    The export object is assigned to a _drugGuideUtils const and exposed via
 //    globalThis.drugGuideUtils (ESM Node.js) and module.exports (CJS Node.js).
-const EXPECTED_EXPORTS = ["escHtml", "slugify", "parseMarkdown", "formatDose", "formatClinicalText", "classifySeverityLabel", "getRiskStyle", "renderRisk", "getPatientAlerts", "normalizePatientContext", "indTagsHTML", "MECHANISM_SYNONYMS", "mergeMechanismSynonyms"];
+const EXPECTED_EXPORTS = ["escHtml", "slugify", "decodeHashFragment", "renderAppState", "parseMarkdown", "formatDose", "formatClinicalText", "classifySeverityLabel", "getRiskStyle", "renderRisk", "getPatientAlerts", "getDrugProvenance", "normalizePatientContext", "indTagsHTML", "MECHANISM_SYNONYMS", "mergeMechanismSynonyms"];
 // Match the _drugGuideUtils object literal that defines the exported surface.
 const utilsObjectMatch = js.match(/_drugGuideUtils\s*=\s*\{([^}]+)\}/);
 if (!utilsObjectMatch) {

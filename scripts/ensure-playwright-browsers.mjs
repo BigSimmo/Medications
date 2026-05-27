@@ -14,6 +14,7 @@ const candidates = [
 ];
 const playwrightBin = candidates.find((candidate) => existsSync(candidate));
 const forceInstall = process.argv.includes("--force") || process.env.PLAYWRIGHT_FORCE_INSTALL === "1";
+const allowNetworkFailure = process.env.PLAYWRIGHT_ALLOW_DOWNLOAD_FAILURE === "1";
 
 if (!playwrightBin) {
   console.error("Playwright is not installed. Run npm ci or pnpm install before running browser checks.");
@@ -70,6 +71,11 @@ const result = spawnSync(command, args, {
 if (result.error) {
   console.error(result.error.message);
   process.exit(1);
+}
+
+if ((result.status ?? 0) !== 0 && allowNetworkFailure) {
+  console.warn("[playwright] Browser install failed, but PLAYWRIGHT_ALLOW_DOWNLOAD_FAILURE=1 is set. Continuing without browser installation.");
+  process.exit(0);
 }
 
 process.exit(result.status ?? 0);

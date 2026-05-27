@@ -13,7 +13,7 @@ const apiUpstream = `http://${LOCAL_DEV_CONFIG.host}:${apiPort}`;
 
 export default defineConfig({
   testDir: './tests',
-  testMatch: hasDatabaseUrl ? '**/smoke.spec.ts' : '**/live-db-missing.spec.ts',
+  testMatch: hasDatabaseUrl ? '**/smoke-full.spec.ts' : '**/live-db-missing.spec.ts',
   globalSetup: hasDatabaseUrl ? './tests/assert-fixture-identity.mjs' : undefined,
   fullyParallel: true,
   workers: 2,

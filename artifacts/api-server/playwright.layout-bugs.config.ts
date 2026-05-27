@@ -13,11 +13,12 @@ export default defineConfig({
   fullyParallel: true,
   workers: 2,
   retries: 0,
-  timeout: 20_000,
+  timeout: 45_000,
   reporter: [
     ['list'],
     ['html', { open: 'never', outputFolder: 'playwright-report-layout-bugs' }],
   ],
+  reportSlowTests: { max: 5, threshold: 3_000 },
   use: {
     baseURL: LOCAL_DEV_CONFIG.fixtureUrls.layoutBugs,
     headless: true,

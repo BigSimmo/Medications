@@ -57,6 +57,7 @@ describe("SPA shell routing under the /api base path", () => {
     );
 
     expect(assetUrls).toContain("/api/static/drug-guide.css");
+    expect(assetUrls).toContain("/api/static/drug-guide-core.js");
     expect(assetUrls).toContain("/api/static/drug-guide.js");
 
     for (const assetUrl of assetUrls) {
@@ -76,13 +77,15 @@ describe("SPA shell routing under the /api base path", () => {
     expect(css).toContain("#palette");
     expect(css).toContain("#patientPanel");
     expect(css).toContain(".ind-show-more-btn");
-    expect(css).toContain(".quick-card-grid");
-    expect(css).toContain(".quick-card-row-value");
+    expect(css).toContain(".sec-grid");
+    expect(css).toContain(".sec-cell-value");
 
     expect(css).not.toContain(".palette-overlay");
     expect(css).not.toContain(".patient-overlay");
     expect(css).not.toContain(".quick-grid");
     expect(css).not.toContain(".quick-value");
+    expect(css).not.toContain(".quick-card-grid");
+    expect(css).not.toContain(".quick-card-row-value");
   });
 
   it("keeps the SPA shell structural references internally consistent", async () => {

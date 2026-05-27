@@ -127,7 +127,7 @@ for (const [chunkIndex, drugChunk] of chunkDrugs(drugs, chunkSize).entries()) {
         await expect(page.locator('.stat-item')).toHaveCount(drug.stats.length);
         await expect(page.locator('.sec-nav-strip')).toBeVisible();
         await expect(page.locator('.section')).toHaveCount(drug.sections.filter((section) => section.rows.length > 0).length);
-        await expect(page.locator('.quick-card')).toBeVisible();
+        await expect(page.locator('.quick-prescribing-launch')).toBeVisible();
 
         await expectBadgeFit(page, `${testInfo.project.name} ${drug.slug}`);
         await expectHeroDoesNotIntersectActions(page, `${testInfo.project.name} ${drug.slug}`);

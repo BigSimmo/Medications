@@ -17,9 +17,13 @@ const SERVER = resolve(ROOT, "artifacts/api-server/tests/serve-drug-guide.mjs");
 const DESIGN_CONFIG = resolve(ROOT, "artifacts/api-server/playwright.design.config.ts");
 const DIAGNOSTIC_CONFIG = resolve(ROOT, "artifacts/api-server/playwright.diagnostic.config.ts");
 const LAYOUT_BUGS_CONFIG = resolve(ROOT, "artifacts/api-server/playwright.layout-bugs.config.ts");
+const LAYOUT_BUGS_FAST_CONFIG = resolve(ROOT, "artifacts/api-server/playwright.layout-bugs-fast.config.ts");
+const ACCESSIBILITY_CONFIG = resolve(ROOT, "artifacts/api-server/playwright.accessibility.config.ts");
 const DESIGN_SPEC = resolve(ROOT, "artifacts/api-server/tests/design.spec.ts");
 const DIAGNOSTIC_SPEC = resolve(ROOT, "artifacts/api-server/tests/diagnostic-smoke.spec.ts");
 const LAYOUT_BUGS_SPEC = resolve(ROOT, "artifacts/api-server/tests/layout-bugs.spec.ts");
+const LAYOUT_BUGS_FAST_SPEC = resolve(ROOT, "artifacts/api-server/tests/layout-bugs-fast.spec.ts");
+const ACCESSIBILITY_SPEC = resolve(ROOT, "artifacts/api-server/tests/accessibility.spec.ts");
 const ROOT_PACKAGE = resolve(ROOT, "package.json");
 const API_PACKAGE = resolve(ROOT, "artifacts/api-server/package.json");
 
@@ -64,7 +68,7 @@ function escapeRegExp(value: string): string {
 }
 
 function auditDesignWiring(): void {
-  for (const file of [CSS, JS, HTML, SERVER, DESIGN_CONFIG, DIAGNOSTIC_CONFIG, LAYOUT_BUGS_CONFIG, DESIGN_SPEC, DIAGNOSTIC_SPEC, LAYOUT_BUGS_SPEC, ROOT_PACKAGE, API_PACKAGE]) {
+  for (const file of [CSS, JS, HTML, SERVER, DESIGN_CONFIG, DIAGNOSTIC_CONFIG, LAYOUT_BUGS_CONFIG, LAYOUT_BUGS_FAST_CONFIG, ACCESSIBILITY_CONFIG, DESIGN_SPEC, DIAGNOSTIC_SPEC, LAYOUT_BUGS_SPEC, LAYOUT_BUGS_FAST_SPEC, ACCESSIBILITY_SPEC, ROOT_PACKAGE, API_PACKAGE]) {
     requireFile(file);
   }
   if (!existsSync(ROOT_PACKAGE) || !existsSync(API_PACKAGE)) return;
@@ -95,6 +99,12 @@ function auditDesignWiring(): void {
   if (!apiPkg.scripts?.["test:layout-bugs"]) {
     fail(API_PACKAGE, 'Missing API server script "test:layout-bugs".');
   }
+  if (!apiPkg.scripts?.["test:layout-bugs-fast"]) {
+    fail(API_PACKAGE, 'Missing API server script "test:layout-bugs-fast".');
+  }
+  if (!apiPkg.scripts?.["test:accessibility"]) {
+    fail(API_PACKAGE, 'Missing API server script "test:accessibility".');
+  }
 }
 
 function auditAccessibilityAndMotion(): void {
@@ -116,7 +126,7 @@ function auditAccessibilityAndMotion(): void {
   if (!css.includes("env(safe-area-inset-top)") || !css.includes("env(safe-area-inset-bottom)")) {
     fail(CSS, "Missing safe-area inset handling for notched mobile devices.");
   }
-  if (!/name="viewport"\s+content="width=device-width,\s*initial-scale=1\.0"/.test(html)) {
+  if (!/name="viewport"\s+content="[^"]*\bwidth=device-width\b[^"]*\binitial-scale=1\.0\b[^"]*"/.test(html)) {
     fail(HTML, "Missing mobile viewport meta tag.");
   }
   for (const dialogId of ["palette", "patientPanel", "compareView"]) {
@@ -128,14 +138,18 @@ function auditAccessibilityAndMotion(): void {
 }
 
 function auditFixtureDesignConfig(): void {
-  if (!existsSync(DESIGN_CONFIG) || !existsSync(DIAGNOSTIC_CONFIG) || !existsSync(LAYOUT_BUGS_CONFIG) || !existsSync(SERVER) || !existsSync(DESIGN_SPEC) || !existsSync(DIAGNOSTIC_SPEC) || !existsSync(LAYOUT_BUGS_SPEC)) return;
+  if (!existsSync(DESIGN_CONFIG) || !existsSync(DIAGNOSTIC_CONFIG) || !existsSync(LAYOUT_BUGS_CONFIG) || !existsSync(LAYOUT_BUGS_FAST_CONFIG) || !existsSync(ACCESSIBILITY_CONFIG) || !existsSync(SERVER) || !existsSync(DESIGN_SPEC) || !existsSync(DIAGNOSTIC_SPEC) || !existsSync(LAYOUT_BUGS_SPEC) || !existsSync(LAYOUT_BUGS_FAST_SPEC) || !existsSync(ACCESSIBILITY_SPEC)) return;
   const config = text(DESIGN_CONFIG);
   const diagnosticConfig = text(DIAGNOSTIC_CONFIG);
   const layoutBugsConfig = text(LAYOUT_BUGS_CONFIG);
+  const layoutBugsFastConfig = text(LAYOUT_BUGS_FAST_CONFIG);
+  const accessibilityConfig = text(ACCESSIBILITY_CONFIG);
   const server = text(SERVER);
   const spec = text(DESIGN_SPEC);
   const diagnosticSpec = text(DIAGNOSTIC_SPEC);
   const layoutBugsSpec = text(LAYOUT_BUGS_SPEC);
+  const layoutBugsFastSpec = text(LAYOUT_BUGS_FAST_SPEC);
+  const accessibilitySpec = text(ACCESSIBILITY_SPEC);
 
   for (const projectName of ["320", "375", "390", "768", "834", "1024", "1280", "1440"]) {
     if (!config.includes(`name: '${projectName}'`)) {
@@ -183,6 +197,27 @@ function auditFixtureDesignConfig(): void {
   for (const guard of ["gapNavToAlert", "gapAlertToStats", "legacyCount", "expectNoPageOverflow", "expectHeroTextAndControlsFit", "hasAmbiguousClass"]) {
     if (!layoutBugsSpec.includes(guard)) {
       fail(LAYOUT_BUGS_SPEC, `Layout-bug guard spec missing ${guard}.`);
+    }
+  }
+  for (const projectName of ["mobile-390", "desktop-1280"]) {
+    if (!layoutBugsFastConfig.includes(`name: '${projectName}'`)) {
+      fail(LAYOUT_BUGS_FAST_CONFIG, `Missing Playwright fast layout-bug viewport project "${projectName}".`);
+    }
+  }
+  if (!layoutBugsFastConfig.includes("layout-bugs-fast.spec.ts")) {
+    fail(LAYOUT_BUGS_FAST_CONFIG, "Fast layout-bug config must run only layout-bugs-fast.spec.ts.");
+  }
+  for (const guard of ["expectStickyReadable", "expectCopyIconsDoNotOverlapValues", "compare", "patient", "palette"]) {
+    if (!layoutBugsFastSpec.includes(guard)) {
+      fail(LAYOUT_BUGS_FAST_SPEC, `Fast layout-bug guard spec missing ${guard}.`);
+    }
+  }
+  if (!accessibilityConfig.includes("accessibility.spec.ts") || !accessibilityConfig.includes("zoom-responsive.spec.ts")) {
+    fail(ACCESSIBILITY_CONFIG, "Accessibility config must run axe and zoom responsive specs.");
+  }
+  for (const guard of ["AxeBuilder", "patient panel", "favourites", "quick prescribing", "user guide", "compare", "converter quick reference"]) {
+    if (!accessibilitySpec.includes(guard)) {
+      fail(ACCESSIBILITY_SPEC, `Accessibility spec missing ${guard}.`);
     }
   }
 }

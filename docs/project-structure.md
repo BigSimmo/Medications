@@ -29,6 +29,10 @@ workspace, while the deployable application lives under `artifacts/api-server`.
 └── tmp/                       # Ignored local scratch/output folder
 ```
 
+## Design Documentation
+
+`docs/current-design-system.md` is the canonical current-state reference for UI and CSS consolidation. Use it with the rendered app as the source of truth. Older extraction notes, mockup references, and historical polish prompts are context only when they conflict with that document.
+
 ## Naming Notes
 
 - `artifacts/api-server` is source, not disposable build output. It is named this

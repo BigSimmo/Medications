@@ -59,6 +59,13 @@ try {
   $Config = Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
   $ExpectedPort = [int]$Config.expectedDevPort
 
+  $SharedGuard = Join-Path (Split-Path -Parent $ProjectRoot) ".local-dev\local-app-guard.mjs"
+  if (Test-Path -LiteralPath $SharedGuard) {
+    $Node = (Get-Command node.exe -ErrorAction Stop).Source
+    & $Node $SharedGuard --project $Config.projectId --mode dev
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+  }
+
   $Listeners = @(Get-NetTCPConnection -LocalPort $ExpectedPort -State Listen -ErrorAction SilentlyContinue)
   if ($Listeners.Count -eq 0) {
     Write-Host "[project-port] OK: port $ExpectedPort is free."

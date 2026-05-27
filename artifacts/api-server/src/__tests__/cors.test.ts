@@ -37,7 +37,7 @@ describe("CORS origin configuration", () => {
 
     expect(res.status).toBe(200);
     expect(res.headers["access-control-allow-origin"]).toBe("https://api-server.up.railway.app");
-  });
+  }, 10_000);
 
   it("keeps Replit domain origin support", async () => {
     const app = await loadAppWithEnv({

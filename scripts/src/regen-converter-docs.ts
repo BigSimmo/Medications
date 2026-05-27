@@ -426,7 +426,7 @@ export function rewriteRegions(
       missing.push(region);
       continue;
     }
-    const content = renderRegion(region, fmt, facts, schema);
+    const content = renderRegion(region, fmt, facts, schema).replace(/[ \t]+$/gm, "");
     out = out.replace(regionRegex(region), `$1\n${content}\n$3`);
   }
   return { output: out, missing };

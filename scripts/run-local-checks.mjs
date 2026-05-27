@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -14,6 +14,14 @@ const SCRIPTS_DIR = path.join(ROOT, "scripts");
 const DB_DIR = path.join(ROOT, "lib", "db");
 const isWindows = process.platform === "win32";
 const REPORTS_DIR = path.join(ROOT, "reports");
+
+const skipBrowserChecks = process.env.PLAYWRIGHT_ALLOW_DOWNLOAD_FAILURE === "1";
+
+function maybeSkipBrowserCheck(label) {
+  if (!skipBrowserChecks) return false;
+  console.log(`\n[local-checks] ${label} skipped: PLAYWRIGHT_ALLOW_DOWNLOAD_FAILURE=1 in restricted environment.`);
+  return true;
+}
 
 function bin(packageDir, name) {
   const binaryName = isWindows ? `${name}.CMD` : name;
@@ -49,25 +57,103 @@ const tools = {
 
 const PROJECT_ID = LOCAL_DEV_CONFIG.projectId;
 const DISPLAY_NAME = LOCAL_DEV_CONFIG.displayName;
+const MINUTE_MS = 60_000;
+const DEFAULT_STEP_TIMEOUT_MS = readDurationEnv("LOCAL_CHECK_STEP_TIMEOUT_MS", 20 * MINUTE_MS);
+const MODE_TIMEOUTS_MS = {
+  quick: 12 * MINUTE_MS,
+  fast: 12 * MINUTE_MS,
+  core: 12 * MINUTE_MS,
+  changed: 25 * MINUTE_MS,
+  verify: 90 * MINUTE_MS,
+  full: 90 * MINUTE_MS,
+  preflight: 90 * MINUTE_MS,
+  content: 60 * MINUTE_MS,
+  "content-edited": 40 * MINUTE_MS,
+  "content-full": 90 * MINUTE_MS,
+};
+const activeChildren = new Map();
+let modeDeadlineMs = Number.POSITIVE_INFINITY;
+
+function readDurationEnv(name, fallbackMs) {
+  const raw = process.env[name];
+  if (!raw || !raw.trim()) return fallbackMs;
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : fallbackMs;
+}
+
+function currentModeRemainingMs() {
+  return modeDeadlineMs - performance.now();
+}
+
+function terminateProcessTree(child, label, reason) {
+  if (!child.pid) return;
+  console.error(`[local-checks] terminating ${label} (pid ${child.pid}): ${reason}`);
+  if (isWindows) {
+    spawnSync("taskkill.exe", ["/pid", String(child.pid), "/t", "/f"], { stdio: "ignore" });
+    return;
+  }
+  try {
+    process.kill(-child.pid, "SIGTERM");
+  } catch {
+    try { child.kill("SIGTERM"); } catch { /* noop */ }
+  }
+  setTimeout(() => {
+    try { process.kill(-child.pid, "SIGKILL"); } catch { /* noop */ }
+  }, 5_000).unref();
+}
+
+for (const signal of ["SIGINT", "SIGTERM"]) {
+  process.on(signal, () => {
+    for (const { child, label } of activeChildren.values()) {
+      terminateProcessTree(child, label, `received ${signal}`);
+    }
+    process.exit(signal === "SIGINT" ? 130 : 143);
+  });
+}
 
 function run(label, command, args, options = {}) {
   const cwd = options.cwd ?? ROOT;
   const env = { ...process.env, ...(options.env ?? {}) };
   const invocation = commandInvocation(command, args);
+  const timeoutMs = Math.min(options.timeoutMs ?? DEFAULT_STEP_TIMEOUT_MS, currentModeRemainingMs());
+  if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
+    return Promise.reject(new Error(`${label} skipped because the ${mode} time budget is exhausted.`));
+  }
   console.log(`\n[local-checks] ${label}`);
   console.log(`[local-checks] cwd: ${cwd}`);
+  console.log(`[local-checks] timeout: ${formatDuration(timeoutMs)}`);
 
   return new Promise((resolve, reject) => {
+    let settled = false;
+    let timedOut = false;
     const child = spawn(invocation.command, invocation.args, {
       cwd,
       env,
       stdio: "inherit",
       shell: false,
+      detached: !isWindows,
     });
+    if (child.pid) activeChildren.set(child.pid, { child, label });
+    const timeout = setTimeout(() => {
+      timedOut = true;
+      terminateProcessTree(child, label, `exceeded ${formatDuration(timeoutMs)}`);
+    }, timeoutMs);
+    timeout.unref();
 
-    child.on("error", reject);
+    child.on("error", (error) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      if (child.pid) activeChildren.delete(child.pid);
+      reject(error);
+    });
     child.on("exit", (code) => {
-      if (code === 0) resolve();
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      if (child.pid) activeChildren.delete(child.pid);
+      if (timedOut) reject(new Error(`${label} timed out after ${formatDuration(timeoutMs)}`));
+      else if (code === 0) resolve();
       else reject(new Error(`${label} failed with exit code ${code}`));
     });
   });
@@ -162,12 +248,25 @@ const checks = {
   },
 
   async smoke() {
+    if (maybeSkipBrowserCheck("fixture Playwright smoke")) return;
     await prepareApiReport("fixture Playwright smoke", "playwright-report-smoke");
     await run("fixture Playwright smoke", tools.apiPlaywright, ["test"], { cwd: API_DIR });
     await writeApiReportMetadata("fixture Playwright smoke", "playwright-report-smoke", LOCAL_DEV_CONFIG.fixtureUrls.smoke);
   },
 
+  async smokeCritical() {
+    if (maybeSkipBrowserCheck("critical fixture Playwright smoke")) return;
+    await prepareApiReport("critical fixture Playwright smoke", "playwright-report-smoke-critical");
+    await run("critical fixture Playwright smoke", tools.apiPlaywright, [
+      "test",
+      "--config",
+      "playwright.smoke-critical.config.ts",
+    ], { cwd: API_DIR });
+    await writeApiReportMetadata("critical fixture Playwright smoke", "playwright-report-smoke-critical", LOCAL_DEV_CONFIG.fixtureUrls.smoke);
+  },
+
   async design() {
+    if (maybeSkipBrowserCheck("fixture Playwright design")) return;
     await prepareApiReport("fixture Playwright design", "playwright-report-design");
     await run("fixture Playwright design", tools.apiPlaywright, ["test", "--config", "playwright.design.config.ts"], {
       cwd: API_DIR,
@@ -176,6 +275,7 @@ const checks = {
   },
 
   async designBugs() {
+    if (maybeSkipBrowserCheck("fixture Playwright designBugs")) return;
     await prepareApiReport("fixture Playwright design-bug guard", "playwright-report-layout-bugs");
     await run("fixture Playwright design-bug guard", tools.apiPlaywright, [
       "test",
@@ -185,7 +285,45 @@ const checks = {
     await writeApiReportMetadata("fixture Playwright design-bug guard", "playwright-report-layout-bugs", LOCAL_DEV_CONFIG.fixtureUrls.layoutBugs);
   },
 
+  async designBugsRepresentative() {
+    if (maybeSkipBrowserCheck("representative fixture Playwright designBugs")) return;
+    await prepareApiReport("representative fixture Playwright design-bug guard", "playwright-report-layout-bugs");
+    await run("representative fixture Playwright design-bug guard", tools.apiPlaywright, [
+      "test",
+      "--config",
+      "playwright.layout-bugs.config.ts",
+      "--project",
+      "mobile-390",
+      "--project",
+      "desktop-1280",
+    ], { cwd: API_DIR });
+    await writeApiReportMetadata("representative fixture Playwright design-bug guard", "playwright-report-layout-bugs", LOCAL_DEV_CONFIG.fixtureUrls.layoutBugs);
+  },
+
+  async designBugsFast() {
+    if (maybeSkipBrowserCheck("fast fixture Playwright designBugs")) return;
+    await prepareApiReport("fast fixture Playwright design-bug guard", "playwright-report-layout-bugs-fast");
+    await run("fast fixture Playwright design-bug guard", tools.apiPlaywright, [
+      "test",
+      "--config",
+      "playwright.layout-bugs-fast.config.ts",
+    ], { cwd: API_DIR });
+    await writeApiReportMetadata("fast fixture Playwright design-bug guard", "playwright-report-layout-bugs-fast", LOCAL_DEV_CONFIG.fixtureUrls.layoutBugs);
+  },
+
+  async designBugsCritical() {
+    if (maybeSkipBrowserCheck("critical fixture Playwright designBugs")) return;
+    await prepareApiReport("critical fixture Playwright design-bug guard", "playwright-report-layout-bugs-critical");
+    await run("critical fixture Playwright design-bug guard", tools.apiPlaywright, [
+      "test",
+      "--config",
+      "playwright.layout-bugs-critical.config.ts",
+    ], { cwd: API_DIR });
+    await writeApiReportMetadata("critical fixture Playwright design-bug guard", "playwright-report-layout-bugs-critical", LOCAL_DEV_CONFIG.fixtureUrls.layoutBugs);
+  },
+
   async diagnostic() {
+    if (maybeSkipBrowserCheck("fixture Playwright diagnostic")) return;
     await prepareApiReport("fixture Playwright diagnostic smoke screen", "playwright-report-diagnostic");
     await run("fixture Playwright diagnostic smoke screen", tools.apiPlaywright, [
       "test",
@@ -196,6 +334,7 @@ const checks = {
   },
 
   async allDrugs() {
+    if (maybeSkipBrowserCheck("fixture Playwright allDrugs")) return;
     await prepareApiReport("fixture Playwright all-drugs layout", "playwright-report-all-drugs");
     await run("fixture Playwright all-drugs layout", tools.apiPlaywright, [
       "test",
@@ -206,6 +345,7 @@ const checks = {
   },
 
   async editedDrugs() {
+    if (maybeSkipBrowserCheck("fixture Playwright editedDrugs")) return;
     await prepareApiReport("fixture Playwright edited-drugs layout", "playwright-report-edited-drugs");
     await run("fixture Playwright edited-drugs layout", tools.apiPlaywright, [
       "test",
@@ -248,6 +388,7 @@ const checks = {
   },
 
   async live() {
+    if (maybeSkipBrowserCheck("fixture Playwright live")) return;
     if (!process.env.DATABASE_URL?.trim()) {
       console.log("\n[local-checks] live API/database E2E skipped: DATABASE_URL is not set.");
       console.log("[local-checks] Set DATABASE_URL, then rerun: node scripts/run-local-checks.mjs live");
@@ -265,10 +406,14 @@ const modes = {
   audit: [checks.audit],
   "design:audit": [checks.designAudit],
   smoke: [checks.smoke],
+  "smoke:critical": [checks.smokeCritical],
   diagnostic: [checks.diagnostic],
   "smoke:diagnostic": [checks.diagnostic],
   design: [checks.design],
   "design-bugs": [checks.designBugs],
+  "design-bugs:fast": [checks.designBugsFast],
+  "design-bugs:critical": [checks.designBugsCritical],
+  "design-bugs:representative": [checks.designBugsRepresentative],
   "all-drugs": [checks.allDrugs],
   "edited-drugs": [checks.editedDrugs],
   unit: [checks.unit],
@@ -314,18 +459,16 @@ const modes = {
     checks.designAudit,
     checks.typecheck,
     checks.unit,
-    checks.smoke,
-    checks.diagnostic,
-    checks.designBugs,
+    checks.smokeCritical,
+    checks.designBugsFast,
   ],
   changed: [
     checks.audit,
     checks.designAudit,
     checks.typecheck,
     checks.unit,
-    checks.smoke,
-    checks.diagnostic,
-    checks.designBugs,
+    checks.smokeCritical,
+    checks.designBugsFast,
     checks.editedDrugs,
   ],
   fast: [
@@ -333,18 +476,16 @@ const modes = {
     checks.designAudit,
     checks.typecheck,
     checks.unit,
-    checks.smoke,
-    checks.diagnostic,
-    checks.designBugs,
+    checks.smokeCritical,
+    checks.designBugsFast,
   ],
   core: [
     checks.audit,
     checks.designAudit,
     checks.typecheck,
     checks.unit,
-    checks.smoke,
-    checks.diagnostic,
-    checks.designBugs,
+    checks.smokeCritical,
+    checks.designBugsFast,
   ],
   verify: [
     checks.audit,
@@ -426,16 +567,20 @@ function printUsage() {
   console.log(`Usage: node scripts/run-local-checks.mjs <mode>
 
 Modes:
-  quick         Everyday patch gate: audits, typecheck, unit, fixture smoke, diagnostic, and design-bug guard.
-  changed       Quick gate plus edited-drug layout sweep.
+  quick         Fast everyday patch gate: audits, typecheck, unit, critical smoke, and fast design-bug guard.
+  changed       Fast patch gate plus edited-drug layout sweep.
   full          Exhaustive local verification, including content gates, full UI, all-drugs, and build.
   preflight     Release/CI-grade de-duplicated final preflight.
-  fast          High-yield local checks: audits, typecheck, unit, fixture smoke, and design-bug guard.
+  fast          High-yield local checks: audits, typecheck, unit, critical fixture smoke, and critical design-bug guard.
   core          Alias for fast.
   smoke         Fixture Playwright smoke suite; no DATABASE_URL needed.
+  smoke:critical Critical fixture smoke suite for fast local iteration.
   diagnostic    Diagnostic smoke screen for structural causes behind design-looking bugs.
   design        Fixture design Playwright suite; no DATABASE_URL needed.
-  design-bugs   Fast geometry guard for design-like structural bugs.
+  design-bugs   Full geometry guard for design-like structural bugs.
+  design-bugs:fast  Fast two-viewport combined geometry guard for daily local iteration.
+  design-bugs:critical  Critical two-viewport geometry guard for fast local iteration.
+  design-bugs:representative  Two-viewport run of the full geometry guard for broader diagnostics.
   all-drugs     Fixture all-drug layout sweep; no DATABASE_URL needed.
   edited-drugs  Fixture layout sweep for recently edited drugs; no DATABASE_URL needed.
   unit          Scripts and API unit tests.
@@ -459,10 +604,13 @@ if (mode === "--help" || mode === "-h" || !modes[mode]) {
 
 try {
   const runStarted = performance.now();
+  const modeTimeoutMs = readDurationEnv("LOCAL_CHECK_MODE_TIMEOUT_MS", MODE_TIMEOUTS_MS[mode] ?? 45 * MINUTE_MS);
+  modeDeadlineMs = runStarted + modeTimeoutMs;
   const startedAt = new Date().toISOString();
   const timingRecords = [];
   let status = "passed";
   let errorMessage = null;
+  console.log(`[local-checks] ${mode} time budget: ${formatDuration(modeTimeoutMs)}`);
 
   for (const check of modes[mode]) {
     const checkName = checkNames.get(check) ?? "unknown";

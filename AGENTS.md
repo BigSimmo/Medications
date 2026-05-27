@@ -21,9 +21,11 @@ Run commands from `C:\Dev\Apps\Medications`.
 ```powershell
 npm ci
 pnpm install
+npm run check:env
 ```
 
 Copy `.env.example` to `.env` only for local runtime secrets. Keep `.env` ignored and never commit real values.
+Keep both `package-lock.json` and `pnpm-lock.yaml` unless the lockfile strategy is intentionally changed.
 
 ## Development
 
@@ -35,11 +37,36 @@ npm run dev
 
 The fixture binds to `http://127.0.0.1:8081/` and verifies project identity before reporting success.
 
+For user requests such as “run”, “start app”, “open app”, “app link”, “generate link”, “show me”, or any equivalent request for the local app URL, start or verify the guarded local app before answering:
+
+```powershell
+npm run app:run
+```
+
+For a specific medicine page, pass the slug:
+
+```powershell
+npm run app:run -- -Slug acamprosate
+```
+
+`npm run app:run` uses this project's reserved local address, `http://127.0.0.1:8081/`, starts the fixture server if it is not running, and then prints the verified link. Only return or use the link after the command confirms the repository boundary, port ownership, app identity, health endpoint, drug index count, and local address.
+
+If port `8081` is occupied by the wrong project, do not trust or use that server. Report the conflict. Use `npm run dev:safe:stop-wrong` only if the user explicitly approves stopping the wrong local dev server.
+
+If the user asks for browser/UI work but forgets to say “run”, verify the active preview first:
+
+```powershell
+npm run app:link -- -Slug acamprosate
+```
+
+Do not trust an already-open browser tab until `npm run app:link` or `npm run app:run` confirms the expected Medications identity.
+
 ## Testing
 
 Use fast checks during normal work:
 
 ```powershell
+npm run check:env
 npm run check:quick
 ```
 
@@ -82,6 +109,14 @@ pnpm run build
 - Do not use common default dev ports; use `.project-identity.json` and `scripts/local-dev-config.cjs`.
 - Do not edit generated `dist`, Playwright reports, `test-results`, `node_modules`, `.local`, or generated report files.
 - Preserve `reports/source-cache/**`; it is curated source evidence, not disposable output.
+- Treat `.project-boundary.json`, `.project-identity.json`, deployment scripts, database sync/restore scripts, and authentication middleware as high-safety files. Modify them only when the requested task clearly requires it.
+
+## Design and CSS consolidation
+
+- Use `docs/current-design-system.md` as the canonical reference for the current rendered Clinical Drug Guide UI.
+- Treat the current rendered UI as the source of truth during CSS cleanup. Do not introduce a new visual style, palette, trend, component language, or design direction unless the user explicitly requests it.
+- During consolidation, mark uncertain or dynamic CSS as investigate rather than deleting it. Preserve responsive, focus, hover, active, disabled, error, loading, modal, compare, mobile dock, and accessibility states unless a specific task proves a safe change.
+- Historical mockups, old prompt output, extraction notes, and CSS comments labelled "final", "premium", or "polish" are not authoritative when they conflict with `docs/current-design-system.md` or the currently rendered app.
 
 ## Security rules
 
@@ -98,7 +133,7 @@ pnpm run build
 - Prefer clear commit messages.
 - Do not force-push unless explicitly instructed.
 - Do not reset, rebase, or delete history without explicit approval.
-- A missing Git remote is valid before first connection; a wrong remote should be treated as a stop condition.
+- Verify `git remote -v` before pushing. A missing Git remote is valid before first connection; a wrong remote should be treated as a stop condition.
 
 ## Pull request expectations
 
@@ -110,3 +145,19 @@ pnpm run build
 ## Project boundary
 
 This Git root is the only editable scope. Do not edit sibling projects, parent folders, old clones, archive folders, quarantine folders, or cloud-synced duplicate repos from this repo. If identity, server ownership, browser preview identity, or contamination status is ambiguous, stop and report.
+
+## Shared local app guard
+
+This project participates in the shared `C:\Dev\Apps\.local-dev` local app guard. Use these common commands for Codex preview work:
+
+```powershell
+npm run app:run
+npm run app:guard
+npm run audit:local-apps
+```
+
+- `app:run` starts or reuses this project's verified local app and prints the safe URL.
+- `app:guard` verifies that an already-running local app belongs to this project before relying on a browser tab.
+- `audit:local-apps` checks the shared registry for duplicate ports, denied default ports, missing runnable projects, and identity drift.
+
+For a new direct child project under `C:\Dev\Apps`, run `node ..\.local-dev\register-project.mjs` from the new project root before trusting any localhost URL.

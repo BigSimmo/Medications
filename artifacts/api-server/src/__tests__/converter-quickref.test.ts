@@ -56,6 +56,17 @@ describe("GET /api/converter-quickref — converter quick reference page", () =>
     expect(res.text).toMatch(/@media print/);
     expect(res.text).toMatch(/@page/);
   });
+
+  it("uses the main app mobile viewport pattern and no remote font calls", async () => {
+    const res = await request(app).get("/api/converter-quickref");
+    expect(res.text).toContain(
+      '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">',
+    );
+    expect(res.text).not.toContain("fonts.googleapis.com");
+    expect(res.text).not.toContain("fonts.gstatic.com");
+    expect(res.headers["content-security-policy"]).not.toContain("fonts.googleapis.com");
+    expect(res.headers["content-security-policy"]).not.toContain("fonts.gstatic.com");
+  });
 });
 
 describe("Clinical Drug Guide HTML shell — How-to-add-a-drug palette link", () => {

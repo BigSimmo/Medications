@@ -44,10 +44,65 @@ function requireFile(path: string): boolean {
   return true;
 }
 
+function stripYamlQuote(value: string): string {
+  return value.trim().replace(/^['"]|['"]$/g, "");
+}
+
+function branchFiltersFor(workflowBody: string, eventName: string): string[] {
+  const lines = workflowBody.split(/\r?\n/);
+  let inEvent = false;
+  let eventIndent = -1;
+  let inBranches = false;
+  let branchesIndent = -1;
+  const branches: string[] = [];
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const indent = line.length - line.trimStart().length;
+    const eventMatch = line.match(/^(\s*)([A-Za-z_]+):\s*$/);
+
+    if (!inEvent) {
+      if (eventMatch?.[2] === eventName) {
+        inEvent = true;
+        eventIndent = eventMatch[1].length;
+      }
+      continue;
+    }
+
+    if (indent <= eventIndent) break;
+
+    if (!inBranches) {
+      if (trimmed === "branches:") {
+        inBranches = true;
+        branchesIndent = indent;
+      }
+      continue;
+    }
+
+    if (indent <= branchesIndent) break;
+    const branchMatch = line.match(/^\s*-\s*(.+?)\s*$/);
+    if (branchMatch?.[1]) branches.push(stripYamlQuote(branchMatch[1]));
+  }
+
+  return branches;
+}
+
 function walk(dir: string, acc: string[] = []): string[] {
   for (const entry of readdirSync(dir)) {
     const path = join(dir, entry);
-    if (entry === "node_modules" || entry === "dist" || entry === ".git" || entry === "playwright-report") continue;
+    if (
+      entry === "node_modules" ||
+      entry === "dist" ||
+      entry === ".git" ||
+      entry === "coverage" ||
+      entry === "test-results" ||
+      entry === ".vitest" ||
+      entry === "playwright-report" ||
+      entry.startsWith("playwright-report-")
+    ) {
+      continue;
+    }
     const stat = statSync(path);
     if (stat.isDirectory()) walk(path, acc);
     else acc.push(path);
@@ -59,11 +114,14 @@ function auditRequiredFiles(): void {
   for (const path of [
     "package.json",
     "pnpm-workspace.yaml",
+    ".project-boundary.json",
+    ".github/workflows/ci.yml",
     "Dockerfile",
     "docker-compose.yml",
     "artifacts/api-server/src/app.ts",
     "artifacts/api-server/src/routes/drugs.ts",
     "artifacts/api-server/src/drug-schema.ts",
+    "artifacts/api-server/static/drug-guide-core.js",
     "artifacts/api-server/playwright.design.config.ts",
     "artifacts/api-server/playwright.diagnostic.config.ts",
     "artifacts/api-server/playwright.layout-bugs.config.ts",
@@ -133,6 +191,27 @@ function auditPackageScripts(): void {
   for (const command of deprecatedCommands) {
     if (rootPkg.scripts?.[command]) fail(rootPkgPath, `Deprecated content command "${command}" must not be exposed at the root.`);
     if (scriptsPkg.scripts?.[command]) fail(scriptsPkgPath, `Deprecated content command "${command}" must not be exposed in @workspace/scripts.`);
+  }
+}
+
+function auditWorkflowBranchFilters(): void {
+  const boundaryPath = resolve(ROOT, ".project-boundary.json");
+  const workflowPath = resolve(ROOT, ".github/workflows/ci.yml");
+  if (!requireFile(boundaryPath) || !requireFile(workflowPath)) return;
+
+  const boundary = JSON.parse(text(boundaryPath)) as { expectedBranch?: unknown };
+  const expectedBranch = typeof boundary.expectedBranch === "string" ? boundary.expectedBranch.trim() : "";
+  if (!expectedBranch) {
+    fail(boundaryPath, "Project boundary must define expectedBranch.");
+    return;
+  }
+
+  const workflowBody = text(workflowPath);
+  for (const eventName of ["push", "pull_request"]) {
+    const branches = branchFiltersFor(workflowBody, eventName);
+    if (!branches.includes(expectedBranch)) {
+      fail(workflowPath, `CI ${eventName} branch filters must include expected branch "${expectedBranch}".`);
+    }
   }
 }
 
@@ -381,14 +460,16 @@ function auditPortIsolationGuardrails(): void {
   for (const [name, fragment] of [
     ["audit:workspace", "audit-local-port-isolation.cjs"],
     ["audit:ports", "audit-local-port-isolation.cjs"],
-    ["ensure:port", "ensure-project-port.ps1"],
+    ["ensure:port", "ensure-project-port.ps1|ensure-project-port.cjs"],
     ["dev:safe", "ensure:port"],
     ["final:preflight", "ensure:port"],
     ["check:server-owner", "check-dev-server-ownership.cjs"],
     ["check:browser-preview", "check-browser-preview-identity.cjs"],
     ["check:cross-project-refs", "check-cross-project-refs.cjs"],
   ] as const) {
-    if (!rootPkg.scripts?.[name]?.includes(fragment)) {
+    const scriptValue = rootPkg.scripts?.[name] ?? "";
+    const fragments = fragment.split("|");
+    if (!fragments.some((entry) => scriptValue.includes(entry))) {
       fail(rootPkgPath, `Root script "${name}" must include "${fragment}" for port isolation.`);
     }
   }
@@ -477,6 +558,7 @@ function auditIntakeExample(): void {
 
 auditRequiredFiles();
 auditPackageScripts();
+auditWorkflowBranchFilters();
 auditNoStaleLocalhostDefaults();
 auditNoSilentTruncation();
 auditSourceBackedContentReview();

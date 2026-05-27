@@ -132,7 +132,32 @@ function serveFixtureApi(urlPath, res) {
     if (urlPath === '/api/converter-quickref') {
       if (!res.destroyed) {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
-        res.end('<!doctype html><title>Converter quick reference</title><main>Fixture converter quick reference</main>');
+        res.end(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Converter quick reference</title>
+  <style>
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #172033; background: #eef4fb; }
+    main { box-sizing: border-box; width: min(72rem, calc(100% - 2rem)); margin: 2rem auto; padding: 1.25rem; border: 1px solid #cbd8e6; border-radius: 16px; background: #fff; }
+    a { color: #075985; }
+    code { padding: 0.1rem 0.25rem; border-radius: 6px; background: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="/api/">Back to guide</a>
+    <h1>Converter quick reference</h1>
+    <p>Fixture quick reference for converter review workflows.</p>
+    <section aria-labelledby="fixture-converter-shape">
+      <h2 id="fixture-converter-shape">Output shape</h2>
+      <p>Use the converter output as reviewable draft content before applying it to the Clinical Drug Guide.</p>
+      <p><code>category</code>, <code>name</code>, <code>sections</code>, and <code>sources</code> are expected fields.</p>
+    </section>
+  </main>
+</body>
+</html>`);
       }
       return true;
     }
