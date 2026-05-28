@@ -76,7 +76,7 @@ Use release-level checks before pull requests or major handoff:
 npm run verify:ci
 ```
 
-`npm run verify:ci` runs the Medications stamp gate through `check:fast` and writes `.local/verify-ci-stamp.json` only after a clean tracked `HEAD` passes. `npm run setup:root-lock` installs the managed local `pre-push` hook from `scripts/git-pre-push-guard.cjs`; that hook blocks pushes involving `main` and requires a fresh matching `verify:ci` stamp, rerunning `verify:ci` for feature-branch pushes when needed. Continue to use `npm run final:preflight` before pull requests or release-level handoff.
+`npm run verify:ci` runs the deterministic Medications stamp gate: identity/server/cross-project checks, `lint`, and unit tests. It writes `.local/verify-ci-stamp.json` only after a clean tracked `HEAD` passes. `npm run setup:root-lock` installs the managed local `pre-push` hook from `scripts/git-pre-push-guard.cjs`; that hook blocks pushes involving `main` and requires a fresh matching `verify:ci` stamp, rerunning `verify:ci` for feature-branch pushes when needed. Keep browser gates such as `check:fast` and `final:preflight` separate from pre-push so local pushes do not inherit Playwright/proof-port flakiness.
 
 Run identity and server checks before trusting browser output:
 

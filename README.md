@@ -253,7 +253,7 @@ npm run verify:ci
 
 `npm run setup:root-lock` writes the local root lock and installs this repository's managed `.git/hooks/pre-push` wrapper. The tracked guard lives in `scripts/git-pre-push-guard.cjs`.
 
-`npm run verify:ci` runs the Medications stamp gate through `check:fast` and writes `.local/verify-ci-stamp.json` only when the tracked worktree is clean and the current `HEAD` passes. The pre-push guard blocks pushes involving `main`; feature-branch pushes reuse a fresh matching stamp for the current `HEAD` and rerun `verify:ci` when the stamp is missing, stale, mismatched, dirty, or forced with `MEDICATIONS_FORCE_PRE_PUSH_VERIFY=1`. Full pre-push output is written to `.local/pre-push-verify.log`. Keep running `npm run final:preflight` separately before pull requests or release-level handoff.
+`npm run verify:ci` runs the deterministic Medications stamp gate: identity/server/cross-project checks, `lint`, and unit tests. It writes `.local/verify-ci-stamp.json` only when the tracked worktree is clean and the current `HEAD` passes. The pre-push guard blocks pushes involving `main`; feature-branch pushes reuse a fresh matching stamp for the current `HEAD` and rerun `verify:ci` when the stamp is missing, stale, mismatched, dirty, or forced with `MEDICATIONS_FORCE_PRE_PUSH_VERIFY=1`. Full pre-push output is written to `.local/pre-push-verify.log`. Keep browser gates such as `check:fast` and `final:preflight` separate from pre-push so local pushes do not inherit Playwright/proof-port flakiness.
 
 The GitHub Actions workflow runs `npm ci`, `npm audit --audit-level=moderate`, and `npm run final:preflight`.
 Keep `pnpm-lock.yaml` for local workspace installs and `package-lock.json` for CI compatibility.

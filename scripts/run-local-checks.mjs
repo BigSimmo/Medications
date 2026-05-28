@@ -4,7 +4,6 @@ import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { createRequire } from "node:module";
-import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -259,62 +258,11 @@ async function removeUnder(parentDir, relativePath) {
   if (target !== normalizedParent && !target.startsWith(`${normalizedParent}${path.sep}`)) {
     throw new Error(`Refusing to remove path outside ${normalizedParent}: ${target}`);
   }
-  for (let attempt = 1; attempt <= 5; attempt += 1) {
-    try {
-      await rm(target, { recursive: true, force: true, maxRetries: 3, retryDelay: 200 });
-      return;
-    } catch (error) {
-      if (attempt === 5) throw error;
-      if (!["EBUSY", "ENOTEMPTY", "EPERM"].includes(error?.code)) throw error;
-      await delay(250 * attempt);
-    }
-  }
-}
-
-function stopOwnedFixtureServers() {
-  if (!isWindows) return;
-
-  const ports = [...new Set(Object.values(LOCAL_DEV_CONFIG.fixturePorts).map(Number).filter(Number.isInteger))];
-  if (ports.length === 0) return;
-
-  const script = `
-$ports = $env:MEDICATIONS_FIXTURE_PORTS -split "," | ForEach-Object { [int]$_ }
-$ScriptPath = $env:MEDICATIONS_FIXTURE_SERVER_SCRIPT
-Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $ports -contains $_.LocalPort } | ForEach-Object {
-  $proc = Get-CimInstance Win32_Process -Filter "ProcessId=$($_.OwningProcess)"
-  if ($proc.CommandLine -like "*$ScriptPath*") {
-    Write-Output "stopping PID $($_.OwningProcess) on port $($_.LocalPort)"
-    Stop-Process -Id $_.OwningProcess -Force
-  }
-}
-`;
-  const result = spawnSync("powershell", [
-    "-NoProfile",
-    "-Command",
-    script,
-  ], {
-    cwd: ROOT,
-    encoding: "utf8",
-    env: {
-      ...process.env,
-      MEDICATIONS_FIXTURE_PORTS: ports.join(","),
-      MEDICATIONS_FIXTURE_SERVER_SCRIPT: path.join(API_DIR, "tests", "serve-drug-guide.mjs"),
-    },
-    stdio: ["ignore", "pipe", "pipe"],
-    windowsHide: true,
-  });
-
-  const output = String(result.stdout || "").trim();
-  if (output) console.log(`[local-checks] ${output.replace(/\r?\n/g, "\n[local-checks] ")}`);
-  if ((result.status ?? 0) !== 0) {
-    const stderr = String(result.stderr || "").trim();
-    throw new Error(`Could not clear owned fixture servers.${stderr ? ` ${stderr}` : ""}`);
-  }
+  await rm(target, { recursive: true, force: true });
 }
 
 async function prepareApiReport(label, reportFolder) {
   console.log(`[local-checks] clearing stale Playwright artifacts for ${label}`);
-  stopOwnedFixtureServers();
   await removeUnder(API_DIR, reportFolder);
   await removeUnder(API_DIR, "test-results");
 }
