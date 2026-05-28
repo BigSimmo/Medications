@@ -57,7 +57,10 @@ const tools = {
 
 const PROJECT_ID = LOCAL_DEV_CONFIG.projectId;
 const DISPLAY_NAME = LOCAL_DEV_CONFIG.displayName;
-const CSS_BASELINE_EXPECTED_HASH = "2bbb7aa7d757674ee0fa269b2d06bb6a26e682253704f49afb9fc06a8a43c278";
+const CSS_BASELINE_EXPECTED_HASHES = {
+  linux: "5efe910358eeea5ec2789718fae49aea4ad8a0ae34d1b2a4fa84a90bedd8ce13",
+  win32: "2bbb7aa7d757674ee0fa269b2d06bb6a26e682253704f49afb9fc06a8a43c278",
+};
 const CSS_BASELINE_RELEVANT_PATHS = [
   ".github/workflows/ci.yml",
   "artifacts/api-server/clinical-drug-guide.html",
@@ -351,7 +354,7 @@ const checks = {
     console.log(`\n[local-checks] computed-style CSS baseline selected: ${decision.reason}.`);
     await run("computed-style CSS baseline", process.execPath, ["tests/computed-style-baseline.mjs"], {
       cwd: API_DIR,
-      env: { CSS_BASELINE_EXPECTED_HASH },
+      env: { CSS_BASELINE_EXPECTED_HASH: CSS_BASELINE_EXPECTED_HASHES[process.platform] },
     });
   },
 
