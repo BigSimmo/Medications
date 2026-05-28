@@ -11,6 +11,7 @@ const apiDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const port = Number(process.env.CSS_BASELINE_PORT ?? LOCAL_DEV_CONFIG.fixturePorts.design);
 const baseURL = `http://127.0.0.1:${port}`;
 const includeJson = process.argv.includes('--json');
+const expectedHash = process.env.CSS_BASELINE_EXPECTED_HASH?.trim();
 
 const viewports = [
   { name: 'mobile-390', width: 390, height: 844 },
@@ -174,6 +175,28 @@ async function collectViewport(browser, viewport) {
   }
 }
 
+function stableHashPayload(data) {
+  return Object.fromEntries(
+    Object.entries(data).map(([name, groups]) => [
+      name,
+      Object.fromEntries(
+        Object.entries(groups).map(([group, selectors]) => [
+          group,
+          Object.fromEntries(
+            Object.entries(selectors).map(([selector, value]) => [
+              selector,
+              {
+                count: value.count,
+                style: value.style,
+              },
+            ]),
+          ),
+        ]),
+      ),
+    ]),
+  );
+}
+
 const server = startFixtureServer();
 let browser;
 
@@ -184,7 +207,7 @@ try {
   for (const viewport of viewports) {
     data[viewport.name] = await collectViewport(browser, viewport);
   }
-  const hash = crypto.createHash('sha256').update(JSON.stringify(data)).digest('hex');
+  const hash = crypto.createHash('sha256').update(JSON.stringify(stableHashPayload(data))).digest('hex');
   const summary = Object.fromEntries(
     Object.entries(data).map(([name, groups]) => [
       name,
@@ -197,6 +220,9 @@ try {
     ]),
   );
   console.log(JSON.stringify(includeJson ? { hash, data } : { hash, summary }, null, 2));
+  if (expectedHash && hash !== expectedHash) {
+    throw new Error(`Computed style baseline hash changed: expected ${expectedHash}, received ${hash}`);
+  }
 } finally {
   if (browser) await browser.close();
   server.kill();

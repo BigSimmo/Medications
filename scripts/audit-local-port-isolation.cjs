@@ -109,6 +109,7 @@ $rows | ConvertTo-Json -Compress
 }
 
 function getUnixPortOwners(port) {
+  const portPattern = new RegExp(`(^|[\\s\\[])(?:[\\w.*:-]+|\\[[^\\]]+\\]):${Number(port)}\\b`);
   for (const command of [
     ["lsof", ["-nP", `-iTCP:${port}`, "-sTCP:LISTEN"]],
     ["ss", ["-ltnp"]],
@@ -120,8 +121,12 @@ function getUnixPortOwners(port) {
         encoding: "utf8",
         stdio: ["ignore", "pipe", "ignore"],
       });
-      if (!output.trim()) continue;
-      return [{ port, pid: null, name: command[0], commandLine: output.split(/\r?\n/).slice(0, 6).join(" ") }];
+      const matchingLines = output
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter((line) => /\bLISTEN\b|\(LISTEN\)/.test(line) && portPattern.test(line));
+      if (!matchingLines.length) continue;
+      return [{ port, pid: null, name: command[0], commandLine: matchingLines.slice(0, 6).join(" ") }];
     } catch {}
   }
   return [];
