@@ -11054,6 +11054,12 @@ body {
 @media (max-width: 430px) {
   .hero .hero-right {
     gap: 0.38rem !important;
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    overflow-y: visible;
+    align-content: flex-start;
   }
 }
 
