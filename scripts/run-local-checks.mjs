@@ -57,12 +57,26 @@ const tools = {
 
 const PROJECT_ID = LOCAL_DEV_CONFIG.projectId;
 const DISPLAY_NAME = LOCAL_DEV_CONFIG.displayName;
+const CSS_BASELINE_EXPECTED_HASH = "2bbb7aa7d757674ee0fa269b2d06bb6a26e682253704f49afb9fc06a8a43c278";
+const CSS_BASELINE_RELEVANT_PATHS = [
+  ".github/workflows/ci.yml",
+  "artifacts/api-server/clinical-drug-guide.html",
+  "artifacts/api-server/playwright.local-config.cjs",
+  "artifacts/api-server/static/drug-guide-core.js",
+  "artifacts/api-server/static/drug-guide.css",
+  "artifacts/api-server/static/drug-guide.js",
+  "artifacts/api-server/tests/computed-style-baseline.mjs",
+  "artifacts/api-server/tests/serve-drug-guide.mjs",
+  "scripts/run-local-checks.mjs",
+];
 const MINUTE_MS = 60_000;
 const DEFAULT_STEP_TIMEOUT_MS = readDurationEnv("LOCAL_CHECK_STEP_TIMEOUT_MS", 20 * MINUTE_MS);
 const MODE_TIMEOUTS_MS = {
   quick: 20 * MINUTE_MS,
   fast: 20 * MINUTE_MS,
   core: 20 * MINUTE_MS,
+  "css-baseline": 20 * MINUTE_MS,
+  "design:css-baseline": 20 * MINUTE_MS,
   changed: 25 * MINUTE_MS,
   verify: 90 * MINUTE_MS,
   full: 90 * MINUTE_MS,
@@ -79,6 +93,85 @@ function readDurationEnv(name, fallbackMs) {
   if (!raw || !raw.trim()) return fallbackMs;
   const parsed = Number(raw);
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallbackMs;
+}
+
+function truthyEnv(name) {
+  return ["1", "true", "yes"].includes((process.env[name] ?? "").trim().toLowerCase());
+}
+
+function gitLines(args, { optional = false } = {}) {
+  const result = spawnSync("git", args, {
+    cwd: ROOT,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  if (result.status !== 0) return optional ? [] : null;
+  return result.stdout
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+function gitRefExists(ref) {
+  const result = spawnSync("git", ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`], {
+    cwd: ROOT,
+    stdio: "ignore",
+  });
+  return result.status === 0;
+}
+
+function collectChangedFilesForCssBaseline() {
+  const files = new Set();
+  const requiredDiff = gitLines(["diff", "--name-only", "HEAD", "--"]);
+  if (!requiredDiff) return null;
+  for (const file of requiredDiff) files.add(file);
+
+  const untracked = gitLines(["ls-files", "--others", "--exclude-standard"]);
+  if (!untracked) return null;
+  for (const file of untracked) files.add(file);
+
+  const upstream = gitLines(["rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{upstream}"], {
+    optional: true,
+  })[0];
+  if (upstream) {
+    for (const file of gitLines(["diff", "--name-only", `${upstream}...HEAD`, "--"], { optional: true })) {
+      files.add(file);
+    }
+  } else if (gitRefExists("origin/main")) {
+    const branch = gitLines(["rev-parse", "--abbrev-ref", "HEAD"], { optional: true })[0];
+    if (branch && branch !== "main") {
+      for (const file of gitLines(["diff", "--name-only", "origin/main...HEAD", "--"], { optional: true })) {
+        files.add(file);
+      }
+    }
+  }
+
+  return [...files].map((file) => file.replaceAll("\\", "/"));
+}
+
+function isCssBaselineRelevantPath(file) {
+  return CSS_BASELINE_RELEVANT_PATHS.some((candidate) => file === candidate || file.startsWith(`${candidate}/`));
+}
+
+function cssBaselineDecision() {
+  if (truthyEnv("LOCAL_CHECK_FORCE_CSS_BASELINE") || truthyEnv("CSS_BASELINE_FORCE")) {
+    return { run: true, reason: "forced by environment" };
+  }
+  if (truthyEnv("CI") || truthyEnv("GITHUB_ACTIONS")) {
+    return { run: true, reason: "running in CI" };
+  }
+
+  const changedFiles = collectChangedFilesForCssBaseline();
+  if (!changedFiles) {
+    return { run: true, reason: "changed files could not be determined" };
+  }
+
+  const matched = changedFiles.filter(isCssBaselineRelevantPath);
+  if (matched.length > 0) {
+    return { run: true, reason: `relevant changes detected: ${matched.join(", ")}` };
+  }
+
+  return { run: false, reason: "no relevant CSS, markup, static UI, baseline, runner, or CI changes detected" };
 }
 
 function currentModeRemainingMs() {
@@ -245,6 +338,21 @@ const checks = {
 
   async designAudit() {
     await run("design audit", tools.scriptsTsx, ["src/design-audit.ts"], { cwd: SCRIPTS_DIR });
+  },
+
+  async cssBaseline() {
+    if (maybeSkipBrowserCheck("computed-style CSS baseline")) return;
+    const decision = cssBaselineDecision();
+    if (!decision.run) {
+      console.log(`\n[local-checks] computed-style CSS baseline skipped: ${decision.reason}.`);
+      console.log("[local-checks] Set LOCAL_CHECK_FORCE_CSS_BASELINE=1 to run it anyway.");
+      return;
+    }
+    console.log(`\n[local-checks] computed-style CSS baseline selected: ${decision.reason}.`);
+    await run("computed-style CSS baseline", process.execPath, ["tests/computed-style-baseline.mjs"], {
+      cwd: API_DIR,
+      env: { CSS_BASELINE_EXPECTED_HASH },
+    });
   },
 
   async smoke() {
@@ -420,6 +528,8 @@ const modes = {
   "smoke:critical": [checks.smokeCritical],
   diagnostic: [checks.diagnostic],
   "smoke:diagnostic": [checks.diagnostic],
+  "css-baseline": [checks.cssBaseline],
+  "design:css-baseline": [checks.cssBaseline],
   design: [checks.design],
   "design-bugs": [checks.designBugs],
   "design-bugs:fast": [checks.designBugsFast],
@@ -471,6 +581,7 @@ const modes = {
     checks.typecheck,
     checks.unit,
     checks.quickBrowser,
+    checks.cssBaseline,
   ],
   changed: [
     checks.audit,
@@ -480,6 +591,7 @@ const modes = {
     checks.smokeCritical,
     checks.designBugsFast,
     checks.editedDrugs,
+    checks.cssBaseline,
   ],
   fast: [
     checks.audit,
@@ -487,6 +599,7 @@ const modes = {
     checks.typecheck,
     checks.unit,
     checks.quickBrowser,
+    checks.cssBaseline,
   ],
   core: [
     checks.audit,
@@ -494,6 +607,7 @@ const modes = {
     checks.typecheck,
     checks.unit,
     checks.quickBrowser,
+    checks.cssBaseline,
   ],
   verify: [
     checks.audit,
@@ -589,6 +703,8 @@ Modes:
   design-bugs:fast  Fast two-viewport combined geometry guard for daily local iteration.
   design-bugs:critical  Critical two-viewport geometry guard for fast local iteration.
   design-bugs:representative  Two-viewport run of the full geometry guard for broader diagnostics.
+  css-baseline  Computed-style CSS baseline guard; skips locally unless relevant UI files changed.
+  design:css-baseline Alias for css-baseline.
   all-drugs     Fixture all-drug layout sweep; no DATABASE_URL needed.
   edited-drugs  Fixture layout sweep for recently edited drugs; no DATABASE_URL needed.
   unit          Scripts and API unit tests.
