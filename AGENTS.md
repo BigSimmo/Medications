@@ -135,6 +135,57 @@ pnpm run build
 - Do not reset, rebase, or delete history without explicit approval.
 - Verify `git remote -v` before pushing. A missing Git remote is valid before first connection; a wrong remote should be treated as a stop condition.
 
+## Upload shortcut
+
+When the user types exactly `upload` as the entire task message, treat it as a shortcut for a safe Git handoff workflow.
+
+The goal is to leave useful completed work safely committed and, where safe, pushed to the current feature branch. The goal is not to merge into `main`, `master`, `develop`, `release/*`, or any protected/base branch; delete branches; discard work; force-push; close PRs; deploy; or perform destructive cleanup without explicit user confirmation.
+
+Start with read-only inspection before making changes:
+
+- Check the current branch or detached HEAD state, `git status`, staged/unstaged/untracked files, recent branch commits, remotes, upstream branch, ahead/behind/diverged state, likely protected/base branch status, other worktrees, available checks, and project conventions.
+- Inspect the actual diff before staging or committing; do not rely on `git status` alone.
+- Do not assume branch names, remotes, package managers, test commands, deployment targets, or project structure.
+- Identify whether the worktree is clean, WIP, mixed, unsafe, or ready to commit.
+
+If `upload` starts on `main`, `master`, `develop`, `release/*`, or another protected/base branch, do not commit or push from that branch. Instead, automatically create and switch to a local branch named `temporary` from the current HEAD before staging, committing, or pushing when all of the following are true:
+
+- `temporary` does not already exist locally.
+- The current branch and remote identity are clear.
+- Creating the branch will preserve the current worktree without overwriting or discarding changes.
+
+If `temporary` already exists, switch to it only when doing so is safe and unambiguous. If the existing `temporary` branch has different history, an upstream mismatch, unmerged work, or the checkout would conflict with local changes, stop and report the exact risk instead of forcing the switch. If a remote `origin/temporary` exists, set or use it as upstream only when it clearly matches the local `temporary` branch.
+
+Safe actions allowed without further confirmation when the repository state makes them clearly safe:
+
+- Stage coherent completed changes that clearly belong together only on a non-protected feature branch.
+- Create one or more logical commits with messages based on the actual diff only on a non-protected feature branch.
+- Run the smallest relevant available checks.
+- Fast-forward pull only when there are no local changes, local commits, or conflict risks.
+- Push the current non-protected feature branch when it has a valid upstream that matches the current branch, or set the upstream when the correct remote and branch name are obvious.
+- Leave the worktree clean by committing safe completed changes only on a non-protected feature branch.
+
+Actions requiring explicit confirmation:
+
+- `git reset --hard`, `git clean -fd`, discarding, overwriting, or reverting uncommitted changes.
+- Deleting or renaming local or remote branches.
+- Force-pushing, rebasing a shared/public branch, resolving divergent branch history, or pulling with merge commits.
+- Merging into `main`, `master`, `develop`, `release/*`, or any protected/base branch.
+- Opening, closing, or converting PRs; changing GitHub repository settings; changing branch protection/default branch settings; deploying; or modifying production data/deployment configuration.
+- Committing secrets, credentials, tokens, private keys, `.env` files, logs, caches, build artifacts, editor/OS files, temporary/debug files, or suspicious generated files.
+- Updating branch references when the correct replacement branch is ambiguous or risky.
+
+For mixed, unrelated, incomplete, experimental, or WIP changes, do not commit everything together automatically. Commit only clearly coherent completed changes when safe; otherwise stop and summarize the groups of changes and recommend what should be committed, split, ignored, stashed, or reviewed.
+
+For branch cleanup, deletion, rename, and reference updates:
+
+- List stale, inappropriate, merged, or unnecessary branch candidates, but do not delete or rename them automatically.
+- Before recommending deletion or rename, audit accessible references in `.github/workflows/*`, CI/CD and deployment configuration, scripts, package scripts, documentation, release files, safe environment/config files, branch-specific config, open PR metadata if accessible, and GitHub default/protection metadata if safely accessible.
+- Identify repo-tracked references that point to cleanup-candidate branches, propose the replacement branch when obvious, and update references only when the change is low-risk and approved.
+- Do not delete a branch until references have been audited, required updates have been made or proposed, the branch is confirmed safe to delete, and the user explicitly approves deletion.
+
+Final `upload` responses must summarize the current branch/worktree state, whether the worktree is clean, what changed, files committed, commit hash/message if created, whether anything was pushed, remote branch and likely PR target if applicable, checks run and results, checks not run and why, branch cleanup candidates, stale branch references found, reference updates made or recommended, risky actions skipped, and the exact confirmation needed for any further risky action.
+
 ## Pull request expectations
 
 - Summarise what changed.
