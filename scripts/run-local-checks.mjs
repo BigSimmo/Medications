@@ -261,8 +261,50 @@ async function removeUnder(parentDir, relativePath) {
   await rm(target, { recursive: true, force: true });
 }
 
+function stopOwnedFixtureServers() {
+  if (!isWindows) return;
+
+  const ports = [...new Set(Object.values(LOCAL_DEV_CONFIG.fixturePorts).map(Number).filter(Number.isInteger))];
+  if (ports.length === 0) return;
+
+  const script = `
+$ports = $env:MEDICATIONS_FIXTURE_PORTS -split "," | ForEach-Object { [int]$_ }
+$ScriptPath = $env:MEDICATIONS_FIXTURE_SERVER_SCRIPT
+Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $ports -contains $_.LocalPort } | ForEach-Object {
+  $proc = Get-CimInstance Win32_Process -Filter "ProcessId=$($_.OwningProcess)"
+  if ($proc.CommandLine -like "*$ScriptPath*") {
+    Write-Output "stopping PID $($_.OwningProcess) on port $($_.LocalPort)"
+    Stop-Process -Id $_.OwningProcess -Force
+  }
+}
+`;
+  const result = spawnSync("powershell", [
+    "-NoProfile",
+    "-Command",
+    script,
+  ], {
+    cwd: ROOT,
+    encoding: "utf8",
+    env: {
+      ...process.env,
+      MEDICATIONS_FIXTURE_PORTS: ports.join(","),
+      MEDICATIONS_FIXTURE_SERVER_SCRIPT: path.join(API_DIR, "tests", "serve-drug-guide.mjs"),
+    },
+    stdio: ["ignore", "pipe", "pipe"],
+    windowsHide: true,
+  });
+
+  const output = String(result.stdout || "").trim();
+  if (output) console.log(`[local-checks] ${output.replace(/\r?\n/g, "\n[local-checks] ")}`);
+  if ((result.status ?? 0) !== 0) {
+    const stderr = String(result.stderr || "").trim();
+    throw new Error(`Could not clear owned fixture servers.${stderr ? ` ${stderr}` : ""}`);
+  }
+}
+
 async function prepareApiReport(label, reportFolder) {
   console.log(`[local-checks] clearing stale Playwright artifacts for ${label}`);
+  stopOwnedFixtureServers();
   await removeUnder(API_DIR, reportFolder);
   await removeUnder(API_DIR, "test-results");
 }
