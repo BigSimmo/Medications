@@ -4,6 +4,7 @@ import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { createRequire } from "node:module";
+import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -258,7 +259,16 @@ async function removeUnder(parentDir, relativePath) {
   if (target !== normalizedParent && !target.startsWith(`${normalizedParent}${path.sep}`)) {
     throw new Error(`Refusing to remove path outside ${normalizedParent}: ${target}`);
   }
-  await rm(target, { recursive: true, force: true });
+  for (let attempt = 1; attempt <= 5; attempt += 1) {
+    try {
+      await rm(target, { recursive: true, force: true, maxRetries: 3, retryDelay: 200 });
+      return;
+    } catch (error) {
+      if (attempt === 5) throw error;
+      if (!["EBUSY", "ENOTEMPTY", "EPERM"].includes(error?.code)) throw error;
+      await delay(250 * attempt);
+    }
+  }
 }
 
 function stopOwnedFixtureServers() {
