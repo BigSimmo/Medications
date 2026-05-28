@@ -411,8 +411,6 @@ Static and identity:
 - `npm run app:link -- -Slug acamprosate`
 - `pnpm --filter @workspace/scripts run design:audit`
 
-Branch-boundary note: guarded local app commands currently enforce the configured expected branch. On this checkpoint branch, `npm run app:link -- -Slug acamprosate` is expected to fail unless the boundary configuration is updated for the branch or the check is run from `original-Medications`.
-
 Focused browser checks:
 
 - `pnpm --filter @workspace/api-server run test:layout-bugs-fast`

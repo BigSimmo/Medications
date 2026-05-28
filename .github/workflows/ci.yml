@@ -4,11 +4,9 @@ on:
   push:
     branches:
       - main
-      - original-Medications
   pull_request:
     branches:
       - main
-      - original-Medications
   workflow_dispatch:
 
 permissions:
