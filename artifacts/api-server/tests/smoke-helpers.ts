@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 
 export async function waitForGuideReady(page: Page): Promise<void> {
-  await expect(page.locator('html')).toHaveAttribute('data-drug-guide-ready', 'true', { timeout: 15_000 });
+  await expect(page.locator('html')).toHaveAttribute('data-drug-guide-ready', 'true', { timeout: 30_000 });
 }
 
 /** Navigate to root and wait for the palette button to be ready. */

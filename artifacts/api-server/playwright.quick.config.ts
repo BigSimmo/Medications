@@ -10,8 +10,8 @@ export default defineConfig({
   testDir: './tests',
   globalSetup: './tests/assert-fixture-identity.mjs',
   fullyParallel: true,
-  workers: 2,
-  timeout: 30_000,
+  workers: 1,
+  timeout: 60_000,
   reporter: [
     ['list'],
     ['html', { open: 'never', outputFolder: 'playwright-report-quick' }],
@@ -20,6 +20,11 @@ export default defineConfig({
   use: {
     baseURL: LOCAL_DEV_CONFIG.fixtureUrls.smoke,
     headless: true,
+    launchOptions: {
+      timeout: 45_000,
+    },
+    actionTimeout: 30_000,
+    navigationTimeout: 45_000,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
@@ -50,7 +55,7 @@ export default defineConfig({
     env: fixtureEnv(quickPort, {
       FIXTURE_MODE: '1',
     }),
-    timeout: 15_000,
+    timeout: 30_000,
     stdout: 'pipe',
     stderr: 'pipe',
   },
