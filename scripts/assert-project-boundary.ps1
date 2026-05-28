@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
-  [switch]$SkipBranchCheck
+  [switch]$SkipBranchCheck,
+  [switch]$StrictBranchCheck
 )
 
 $ErrorActionPreference = "Stop"
@@ -79,16 +80,41 @@ if ($RemoteNames.Count -eq 0) {
 
 if (-not $SkipBranchCheck) {
   $Branch = (& git -C $ProjectRoot branch --show-current 2>$null)
-  if ($Branch -ne $Config.expectedBranch) {
-    Fail-Boundary "Current branch '$Branch' does not match expected branch '$($Config.expectedBranch)'."
+  if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($Branch)) {
+    Fail-Boundary "Current branch is empty or detached; use a named branch before running guarded commands."
+  }
+  $Branch = $Branch.Trim()
+  $ExpectedBranch = [string]$Config.expectedBranch
+  if ([string]::IsNullOrWhiteSpace($ExpectedBranch)) {
+    Fail-Boundary "Project boundary must define expectedBranch."
   }
 
+  if ($StrictBranchCheck -and $Branch -ne $ExpectedBranch) {
+    Fail-Boundary "Current branch '$Branch' does not match expected primary branch '$ExpectedBranch'."
+  }
+
+  $ExpectedUpstream = if ($StrictBranchCheck) { "origin/$ExpectedBranch" } else { "origin/$Branch" }
   if ($RemoteNames.Count -eq 0) {
-    Write-Warning "[project-boundary] Branch '$Branch' has no upstream yet. Set origin/$($Config.expectedBranch) after the GitHub repository is created."
+    if ($StrictBranchCheck) {
+      Fail-Boundary "No Git remote is configured; strict branch check expected upstream '$ExpectedUpstream'."
+    }
+    Write-Warning "[project-boundary] Branch '$Branch' has no upstream yet. Set $ExpectedUpstream before pushing."
   } else {
-    $Upstream = (& git -C $ProjectRoot rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>$null)
-    if ($Upstream -ne "origin/$($Config.expectedBranch)") {
-      Fail-Boundary "Current branch upstream '$Upstream' does not match expected 'origin/$($Config.expectedBranch)'."
+    $PreviousErrorActionPreference = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+      $Upstream = (& git -C $ProjectRoot rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>$null)
+      $UpstreamExitCode = $LASTEXITCODE
+    } finally {
+      $ErrorActionPreference = $PreviousErrorActionPreference
+    }
+    if ($UpstreamExitCode -ne 0 -or [string]::IsNullOrWhiteSpace($Upstream)) {
+      if ($StrictBranchCheck) {
+        Fail-Boundary "Branch '$Branch' has no upstream; strict branch check expected '$ExpectedUpstream'."
+      }
+      Write-Warning "[project-boundary] Branch '$Branch' has no upstream yet. Set $ExpectedUpstream before pushing."
+    } elseif ($Upstream.Trim() -ne $ExpectedUpstream) {
+      Fail-Boundary "Current branch upstream '$($Upstream.Trim())' does not match expected '$ExpectedUpstream'."
     }
   }
 }
