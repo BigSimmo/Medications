@@ -8,6 +8,7 @@ const repoRoot = path.resolve(__dirname, '..');
 const configPath = path.join(repoRoot, '.project-boundary.json');
 const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 const expectedPort = Number(config.expectedDevPort || 8081);
+const isTrustedGitHubActions = process.env.CI === 'true' && process.env.GITHUB_ACTIONS === 'true';
 
 function runPowerShellScript() {
   const scriptPath = path.join(repoRoot, 'scripts', 'ensure-project-port.ps1');
@@ -49,6 +50,11 @@ function checkPortFree() {
 
 (async () => {
   try {
+    if (isTrustedGitHubActions) {
+      await checkPortFree();
+      console.log(`[project-port] OK: port ${expectedPort} is free (GitHub Actions Node fallback).`);
+      return;
+    }
     if (process.platform === 'win32') {
       runPowerShellScript();
       return;
