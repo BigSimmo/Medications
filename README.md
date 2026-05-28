@@ -253,7 +253,7 @@ npm run verify:ci
 
 `npm run setup:root-lock` writes the local root lock and installs this repository's managed `.git/hooks/pre-push` wrapper. The tracked guard lives in `scripts/git-pre-push-guard.cjs`.
 
-`npm run verify:ci` runs the Medications CI-grade gate through `final:preflight` and writes `.local/verify-ci-stamp.json` only when the tracked worktree is clean and the current `HEAD` passes. The pre-push guard blocks pushes involving `main`; feature-branch pushes reuse a fresh matching stamp for the current `HEAD` and rerun `verify:ci` when the stamp is missing, stale, mismatched, dirty, or forced with `MEDICATIONS_FORCE_PRE_PUSH_VERIFY=1`. Full pre-push output is written to `.local/pre-push-verify.log`.
+`npm run verify:ci` runs the Medications stamp gate through `check:fast` and writes `.local/verify-ci-stamp.json` only when the tracked worktree is clean and the current `HEAD` passes. The pre-push guard blocks pushes involving `main`; feature-branch pushes reuse a fresh matching stamp for the current `HEAD` and rerun `verify:ci` when the stamp is missing, stale, mismatched, dirty, or forced with `MEDICATIONS_FORCE_PRE_PUSH_VERIFY=1`. Full pre-push output is written to `.local/pre-push-verify.log`. Keep running `npm run final:preflight` separately before pull requests or release-level handoff.
 
 The GitHub Actions workflow runs `npm ci`, `npm audit --audit-level=moderate`, and `npm run final:preflight`.
 Keep `pnpm-lock.yaml` for local workspace installs and `package-lock.json` for CI compatibility.
@@ -269,7 +269,8 @@ Troubleshooting:
 - Work on focused branches.
 - Keep commits small and descriptive.
 - Run `npm run check:quick` before routine commits.
-- Run `npm run verify:ci` before opening a pull request or pushing release-level changes.
+- Run `npm run verify:ci` before pushing feature branches.
+- Run `npm run final:preflight` before opening a pull request or release-level handoff.
 - Never commit `.env` files, generated reports, database dumps, local backups, or build outputs.
 
 ## Content Workflow
