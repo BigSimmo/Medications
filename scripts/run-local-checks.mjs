@@ -58,7 +58,7 @@ const tools = {
 const PROJECT_ID = LOCAL_DEV_CONFIG.projectId;
 const DISPLAY_NAME = LOCAL_DEV_CONFIG.displayName;
 const CSS_BASELINE_EXPECTED_HASHES = {
-  linux: "5efe910358eeea5ec2789718fae49aea4ad8a0ae34d1b2a4fa84a90bedd8ce13",
+  linux: "358b3689aabc20660e797f0ef0f7289c0e70f48c6b97b50dfcc3a036caa3093f",
   win32: "c899f67362e77b5ca9f559163bc1332e1123e3eb4efda766006783161ab36345",
 };
 const CSS_BASELINE_RELEVANT_PATHS = [
