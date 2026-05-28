@@ -124,7 +124,7 @@ function getUnixPortOwners(port) {
       const matchingLines = output
         .split(/\r?\n/)
         .map((line) => line.trim())
-        .filter((line) => portPattern.test(line));
+        .filter((line) => /\bLISTEN\b|\(LISTEN\)/.test(line) && portPattern.test(line));
       if (!matchingLines.length) continue;
       return [{ port, pid: null, name: command[0], commandLine: matchingLines.slice(0, 6).join(" ") }];
     } catch {}
