@@ -5,12 +5,14 @@ const { execFileSync, spawnSync } = require("node:child_process");
 const { LOCAL_DEV_CONFIG } = require("./local-dev-config.cjs");
 
 const repoRoot = path.resolve(__dirname, "..");
+const prePushHookMarker = "medications managed pre-push guard";
 const ignoredDirs = new Set([".git", ".local", ".next", ".runtime", ".turbo", ".vite", "archive", "build", "coverage", "dist", "node_modules", "playwright-report", "test-results", "tmp", ".cache"]);
 const ignoredFiles = new Set(["package-lock.json", "pnpm-lock.yaml", "yarn.lock", "bun.lockb", "tsconfig.tsbuildinfo"]);
 const guardrailFiles = new Set([
   ".project-boundary.json", ".project-identity.json", "project-identity.json", "AGENTS.md",
   "scripts/assert-project-identity.cjs", "scripts/setup-project-root-lock.cjs", "scripts/check-dev-server-ownership.cjs",
   "scripts/check-browser-preview-identity.cjs", "scripts/check-cross-project-refs.cjs", "scripts/project-doctor.cjs", "scripts/codex-project-guard.cjs",
+  "scripts/git-pre-push-guard.cjs", "scripts/verify-ci.mjs", "scripts/verify-ci-config.cjs",
   "scripts/audit-workspace-sanity.mjs", "scripts/audit-local-port-isolation.cjs", "scripts/local-dev-config.cjs",
   "scripts/assert-project-boundary.ps1", "scripts/assert-project-root.mjs", "scripts/assert-project-root.ps1",
   "scripts/project-guard.mjs", "scripts/project-guard-lib.cjs", "scripts/audit-local-dev-ports.mjs",
@@ -60,6 +62,10 @@ function relativeFile(root, filePath) { return path.relative(root, filePath).spl
 function runGit(args, cwd = repoRoot) {
   try { return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], windowsHide: true }).trim(); }
   catch { return ""; }
+}
+function gitPath(relativePath) {
+  const resolved = runGit(["rev-parse", "--git-path", relativePath], repoRoot);
+  return resolved ? path.resolve(repoRoot, resolved) : "";
 }
 function loadIdentity() { return readJson(path.join(repoRoot, ".project-identity.json"), ".project-identity.json"); }
 function loadPackage() { return readJson(path.join(repoRoot, "package.json"), "package.json"); }
@@ -162,8 +168,48 @@ function setupRootLock() {
   const localDir = path.join(repoRoot, ".local");
   fs.mkdirSync(localDir, { recursive: true });
   fs.writeFileSync(path.join(localDir, "project-root.lock"), repoRoot + "\n");
+  installPrePushHook();
   info("Approved local root: " + repoRoot, "setup-root-lock");
   info("Project: " + (context.identity.projectId || context.pkg.name), "setup-root-lock");
+}
+function installPrePushHook() {
+  const hookPath = gitPath("hooks/pre-push");
+  if (!hookPath) {
+    warn("Git hook path could not be resolved; pre-push guard was not installed.", "setup-root-lock");
+    return;
+  }
+  const hookBody =
+    "#!/bin/sh\n" +
+    "# " +
+    prePushHookMarker +
+    "\n" +
+    'repo_root="$(git rev-parse --show-toplevel 2>/dev/null)" || {\n' +
+    '  echo "[pre-push] FAIL: could not resolve repository root." >&2\n' +
+    "  exit 1\n" +
+    "}\n" +
+    'cd "$repo_root" || exit 1\n' +
+    'exec node scripts/git-pre-push-guard.cjs "$@"\n';
+  if (fs.existsSync(hookPath)) {
+    const existing = fs.readFileSync(hookPath, "utf8");
+    if (!existing.includes(prePushHookMarker))
+      fail(
+        "Existing unmanaged pre-push hook found; refusing to overwrite it.",
+        ["Hook: " + hookPath, "Merge the existing hook into scripts/git-pre-push-guard.cjs or remove it intentionally."],
+        "setup-root-lock",
+      );
+    if (existing === hookBody) {
+      info("Git pre-push guard is already installed at " + hookPath, "setup-root-lock");
+      return;
+    }
+  }
+  fs.mkdirSync(path.dirname(hookPath), { recursive: true });
+  fs.writeFileSync(hookPath, hookBody);
+  try {
+    fs.chmodSync(hookPath, 0o755);
+  } catch (error) {
+    warn("Could not mark pre-push hook executable: " + error.message, "setup-root-lock");
+  }
+  info("Installed Git pre-push guard at " + hookPath, "setup-root-lock");
 }
 function assertIdentityCommand() {
   const context = assertBase({ requireRootLock: true, prefix: "identity" });

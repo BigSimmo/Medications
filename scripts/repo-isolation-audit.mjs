@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 const EXPECTED_ROOT = "C:\\Dev\\Apps\\Medications";
 const EXPECTED_REMOTE = "https://github.com/BigSimmo/Medications.git";
 const EXPECTED_BRANCH = "main";
+const MANAGED_PRE_PUSH_MARKER = "medications managed pre-push guard";
 
 const PROJECT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const IS_GITHUB_ACTIONS = process.env.GITHUB_ACTIONS === "true";
@@ -104,6 +105,10 @@ function checkGitBoundaries() {
   for (const hookName of ["post-commit", "post-merge", "pre-push"]) {
     const hookPath = path.join(gitDir, "hooks", hookName);
     if (existsSync(hookPath)) {
+      if (hookName === "pre-push") {
+        const hookText = readFileSync(hookPath, "utf8");
+        if (hookText.includes(MANAGED_PRE_PUSH_MARKER) && hookText.includes("scripts/git-pre-push-guard.cjs")) continue;
+      }
       fail(`Active Git hook is not allowed: .git/hooks/${hookName}.`);
     }
   }

@@ -136,9 +136,16 @@ if ([System.IO.Path]::IsPathRooted($GitDirRaw)) {
   $GitDir = Join-Path $ProjectRoot $GitDirRaw
 }
 
+$ManagedPrePushMarker = "medications managed pre-push guard"
 foreach ($HookName in @("post-commit", "post-merge", "pre-push")) {
   $HookPath = Join-Path (Join-Path $GitDir "hooks") $HookName
   if (Test-Path -LiteralPath $HookPath) {
+    if ($HookName -eq "pre-push") {
+      $HookText = Get-Content -LiteralPath $HookPath -Raw -Encoding UTF8
+      if ($HookText.Contains($ManagedPrePushMarker) -and $HookText.Contains("scripts/git-pre-push-guard.cjs")) {
+        continue
+      }
+    }
     Fail-Boundary "Active Git hook is not allowed: .git/hooks/$HookName."
   }
 }

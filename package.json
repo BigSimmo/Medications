@@ -93,6 +93,8 @@
     "check:server-owner": "node scripts/check-dev-server-ownership.cjs",
     "check:browser-preview": "node scripts/check-browser-preview-identity.cjs",
     "check:cross-project-refs": "node scripts/check-cross-project-refs.cjs",
+    "verify:ci": "node ./scripts/verify-ci.mjs",
+    "verify:ci:wait": "node ./scripts/verify-ci.mjs",
     "doctor": "node scripts/project-doctor.cjs",
     "predev": "node scripts/assert-project-identity.cjs && node scripts/check-dev-server-ownership.cjs && node scripts/check-cross-project-refs.cjs",
     "prebuild": "node scripts/assert-project-identity.cjs && node scripts/check-cross-project-refs.cjs",

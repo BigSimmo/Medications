@@ -180,6 +180,8 @@ npm run db:restore -- -DumpPath "<path-to-backup.sql>" -ConfirmRestore
 
 ```powershell
 npm run assert:project
+npm run setup:root-lock
+npm run verify:ci
 npm run check:env
 npm run check:quick
 npm run check:changed
@@ -245,11 +247,13 @@ git push -u origin main
 Do not use custom publish scripts. Before pushing GitHub-facing changes, run:
 
 ```powershell
-npm run audit:workspace
-npm run repo:audit
-npm run check:quick
-npm run final:preflight
+npm run setup:root-lock
+npm run verify:ci
 ```
+
+`npm run setup:root-lock` writes the local root lock and installs this repository's managed `.git/hooks/pre-push` wrapper. The tracked guard lives in `scripts/git-pre-push-guard.cjs`.
+
+`npm run verify:ci` runs the Medications CI-grade gate through `final:preflight` and writes `.local/verify-ci-stamp.json` only when the tracked worktree is clean and the current `HEAD` passes. The pre-push guard blocks pushes involving `main`; feature-branch pushes reuse a fresh matching stamp for the current `HEAD` and rerun `verify:ci` when the stamp is missing, stale, mismatched, dirty, or forced with `MEDICATIONS_FORCE_PRE_PUSH_VERIFY=1`. Full pre-push output is written to `.local/pre-push-verify.log`.
 
 The GitHub Actions workflow runs `npm ci`, `npm audit --audit-level=moderate`, and `npm run final:preflight`.
 Keep `pnpm-lock.yaml` for local workspace installs and `package-lock.json` for CI compatibility.
@@ -265,7 +269,7 @@ Troubleshooting:
 - Work on focused branches.
 - Keep commits small and descriptive.
 - Run `npm run check:quick` before routine commits.
-- Run `npm run final:preflight` before opening a pull request or pushing release-level changes.
+- Run `npm run verify:ci` before opening a pull request or pushing release-level changes.
 - Never commit `.env` files, generated reports, database dumps, local backups, or build outputs.
 
 ## Content Workflow
