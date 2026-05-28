@@ -59,7 +59,7 @@ const PROJECT_ID = LOCAL_DEV_CONFIG.projectId;
 const DISPLAY_NAME = LOCAL_DEV_CONFIG.displayName;
 const CSS_BASELINE_EXPECTED_HASHES = {
   linux: "5efe910358eeea5ec2789718fae49aea4ad8a0ae34d1b2a4fa84a90bedd8ce13",
-  win32: "2bbb7aa7d757674ee0fa269b2d06bb6a26e682253704f49afb9fc06a8a43c278",
+  win32: "c899f67362e77b5ca9f559163bc1332e1123e3eb4efda766006783161ab36345",
 };
 const CSS_BASELINE_RELEVANT_PATHS = [
   ".github/workflows/ci.yml",
