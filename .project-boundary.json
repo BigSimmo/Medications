@@ -4,7 +4,7 @@
   "displayName": "Clinical Drug Guide — WA Health",
   "packageName": "medications",
   "expectedRepository": "https://github.com/BigSimmo/Medications.git",
-  "expectedBranch": "original-Medications",
+  "expectedBranch": "main",
   "expectedRoot": "C:\\Dev\\Apps\\Medications",
   "expectedDevHost": "127.0.0.1",
   "expectedDevPort": 8081,
