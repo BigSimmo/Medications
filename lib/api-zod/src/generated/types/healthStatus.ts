@@ -8,6 +8,8 @@
 
 export interface HealthStatus {
   status: string;
+  /** Non-secret project identity marker for local runtime checks. */
   projectId?: string;
+  /** Non-secret service identity marker for local runtime checks. */
   serviceName?: string;
 }

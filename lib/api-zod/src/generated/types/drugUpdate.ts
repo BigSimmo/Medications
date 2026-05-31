@@ -5,6 +5,22 @@
  * Clinical Drug Guide API specification.
  * OpenAPI spec version: 0.1.0
  */
-import type { DrugBase } from "./drugBase";
+import type { DrugQuickRow } from "./drugQuickRow";
+import type { DrugSection } from "./drugSection";
+import type { DrugStat } from "./drugStat";
 
-export type DrugUpdate = DrugBase;
+export interface DrugUpdate {
+  name?: string;
+  class?: string;
+  subclass?: string;
+  category?: string;
+  /** @pattern ^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$ */
+  accent?: string;
+  tag?: string;
+  schedule?: string;
+  /** @maxItems 4 */
+  stats?: DrugStat[];
+  sections?: DrugSection[];
+  /** @maxItems 11 */
+  quick?: DrugQuickRow[];
+}

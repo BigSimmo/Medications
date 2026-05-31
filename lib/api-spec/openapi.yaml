@@ -262,7 +262,90 @@ components:
           type: array
           items:
             type: string
+        patient:
+          $ref: "#/components/schemas/PatientMetadata"
       required: [key, val]
+    PatientFactor:
+      type: string
+      enum:
+        - renal
+        - pregnancy
+        - lactation
+        - hepatic
+        - elderly
+        - paediatric
+        - qtc
+        - allergy-pcn
+        - allergy-sulfa
+        - allergy-nsaid
+        - allergy-ceph
+        - allergy-macrolide
+        - allergy-fluoro
+    PatientAction:
+      type: string
+      enum:
+        - contraindication
+        - dose-adjust
+        - monitor
+        - caution
+        - info
+    PatientSeverity:
+      type: string
+      enum:
+        - danger
+        - caution
+        - info
+    NumericThreshold:
+      type: object
+      properties:
+        lt:
+          type: number
+        lte:
+          type: number
+        gt:
+          type: number
+        gte:
+          type: number
+        min:
+          type: number
+        max:
+          type: number
+    PatientMatch:
+      type: object
+      properties:
+        egfr:
+          $ref: "#/components/schemas/NumericThreshold"
+        crcl:
+          $ref: "#/components/schemas/NumericThreshold"
+        scr:
+          $ref: "#/components/schemas/NumericThreshold"
+        age:
+          $ref: "#/components/schemas/NumericThreshold"
+        qtc:
+          $ref: "#/components/schemas/NumericThreshold"
+        hepatic:
+          type: array
+          items:
+            type: string
+            enum: [mild, moderate, severe]
+    PatientMetadata:
+      type: object
+      properties:
+        factors:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/PatientFactor"
+        action:
+          $ref: "#/components/schemas/PatientAction"
+        severity:
+          $ref: "#/components/schemas/PatientSeverity"
+        match:
+          $ref: "#/components/schemas/PatientMatch"
+        note:
+          type: string
+          minLength: 1
+      required: [factors, action, severity]
     DrugSection:
       type: object
       properties:
@@ -320,9 +403,37 @@ components:
     DrugCreate:
       $ref: "#/components/schemas/DrugBase"
     DrugUpdate:
-      allOf:
-        - $ref: "#/components/schemas/DrugBase"
-      required: []
+      type: object
+      properties:
+        name:
+          type: string
+        class:
+          type: string
+        subclass:
+          type: string
+        category:
+          type: string
+        accent:
+          type: string
+          pattern: "^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$"
+        tag:
+          type: string
+        schedule:
+          type: string
+        stats:
+          type: array
+          maxItems: 4
+          items:
+            $ref: "#/components/schemas/DrugStat"
+        sections:
+          type: array
+          items:
+            $ref: "#/components/schemas/DrugSection"
+        quick:
+          type: array
+          maxItems: 11
+          items:
+            $ref: "#/components/schemas/DrugQuickRow"
     DrugIndexItem:
       type: object
       properties:
