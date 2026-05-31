@@ -33,19 +33,31 @@ function buildHtml(): string {
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f8fbff">
 <meta name="description" content="One-page quick reference for the Clinical Drug Guide universal converter.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Clinical Drug Guide">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>How to add a drug — Clinical Drug Guide</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230f172a'/%3E%3Cpath d='M12 6v12M6 12h12' stroke='%2360a5fa' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="manifest" href="/api/static/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/api/static/app-icon.svg">
+<link rel="stylesheet" href="/api/static/drug-guide-tokens.css">
 <style>
   :root {
-    --ink: #07111f; --ink-soft: #24344d; --muted: #60748e;
-    --rule: rgba(190, 203, 220, 0.68); --rule-soft: #f1f6fc; --bg: #f4f8fd;
-    --surface: #ffffff;
-    --accent: #2563eb; --code-bg: #f8fafc; --code-ink: #0f172a;
-    --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.028), 0 14px 34px rgba(15, 23, 42, 0.055);
-    --shadow-chrome: 0 14px 38px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255,255,255,0.9);
-    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-display: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --ink: var(--token-qr-ink);
+    --ink-soft: var(--token-qr-ink-soft);
+    --muted: var(--token-qr-muted);
+    --rule: var(--token-qr-rule);
+    --rule-soft: var(--token-qr-rule-soft);
+    --bg: var(--token-qr-bg);
+    --surface: var(--token-qr-surface);
+    --accent: var(--token-qr-accent);
+    --code-bg: var(--token-qr-code-bg);
+    --code-ink: var(--token-qr-code-ink);
+    --shadow-soft: var(--token-qr-shadow-soft);
+    --shadow-chrome: var(--token-qr-shadow-chrome);
+    --font-sans: var(--token-font-sans);
+    --font-display: var(--token-font-display);
+    --font-mono: var(--token-font-mono);
   }
   * { box-sizing: border-box; }
   html, body {

@@ -1,0 +1,50 @@
+name: PWA Installability Check
+
+on:
+  schedule:
+    - cron: "0 2 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      branch_window:
+        description: "Optional label for the intended branch window (for reporting only)."
+        required: false
+        default: "main/nightly"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  check-pwa-installability:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      github.ref_name == 'main' ||
+      startsWith(github.ref_name, 'release/')
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Start guarded local app
+        run: npm run app:run -- -Slug acamprosate
+
+      - name: Verify PWA installability metadata
+        run: npm run check:pwa-installability
+
+      - name: Manual device install UX note
+        run: |
+          echo "Automated checks completed: manifest + installability metadata/assets."
+          echo "Physical-device Add-to-Home-Screen UX checks (Android Chrome, iOS Safari) remain manual"
+          echo "and should be executed on real devices for icon/splash and status-bar validation."

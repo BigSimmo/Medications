@@ -78,6 +78,7 @@ const MODE_TIMEOUTS_MS = {
   quick: 20 * MINUTE_MS,
   fast: 20 * MINUTE_MS,
   core: 20 * MINUTE_MS,
+  pwa: 15 * MINUTE_MS,
   "css-baseline": 20 * MINUTE_MS,
   "design:css-baseline": 20 * MINUTE_MS,
   changed: 25 * MINUTE_MS,
@@ -509,6 +510,13 @@ const checks = {
     await run("API build", process.execPath, ["build.mjs"], { cwd: API_DIR });
   },
 
+  async pwaInstallability() {
+    await run("PWA installability manifest/asset checks", process.execPath, [
+      "./scripts/check-pwa-installability.mjs",
+      "--offline",
+    ], { cwd: ROOT });
+  },
+
   async live() {
     if (maybeSkipBrowserCheck("fixture Playwright live")) return;
     if (!process.env.DATABASE_URL?.trim()) {
@@ -525,6 +533,7 @@ const checks = {
 const checkNames = new Map(Object.entries(checks).map(([name, fn]) => [fn, name]));
 
 const modes = {
+  pwa: [checks.pwaInstallability],
   audit: [checks.audit],
   "design:audit": [checks.designAudit],
   smoke: [checks.smoke],
@@ -595,6 +604,7 @@ const modes = {
     checks.designBugsFast,
     checks.editedDrugs,
     checks.cssBaseline,
+    checks.pwaInstallability,
   ],
   fast: [
     checks.audit,
@@ -603,6 +613,7 @@ const modes = {
     checks.unit,
     checks.quickBrowser,
     checks.cssBaseline,
+    checks.pwaInstallability,
   ],
   core: [
     checks.audit,
@@ -611,6 +622,7 @@ const modes = {
     checks.unit,
     checks.quickBrowser,
     checks.cssBaseline,
+    checks.pwaInstallability,
   ],
   verify: [
     checks.audit,
@@ -623,6 +635,7 @@ const modes = {
     checks.design,
     checks.allDrugs,
     checks.build,
+    checks.pwaInstallability,
   ],
   full: [
     checks.audit,
@@ -641,6 +654,7 @@ const modes = {
     checks.designBugs,
     checks.allDrugs,
     checks.build,
+    checks.pwaInstallability,
   ],
   preflight: [
     checks.audit,
@@ -659,6 +673,7 @@ const modes = {
     checks.designBugs,
     checks.allDrugs,
     checks.build,
+    checks.pwaInstallability,
   ],
 };
 
@@ -708,6 +723,7 @@ Modes:
   design-bugs:representative  Two-viewport run of the full geometry guard for broader diagnostics.
   css-baseline  Computed-style CSS baseline guard; skips locally unless relevant UI files changed.
   design:css-baseline Alias for css-baseline.
+  pwa           Offline manifest and installability asset checks for the static app metadata.
   all-drugs     Fixture all-drug layout sweep; no DATABASE_URL needed.
   edited-drugs  Fixture layout sweep for recently edited drugs; no DATABASE_URL needed.
   unit          Scripts and API unit tests.

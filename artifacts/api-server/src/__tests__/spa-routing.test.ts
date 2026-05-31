@@ -63,7 +63,12 @@ describe("SPA shell routing under the /api base path", () => {
     for (const assetUrl of assetUrls) {
       const res = await request(app).get(assetUrl);
       expect(res.status, assetUrl).toBe(200);
-      expect(res.text.length, assetUrl).toBeGreaterThan(100);
+      if (typeof res.text === "string") {
+        expect(res.text.length, assetUrl).toBeGreaterThan(100);
+      } else {
+        expect(Buffer.isBuffer(res.body), assetUrl).toBe(true);
+        expect(res.body.length, assetUrl).toBeGreaterThan(0);
+      }
     }
   });
 

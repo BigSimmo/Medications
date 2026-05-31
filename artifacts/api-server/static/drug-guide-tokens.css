@@ -1,0 +1,31 @@
+:root {
+  --token-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --token-font-display: var(--token-font-sans);
+  --token-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --token-app-bg: #eef3f8;
+  --token-app-surface: #ffffff;
+  --token-app-surface2: #f8fafc;
+  --token-app-ink: #0f172a;
+  --token-app-ink-2: #334155;
+  --token-app-ink-3: #63758c;
+  --token-app-muted: #63758c;
+  --token-app-rule: #dbe5ef;
+  --token-app-rule-soft: rgba(15, 23, 42, 0.08);
+  --token-app-accent: #4338ca;
+  --token-app-accent-wash: rgba(67, 56, 202, 0.045);
+  --touch-target-min: 44px;
+
+  --token-qr-bg: #f4f8fd;
+  --token-qr-ink: #07111f;
+  --token-qr-ink-soft: #24344d;
+  --token-qr-muted: #60748e;
+  --token-qr-rule: rgba(190, 203, 220, 0.68);
+  --token-qr-rule-soft: #f1f6fc;
+  --token-qr-surface: #ffffff;
+  --token-qr-accent: #2563eb;
+  --token-qr-code-bg: #f8fafc;
+  --token-qr-code-ink: #0f172a;
+  --token-qr-shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.028), 0 14px 34px rgba(15, 23, 42, 0.055);
+  --token-qr-shadow-chrome: 0 14px 38px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}

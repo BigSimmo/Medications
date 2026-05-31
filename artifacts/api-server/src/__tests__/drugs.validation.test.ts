@@ -24,6 +24,7 @@ const mockTx = {
 const mockDb = {
   select: vi.fn(() => ({ from: () => ({ where: () => Promise.resolve([]) }) })),
   transaction: vi.fn((fn: (tx: typeof mockTx) => unknown) => fn(mockTx)),
+  delete: vi.fn(),
 };
 
 vi.mock("@workspace/db", () => ({ db: mockDb }));
@@ -185,5 +186,66 @@ describe("PUT /api/drugs/:id — validation", () => {
     expect(res.body.fields.accent).toBeDefined();
     const accentErrors: string[] = res.body.fields.accent;
     expect(accentErrors.some((msg) => msg.toLowerCase().includes("hex"))).toBe(true);
+  });
+
+  it("returns 400 when id is not numeric", async () => {
+    const res = await request(app)
+      .put("/api/drugs/not-a-number")
+      .set("Authorization", "Bearer test-secret")
+      .send({ accent: "#123456" });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe("Validation failed");
+    expect(res.body.fields.id).toBeDefined();
+  });
+});
+
+describe("DELETE /api/drugs/:id — validation and outcomes", () => {
+  it("returns 401 when auth is missing", async () => {
+    const previous = process.env["ADMIN_API_KEY"];
+    delete process.env["ADMIN_API_KEY"];
+
+    let res: request.Response;
+    try {
+      res = await request(app).delete("/api/drugs/1");
+    } finally {
+      if (previous === undefined) delete process.env["ADMIN_API_KEY"];
+      else process.env["ADMIN_API_KEY"] = previous;
+    }
+
+    expect(res.status).toBe(401);
+    expect(res.body.error).toMatch(/unauthorized/i);
+  });
+
+  it("returns 400 when id is not numeric", async () => {
+    const res = await request(app)
+      .delete("/api/drugs/not-a-number")
+      .set("Authorization", "Bearer test-secret");
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe("Validation failed");
+    expect(res.body.fields.id).toBeDefined();
+  });
+
+  it("returns 404 when the drug does not exist", async () => {
+    mockDb.delete.mockReturnValue({ where: () => makeQueryChain([]) });
+
+    const res = await request(app)
+      .delete("/api/drugs/9999")
+      .set("Authorization", "Bearer test-secret");
+
+    expect(res.status).toBe(404);
+    expect(res.body.error).toBe("Drug not found");
+  });
+
+  it("returns 204 when the drug is deleted", async () => {
+    mockDb.delete.mockReturnValue({ where: () => makeQueryChain([{ id: 1 }]) });
+
+    const res = await request(app)
+      .delete("/api/drugs/1")
+      .set("Authorization", "Bearer test-secret");
+
+    expect(res.status).toBe(204);
+    expect(res.text).toBe("");
   });
 });
