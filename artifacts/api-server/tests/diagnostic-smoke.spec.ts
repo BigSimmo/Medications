@@ -125,7 +125,7 @@ async function collectDiagnostics(page: Page, label: string): Promise<Diagnostic
       });
     }
 
-    const requiredSurfaces = ['.hero', '.hero-name', '.stats-bar', '.sections', '.quick-prescribing-launch'];
+    const requiredSurfaces = ['.hero', '.hero-name', '.stats-bar', '.sections', '.inline-quick-prescribing'];
     requiredSurfaces.push(viewportWidth <= 900 ? '#mobileClinicalDock' : '.section-nav-wrap');
     for (const selector of requiredSurfaces) {
       const target = box(selector);
