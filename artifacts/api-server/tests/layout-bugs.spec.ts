@@ -85,10 +85,12 @@ async function expectCoreSurfacesSane(page: Page, context: string): Promise<void
       surfaces: [
         rectOf('.hero'),
         rectOf('.hero-name'),
-        rectOf('.section-nav-wrap'),
-        rectOf('.stats-bar'),
+        rectOf(window.innerWidth <= 768 ? '#mobileClinicalDock' : '.section-nav-wrap'),
+        rectOf('.decision-panel'),
+        rectOf('.decision-panel .clinical-brief'),
+        rectOf('.inline-quick-prescribing'),
+        rectOf('.decision-stats'),
         rectOf('.sections'),
-        rectOf('.quick-prescribing-launch'),
       ],
     };
   });
@@ -277,8 +279,8 @@ async function expectPatientAlertGeometry(page: Page, context: string): Promise<
     };
     const banner = rect(el);
     const region = rect(document.getElementById('patientAlertRegion'));
-    const nav = rect(document.querySelector('.section-nav-wrap'));
-    const statsBar = rect(document.querySelector('.stats-bar'));
+    const previousSurface = rect(document.querySelector('.patient-context-summary'));
+    const nextSurface = rect(document.querySelector('.source-status-card'));
     const action = rect(el.querySelector('.pa-section-link'));
     const main = rect(el.querySelector('.pa-main'));
     const styles = getComputedStyle(el);
@@ -288,8 +290,8 @@ async function expectPatientAlertGeometry(page: Page, context: string): Promise<
     return {
       action,
       banner,
-      gapAlertToStats: banner && statsBar ? px(statsBar.top - banner.bottom) : null,
-      gapNavToAlert: banner && nav ? px(banner.top - nav.bottom) : null,
+      gapAlertToNext: banner && nextSurface ? px(nextSurface.top - banner.bottom) : null,
+      gapPreviousToAlert: banner && previousSurface ? px(banner.top - previousSurface.bottom) : null,
       legacyCount,
       main,
       marginBottom: styles.marginBottom,
@@ -297,7 +299,8 @@ async function expectPatientAlertGeometry(page: Page, context: string): Promise<
       region,
       regionPaddingBottom: regionStyles.paddingBottom,
       regionPaddingTop: regionStyles.paddingTop,
-      statsBar,
+      nextSurface,
+      previousSurface,
       viewportWidth: window.innerWidth,
     };
   });
@@ -307,21 +310,24 @@ async function expectPatientAlertGeometry(page: Page, context: string): Promise<
   expect(geometry.region, `${context}: alert region exists`).not.toBeNull();
   expect(geometry.marginTop, `${context}: banner should not own outer top spacing`).toBe('0px');
   expect(geometry.marginBottom, `${context}: banner should not own outer bottom spacing`).toBe('0px');
-  expect(geometry.gapNavToAlert, `${context}: alert should not attach to section nav`).toBeGreaterThan(0);
-  expect(geometry.gapAlertToStats, `${context}: alert should not attach to stats row`).toBeGreaterThan(0);
+  expect(geometry.gapPreviousToAlert, `${context}: alert should not attach to patient context summary`).toBeGreaterThan(0);
+  expect(geometry.gapAlertToNext, `${context}: alert should not attach to source status card`).toBeGreaterThan(0);
   expect(
-    Math.abs((geometry.gapNavToAlert ?? 0) - (geometry.gapAlertToStats ?? 0)),
-    `${context}: alert top and bottom spacing should be balanced`,
+    Math.abs((geometry.gapPreviousToAlert ?? 0) - (geometry.gapAlertToNext ?? 0)),
+    `${context}: decision alert top and bottom spacing should be balanced`,
   ).toBeLessThanOrEqual(3);
-  expect(geometry.regionPaddingTop, `${context}: region top padding set`).not.toBe('0px');
-  expect(geometry.regionPaddingBottom, `${context}: region bottom padding set`).not.toBe('0px');
+  expect(geometry.regionPaddingTop, `${context}: decision alert region delegates spacing to panel gap`).toBe('0px');
+  expect(geometry.regionPaddingBottom, `${context}: decision alert region delegates spacing to panel gap`).toBe('0px');
 
   if (geometry.banner && geometry.action) {
     expect(geometry.action.left, `${context}: action stays inside alert left edge`).toBeGreaterThanOrEqual(geometry.banner.left - 1);
     expect(geometry.action.right, `${context}: action stays inside alert right edge`).toBeLessThanOrEqual(geometry.banner.right + 1);
   }
   if (geometry.banner && geometry.viewportWidth <= 430) {
-    expect(geometry.banner.width, `${context}: mobile alert remains viewport-contained`).toBeLessThanOrEqual(geometry.viewportWidth - 20);
+    expect(geometry.banner.left, `${context}: mobile alert remains inside left viewport edge`).toBeGreaterThanOrEqual(0);
+    expect(geometry.banner.right, `${context}: mobile alert remains inside right viewport edge`).toBeLessThanOrEqual(
+      geometry.viewportWidth,
+    );
   }
   if (geometry.main && geometry.action && geometry.viewportWidth >= 700) {
     expect(geometry.action.left - geometry.main.right, `${context}: action should not detach from alert text`).toBeLessThanOrEqual(360);
@@ -355,8 +361,10 @@ test('patient alert keeps balanced spacing and attached controls', async ({ page
       if (testCase.kind === 'scr') await applyPatientScr(page, testCase.value);
       else await applyPatientEgfr(page, testCase.value);
       await expectPatientAlertGeometry(page, `${testInfo.project.name} ${testCase.slug}`);
-      await page.locator('.pa-section-link').click();
-      await expect(page.locator('.section').filter({ hasText: 'Contraindications' }).first()).toBeVisible();
+      const alertLink = page.locator('#patientAlertBanner .pa-section-link').first();
+      const targetId = `sec-${await alertLink.getAttribute('data-sec-type')}-${await alertLink.getAttribute('data-sec-idx')}`;
+      await alertLink.click();
+      await expect(page.locator(`#${targetId}`)).toBeVisible();
     });
   }
 });
@@ -366,17 +374,18 @@ test('hidden and visible surfaces do not reserve stale space', async ({ page }, 
   const hiddenState = await page.evaluate(() => {
     const region = document.getElementById('patientAlertRegion')?.getBoundingClientRect();
     const banner = document.getElementById('patientAlertBanner')?.getBoundingClientRect();
-    const nav = document.querySelector('.section-nav-wrap')?.getBoundingClientRect();
-    const stats = document.querySelector('.stats-bar')?.getBoundingClientRect();
+    const previousSurface = document.querySelector('.patient-context-summary')?.getBoundingClientRect();
+    const nextSurface = document.querySelector('.source-status-card')?.getBoundingClientRect();
     return {
       bannerHeight: banner?.height ?? 0,
-      gapNavToStats: nav && stats ? Math.round(stats.top - nav.bottom) : null,
+      gapContextToSource: previousSurface && nextSurface ? Math.round(nextSurface.top - previousSurface.bottom) : null,
       regionHeight: region?.height ?? 0,
     };
   });
   expect(hiddenState.regionHeight, `${testInfo.project.name}: hidden alert region height`).toBe(0);
   expect(hiddenState.bannerHeight, `${testInfo.project.name}: hidden alert banner height`).toBe(0);
-  expect(hiddenState.gapNavToStats, `${testInfo.project.name}: hidden alert leaves no spacer`).toBeLessThanOrEqual(1);
+  expect(hiddenState.gapContextToSource, `${testInfo.project.name}: hidden alert leaves only panel gap`).toBeGreaterThan(0);
+  expect(hiddenState.gapContextToSource, `${testInfo.project.name}: hidden alert leaves no stale spacer`).toBeLessThanOrEqual(24);
 
   await applyPatientEgfr(page, '3');
   await expectPatientAlertGeometry(page, `${testInfo.project.name} visible alert`);
@@ -443,21 +452,27 @@ test('core drug page surfaces have sane placement after navigation', async ({ pa
 
 test('section navigator keeps the selected chip visible during smooth jumps', async ({ page }, testInfo) => {
   await loadDrug(page, 'acamprosate');
-  const strip = page.locator('.sec-nav-strip');
-  await strip.waitFor({ state: 'visible', timeout: 10_000 });
-  const targetChip = strip.locator('.sec-nav-chip[data-sec-type="dose"]').first();
-  await targetChip.waitFor({ state: 'visible', timeout: 5_000 });
-  const targetId = await targetChip.getAttribute('data-sec-id');
-  expect(targetId, `${testInfo.project.name}: dose navigator target exists`).toBeTruthy();
-
-  await expectStableSectionNavigation(
-    page,
-    `${testInfo.project.name}: section nav chip`,
-    targetId as string,
-    async () => {
+  const viewportWidth = page.viewportSize()?.width ?? 1280;
+  if (viewportWidth <= 768) {
+    await expect(page.locator('.section-nav-wrap')).toBeHidden();
+    const dockItem = page.locator('#mobileClinicalDock [data-dock-key="dosing"]');
+    await expect(dockItem).toBeVisible();
+    const targetId = await dockItem.getAttribute('data-sec-id');
+    expect(targetId, `${testInfo.project.name}: dose dock target exists`).toBeTruthy();
+    await expectStableSectionNavigation(page, `${testInfo.project.name}: mobile dock item`, targetId as string, async () => {
+      await dockItem.click();
+    });
+  } else {
+    const strip = page.locator('.sec-nav-strip');
+    await strip.waitFor({ state: 'visible', timeout: 10_000 });
+    const targetChip = strip.locator('.sec-nav-chip[data-sec-type="dose"]').first();
+    await targetChip.waitFor({ state: 'visible', timeout: 5_000 });
+    const targetId = await targetChip.getAttribute('data-sec-id');
+    expect(targetId, `${testInfo.project.name}: dose navigator target exists`).toBeTruthy();
+    await expectStableSectionNavigation(page, `${testInfo.project.name}: section nav chip`, targetId as string, async () => {
       await targetChip.click();
-    },
-  );
+    });
+  }
 });
 
 test('clinical section jumps stay open from available navigation surfaces', async ({ page }, testInfo) => {
