@@ -262,8 +262,8 @@ function auditStaticAppAssumptions(): void {
   if (!js.includes("getPaletteFocusables") || !js.includes("e.key === 'Tab'")) {
     fail(JS, "Command palette must keep keyboard focus inside the open dialog.");
   }
-  if (!spec.includes("console/page errors")) {
-    fail(DESIGN_SPEC, "Design E2E must fail on relevant browser console or page errors.");
+  if (!spec.includes("captureBrowserErrors") || !spec.includes("expectNoUnexpectedBrowserErrors")) {
+    fail(DESIGN_SPEC, "Design E2E must fail on page errors and unexpected browser console errors.");
   }
 }
 

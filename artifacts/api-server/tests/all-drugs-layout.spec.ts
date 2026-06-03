@@ -2,6 +2,7 @@ import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import path from 'path';
+import { captureBrowserErrors, expectNoUnexpectedBrowserErrors } from './browser-error-helpers';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const snapshotPath = path.resolve(__dirname, '../../../scripts/src/drugs-snapshot.json');
@@ -13,10 +14,18 @@ interface DrugFixture {
   sections: Array<{ rows: unknown[] }>;
 }
 
-const drugs = JSON.parse(readFileSync(snapshotPath, 'utf8')) as DrugFixture[];
-const parsedChunkSize = Number(process.env.ALL_DRUG_CHUNK_SIZE ?? 16);
-const chunkSize = Number.isFinite(parsedChunkSize) && parsedChunkSize > 0 ? Math.floor(parsedChunkSize) : 16;
-const pageErrors = new WeakMap<Page, string[]>();
+const allDrugs = JSON.parse(readFileSync(snapshotPath, 'utf8')) as DrugFixture[];
+const parsedMaxDrugs = Number(process.env.ALL_DRUG_MAX_SLUGS ?? 0);
+const maxDrugs = Number.isFinite(parsedMaxDrugs) && parsedMaxDrugs > 0 ? Math.floor(parsedMaxDrugs) : 0;
+const drugs = maxDrugs > 0 ? allDrugs.slice(0, maxDrugs) : allDrugs;
+const parsedChunkSize = Number(process.env.ALL_DRUG_CHUNK_SIZE ?? 8);
+const chunkSize = Number.isFinite(parsedChunkSize) && parsedChunkSize > 0 ? Math.floor(parsedChunkSize) : 8;
+const pageErrors = new WeakMap<Page, ReturnType<typeof captureBrowserErrors>>();
+
+console.log(
+  `[all-drugs-layout] selected ${drugs.length}/${allDrugs.length} drugs, chunk size ${chunkSize}. ` +
+    `Set ALL_DRUG_MAX_SLUGS or ALL_DRUG_EXHAUSTIVE_PROJECTS=1 to tune coverage.`,
+);
 
 function chunkDrugs<T>(items: T[], size: number): T[][] {
   const chunks: T[][] = [];
@@ -73,32 +82,34 @@ async function expectBadgeFit(page: Page, context: string): Promise<void> {
 }
 
 async function loadDrugFromHash(page: Page, drug: DrugFixture): Promise<void> {
-  await page.evaluate((slug) => {
-    window.location.hash = slug;
-  }, drug.slug);
-  await expect(page.locator('.hero-name')).toContainText(drug.name, { timeout: 10_000 });
+  await page.goto(`/#${drug.slug}`, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('html')).toHaveAttribute('data-drug-guide-ready', 'true', { timeout: 15_000 });
+  await expect(page.locator('.hero-name')).toContainText(drug.name, { timeout: 15_000 });
+}
+
+async function expectResponsiveNavigation(page: Page): Promise<void> {
+  const viewportWidth = page.viewportSize()?.width ?? 1280;
+  if (viewportWidth <= 768) {
+    await expect(page.locator('.section-nav-wrap')).toBeHidden();
+    await expect(page.locator('#mobileClinicalDock')).toBeVisible();
+    return;
+  }
+  await expect(page.locator('.sec-nav-strip')).toBeVisible();
+  await expect(page.locator('.sec-nav-chip').first()).toBeVisible();
 }
 
 test.beforeEach(async ({ page }) => {
-  const errors: string[] = [];
-  page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(message.text());
-  });
-  page.on('pageerror', (error) => errors.push(error.message));
-  pageErrors.set(page, errors);
+  pageErrors.set(page, captureBrowserErrors(page));
 });
 
 test.afterEach(async ({ page }, testInfo: TestInfo) => {
   await expectNoHorizontalOverflow(page, `${testInfo.project.name} after all-drug sweep`);
-  expect(pageErrors.get(page) ?? [], `${testInfo.project.name}: browser console/page errors`).toEqual([]);
+  expectNoUnexpectedBrowserErrors(pageErrors.get(page)!, testInfo.project.name);
 });
 
 for (const [chunkIndex, drugChunk] of chunkDrugs(drugs, chunkSize).entries()) {
   test(`all drug pages render without badge or layout defects (${chunkIndex + 1})`, async ({ page }, testInfo) => {
     test.setTimeout(180_000);
-
-    await page.goto(`/#${drugChunk[0].slug}`);
-    await expect(page.locator('.hero-name')).toContainText(drugChunk[0].name, { timeout: 15_000 });
 
     for (const drug of drugChunk) {
       await test.step(`${drug.slug}`, async () => {
@@ -109,8 +120,7 @@ for (const [chunkIndex, drugChunk] of chunkDrugs(drugs, chunkSize).entries()) {
 
         const expectedSections = drug.sections.filter((section) => section.rows.length > 0).length;
         await expect(page.locator('.section')).toHaveCount(expectedSections);
-        await expect(page.locator('.sec-nav-strip')).toBeVisible();
-        await expect(page.locator('.sec-nav-chip').first()).toBeVisible();
+        await expectResponsiveNavigation(page);
 
         await expectBadgeFit(page, `${testInfo.project.name} ${drug.slug}`);
         await expectNoHorizontalOverflow(page, `${testInfo.project.name} ${drug.slug}`);

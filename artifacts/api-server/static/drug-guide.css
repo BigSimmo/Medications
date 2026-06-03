@@ -526,6 +526,52 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
 #paletteList .nav-sub { font-family: var(--font-sans); font-size: 0.7rem; color: var(--ink3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 0.1rem; }
 #paletteList .nav-tag { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.05em; font-weight: 700; padding: 0.15rem 0.4rem; border-radius: 4px; background: var(--surface2); white-space: nowrap; border: 1px solid var(--rule); }
 #paletteList .nav-variant { color: var(--ink3); font-weight: 500; }
+#paletteList .nav-source-row {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  margin-top: 0.22rem;
+  min-width: 0;
+}
+#paletteList .nav-source-badge {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.15;
+  padding: 0.12rem 0.34rem;
+  border-radius: 4px;
+  border: 1px solid rgba(148, 163, 184, 0.52);
+  background: rgba(248, 250, 252, 0.86);
+  color: #475569;
+}
+#paletteList .nav-source-reviewed {
+  border-color: rgba(16, 185, 129, 0.34);
+  background: rgba(236, 253, 245, 0.82);
+  color: #047857;
+}
+#paletteList .nav-source-caution {
+  border-color: rgba(245, 158, 11, 0.34);
+  background: rgba(255, 251, 235, 0.86);
+  color: #92400e;
+}
+#paletteList .nav-source-missing,
+#paletteList .nav-source-unknown {
+  border-color: rgba(244, 63, 94, 0.28);
+  background: rgba(255, 241, 242, 0.72);
+  color: #9f1239;
+}
+#paletteList .nav-source-date {
+  min-width: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 #paletteList .nav-ind-snippet { font-family: var(--font-sans); font-size: 0.68rem; color: var(--ink3); font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 0.15rem; opacity: 0.85; }
 #paletteList .nav-ind-snippet mark.ind-hl,
 #paletteList .nav-name mark.ind-hl { background: rgba(251,191,36,0.22); color: inherit; font-style: inherit; border-radius: 2px; padding: 0 1px; }
@@ -2844,6 +2890,24 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
 .pa-summary-text {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+.pa-summary-stack {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+.pa-why,
+.pa-row-ref {
+  color: #64748b;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.pa-row-ref {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
 }
 .pa-inferred-note {
   display: inline;
@@ -8073,9 +8137,16 @@ textarea:focus-visible {
 }
 
 .drug-provenance-date,
+.drug-provenance-confidence,
 .drug-provenance-detail {
   color: #64748b;
   font-weight: 600;
+}
+
+.drug-provenance-confidence {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #334155;
 }
 
 .drug-provenance-caution {
@@ -11626,6 +11697,533 @@ body {
   #userGuidePanel.open #userGuideBackdrop {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   V1 DECISION WORKSPACE — first-viewport clinical hierarchy
+   ──────────────────────────────────────────────────
+   Keeps the current clinical-minimal visual language while moving decision
+   content into the first read and making mobile bottom navigation primary.
+══════════════════════════════════════════════════ */
+.clinical-workspace {
+  width: min(var(--content-max-wide, 1180px), calc(100% - clamp(1.5rem, 4vw, 4rem)));
+  margin: 0 auto;
+  padding: clamp(1.1rem, 2.2vw, 1.55rem) 0 clamp(1.6rem, 3vw, 2.2rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.35rem);
+  align-items: start;
+}
+
+.clinical-main-column {
+  min-width: 0;
+}
+
+.clinical-workspace .sections {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 !important;
+}
+
+.decision-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.78rem;
+  align-self: start;
+}
+
+.decision-panel > * {
+  flex: 0 0 auto;
+}
+
+.decision-panel .clinical-brief,
+.inline-quick-prescribing,
+.patient-context-summary,
+.source-status-card,
+.decision-stats,
+.decision-actions {
+  width: 100%;
+  margin: 0 !important;
+  border: 1px solid rgba(190, 203, 220, 0.72);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 251, 255, 0.94) 100%);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.035), 0 10px 24px rgba(15, 23, 42, 0.045);
+}
+
+.decision-panel .clinical-brief {
+  overflow: hidden;
+}
+
+.decision-panel .clinical-brief-head {
+  padding: 0.82rem 0.92rem !important;
+}
+
+.decision-panel .clinical-brief-title,
+.decision-card-title {
+  color: #07142a;
+  font-size: 0.98rem;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
+}
+
+.decision-panel .clinical-brief-subtitle,
+.decision-card-subtitle {
+  margin-top: 0.18rem;
+  color: #52647e;
+  font-size: 0.75rem;
+  font-weight: 560;
+  line-height: 1.35;
+}
+
+.decision-panel .clinical-brief-grid {
+  grid-template-columns: 1fr !important;
+  gap: 1px !important;
+}
+
+.decision-panel .clinical-brief .clinical-brief-item {
+  padding: 0.78rem 0.92rem !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.decision-panel .clinical-brief .clinical-brief-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: 0.82rem;
+  line-height: 1.42;
+}
+
+.decision-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.72rem;
+  min-width: 0;
+}
+
+.decision-card-kicker,
+.inline-quick-label {
+  color: color-mix(in srgb, var(--accent, #e11d48) 62%, #475569);
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  font-weight: 850;
+  letter-spacing: 0.105em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.inline-quick-prescribing {
+  padding: 0.9rem;
+}
+
+.inline-quick-grid {
+  display: grid;
+  gap: 1px;
+  margin-top: 0.78rem;
+  overflow: hidden;
+  border: 1px solid rgba(203, 213, 225, 0.72);
+  border-radius: 11px;
+  background: rgba(203, 213, 225, 0.72);
+}
+
+.inline-quick-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  gap: 0.35rem 0.55rem;
+  min-width: 0;
+  padding: 0.66rem 0.64rem 0.68rem 0.72rem;
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.inline-quick-label,
+.inline-quick-value {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.inline-quick-value {
+  color: #17243a;
+  font-size: 0.82rem;
+  font-weight: 560;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+
+.inline-quick-row .copy-action {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  justify-self: end;
+}
+
+.decision-link-btn,
+.source-status-jump,
+.decision-compare-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-height: 36px;
+  padding: 0 0.72rem;
+  border: 1px solid color-mix(in srgb, var(--accent, #e11d48) 18%, rgba(203, 213, 225, 0.86));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent, #e11d48) 4%, #ffffff);
+  color: color-mix(in srgb, var(--accent, #e11d48) 72%, #1f2f48);
+  font-size: 0.73rem;
+  font-weight: 780;
+  letter-spacing: -0.01em;
+}
+
+.inline-quick-prescribing > .decision-link-btn {
+  width: 100%;
+  margin-top: 0.74rem;
+}
+
+.patient-context-summary {
+  padding: 0.86rem 0.9rem;
+}
+
+.patient-context-summary-inner {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.patient-context-summary-inner.is-empty {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.patient-context-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.34rem;
+}
+
+.patient-context-chip,
+.source-status-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0.18rem 0.48rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent, #e11d48) 18%, rgba(203, 213, 225, 0.8));
+  background: color-mix(in srgb, var(--accent, #e11d48) 5%, #ffffff);
+  color: color-mix(in srgb, var(--accent, #e11d48) 68%, #25344e);
+  font-size: 0.68rem;
+  font-weight: 760;
+}
+
+.patient-context-match-list {
+  display: grid;
+  gap: 0.46rem;
+}
+
+.patient-context-match {
+  display: grid;
+  gap: 0.22rem;
+  min-width: 0;
+  padding: 0.62rem 0.68rem;
+  border: 1px solid rgba(203, 213, 225, 0.76);
+  border-radius: 11px;
+  background: #ffffff;
+  text-align: left;
+}
+
+.patient-context-match span {
+  color: #64748b;
+  font-size: 0.66rem;
+  font-weight: 820;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.patient-context-match strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: #122039;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.patient-context-empty-note {
+  color: #52647e;
+  font-size: 0.78rem;
+  font-weight: 560;
+}
+
+.decision-patient-alert-region {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.decision-patient-alert-region[hidden] {
+  display: none !important;
+}
+
+.decision-patient-alert-region .patient-alert-banner {
+  width: 100%;
+  border-radius: 14px;
+}
+
+.source-status-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding: 0.74rem 0.82rem;
+}
+
+.source-status-main {
+  display: grid;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+.source-status-label {
+  width: max-content;
+  max-width: 100%;
+}
+
+.source-status-meta {
+  min-width: 0;
+  color: #52647e;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 720;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.decision-stats {
+  overflow: hidden;
+  padding: 0 !important;
+}
+
+.decision-stats .stats-inner {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.decision-stats .stat-item {
+  min-width: 0 !important;
+  border-bottom: 1px solid rgba(203, 213, 225, 0.72) !important;
+}
+
+.decision-stats .stat-item:nth-child(2n + 1) {
+  border-right: 1px solid rgba(203, 213, 225, 0.72) !important;
+}
+
+.decision-stats .stat-item:nth-last-child(-n + 2) {
+  border-bottom: 0 !important;
+}
+
+.decision-actions {
+  padding: 0.72rem;
+}
+
+.decision-compare-btn {
+  width: 100%;
+}
+
+.decision-compare-btn.active {
+  background: color-mix(in srgb, var(--accent, #e11d48) 11%, #ffffff);
+  color: color-mix(in srgb, var(--accent, #e11d48) 84%, #0f172a);
+}
+
+.scroll-top-btn:not(.visible) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(10px) !important;
+}
+
+.scroll-top-btn.visible {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}
+
+@media (min-width: 1024px) {
+  .clinical-workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 380px);
+    gap: clamp(1.15rem, 2.2vw, 1.65rem);
+  }
+
+  .decision-panel {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 0.9rem;
+    max-height: calc(100dvh - 1.8rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 0.15rem;
+  }
+
+  .clinical-main-column {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .clinical-main-column .section:first-child {
+    margin-top: 0 !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .clinical-workspace {
+    width: min(100% - 1.5rem, var(--content-max-wide, 1180px));
+  }
+
+  .decision-panel {
+    order: 0;
+  }
+
+  .clinical-main-column {
+    order: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-nav-wrap {
+    display: none !important;
+  }
+
+  .clinical-workspace {
+    width: 100%;
+    padding: 0.75rem 0.78rem calc(5.9rem + env(safe-area-inset-bottom, 0px));
+    gap: 0.8rem;
+  }
+
+  .clinical-main-column {
+    padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .decision-panel {
+    gap: 0.68rem;
+  }
+
+  .decision-panel .clinical-brief-head {
+    padding: 0.72rem 0.82rem !important;
+  }
+
+  .decision-panel .clinical-brief-subtitle {
+    font-size: 0.7rem;
+    line-height: 1.28;
+  }
+
+  .decision-panel .clinical-brief .clinical-brief-item {
+    gap: 0.34rem !important;
+    padding: 0.58rem 0.82rem !important;
+  }
+
+  .decision-panel .clinical-brief .clinical-brief-label {
+    min-height: 20px !important;
+    padding: 0.15rem 0.42rem !important;
+    font-size: 0.58rem !important;
+  }
+
+  .decision-panel .clinical-brief .clinical-brief-text {
+    -webkit-line-clamp: 2;
+    font-size: 0.78rem;
+    line-height: 1.32;
+  }
+
+  .decision-panel .clinical-brief .clinical-brief-source {
+    font-size: 0.66rem;
+  }
+
+  .patient-context-summary-inner.is-empty,
+  .source-status-card {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .source-status-card {
+    display: grid;
+  }
+
+  .source-status-jump,
+  .patient-context-summary .decision-link-btn {
+    width: 100%;
+  }
+
+  .scroll-top-btn {
+    right: max(0.9rem, env(safe-area-inset-right, 0px) + 0.75rem) !important;
+    bottom: calc(5.65rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .scroll-top-btn.compare-bar-visible {
+    bottom: calc(8.2rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .clinical-workspace {
+    padding-inline: 0.56rem;
+  }
+
+  .decision-panel {
+    gap: 0.56rem;
+  }
+
+  .decision-panel .clinical-brief-head {
+    padding: 0.36rem 0.62rem !important;
+  }
+
+  .decision-panel .clinical-brief-title {
+    font-size: 0.9rem;
+    line-height: 1.12;
+  }
+
+  .decision-panel .clinical-brief-subtitle {
+    display: none;
+  }
+
+  .decision-panel .clinical-brief .clinical-brief-item {
+    gap: 0.16rem !important;
+    padding: 0.26rem 0.62rem !important;
+  }
+
+  .decision-panel .clinical-brief .clinical-brief-label {
+    min-height: 17px !important;
+    padding: 0.12rem 0.34rem !important;
+    font-size: 0.54rem !important;
+  }
+
+  .decision-panel .clinical-brief .clinical-brief-text {
+    -webkit-line-clamp: 1;
+    font-size: 0.73rem;
+    line-height: 1.18;
+  }
+
+  .decision-panel .clinical-brief .clinical-brief-source {
+    display: none;
+  }
+
+  .decision-panel .clinical-brief-head,
+  .inline-quick-prescribing,
+  .patient-context-summary,
+  .source-status-card,
+  .decision-actions {
+    border-radius: 12px;
+  }
+
+  .decision-stats .stat-value {
+    font-size: 0.88rem !important;
   }
 }
 

@@ -45,6 +45,43 @@ test.describe('Critical smoke', () => {
     await expect.poll(async () => page.evaluate(() => window.localStorage.getItem('cg_patient_ctx'))).toBeNull();
   });
 
+  test('source badges, patient why-matched text, prescribing check copy, and recent dedupe render', async ({ page }) => {
+    await goHome(page);
+    await loadDrugBySearch(page, 'bupropion');
+    await loadDrugBySearch(page, 'acamprosate');
+
+    await expect(page.locator('.source-status-card')).toContainText('Source-reviewed entry');
+    await expect(page.locator('.source-status-card')).toContainText('Confidence: high');
+
+    await ensurePaletteOpen(page);
+    await expect(page.locator('#recentGroup .recent-items')).toContainText(/bupropion/i);
+    await expect(page.locator('#recentGroup .recent-items')).not.toContainText(/acamprosate/i);
+    await page.locator('#paletteInput').fill('acamprosate');
+    const acamprosateResult = page.locator('#paletteList .cat-group .nav-item:visible').filter({ hasText: /acamprosate/i }).first();
+    await expect(acamprosateResult.locator('.nav-source-badge')).toContainText('High confidence');
+    await acamprosateResult.click();
+    await expect(page.locator('#palette')).toHaveAttribute('aria-hidden', 'true');
+
+    await page.locator('#patientBtn').click();
+    await page.locator('#ppScr').fill('121');
+    await page.locator('#ppApply').click();
+    await expect(page.locator('#patientAlertBanner')).toBeVisible();
+    await expect(page.locator('#patientAlertBanner .pa-why').first()).toContainText('Why matched');
+    await expect(page.locator('#patientAlertBanner .pa-row-ref').first()).toContainText('Source row:');
+
+    await expect(page.locator('.inline-quick-prescribing')).toContainText('Quick prescribing');
+    await page.locator('.inline-quick-prescribing [data-action="open-quick-prescribing"]').click();
+    await expect(page.locator('#quickPrescribingPanel')).toHaveAttribute('aria-hidden', 'false');
+    const payload = await page.locator('#quickPrescribingHeader .quick-prescribing-copy-card').getAttribute('data-copy-text');
+    expect(payload).toContain('Acamprosate - Prescribing check');
+    expect(payload).toContain('Source status: Source-reviewed entry');
+    expect(payload).toContain('Patient-context matches:');
+    expect(payload).toContain('Review full sections before prescribing.');
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
+
   test('comparison opens for two medicines and renders content', async ({ page }) => {
     await goHome(page);
 

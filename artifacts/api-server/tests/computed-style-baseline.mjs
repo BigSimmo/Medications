@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -81,6 +81,7 @@ const selectorGroups = {
 };
 
 function startFixtureServer() {
+  const output = [];
   const server = spawn(
     process.execPath,
     ['tests/serve-drug-guide.mjs', '--port', String(port), '--fixture'],
@@ -90,8 +91,15 @@ function startFixtureServer() {
       stdio: ['ignore', 'pipe', 'pipe'],
     },
   );
-  server.stdout?.resume();
-  server.stderr?.resume();
+  const remember = (stream, label) => {
+    stream?.on('data', (chunk) => {
+      output.push(`[${label}] ${chunk.toString()}`);
+      if (output.length > 30) output.shift();
+    });
+  };
+  remember(server.stdout, 'stdout');
+  remember(server.stderr, 'stderr');
+  server.output = output;
   return server;
 }
 
@@ -116,7 +124,25 @@ async function waitForHealth() {
     }
     await new Promise((resolve) => setTimeout(resolve, 200));
   }
-  throw new Error(`Fixture server did not become healthy at ${baseURL}`);
+  const recentOutput = server.output?.length ? `\nRecent fixture output:\n${server.output.join('')}` : '';
+  throw new Error(`Fixture server did not become healthy at ${baseURL}${recentOutput}`);
+}
+
+function terminateFixtureServer(server) {
+  if (!server?.pid || server.exitCode !== null || server.signalCode !== null) return Promise.resolve();
+  return new Promise((resolve) => {
+    const done = () => resolve();
+    server.once('exit', done);
+    if (process.platform === 'win32') {
+      spawnSync('taskkill.exe', ['/pid', String(server.pid), '/t', '/f'], { stdio: 'ignore' });
+    } else {
+      server.kill('SIGTERM');
+      setTimeout(() => {
+        if (server.exitCode === null && server.signalCode === null) server.kill('SIGKILL');
+      }, 5_000).unref();
+    }
+    setTimeout(done, 10_000).unref();
+  });
 }
 
 async function snapshotSelectors(page, selectors) {
@@ -163,7 +189,7 @@ async function collectViewport(browser, viewport) {
     await page.locator('#paletteList .nav-item').first().waitFor({ state: 'visible', timeout: 15_000 });
     const palette = await snapshotSelectors(page, selectorGroups.palette);
     await page.keyboard.press('Escape');
-    await page.locator('#palette[aria-hidden="true"]').waitFor({ timeout: 15_000 });
+    await page.waitForFunction(() => document.getElementById('palette')?.getAttribute('aria-hidden') === 'true');
 
     await page.locator('.clinical-footer .user-guide-open, .user-guide-open').first().click();
     await page.locator('#userGuidePanel[aria-hidden="false"]').waitFor({ timeout: 15_000 });
@@ -225,5 +251,5 @@ try {
   }
 } finally {
   if (browser) await browser.close();
-  server.kill();
+  await terminateFixtureServer(server);
 }

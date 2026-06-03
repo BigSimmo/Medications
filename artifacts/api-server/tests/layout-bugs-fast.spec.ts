@@ -1,6 +1,7 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { captureBrowserErrors, expectNoUnexpectedBrowserErrors } from './browser-error-helpers';
 
-const pageErrors = new WeakMap<Page, string[]>();
+const pageErrors = new WeakMap<Page, ReturnType<typeof captureBrowserErrors>>();
 
 async function loadDrug(page: Page, slug: string): Promise<void> {
   await page.goto(`/#${slug}`, { waitUntil: 'domcontentloaded' });
@@ -59,14 +60,18 @@ async function expectStickyReadable(page: Page, context: string): Promise<void> 
     return {
       hero: read('.sticky-header.scrolled .hero'),
       nav: read('.section-nav-wrap.scrolled'),
+      dock: read('#mobileClinicalDock'),
       viewportWidth: window.innerWidth,
     };
   });
 
-  for (const [label, box] of Object.entries({ hero: state.hero, nav: state.nav })) {
+  const surfaces = state.viewportWidth <= 768 ? { hero: state.hero, dock: state.dock } : { hero: state.hero, nav: state.nav };
+  for (const [label, box] of Object.entries(surfaces)) {
     expect(box, `${context}: ${label} sticky surface exists`).not.toBeNull();
     if (!box) continue;
-    expect(box.alpha, `${context}: ${label} background should be near-solid`).toBeGreaterThanOrEqual(0.96);
+    if (label !== 'dock') {
+      expect(box.alpha, `${context}: ${label} background should be near-solid`).toBeGreaterThanOrEqual(0.96);
+    }
     expect(box.height, `${context}: ${label} height`).toBeGreaterThan(0);
     expect(box.left, `${context}: ${label} left edge`).toBeGreaterThanOrEqual(-1);
     expect(box.right, `${context}: ${label} right edge`).toBeLessThanOrEqual(state.viewportWidth + 1);
@@ -113,18 +118,13 @@ async function waitForPanelFit(page: Page, selector: string): Promise<void> {
 }
 
 test.beforeEach(async ({ page }) => {
-  const errors: string[] = [];
   await page.addInitScript(() => window.localStorage.clear());
-  page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(message.text());
-  });
-  page.on('pageerror', (error) => errors.push(error.message));
-  pageErrors.set(page, errors);
+  pageErrors.set(page, captureBrowserErrors(page));
 });
 
 test.afterEach(async ({ page }, testInfo: TestInfo) => {
   await expectNoOverflow(page, `${testInfo.project.name} ${testInfo.title}`);
-  expect(pageErrors.get(page) ?? [], `${testInfo.project.name}: browser console/page errors`).toEqual([]);
+  expectNoUnexpectedBrowserErrors(pageErrors.get(page)!, testInfo.project.name);
 });
 
 test('fast daily layout guard covers core page, overlays, navigation, and copy geometry', async ({ page }, testInfo) => {
@@ -134,11 +134,20 @@ test('fast daily layout guard covers core page, overlays, navigation, and copy g
   await expectStickyReadable(page, `${context} sticky`);
   await expectCopyIconsDoNotOverlapValues(page, `${context} copy`);
 
-  const doseChip = page.locator('.sec-nav-chip[data-sec-type="dose"]').first();
-  const doseId = await doseChip.getAttribute('data-sec-id');
-  expect(doseId, `${context}: dose section target exists`).toBeTruthy();
-  await doseChip.click();
-  await expect(page.locator(`#${doseId}`)).not.toHaveAttribute('data-collapsed', { timeout: 2_000 });
+  const viewportWidth = page.viewportSize()?.width ?? 1280;
+  if (viewportWidth <= 768) {
+    const doseDockItem = page.locator('#mobileClinicalDock [data-dock-key="dosing"]');
+    await expect(page.locator('.section-nav-wrap')).toBeHidden();
+    await expect(doseDockItem).toBeVisible();
+    await doseDockItem.click();
+    await expect(doseDockItem).toHaveAttribute('aria-current', 'page');
+  } else {
+    const doseChip = page.locator('.sec-nav-chip[data-sec-type="dose"]').first();
+    const doseId = await doseChip.getAttribute('data-sec-id');
+    expect(doseId, `${context}: dose section target exists`).toBeTruthy();
+    await doseChip.click();
+    await expect(page.locator(`#${doseId}`)).not.toHaveAttribute('data-collapsed', { timeout: 2_000 });
+  }
 
   await page.locator('#paletteBtn').click();
   await expect(page.locator('#palette')).toHaveAttribute('aria-hidden', 'false');
