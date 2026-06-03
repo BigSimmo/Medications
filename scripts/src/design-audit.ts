@@ -194,7 +194,7 @@ function auditFixtureDesignConfig(): void {
   if (!layoutBugsConfig.includes("FIXTURE_MODE") || !layoutBugsConfig.includes("'1'")) {
     fail(LAYOUT_BUGS_CONFIG, "Layout-bug Playwright config must run in FIXTURE_MODE.");
   }
-  for (const guard of ["gapNavToAlert", "gapAlertToStats", "legacyCount", "expectNoPageOverflow", "expectHeroTextAndControlsFit", "hasAmbiguousClass"]) {
+  for (const guard of ["gapPreviousToAlert", "gapAlertToNext", "legacyCount", "expectNoPageOverflow", "expectHeroTextAndControlsFit", "hasAmbiguousClass"]) {
     if (!layoutBugsSpec.includes(guard)) {
       fail(LAYOUT_BUGS_SPEC, `Layout-bug guard spec missing ${guard}.`);
     }
