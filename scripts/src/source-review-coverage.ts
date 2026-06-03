@@ -1,17 +1,18 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { DEFAULT_SNAPSHOT_PATH, ROOT, readSnapshotFile } from "./content-workflow-files.js";
 import { SOURCE_REVIEW_APPRAISERS } from "./source-review-appraiser-registry.js";
 import { getSourceGapScaffold, hasSourceGapScaffold } from "./source-review-source-gap-scaffolds.js";
 import { BATCH_GROUP_ORDER, buildSources, resolveBatch } from "./source-review-seed-batch.js";
 import type { SourceReviewAppraiser } from "./source-review-appraiser-types.js";
 import type { PublicSourceType, SourceEvidence } from "./source-review-policy.js";
 
-const ROOT = path.resolve(import.meta.dirname, "../..");
-const SNAPSHOT_PATH = path.resolve(ROOT, "scripts/src/drugs-snapshot.json");
+const SNAPSHOT_PATH = DEFAULT_SNAPSHOT_PATH;
 const REPORTS_DIR = path.resolve(ROOT, "reports");
-const COVERAGE_JSON_PATH = path.resolve(REPORTS_DIR, "appraiser-coverage.json");
-const COVERAGE_MD_PATH = path.resolve(REPORTS_DIR, "appraiser-coverage.md");
+const GLOBAL_COVERAGE_JSON_PATH = path.resolve(REPORTS_DIR, "appraiser-coverage.json");
+const GLOBAL_COVERAGE_MD_PATH = path.resolve(REPORTS_DIR, "appraiser-coverage.md");
+const SCOPED_COVERAGE_DIR = path.resolve(REPORTS_DIR, "appraiser-coverage");
 const SOURCE_STALE_DAYS = 180;
 
 export const APPRAISER_COVERAGE_STATUSES = [
@@ -60,11 +61,21 @@ export interface AppraiserCoverageReport {
   generatedAt: string;
   checkedAt: string;
   staleAfterDays: number;
+  scope: {
+    kind: "global" | "batch";
+    label: string;
+    group?: string;
+  };
   totalDrugs: number;
   batchFilter?: string;
   statusCounts: Record<AppraiserCoverageStatus, number>;
   batchCounts: Record<string, number>;
   records: AppraiserCoverageRecord[];
+}
+
+export interface AppraiserCoverageOutputPaths {
+  json: string;
+  markdown: string;
 }
 
 function argValue(name: string, fallback = ""): string {
@@ -78,7 +89,28 @@ function argValue(name: string, fallback = ""): string {
 }
 
 function readSnapshot(): SnapshotDrug[] {
-  return JSON.parse(readFileSync(SNAPSHOT_PATH, "utf8")) as SnapshotDrug[];
+  return readSnapshotFile<SnapshotDrug[]>(SNAPSHOT_PATH);
+}
+
+function safeScopedReportStem(value: string): string {
+  const stem = value.trim().toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "");
+  if (!stem) throw new Error(`Invalid coverage scope "${value}".`);
+  return stem;
+}
+
+export function appraiserCoverageOutputPaths(report: Pick<AppraiserCoverageReport, "batchFilter" | "scope">): AppraiserCoverageOutputPaths {
+  const group = report.batchFilter ?? report.scope.group;
+  if (!group) {
+    return {
+      json: GLOBAL_COVERAGE_JSON_PATH,
+      markdown: GLOBAL_COVERAGE_MD_PATH,
+    };
+  }
+  const stem = safeScopedReportStem(group);
+  return {
+    json: path.resolve(SCOPED_COVERAGE_DIR, `${stem}.json`),
+    markdown: path.resolve(SCOPED_COVERAGE_DIR, `${stem}.md`),
+  };
 }
 
 function sourceIsSearchOnly(source: SourceEvidence): boolean {
@@ -275,6 +307,9 @@ export function buildAppraiserCoverageReport(
     generatedAt: new Date().toISOString(),
     checkedAt,
     staleAfterDays: SOURCE_STALE_DAYS,
+    scope: options.group
+      ? { kind: "batch", label: `Batch scope: ${options.group}`, group: options.group }
+      : { kind: "global", label: "Global scope: all registered appraiser batches" },
     totalDrugs: records.length,
     ...(options.group ? { batchFilter: options.group } : {}),
     statusCounts,
@@ -283,12 +318,15 @@ export function buildAppraiserCoverageReport(
   };
 }
 
-function renderMarkdown(report: AppraiserCoverageReport): string {
+export function renderAppraiserCoverageMarkdown(report: AppraiserCoverageReport): string {
   const statusLines = APPRAISER_COVERAGE_STATUSES.map((status) => `- ${status}: ${report.statusCounts[status]}`).join("\n");
   const batchLines = Object.entries(report.batchCounts)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([batch, count]) => `- ${batch}: ${count}`)
     .join("\n");
+  const scopeNote = report.scope.kind === "global"
+    ? "This is the global appraiser coverage ledger for all registered batches."
+    : "This is a scoped batch coverage report. It does not replace the global `reports/appraiser-coverage.md` ledger.";
   const table = report.records
     .map((record) =>
       `| ${record.slug} | ${record.batch} | ${record.status} | ${record.sourceReadiness} | ${record.sourceCount} | ${record.staleSourceCount} | ${record.blocker ?? ""} |`,
@@ -298,6 +336,8 @@ function renderMarkdown(report: AppraiserCoverageReport): string {
   return `# Appraiser Coverage
 
 Generated: ${report.generatedAt}
+Scope: ${report.scope.label}
+${scopeNote}
 Checked-at date used for generated source metadata: ${report.checkedAt}
 Stale source warning threshold: ${report.staleAfterDays} days
 Total drugs: ${report.totalDrugs}
@@ -318,26 +358,30 @@ ${table}
 `;
 }
 
-export function writeAppraiserCoverageReport(report: AppraiserCoverageReport): void {
-  mkdirSync(REPORTS_DIR, { recursive: true });
-  writeFileSync(COVERAGE_JSON_PATH, `${JSON.stringify(report, null, 2)}\n`, "utf8");
-  writeFileSync(COVERAGE_MD_PATH, renderMarkdown(report), "utf8");
+export function writeAppraiserCoverageReport(report: AppraiserCoverageReport): AppraiserCoverageOutputPaths {
+  const paths = appraiserCoverageOutputPaths(report);
+  mkdirSync(path.dirname(paths.json), { recursive: true });
+  mkdirSync(path.dirname(paths.markdown), { recursive: true });
+  writeFileSync(paths.json, `${JSON.stringify(report, null, 2)}\n`, "utf8");
+  writeFileSync(paths.markdown, renderAppraiserCoverageMarkdown(report), "utf8");
+  return paths;
 }
 
 function runCli(): void {
   const checkedAt = argValue("--checked-at", new Date().toISOString().slice(0, 10));
   const group = argValue("--group", "");
   const report = buildAppraiserCoverageReport(checkedAt, group ? { group } : {});
-  writeAppraiserCoverageReport(report);
+  const paths = writeAppraiserCoverageReport(report);
   console.log(
     `Appraiser coverage generated.\n` +
+      `  Scope         : ${report.scope.label}\n` +
       `  Drugs         : ${report.totalDrugs}\n` +
       `  Implemented   : ${report.statusCounts.implemented}\n` +
       `  Pending       : ${report.statusCounts["source-ready-pending-appraiser"]}\n` +
       `  Source gaps   : ${report.statusCounts["blocked-source-gap"]}\n` +
       `  Source-gap scaffolds: ${report.statusCounts["source-gap-scaffolded"]}\n` +
-      `  Coverage JSON : ${path.relative(ROOT, COVERAGE_JSON_PATH).replace(/\\/g, "/")}\n` +
-      `  Coverage MD   : ${path.relative(ROOT, COVERAGE_MD_PATH).replace(/\\/g, "/")}`,
+      `  Coverage JSON : ${path.relative(ROOT, paths.json).replace(/\\/g, "/")}\n` +
+      `  Coverage MD   : ${path.relative(ROOT, paths.markdown).replace(/\\/g, "/")}`,
   );
 }
 

@@ -2320,7 +2320,15 @@
           {
             "key": "Laboratory",
             "val": "MANDATORY — Confirm opioid-free status before initiation; check baseline and clinically indicated LFTs. Acute hepatitis or liver failure is contraindicated; active liver disease requires careful benefit-risk review.",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "hepatic"
+              ],
+              "action": "monitor",
+              "severity": "caution",
+              "note": "Existing row requires baseline/clinically indicated LFTs and repeats that acute hepatitis/liver failure is contraindicated."
+            }
           },
           {
             "key": "Bedside",
@@ -2569,8 +2577,43 @@
         "rows": [
           {
             "key": "Absolute",
-            "val": "CONTRAINDICATED - Do not use nicotine gum in non-tobacco users, children under 12 years, or patients with hypersensitivity to nicotine or product components. Use medical review for pregnancy/lactation, unstable cardiovascular disease, diabetes, active GI disease, severe renal/hepatic impairment, uncontrolled hyperthyroidism, phaeochromocytoma, or seizure history.",
-            "tags": []
+            "val": "CONTRAINDICATED - Do not use nicotine gum in non-tobacco users, children under 12 years, or patients with hypersensitivity to nicotine or product components.",
+            "tags": [],
+            "patient": {
+              "factors": [
+                "paediatric"
+              ],
+              "action": "contraindication",
+              "severity": "danger",
+              "match": {
+                "age": {
+                  "lt": 12
+                }
+              },
+              "note": "Existing row contraindicates this NRT product in children under 12 years; nicotine/product hypersensitivity is not modeled in the patient panel."
+            }
+          },
+          {
+            "key": "Medical review",
+            "val": "Use medical review for unstable cardiovascular disease, diabetes, active GI disease, severe renal/hepatic impairment, uncontrolled hyperthyroidism, phaeochromocytoma, or seizure history.",
+            "tags": [],
+            "patient": {
+              "factors": [
+                "renal",
+                "hepatic"
+              ],
+              "action": "caution",
+              "severity": "caution",
+              "match": {
+                "egfr": {
+                  "lt": 30
+                },
+                "hepatic": [
+                  "severe"
+                ]
+              },
+              "note": "Existing row asks for medical review in severe renal/hepatic impairment; cardiovascular, diabetes, GI, endocrine, seizure and skin-site risks remain in row text because this panel does not model them."
+            }
           },
           {
             "key": "Pregnancy",
@@ -2830,8 +2873,43 @@
         "rows": [
           {
             "key": "Absolute",
-            "val": "CONTRAINDICATED - Do not use nicotine inhalator in non-tobacco users, children under 12 years, or patients with hypersensitivity to nicotine or product components. Use medical review for pregnancy/lactation, unstable cardiovascular disease, diabetes, active GI disease, severe renal/hepatic impairment, uncontrolled hyperthyroidism, phaeochromocytoma, or seizure history.",
-            "tags": []
+            "val": "CONTRAINDICATED - Do not use nicotine inhalator in non-tobacco users, children under 12 years, or patients with hypersensitivity to nicotine or product components.",
+            "tags": [],
+            "patient": {
+              "factors": [
+                "paediatric"
+              ],
+              "action": "contraindication",
+              "severity": "danger",
+              "match": {
+                "age": {
+                  "lt": 12
+                }
+              },
+              "note": "Existing row contraindicates this NRT product in children under 12 years; nicotine/product hypersensitivity is not modeled in the patient panel."
+            }
+          },
+          {
+            "key": "Medical review",
+            "val": "Use medical review for unstable cardiovascular disease, diabetes, active GI disease, severe renal/hepatic impairment, uncontrolled hyperthyroidism, phaeochromocytoma, or seizure history.",
+            "tags": [],
+            "patient": {
+              "factors": [
+                "renal",
+                "hepatic"
+              ],
+              "action": "caution",
+              "severity": "caution",
+              "match": {
+                "egfr": {
+                  "lt": 30
+                },
+                "hepatic": [
+                  "severe"
+                ]
+              },
+              "note": "Existing row asks for medical review in severe renal/hepatic impairment; cardiovascular, diabetes, GI, endocrine, seizure and skin-site risks remain in row text because this panel does not model them."
+            }
           },
           {
             "key": "Asthma",
@@ -3092,8 +3170,43 @@
         "rows": [
           {
             "key": "Absolute",
-            "val": "CONTRAINDICATED - Do not use nicotine lozenges in non-tobacco users, children under 12 years, or patients with hypersensitivity to nicotine or product components. Use medical review for pregnancy/lactation, unstable cardiovascular disease, diabetes, active GI disease, severe renal/hepatic impairment, uncontrolled hyperthyroidism, phaeochromocytoma, or seizure history.",
-            "tags": []
+            "val": "CONTRAINDICATED - Do not use nicotine lozenges in non-tobacco users, children under 12 years, or patients with hypersensitivity to nicotine or product components.",
+            "tags": [],
+            "patient": {
+              "factors": [
+                "paediatric"
+              ],
+              "action": "contraindication",
+              "severity": "danger",
+              "match": {
+                "age": {
+                  "lt": 12
+                }
+              },
+              "note": "Existing row contraindicates this NRT product in children under 12 years; nicotine/product hypersensitivity is not modeled in the patient panel."
+            }
+          },
+          {
+            "key": "Medical review",
+            "val": "Use medical review for unstable cardiovascular disease, diabetes, active GI disease, severe renal/hepatic impairment, uncontrolled hyperthyroidism, phaeochromocytoma, or seizure history.",
+            "tags": [],
+            "patient": {
+              "factors": [
+                "renal",
+                "hepatic"
+              ],
+              "action": "caution",
+              "severity": "caution",
+              "match": {
+                "egfr": {
+                  "lt": 30
+                },
+                "hepatic": [
+                  "severe"
+                ]
+              },
+              "note": "Existing row asks for medical review in severe renal/hepatic impairment; cardiovascular, diabetes, GI, endocrine, seizure and skin-site risks remain in row text because this panel does not model them."
+            }
           },
           {
             "key": "Pregnancy",
@@ -3348,8 +3461,43 @@
         "rows": [
           {
             "key": "Absolute",
-            "val": "CONTRAINDICATED - Do not use nicotine mouth spray in non-tobacco users, children under 12 years, or patients with hypersensitivity to nicotine or product components. Use medical review for pregnancy/lactation, unstable cardiovascular disease, diabetes, active GI disease, severe renal/hepatic impairment, uncontrolled hyperthyroidism, phaeochromocytoma, or seizure history.",
-            "tags": []
+            "val": "CONTRAINDICATED - Do not use nicotine mouth spray in non-tobacco users, children under 12 years, or patients with hypersensitivity to nicotine or product components.",
+            "tags": [],
+            "patient": {
+              "factors": [
+                "paediatric"
+              ],
+              "action": "contraindication",
+              "severity": "danger",
+              "match": {
+                "age": {
+                  "lt": 12
+                }
+              },
+              "note": "Existing row contraindicates this NRT product in children under 12 years; nicotine/product hypersensitivity is not modeled in the patient panel."
+            }
+          },
+          {
+            "key": "Medical review",
+            "val": "Use medical review for unstable cardiovascular disease, diabetes, active GI disease, severe renal/hepatic impairment, uncontrolled hyperthyroidism, phaeochromocytoma, or seizure history.",
+            "tags": [],
+            "patient": {
+              "factors": [
+                "renal",
+                "hepatic"
+              ],
+              "action": "caution",
+              "severity": "caution",
+              "match": {
+                "egfr": {
+                  "lt": 30
+                },
+                "hepatic": [
+                  "severe"
+                ]
+              },
+              "note": "Existing row asks for medical review in severe renal/hepatic impairment; cardiovascular, diabetes, GI, endocrine, seizure and skin-site risks remain in row text because this panel does not model them."
+            }
           },
           {
             "key": "Pregnancy",
@@ -3621,8 +3769,43 @@
         "rows": [
           {
             "key": "Absolute",
-            "val": "CONTRAINDICATED - Do not use nicotine patches in non-tobacco users, children under 12 years, or patients with hypersensitivity to nicotine or patch components. Use medical review for pregnancy/lactation, unstable cardiovascular disease, diabetes, GI disease, severe renal/hepatic impairment, uncontrolled hyperthyroidism, phaeochromocytoma, seizure history, or significant skin disease at patch sites.",
-            "tags": []
+            "val": "CONTRAINDICATED - Do not use nicotine patches in non-tobacco users, children under 12 years, or patients with hypersensitivity to nicotine or patch components.",
+            "tags": [],
+            "patient": {
+              "factors": [
+                "paediatric"
+              ],
+              "action": "contraindication",
+              "severity": "danger",
+              "match": {
+                "age": {
+                  "lt": 12
+                }
+              },
+              "note": "Existing row contraindicates this NRT product in children under 12 years; nicotine/product hypersensitivity is not modeled in the patient panel."
+            }
+          },
+          {
+            "key": "Medical review",
+            "val": "Use medical review for unstable cardiovascular disease, diabetes, GI disease, severe renal/hepatic impairment, uncontrolled hyperthyroidism, phaeochromocytoma, seizure history, or significant skin disease at patch sites.",
+            "tags": [],
+            "patient": {
+              "factors": [
+                "renal",
+                "hepatic"
+              ],
+              "action": "caution",
+              "severity": "caution",
+              "match": {
+                "egfr": {
+                  "lt": 30
+                },
+                "hepatic": [
+                  "severe"
+                ]
+              },
+              "note": "Existing row asks for medical review in severe renal/hepatic impairment; cardiovascular, diabetes, GI, endocrine, seizure and skin-site risks remain in row text because this panel does not model them."
+            }
           },
           {
             "key": "Pregnancy",
@@ -11411,7 +11594,15 @@
           {
             "key": "Absolute",
             "val": "CRITICAL — Acute fulminant liver failure, known hypersensitivity.",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "hepatic"
+              ],
+              "action": "contraindication",
+              "severity": "danger",
+              "note": "Existing absolute row names active or severe hepatic disease/failure; highlight when hepatic context is entered."
+            }
           },
           {
             "key": "Pregnancy",
@@ -19124,7 +19315,15 @@
           {
             "key": "Renal",
             "val": "HIGH — Acute renal impairment/AKI.",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "renal"
+              ],
+              "action": "monitor",
+              "severity": "caution",
+              "note": "Existing row flags acute renal impairment/AKI risk; highlights when renal context is entered."
+            }
           },
           {
             "key": "Endocrine",
@@ -20478,7 +20677,15 @@
           {
             "key": "Renal",
             "val": "MODERATE — AKI (especially if combined with NSAIDs).",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "renal"
+              ],
+              "action": "monitor",
+              "severity": "caution",
+              "note": "Existing row flags AKI risk, especially with NSAID co-prescribing; NSAID co-prescribing is not modeled as an allergy factor."
+            }
           }
         ]
       },
@@ -20874,7 +21081,15 @@
           {
             "key": "Absolute",
             "val": "CRITICAL — Active liver disease, unexplained persistent transaminitis.",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "hepatic"
+              ],
+              "action": "contraindication",
+              "severity": "danger",
+              "note": "Existing absolute row names active or severe hepatic disease/failure; highlight when hepatic context is entered."
+            }
           },
           {
             "key": "Pregnancy",
@@ -21181,7 +21396,15 @@
           {
             "key": "Absolute",
             "val": "CRITICAL — Active liver disease (if used in combination with a statin).",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "hepatic"
+              ],
+              "action": "contraindication",
+              "severity": "danger",
+              "note": "Existing absolute row names active or severe hepatic disease/failure; highlight when hepatic context is entered."
+            }
           },
           {
             "key": "Pregnancy",
@@ -21788,7 +22011,15 @@
           {
             "key": "Absolute",
             "val": "CRITICAL — Active liver disease.",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "hepatic"
+              ],
+              "action": "contraindication",
+              "severity": "danger",
+              "note": "Existing absolute row names active or severe hepatic disease/failure; highlight when hepatic context is entered."
+            }
           },
           {
             "key": "Pregnancy",
@@ -24765,7 +24996,20 @@
           {
             "key": "Bedside",
             "val": "MANDATORY — Stop once inflammation has cleared. Review if symptoms persist or infection is suspected; avoid prolonged continuous use, occlusive dressings, and unsupervised infant/nappy-area use.",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "paediatric"
+              ],
+              "action": "caution",
+              "severity": "caution",
+              "match": {
+                "age": {
+                  "lt": 2
+                }
+              },
+              "note": "Existing row warns against unsupervised infant/nappy-area use; highlights for infants and toddlers because site-specific nappy-area use is not modeled."
+            }
           }
         ]
       },
@@ -34357,7 +34601,20 @@
           {
             "key": "Absolute",
             "val": "CRITICAL — Current/past VTE or arterial thromboembolism, migraine with aura, smoking age >35, severe/uncontrolled hypertension, breast cancer or suspected sex-steroid dependent malignancy, active/severe liver disease, and major surgery with prolonged immobilisation.",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "hepatic"
+              ],
+              "action": "contraindication",
+              "severity": "danger",
+              "match": {
+                "hepatic": [
+                  "severe"
+                ]
+              },
+              "note": "Existing absolute row names active/severe liver disease; severe hepatic impairment is the modeled patient-panel match."
+            }
           },
           {
             "key": "Pregnancy",
@@ -34654,7 +34911,20 @@
           {
             "key": "Absolute",
             "val": "CRITICAL — Undiagnosed abnormal vaginal bleeding, active breast cancer, severe liver disease.",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "hepatic"
+              ],
+              "action": "contraindication",
+              "severity": "danger",
+              "match": {
+                "hepatic": [
+                  "severe"
+                ]
+              },
+              "note": "Existing absolute row names severe liver disease; severe hepatic impairment is the modeled patient-panel match."
+            }
           },
           {
             "key": "Pregnancy",
@@ -34945,7 +35215,20 @@
           {
             "key": "Absolute",
             "val": "CRITICAL — Undiagnosed abnormal vaginal bleeding, active breast cancer, severe liver disease.",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "hepatic"
+              ],
+              "action": "contraindication",
+              "severity": "danger",
+              "match": {
+                "hepatic": [
+                  "severe"
+                ]
+              },
+              "note": "Existing absolute row names severe liver disease; severe hepatic impairment is the modeled patient-panel match."
+            }
           },
           {
             "key": "Pregnancy",
@@ -38674,7 +38957,15 @@
           {
             "key": "Renal",
             "val": "HIGH — Interstitial nephritis, nephrotic syndrome, renal impairment (rare but serious 5-ASA toxicity).",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "renal"
+              ],
+              "action": "monitor",
+              "severity": "caution",
+              "note": "Existing row flags rare serious 5-ASA renal toxicity; highlights when renal context is entered."
+            }
           },
           {
             "key": "Gastrointestinal",
@@ -42118,7 +42409,20 @@
           {
             "key": "Absolute",
             "val": "CRITICAL — Known/suspected gastrointestinal obstruction or perforation, megacolon, severe dehydration, or use without medical review when renal impairment, heart disease, or electrolyte disturbance is present.",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "renal"
+              ],
+              "action": "contraindication",
+              "severity": "danger",
+              "match": {
+                "egfr": {
+                  "lt": 60
+                }
+              },
+              "note": "Existing row says use without medical review is unsafe when renal impairment is present."
+            }
           },
           {
             "key": "Elderly / Frail",
@@ -62807,7 +63111,24 @@
           {
             "key": "Absolute",
             "val": "CRITICAL — Non-selective MAOIs or combined MAO-A plus MAO-B inhibition, narrow-angle glaucoma, suspicious undiagnosed skin lesions or melanoma history, and decompensated endocrine, renal, hepatic, or cardiac disease without specialist review.",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "renal",
+                "hepatic"
+              ],
+              "action": "contraindication",
+              "severity": "danger",
+              "match": {
+                "egfr": {
+                  "lt": 30
+                },
+                "hepatic": [
+                  "severe"
+                ]
+              },
+              "note": "Existing row flags decompensated renal/hepatic disease without specialist review; cardiac, endocrine and melanoma risks remain in row text."
+            }
           },
           {
             "key": "Psychiatric",
@@ -64228,7 +64549,15 @@
           {
             "key": "Hepatic",
             "val": "SAFE — Zero hepatic enzyme induction or inhibition.",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "hepatic"
+              ],
+              "action": "info",
+              "severity": "info",
+              "note": "Existing row describes absence of hepatic enzyme induction or inhibition; highlight as information only."
+            }
           }
         ]
       },
@@ -65291,7 +65620,15 @@
           {
             "key": "Absolute",
             "val": "CRITICAL — Active liver disease, mitochondrial disorders (POLG mutations), urea cycle disorders.",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "hepatic"
+              ],
+              "action": "contraindication",
+              "severity": "danger",
+              "note": "Existing absolute row names active or severe hepatic disease/failure; highlight when hepatic context is entered."
+            }
           },
           {
             "key": "Pregnancy",
@@ -67202,7 +67539,15 @@
           {
             "key": "Hepatic Impairment",
             "val": "SAFE — One of the 'L.O.T.' benzos (Lorazepam, Oxazepam, Temazepam) that do not require CYP450 oxidation. The safest options in liver disease.",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "hepatic"
+              ],
+              "action": "info",
+              "severity": "info",
+              "note": "Existing row describes this as a safer option in hepatic impairment; highlight as information only, not as a contraindication."
+            }
           }
         ]
       },
@@ -68094,7 +68439,15 @@
           {
             "key": "Hepatic Impairment",
             "val": "SAFE — The drug of choice for anxiety/withdrawal in severe liver failure (alongside Lorazepam).",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "hepatic"
+              ],
+              "action": "info",
+              "severity": "info",
+              "note": "Existing row describes this as a safer option in hepatic impairment; highlight as information only, not as a contraindication."
+            }
           },
           {
             "key": "Pregnancy",
@@ -68398,7 +68751,15 @@
           {
             "key": "Hepatic Impairment",
             "val": "SAFE — The 'T' in the L.O.T. benzos (Lorazepam, Oxazepam, Temazepam). Very safe in cirrhosis.",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "hepatic"
+              ],
+              "action": "info",
+              "severity": "info",
+              "note": "Existing row describes this as a safer option in hepatic impairment; highlight as information only, not as a contraindication."
+            }
           },
           {
             "key": "Pregnancy",
@@ -69374,7 +69735,15 @@
           {
             "key": "Bedside",
             "val": "MANDATORY — Warn parents/patients to stop the drug and present to ED instantly if yellow eyes, dark urine, or severe right-upper quadrant pain develops (Liver failure).",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "hepatic"
+              ],
+              "action": "monitor",
+              "severity": "caution",
+              "note": "Existing row asks patients to stop and seek urgent care for liver-failure symptoms; highlight as hepatic safety monitoring."
+            }
           },
           {
             "key": "Laboratory",
@@ -78635,7 +79004,20 @@
           {
             "key": "Absolute",
             "val": "CRITICAL — Non-compliance. If the patient cannot be trusted to follow the strict diet, do not prescribe this drug. Pheochromocytoma, heart failure, severe liver disease.",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "hepatic"
+              ],
+              "action": "contraindication",
+              "severity": "danger",
+              "match": {
+                "hepatic": [
+                  "severe"
+                ]
+              },
+              "note": "Existing absolute row names severe liver disease; severe hepatic impairment is the modeled patient-panel match."
+            }
           },
           {
             "key": "Pregnancy",
@@ -96744,7 +97126,15 @@
           {
             "key": "Absolute",
             "val": "CRITICAL — Active liver disease, active peptic ulcer (for Niacin).",
-            "tags": []
+            "tags": [],
+            "patient": {
+              "factors": [
+                "hepatic"
+              ],
+              "action": "contraindication",
+              "severity": "danger",
+              "note": "Existing absolute row names active or severe hepatic disease/failure; highlight when hepatic context is entered."
+            }
           },
           {
             "key": "Pregnancy",

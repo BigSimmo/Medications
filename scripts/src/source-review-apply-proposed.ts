@@ -1,6 +1,13 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import {
+  DEFAULT_EVIDENCE_PATH,
+  DEFAULT_SNAPSHOT_PATH,
+  ROOT,
+  readJsonFile,
+  resolveFromRoot,
+} from "./content-workflow-files.js";
 import { lintEntry } from "./drug-contract.js";
 import {
   sourceReviewEvidenceFileSchema,
@@ -9,9 +16,6 @@ import {
   type SourceReviewEvidenceFile,
 } from "./source-review-policy.js";
 
-const ROOT = path.resolve(import.meta.dirname, "../..");
-const DEFAULT_SNAPSHOT = path.resolve(ROOT, "scripts/src/drugs-snapshot.json");
-const DEFAULT_EVIDENCE = path.resolve(ROOT, "reports/source-review-evidence.json");
 const DEFAULT_APPLY_REPORT = path.resolve(ROOT, "reports/source-review-apply.json");
 
 interface DrugStat {
@@ -72,7 +76,7 @@ function hasFlag(name: string): boolean {
 }
 
 function readJson<T>(filePath: string): T {
-  return JSON.parse(readFileSync(filePath, "utf8")) as T;
+  return readJsonFile<T>(filePath);
 }
 
 function normalize(text: string): string {
@@ -243,8 +247,8 @@ export function applyProposedEditsToSnapshot(
 }
 
 function runCli(): void {
-  const snapshotPath = path.resolve(ROOT, argValue("--snapshot", DEFAULT_SNAPSHOT));
-  const evidencePath = path.resolve(ROOT, argValue("--evidence", DEFAULT_EVIDENCE));
+  const snapshotPath = resolveFromRoot(argValue("--snapshot", DEFAULT_SNAPSHOT_PATH));
+  const evidencePath = resolveFromRoot(argValue("--evidence", DEFAULT_EVIDENCE_PATH));
   const applyReportPath = path.resolve(ROOT, argValue("--report", DEFAULT_APPLY_REPORT));
   const write = hasFlag("--write");
 
