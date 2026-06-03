@@ -2458,10 +2458,8 @@ if (typeof document !== 'undefined') (() => {
     if (siblings.length > 0) {
       const sibPanel = document.createElement('div');
       sibPanel.innerHTML = renderSiblingsPanel(siblings, drug);
-      const clinicalMain = DOM.content.querySelector('.clinical-main-column');
       const drugPage = DOM.content.querySelector('.drug-page');
-      const siblingsHost = clinicalMain || drugPage;
-      if (siblingsHost) siblingsHost.appendChild(sibPanel.firstElementChild);
+      if (drugPage) drugPage.appendChild(sibPanel.firstElementChild);
     }
 
     const footer = document.querySelector('.clinical-footer');
