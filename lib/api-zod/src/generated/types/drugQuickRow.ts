@@ -7,6 +7,8 @@
  */
 
 export interface DrugQuickRow {
+  /** @minLength 1 */
   label: string;
+  /** @minLength 1 */
   value: string;
 }

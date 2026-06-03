@@ -13,9 +13,6 @@ import type { DrugStat } from "./drugStat";
 export type Drug = DrugIndexItem & {
   stats: DrugStat[];
   sections: DrugSection[];
-  /**
-   * @maxItems 11
-   * @nullable
-   */
+  /** @nullable */
   quick: DrugQuickRow[] | null;
 };

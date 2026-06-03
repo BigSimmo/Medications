@@ -16,12 +16,15 @@ export interface HealthStatus {
 export type ApiErrorFields = { [key: string]: string[] };
 
 export interface ApiError {
+  /** @minLength 1 */
   error: string;
   fields?: ApiErrorFields;
 }
 
 export interface DrugStat {
+  /** @minLength 1 */
   label: string;
+  /** @minLength 1 */
   value: string;
   cls?: string;
   flag?: string;
@@ -102,32 +105,44 @@ export interface PatientMetadata {
 }
 
 export interface DrugSectionRow {
+  /** @minLength 1 */
   key: string;
+  /** @minLength 1 */
   val: string;
   tags?: string[];
   patient?: PatientMetadata;
 }
 
 export interface DrugSection {
+  /** @minLength 1 */
   title: string;
+  /** @minLength 1 */
   type: string;
   /** @minItems 1 */
   rows: DrugSectionRow[];
 }
 
 export interface DrugQuickRow {
+  /** @minLength 1 */
   label: string;
+  /** @minLength 1 */
   value: string;
 }
 
 export interface DrugBase {
+  /** @minLength 1 */
   name: string;
+  /** @minLength 1 */
   class: string;
+  /** @minLength 1 */
   subclass: string;
+  /** @minLength 1 */
   category: string;
   /** @pattern ^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$ */
   accent: string;
+  /** @minLength 1 */
   tag: string;
+  /** @minLength 1 */
   schedule: string;
   /** @maxItems 4 */
   stats?: DrugStat[];
@@ -139,13 +154,19 @@ export interface DrugBase {
 export type DrugCreate = DrugBase;
 
 export interface DrugUpdate {
+  /** @minLength 1 */
   name?: string;
+  /** @minLength 1 */
   class?: string;
+  /** @minLength 1 */
   subclass?: string;
+  /** @minLength 1 */
   category?: string;
   /** @pattern ^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$ */
   accent?: string;
+  /** @minLength 1 */
   tag?: string;
+  /** @minLength 1 */
   schedule?: string;
   /** @maxItems 4 */
   stats?: DrugStat[];
@@ -155,14 +176,23 @@ export interface DrugUpdate {
 }
 
 export interface DrugIndexItem {
+  /** @minimum 1 */
   id: number;
+  /** @minLength 1 */
   slug: string;
+  /** @minLength 1 */
   name: string;
+  /** @minLength 1 */
   class: string;
+  /** @minLength 1 */
   subclass: string;
+  /** @minLength 1 */
   category: string;
+  /** @minLength 1 */
   accent: string;
+  /** @minLength 1 */
   tag: string;
+  /** @minLength 1 */
   schedule: string;
 }
 
@@ -173,6 +203,7 @@ export type DrugSummary = DrugIndexItem & {
 };
 
 export interface DrugCategoryGroup {
+  /** @minLength 1 */
   category: string;
   drugs: DrugSummary[];
 }
@@ -180,16 +211,16 @@ export interface DrugCategoryGroup {
 export type Drug = DrugIndexItem & {
   stats: DrugStat[];
   sections: DrugSection[];
-  /**
-   * @maxItems 11
-   * @nullable
-   */
+  /** @nullable */
   quick: DrugQuickRow[] | null;
 };
 
 export interface DrugWriteResult {
+  /** @minimum 1 */
   id: number;
+  /** @minLength 1 */
   slug: string;
+  /** @minLength 1 */
   name: string;
 }
 

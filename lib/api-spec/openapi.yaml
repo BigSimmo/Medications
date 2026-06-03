@@ -134,7 +134,7 @@ paths:
       security:
         - AdminBearer: []
       parameters:
-        - $ref: "#/components/parameters/IdOrSlug"
+        - $ref: "#/components/parameters/NumericIdOrSlug"
       requestBody:
         required: true
         content:
@@ -163,7 +163,7 @@ paths:
       security:
         - AdminBearer: []
       parameters:
-        - $ref: "#/components/parameters/IdOrSlug"
+        - $ref: "#/components/parameters/NumericIdOrSlug"
       responses:
         "204":
           description: Deleted
@@ -188,7 +188,16 @@ components:
       required: true
       schema:
         type: string
+        minLength: 1
       description: Numeric drug id or URL slug.
+    NumericIdOrSlug:
+      name: idOrSlug
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: "^\\d+$"
+      description: Numeric drug id.
   responses:
     ValidationError:
       description: Validation error
@@ -232,6 +241,7 @@ components:
       properties:
         error:
           type: string
+          minLength: 1
         fields:
           type: object
           additionalProperties:
@@ -244,8 +254,10 @@ components:
       properties:
         label:
           type: string
+          minLength: 1
         value:
           type: string
+          minLength: 1
         cls:
           type: string
         flag:
@@ -256,8 +268,10 @@ components:
       properties:
         key:
           type: string
+          minLength: 1
         val:
           type: string
+          minLength: 1
         tags:
           type: array
           items:
@@ -351,8 +365,10 @@ components:
       properties:
         title:
           type: string
+          minLength: 1
         type:
           type: string
+          minLength: 1
         rows:
           type: array
           minItems: 1
@@ -364,27 +380,35 @@ components:
       properties:
         label:
           type: string
+          minLength: 1
         value:
           type: string
+          minLength: 1
       required: [label, value]
     DrugBase:
       type: object
       properties:
         name:
           type: string
+          minLength: 1
         class:
           type: string
+          minLength: 1
         subclass:
           type: string
+          minLength: 1
         category:
           type: string
+          minLength: 1
         accent:
           type: string
           pattern: "^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$"
         tag:
           type: string
+          minLength: 1
         schedule:
           type: string
+          minLength: 1
         stats:
           type: array
           maxItems: 4
@@ -407,19 +431,25 @@ components:
       properties:
         name:
           type: string
+          minLength: 1
         class:
           type: string
+          minLength: 1
         subclass:
           type: string
+          minLength: 1
         category:
           type: string
+          minLength: 1
         accent:
           type: string
           pattern: "^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$"
         tag:
           type: string
+          minLength: 1
         schedule:
           type: string
+          minLength: 1
         stats:
           type: array
           maxItems: 4
@@ -439,22 +469,31 @@ components:
       properties:
         id:
           type: integer
+          minimum: 1
         slug:
           type: string
+          minLength: 1
         name:
           type: string
+          minLength: 1
         class:
           type: string
+          minLength: 1
         subclass:
           type: string
+          minLength: 1
         category:
           type: string
+          minLength: 1
         accent:
           type: string
+          minLength: 1
         tag:
           type: string
+          minLength: 1
         schedule:
           type: string
+          minLength: 1
       required: [id, slug, name, class, subclass, category, accent, tag, schedule]
     DrugSummary:
       allOf:
@@ -475,6 +514,7 @@ components:
       properties:
         category:
           type: string
+          minLength: 1
         drugs:
           type: array
           items:
@@ -497,7 +537,6 @@ components:
               type:
                 - array
                 - "null"
-              maxItems: 11
               items:
                 $ref: "#/components/schemas/DrugQuickRow"
           required: [stats, sections, quick]
@@ -506,8 +545,11 @@ components:
       properties:
         id:
           type: integer
+          minimum: 1
         slug:
           type: string
+          minLength: 1
         name:
           type: string
+          minLength: 1
       required: [id, slug, name]

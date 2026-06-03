@@ -8,7 +8,9 @@
 import type { PatientMetadata } from "./patientMetadata";
 
 export interface DrugSectionRow {
+  /** @minLength 1 */
   key: string;
+  /** @minLength 1 */
   val: string;
   tags?: string[];
   patient?: PatientMetadata;

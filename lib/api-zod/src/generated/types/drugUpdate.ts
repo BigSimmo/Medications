@@ -10,13 +10,19 @@ import type { DrugSection } from "./drugSection";
 import type { DrugStat } from "./drugStat";
 
 export interface DrugUpdate {
+  /** @minLength 1 */
   name?: string;
+  /** @minLength 1 */
   class?: string;
+  /** @minLength 1 */
   subclass?: string;
+  /** @minLength 1 */
   category?: string;
   /** @pattern ^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$ */
   accent?: string;
+  /** @minLength 1 */
   tag?: string;
+  /** @minLength 1 */
   schedule?: string;
   /** @maxItems 4 */
   stats?: DrugStat[];

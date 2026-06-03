@@ -7,13 +7,22 @@
  */
 
 export interface DrugIndexItem {
+  /** @minimum 1 */
   id: number;
+  /** @minLength 1 */
   slug: string;
+  /** @minLength 1 */
   name: string;
+  /** @minLength 1 */
   class: string;
+  /** @minLength 1 */
   subclass: string;
+  /** @minLength 1 */
   category: string;
+  /** @minLength 1 */
   accent: string;
+  /** @minLength 1 */
   tag: string;
+  /** @minLength 1 */
   schedule: string;
 }

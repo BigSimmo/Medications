@@ -8,7 +8,9 @@
 import type { DrugSectionRow } from "./drugSectionRow";
 
 export interface DrugSection {
+  /** @minLength 1 */
   title: string;
+  /** @minLength 1 */
   type: string;
   /** @minItems 1 */
   rows: DrugSectionRow[];
