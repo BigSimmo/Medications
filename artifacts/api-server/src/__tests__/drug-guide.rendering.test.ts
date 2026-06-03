@@ -47,8 +47,10 @@ let utils: DrugGuideUtils;
 
 beforeAll(async () => {
   const corePath = path.resolve(__dirname, "../../static/drug-guide-core.js");
+  const provenancePath = path.resolve(__dirname, "../../static/drug-guide-provenance.js");
   const modulePath = path.resolve(__dirname, "../../static/drug-guide.js");
   await import(new URL(`file://${corePath}`).href);
+  await import(new URL(`file://${provenancePath}`).href);
   const moduleUrl = new URL(`file://${modulePath}`).href;
   // The module sets globalThis.drugGuideUtils when document is undefined (Node context).
   await import(moduleUrl);
@@ -528,6 +530,25 @@ describe("renderRisk", () => {
 // ─────────────────────────────────────────────
 
 describe("getDrugProvenance", () => {
+  it("prefers structured sourceReview metadata when available", () => {
+    const provenance = utils.getDrugProvenance({
+      sourceReview: {
+        state: "reviewed",
+        confidence: "high",
+        checkedAt: "2026-05-10",
+        checkedAtText: "Checked 10/05/2026",
+        label: "Source-reviewed entry",
+        detail: "API-derived source review.",
+      },
+      sections: [],
+    });
+
+    expect(provenance.state).toBe("reviewed");
+    expect(provenance.status).toBe("Source-reviewed entry");
+    expect(provenance.reviewDateText).toBe("Checked 10/05/2026");
+    expect(provenance.detail).toBe("API-derived source review.");
+  });
+
   it("derives reviewed source status and Australian date from an existing Sources row", () => {
     const provenance = utils.getDrugProvenance({
       sections: [{

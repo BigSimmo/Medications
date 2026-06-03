@@ -1,5 +1,13 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import {
+  DEFAULT_EVIDENCE_PATH,
+  DEFAULT_SNAPSHOT_PATH,
+  ROOT,
+  readJsonFile,
+  readOptionalEvidenceFile,
+  resolveFromRoot,
+} from "./content-workflow-files.js";
 import { lintEntry } from "./drug-contract.js";
 import {
   PUBLIC_SOURCE_PRIORITY,
@@ -13,9 +21,6 @@ import {
   type SourceEvidence,
 } from "./source-review-policy.js";
 
-const ROOT = path.resolve(import.meta.dirname, "../..");
-const DEFAULT_SNAPSHOT = path.resolve(ROOT, "scripts/src/drugs-snapshot.json");
-const DEFAULT_EVIDENCE = path.resolve(ROOT, "reports/source-review-evidence.json");
 const DEFAULT_OUT_DIR = path.resolve(ROOT, "reports");
 
 function argValue(name: string, fallback: string): string {
@@ -83,13 +88,9 @@ interface ContentReviewEntry {
   unresolvedSourceGaps: Array<{ location: string; reason: string; suggestedSources: string[] }>;
 }
 
-const snapshotPath = path.resolve(ROOT, argValue("--snapshot", DEFAULT_SNAPSHOT));
-const evidencePath = path.resolve(ROOT, argValue("--evidence", DEFAULT_EVIDENCE));
+const snapshotPath = resolveFromRoot(argValue("--snapshot", DEFAULT_SNAPSHOT_PATH));
+const evidencePath = resolveFromRoot(argValue("--evidence", DEFAULT_EVIDENCE_PATH));
 const outDir = path.resolve(ROOT, argValue("--out-dir", DEFAULT_OUT_DIR));
-
-function readJson<T>(filePath: string): T {
-  return JSON.parse(readFileSync(filePath, "utf8")) as T;
-}
 
 function writeJson(filePath: string, payload: unknown): void {
   writeFileSync(filePath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
@@ -227,9 +228,11 @@ function markdownReport(report: {
 
 function unresolvedGapsMarkdown(entries: ContentReviewEntry[]): string {
   const lines = [
-    "# Unresolved Source Gaps",
+    "# Unresolved Source Gaps From Content Review",
     "",
-    "Clinical and regulatory content remains unchanged where exact public source evidence has not been recorded.",
+    "This marker-scan report is not the current appraiser coverage ledger. Use `reports/appraiser-coverage.md` for the global implemented/source-gap coverage status.",
+    "",
+    "Clinical and regulatory content remains unchanged where exact public source evidence has not been recorded for a source-backed proposed edit.",
     "",
   ];
 
@@ -243,13 +246,14 @@ function unresolvedGapsMarkdown(entries: ContentReviewEntry[]): string {
 }
 
 const generatedAt = new Date().toISOString();
-const snapshot = readJson<DrugRecord[]>(snapshotPath);
+const snapshot = readJsonFile<DrugRecord[]>(snapshotPath);
 if (!Array.isArray(snapshot) || snapshot.length === 0) throw new Error(`Snapshot did not contain drug entries: ${snapshotPath}`);
 
 let sources: SourceEvidence[] = [];
 let suppliedEdits: ProposedSnapshotEdit[] = [];
-if (existsSync(evidencePath)) {
-  const parsed = sourceReviewEvidenceFileSchema.safeParse(readJson<unknown>(evidencePath));
+const evidenceFile = readOptionalEvidenceFile<unknown>(evidencePath);
+if (evidenceFile) {
+  const parsed = sourceReviewEvidenceFileSchema.safeParse(evidenceFile);
   if (!parsed.success) {
     throw new Error(
       `Source evidence file is invalid:\n${parsed.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`).join("\n")}`,

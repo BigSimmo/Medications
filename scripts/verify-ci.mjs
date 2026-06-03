@@ -36,6 +36,27 @@ function trackedWorktreeIsClean() {
   return runGit(["status", "--porcelain", "--untracked-files=no"]) === "";
 }
 
+function dirtyTrackedFiles() {
+  return runGit(["status", "--porcelain", "--untracked-files=no"])
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+function assertTrackedWorktreeClean() {
+  const dirty = dirtyTrackedFiles();
+  if (dirty.length === 0) return;
+  const shown = dirty.slice(0, 40).map((line) => `  ${line}`).join("\n");
+  const suffix = dirty.length > 40 ? `\n  ...and ${dirty.length - 40} more tracked file(s)` : "";
+  const error = new Error(
+    "Tracked files are dirty, so verify:ci cannot create a clean-HEAD success stamp.\n" +
+    `${shown}${suffix}\n` +
+    "Commit or stash tracked changes before npm run verify:ci, or run npm run check:quick for dirty-worktree validation.",
+  );
+  error.exitCode = 1;
+  throw error;
+}
+
 function npmVersion() {
   const { command, args } = npmCommand(["--version"]);
   const result = spawnSync(command, args, {
@@ -101,12 +122,13 @@ function printSummary(exitCode) {
 let exitCode = 0;
 
 try {
+  assertTrackedWorktreeClean();
   for (const step of VERIFY_CI_STEPS) runStep(step);
 
   if (trackedWorktreeIsClean()) {
     writeSuccessStamp();
   } else {
-    console.warn("[verify:ci] Passed, but tracked files are dirty; success stamp was not written.");
+    assertTrackedWorktreeClean();
   }
 } catch (error) {
   exitCode = error.exitCode ?? 1;

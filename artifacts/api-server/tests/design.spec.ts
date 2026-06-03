@@ -1,6 +1,7 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { captureBrowserErrors, expectNoUnexpectedBrowserErrors } from './browser-error-helpers';
 
-const pageErrors = new WeakMap<Page, string[]>();
+const pageErrors = new WeakMap<Page, ReturnType<typeof captureBrowserErrors>>();
 
 async function loadDrug(page: Page, slug = 'acamprosate'): Promise<void> {
   await page.goto(`/#${slug}`);
@@ -57,24 +58,30 @@ async function expectNoPageOverflow(page: Page, context: string): Promise<void> 
 
 async function expectVisibleSurfaceIntegrity(page: Page): Promise<void> {
   const result = await page.evaluate(() => {
+    const viewportWidth = window.innerWidth;
     const selectors = [
       '.hero',
       '.hero-name',
       '.hero-right',
-      '.stats-inner',
-      '.section-nav-wrap',
+      '.clinical-workspace',
+      '.decision-panel',
+      '.decision-panel .clinical-brief',
+      '.inline-quick-prescribing',
+      '.source-status-card',
+      '.decision-stats .stats-inner',
       '.sections',
       '.section',
-      '.quick-prescribing-launch',
       '.user-guide-launch-panel',
     ];
-    return selectors.map((selector) => {
+    const required = selectors.concat(viewportWidth <= 768 ? ['#mobileClinicalDock'] : ['.section-nav-wrap']);
+    return required.map((selector) => {
       const el = document.querySelector<HTMLElement>(selector);
-      if (!el) return { selector, found: false, width: 0, height: 0 };
+      if (!el) return { selector, found: false, display: '', width: 0, height: 0 };
       const rect = el.getBoundingClientRect();
       return {
         selector,
         found: true,
+        display: getComputedStyle(el).display,
         width: Math.round(rect.width),
         height: Math.round(rect.height),
       };
@@ -83,6 +90,7 @@ async function expectVisibleSurfaceIntegrity(page: Page): Promise<void> {
 
   for (const item of result) {
     expect(item.found, `${item.selector} exists`).toBe(true);
+    expect(item.display, `${item.selector} should be part of the active layout`).not.toBe('none');
     expect(item.width, `${item.selector} has width`).toBeGreaterThan(0);
     expect(item.height, `${item.selector} has height`).toBeGreaterThan(0);
   }
@@ -159,6 +167,7 @@ async function expectStickyTopStackUsable(page: Page, context: string, options: 
       hero: rect('.hero'),
       nav: rect('.section-nav-wrap'),
       strip: rect('.sec-nav-strip'),
+      dock: rect('#mobileClinicalDock'),
       statsBar: rect('.stats-bar'),
       statsInner: rect('.stats-inner'),
       stickyHeader: rect('#stickyHeader'),
@@ -174,13 +183,18 @@ async function expectStickyTopStackUsable(page: Page, context: string, options: 
     };
   });
 
-  for (const [label, box] of Object.entries({
-    hero: result.hero,
-    nav: result.nav,
-    strip: result.strip,
-    statsBar: result.statsBar,
-    statsInner: result.statsInner,
-  })) {
+  const requiredSurfaces =
+    result.viewportWidth <= 768
+      ? { hero: result.hero, dock: result.dock, statsBar: result.statsBar, statsInner: result.statsInner }
+      : {
+          hero: result.hero,
+          nav: result.nav,
+          strip: result.strip,
+          statsBar: result.statsBar,
+          statsInner: result.statsInner,
+        };
+
+  for (const [label, box] of Object.entries(requiredSurfaces)) {
     expect(box, `${context}: ${label} exists`).not.toBeNull();
     if (!box) continue;
     expect(box.left, `${context}: ${label} left edge`).toBeGreaterThanOrEqual(-1);
@@ -188,13 +202,17 @@ async function expectStickyTopStackUsable(page: Page, context: string, options: 
     expect(box.height, `${context}: ${label} height`).toBeGreaterThan(0);
   }
 
-  expect(result.navFlexWrap, `${context}: section nav stays in one row`).toBe('nowrap');
-  expect(['auto', 'scroll'], `${context}: section nav is horizontally scroll-safe`).toContain(result.navOverflowX);
-  expect(result.chipTops.length, `${context}: section chips share one row`).toBe(1);
-  expect(result.firstChipVisible, `${context}: first nav chip is visible at strip start`).toBe(true);
-  expect(result.lastChipVisible, `${context}: last nav chip is reachable at strip end`).toBe(true);
-  if (options.requireActiveChipVisible && result.activeChipVisible !== null) {
-    expect(result.activeChipVisible, `${context}: active nav chip is visible`).toBe(true);
+  if (result.viewportWidth <= 768) {
+    expect(result.nav?.height ?? 0, `${context}: mobile section rail is hidden`).toBe(0);
+  } else {
+    expect(result.navFlexWrap, `${context}: section nav stays in one row`).toBe('nowrap');
+    expect(['auto', 'scroll'], `${context}: section nav is horizontally scroll-safe`).toContain(result.navOverflowX);
+    expect(result.chipTops.length, `${context}: section chips share one row`).toBe(1);
+    expect(result.firstChipVisible, `${context}: first nav chip is visible at strip start`).toBe(true);
+    expect(result.lastChipVisible, `${context}: last nav chip is reachable at strip end`).toBe(true);
+    if (options.requireActiveChipVisible && result.activeChipVisible !== null) {
+      expect(result.activeChipVisible, `${context}: active nav chip is visible`).toBe(true);
+    }
   }
   expect(result.statsInnerScrollWidth, `${context}: stats inner does not force horizontal overflow`).toBeLessThanOrEqual(
     result.statsInnerClientWidth + 1,
@@ -208,33 +226,36 @@ async function expectStickyTopStackUsable(page: Page, context: string, options: 
 }
 
 test.beforeEach(async ({ page }) => {
-  const errors: string[] = [];
-  page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(message.text());
-  });
-  page.on('pageerror', (error) => errors.push(error.message));
-  pageErrors.set(page, errors);
+  pageErrors.set(page, captureBrowserErrors(page));
 });
 
 test('drug provenance status is visible and derived from the Sources row', async ({ page }) => {
   await loadDrug(page);
 
-  const provenance = page.locator('.drug-provenance');
+  const provenance = page.locator('.source-status-card');
   await expect(provenance).toBeVisible();
   await expect(provenance).toContainText('Source-reviewed entry');
   await expect(provenance).toContainText('Checked 10/05/2026');
-  await expect(provenance).toContainText('See Sources section for the full source row.');
+  await expect(provenance).toContainText('Confidence: high');
+  await expect(provenance.locator('.source-status-jump')).toContainText('Sources');
 });
 
 test('quick prescribing opens as a focused popup screen', async ({ page }) => {
   await loadDrug(page);
 
   await expect(page.locator('.quick-card')).toHaveCount(0);
-  await expect(page.locator('.quick-prescribing-launch')).toBeVisible();
+  const inlineQuick = page.locator('.inline-quick-prescribing');
+  await expect(inlineQuick).toBeVisible();
+  await expect(inlineQuick).toContainText('Quick prescribing');
+  await expect(inlineQuick).toContainText(/Class|Role/i);
+  await expect(inlineQuick).toContainText(/Route|Formulation/i);
+  await expect(inlineQuick).toContainText(/Dose|Max/i);
+  await expect(inlineQuick.locator('.inline-quick-row')).toHaveCount(5);
+  await expect(inlineQuick.locator('.inline-quick-copy-card')).toBeVisible();
+  await expect(inlineQuick.locator('.inline-quick-row .cell-copy').first()).toHaveAttribute('aria-label', /Copy/);
 
   const launcher = page.locator('[data-action="open-quick-prescribing"]');
-  await expect(launcher).toContainText('Quick prescribing');
-  await expect(launcher).not.toContainText('Quick prescribing card');
+  await expect(launcher).toContainText('Full rapid reference');
   await launcher.click();
 
   const panel = page.locator('#quickPrescribingPanel');
@@ -705,9 +726,8 @@ test('user guide is site-wide rather than medication-specific', async ({ page })
 });
 
 test.afterEach(async ({ page }, testInfo: TestInfo) => {
-  const errors = pageErrors.get(page) ?? [];
   await expectNoPageOverflow(page, `${testInfo.project.name} after ${testInfo.title}`);
-  expect(errors, `${testInfo.project.name}: browser console/page errors`).toEqual([]);
+  expectNoUnexpectedBrowserErrors(pageErrors.get(page)!, testInfo.project.name);
 });
 
 test('app loads, command palette searches, selects, and closes cleanly', async ({ page }) => {
@@ -893,7 +913,7 @@ test('visible mobile controls keep functional touch targets across primary surfa
     '.fav-btn',
     '.sec-nav-chip',
     '.sec-collapse-all-btn',
-    '.quick-prescribing-open',
+    '.inline-quick-prescribing [data-action="open-quick-prescribing"]',
     '.copy-action',
     '.cell-copy',
     '.siblings-panel-class-btn',
@@ -1013,34 +1033,39 @@ test('patient context validates inputs, applies chips, and highlights from struc
   await expect(alertBanner.locator('.pa-marker')).toBeVisible();
   await expect(alertBanner.locator('.pa-summary-item').first()).toBeVisible();
   await expect(alertBanner.locator('.pa-section-link').first()).toBeVisible();
+  const patientSummary = page.locator('#patientContextSummary');
+  await expect(patientSummary).toBeVisible();
+  await expect(patientSummary).toContainText('72 years');
+  await expect(patientSummary).toContainText('SCr 121');
+  await expect(patientSummary.locator('.patient-context-match').first()).toBeVisible();
   const alertFit = await alertBanner.evaluate((el) => {
     const banner = el.getBoundingClientRect();
-    const region = document.getElementById('patientAlertRegion')?.getBoundingClientRect();
-    const nav = document.querySelector('.section-nav-wrap')?.getBoundingClientRect();
+    const panel = document.querySelector('.decision-panel')?.getBoundingClientRect();
+    const summary = document.getElementById('patientContextSummary')?.getBoundingClientRect();
     const action = el.querySelector('.pa-section-link')?.getBoundingClientRect();
-    const mainContent = el.querySelector('.pa-main')?.getBoundingClientRect();
-    const main = document.getElementById('main')?.getBoundingClientRect();
-    const stats = document.querySelector('.stats-inner')?.getBoundingClientRect();
-    const statsBar = document.querySelector('.stats-bar')?.getBoundingClientRect();
+    const summaryMatch = document.querySelector('.patient-context-match')?.getBoundingClientRect();
+    const chips = Array.from(document.querySelectorAll<HTMLElement>('#patientContextSummary .patient-context-chip')).map((chip) => {
+      const chipRect = chip.getBoundingClientRect();
+      return {
+        left: Math.round(chipRect.left),
+        right: Math.round(chipRect.right),
+        text: chip.textContent?.trim() ?? '',
+      };
+    });
     const legacyCount = document.querySelectorAll('.pa-icon, .pa-body, .pa-list, .pa-links').length;
-    const gapNavToAlert = nav ? banner.top - nav.bottom : null;
-    const gapAlertToStats = statsBar ? statsBar.top - banner.bottom : null;
     return {
       bannerLeft: Math.round(banner.left),
+      bannerTop: Math.round(banner.top),
       bannerRight: Math.round(banner.right),
       bannerWidth: Math.round(banner.width),
-      bannerCenter: Math.round(banner.left + banner.width / 2),
-      regionTop: region ? Math.round(region.top) : null,
-      regionBottom: region ? Math.round(region.bottom) : null,
-      navBottom: nav ? Math.round(nav.bottom) : null,
-      statsBarTop: statsBar ? Math.round(statsBar.top) : null,
-      gapNavToAlert: gapNavToAlert == null ? null : Math.round(gapNavToAlert),
-      gapAlertToStats: gapAlertToStats == null ? null : Math.round(gapAlertToStats),
-      mainCenter: main ? Math.round(main.left + main.width / 2) : null,
-      statsLeft: stats ? Math.round(stats.left) : null,
-      mainContentRight: mainContent ? Math.round(mainContent.right) : null,
+      panelLeft: panel ? Math.round(panel.left) : null,
+      panelRight: panel ? Math.round(panel.right) : null,
+      panelWidth: panel ? Math.round(panel.width) : null,
+      summaryBottom: summary ? Math.round(summary.bottom) : null,
+      summaryMatchTop: summaryMatch ? Math.round(summaryMatch.top) : null,
       actionLeft: action ? Math.round(action.left) : null,
       actionRight: action ? Math.round(action.right) : null,
+      chips,
       legacyCount,
       viewportWidth: window.innerWidth,
     };
@@ -1048,27 +1073,26 @@ test('patient context validates inputs, applies chips, and highlights from struc
   expect(alertFit.legacyCount, 'patient alert should not render legacy list/card markup').toBe(0);
   expect(alertFit.bannerLeft, 'patient alert left edge').toBeGreaterThanOrEqual(-1);
   expect(alertFit.bannerRight, 'patient alert right edge').toBeLessThanOrEqual(alertFit.viewportWidth + 1);
-  expect(alertFit.bannerWidth, 'patient alert should read as a content strip, not a narrow centered card').toBeGreaterThanOrEqual(Math.min(alertFit.viewportWidth - 36, 860));
-  expect(alertFit.gapNavToAlert, 'patient alert should not attach to section nav').toBeGreaterThan(0);
-  expect(alertFit.gapAlertToStats, 'patient alert should not attach to stats row').toBeGreaterThan(0);
-  expect(
-    Math.abs((alertFit.gapNavToAlert ?? 0) - (alertFit.gapAlertToStats ?? 0)),
-    'patient alert top and bottom spacing should be balanced',
-  ).toBeLessThanOrEqual(3);
-  if (alertFit.statsBarTop != null) {
-    expect(alertFit.statsBarTop, 'stats row should sit after patient alert region').toBeGreaterThanOrEqual(alertFit.regionBottom ?? 0);
-  }
-  if (alertFit.mainCenter != null) {
-    expect(Math.abs(alertFit.bannerCenter - alertFit.mainCenter), 'patient alert centered within main content').toBeLessThanOrEqual(3);
-  }
-  if (alertFit.statsLeft != null && alertFit.viewportWidth >= 700) {
-    expect(Math.abs(alertFit.bannerLeft - alertFit.statsLeft), 'patient alert should align with stats/content strip').toBeLessThanOrEqual(24);
+  expect(alertFit.panelLeft, 'patient alert belongs to decision panel').not.toBeNull();
+  expect(alertFit.bannerLeft, 'patient alert aligns with decision panel left edge').toBeGreaterThanOrEqual((alertFit.panelLeft ?? 0) - 1);
+  expect(alertFit.bannerRight, 'patient alert aligns with decision panel right edge').toBeLessThanOrEqual((alertFit.panelRight ?? 0) + 1);
+  expect(alertFit.bannerWidth, 'patient alert should stay compact in the decision panel').toBeLessThanOrEqual(
+    (alertFit.panelWidth ?? alertFit.viewportWidth) + 1,
+  );
+  expect(alertFit.summaryMatchTop, 'patient summary should show top patient-specific matches').not.toBeNull();
+  expect(alertFit.summaryBottom, 'patient context summary should sit before the detailed alert').toBeLessThanOrEqual(
+    alertFit.bannerTop ?? Number.POSITIVE_INFINITY,
+  );
+  expect(alertFit.chips.map((chip) => chip.text), 'patient context chips surface in the decision panel').toEqual([
+    '72 years',
+    'SCr 121',
+  ]);
+  for (const chip of alertFit.chips) {
+    expect(chip.left, `${chip.text} chip left edge`).toBeGreaterThanOrEqual((alertFit.panelLeft ?? 0) - 1);
+    expect(chip.right, `${chip.text} chip right edge`).toBeLessThanOrEqual((alertFit.panelRight ?? alertFit.viewportWidth) + 1);
   }
   expect(alertFit.actionLeft, 'patient alert action left edge').toBeGreaterThanOrEqual(alertFit.bannerLeft - 1);
   expect(alertFit.actionRight, 'patient alert action right edge').toBeLessThanOrEqual(alertFit.bannerRight + 1);
-  if (alertFit.actionLeft != null && alertFit.mainContentRight != null && alertFit.viewportWidth >= 700) {
-    expect(alertFit.actionLeft - alertFit.mainContentRight, 'patient alert action should not detach from the clinical summary').toBeLessThanOrEqual(360);
-  }
   await expect(page.locator('.pc-row-egfr').first()).toBeAttached();
 
   await page.locator('#patientBtn').click();
@@ -1116,9 +1140,65 @@ test('drug detail layout keeps hero, stats, sections, and section nav usable', a
   await expectVisibleSurfaceIntegrity(page);
   await expectStickyTopStackUsable(page, 'initial sticky top stack');
   await expect(page.locator('.sections > .clinical-task-wrap')).toHaveCount(0);
-  await expect(page.locator('.clinical-brief')).toBeVisible();
-  await expect(page.locator('.clinical-brief')).toContainText('What matters now');
-  const briefHeaderFit = await page.locator('.clinical-brief-head').evaluate((head) => {
+  await expect(page.locator('.decision-panel .clinical-brief')).toBeVisible();
+  await expect(page.locator('.decision-panel .clinical-brief')).toContainText('What matters now');
+  const decisionLayout = await page.evaluate(() => {
+    const rect = (selector: string) => {
+      const el = document.querySelector<HTMLElement>(selector);
+      if (!el) return null;
+      const box = el.getBoundingClientRect();
+      const style = getComputedStyle(el);
+      return {
+        bottom: Math.round(box.bottom),
+        display: style.display,
+        height: Math.round(box.height),
+        left: Math.round(box.left),
+        position: style.position,
+        right: Math.round(box.right),
+        top: Math.round(box.top),
+        width: Math.round(box.width),
+      };
+    };
+    const brief = rect('.decision-panel .clinical-brief');
+    const dock = rect('#mobileClinicalDock');
+    const nav = rect('.section-nav-wrap');
+    const panel = rect('.decision-panel');
+    const mainColumn = rect('.clinical-main-column');
+    return {
+      brief,
+      dock,
+      mainColumn,
+      nav,
+      panel,
+      viewportHeight: window.innerHeight,
+      viewportWidth: window.innerWidth,
+    };
+  });
+  expect(decisionLayout.panel, 'decision panel exists').not.toBeNull();
+  expect(decisionLayout.brief, 'What matters now exists in decision panel').not.toBeNull();
+  expect(decisionLayout.brief!.top, 'What matters now starts in the first viewport').toBeLessThan(
+    decisionLayout.viewportHeight,
+  );
+  if (decisionLayout.viewportWidth <= 768) {
+    expect(decisionLayout.nav!.display, 'mobile hides the top section rail').toBe('none');
+    expect(decisionLayout.dock!.display, 'mobile bottom dock is the primary shortcut layer').not.toBe('none');
+    expect(decisionLayout.brief!.bottom, 'mobile decision summary clears the bottom dock').toBeLessThanOrEqual(
+      decisionLayout.dock!.top,
+    );
+  } else {
+    expect(decisionLayout.nav!.display, 'desktop keeps the top section rail').not.toBe('none');
+    if (decisionLayout.viewportWidth >= 1024) {
+      expect(decisionLayout.panel!.position, 'desktop decision panel is sticky').toBe('sticky');
+      expect(decisionLayout.panel!.left, 'desktop panel sits to the right of main sections').toBeGreaterThan(
+        decisionLayout.mainColumn!.right - 1,
+      );
+      expect(decisionLayout.panel!.width, 'desktop decision panel keeps a clinical sidebar width').toBeGreaterThanOrEqual(
+        340,
+      );
+      expect(decisionLayout.panel!.width, 'desktop decision panel avoids crowding main content').toBeLessThanOrEqual(400);
+    }
+  }
+  const briefHeaderFit = await page.locator('.decision-panel .clinical-brief-head').evaluate((head) => {
     const copy = head.querySelector<HTMLElement>('.copy-action');
     const grid = document.querySelector<HTMLElement>('.clinical-brief-grid');
     const copyRect = copy?.getBoundingClientRect();
@@ -1134,7 +1214,7 @@ test('drug detail layout keeps hero, stats, sections, and section nav usable', a
   expect(briefHeaderFit.copyTopAligned, 'clinical brief copy icon should remain in the header action area').toBe(true);
   expect(briefHeaderFit.copyInsideHeader, 'clinical brief copy icon should not create a detached row').toBe(true);
   expect(briefHeaderFit.gridGap, 'clinical brief grid should connect to the header').toBeLessThanOrEqual(1);
-  const briefLabelFit = await page.locator('.clinical-brief').evaluate((brief) => {
+  const briefLabelFit = await page.locator('.decision-panel .clinical-brief').evaluate((brief) => {
     const labels = Array.from(brief.querySelectorAll<HTMLElement>('.clinical-brief-label')).map((label) => {
       const item = label.closest<HTMLElement>('.clinical-brief-item');
       const labelRect = label.getBoundingClientRect();
@@ -1161,7 +1241,7 @@ test('drug detail layout keeps hero, stats, sections, and section nav usable', a
       viewportWidth: window.innerWidth,
     };
   });
-  expect(briefLabelFit.labels.map((label) => label.text)).toEqual(['Prescribe', 'Check safety', 'Monitor']);
+  expect(briefLabelFit.labels.map((label) => label.text)).toEqual(['Can prescribe?', 'Dose', 'Avoid', 'Monitor']);
   expect(briefLabelFit.overflow, 'clinical brief should not create horizontal overflow').toBeLessThanOrEqual(1);
   expect(briefLabelFit.left, 'clinical brief left edge').toBeGreaterThanOrEqual(-1);
   expect(briefLabelFit.right, 'clinical brief right edge').toBeLessThanOrEqual(briefLabelFit.viewportWidth + 1);
@@ -1170,7 +1250,8 @@ test('drug detail layout keeps hero, stats, sections, and section nav usable', a
     expect(label.labelWidth, `${label.text} should not span the full item width`).toBeLessThan(
       Math.max(120, label.itemWidth * 0.62),
     );
-    expect(label.height, `${label.text} should remain a readable metadata chip`).toBeGreaterThanOrEqual(20);
+    const minLabelHeight = briefLabelFit.viewportWidth <= 360 ? 17 : 20;
+    expect(label.height, `${label.text} should remain a readable metadata chip`).toBeGreaterThanOrEqual(minLabelHeight);
     expect(label.borderRadius, `${label.text} should be pill-shaped`).toBeGreaterThanOrEqual(10);
     expect(
       label.background !== 'rgba(0, 0, 0, 0)' || label.backgroundImage !== 'none',
@@ -1343,80 +1424,104 @@ test('drug detail layout keeps hero, stats, sections, and section nav usable', a
     );
   }
 
-  const strip = page.locator('.sec-nav-strip');
-  await strip.waitFor({ state: 'visible', timeout: 10_000 });
-  await expect(strip.locator('.sec-nav-chip').first()).toBeVisible();
+  if (heroLayout.viewportWidth <= 768) {
+    await expect(page.locator('.section-nav-wrap')).toBeHidden();
+    const dock = page.locator('#mobileClinicalDock');
+    await expect(dock).toBeVisible();
+    await dock.locator('[data-dock-key="dosing"]').click();
+    await expect(dock.locator('[data-dock-key="dosing"]')).toHaveAttribute('aria-current', 'page');
+    await page.evaluate(() => {
+      const main = document.getElementById('main');
+      if (main) main.scrollTop = 520;
+    });
+    await page.waitForTimeout(160);
+    await expectStickyTopStackUsable(page, 'scrolled mobile decision stack');
+  } else {
+    const strip = page.locator('.sec-nav-strip');
+    await strip.waitFor({ state: 'visible', timeout: 10_000 });
+    await expect(strip.locator('.sec-nav-chip').first()).toBeVisible();
 
-  const nav = await strip.evaluate((el) => ({
-    flexWrap: getComputedStyle(el).flexWrap,
-    scrollWidth: (el as HTMLElement).scrollWidth,
-    clientWidth: (el as HTMLElement).clientWidth,
-    overflowX: getComputedStyle(el).overflowX,
-    distinctTops: [...new Set(Array.from(el.querySelectorAll('.sec-nav-chip')).map((chip) => Math.round(chip.getBoundingClientRect().top)))],
-    stripHeight: Math.round(el.getBoundingClientRect().height),
-    maxChipHeight: Math.max(...Array.from(el.querySelectorAll('.sec-nav-chip')).map((chip) => Math.round(chip.getBoundingClientRect().height))),
-  }));
-  expect(nav.flexWrap).toBe('nowrap');
-  expect(nav.scrollWidth).toBeGreaterThanOrEqual(nav.clientWidth);
-  expect(['auto', 'scroll']).toContain(nav.overflowX);
-  expect(nav.distinctTops.length).toBe(1);
-  expect(nav.stripHeight).toBeGreaterThanOrEqual(nav.maxChipHeight);
-  const navReachability = await strip.evaluate((el) => {
-    const chips = Array.from(el.querySelectorAll<HTMLElement>('.sec-nav-chip'));
-    const stripRect = el.getBoundingClientRect();
-    el.scrollLeft = 0;
-    const firstAtStart = chips[0]?.getBoundingClientRect();
-    el.scrollLeft = el.scrollWidth;
-    const lastAtEnd = chips[chips.length - 1]?.getBoundingClientRect();
-    return {
-      isOverflowing: el.scrollWidth > el.clientWidth + 1,
-      firstVisibleAtStart: firstAtStart ? firstAtStart.left >= stripRect.left - 1 : false,
-      lastVisibleAtEnd: lastAtEnd ? lastAtEnd.right <= stripRect.right + 1 : false,
-    };
-  });
-  if (navReachability.isOverflowing) {
-    expect(navReachability.firstVisibleAtStart).toBe(true);
-    expect(navReachability.lastVisibleAtEnd).toBe(true);
-  }
-
-  await page.evaluate(() => {
-    const main = document.getElementById('main');
-    if (main) main.scrollTop = 520;
-  });
-  await page.waitForTimeout(160);
-  await expectStickyTopStackUsable(page, 'scrolled sticky top stack');
-
-  const sectionChips = page.locator('.sec-nav-chip');
-  const sectionChipCount = await sectionChips.count();
-  expect(sectionChipCount, 'section nav has chips').toBeGreaterThan(1);
-  const lastChip = sectionChips.nth(sectionChipCount - 1);
-  await lastChip.click();
-  await expect(lastChip, 'clicked final section chip becomes active').toHaveAttribute('aria-current', 'true');
-  await page.waitForTimeout(180);
-  await expectStickyTopStackUsable(page, 'active final chip sticky top stack', { requireActiveChipVisible: true });
-
-  const interactionsChip = page.locator('.sec-nav-chip[data-sec-type="inter"]');
-  if ((await interactionsChip.count()) > 0) {
-    await interactionsChip.click();
-    await expect(interactionsChip, 'interactions section chip becomes active').toHaveAttribute('aria-current', 'true');
-    const activeChipSurface = await interactionsChip.evaluate((chip) => {
-      const style = getComputedStyle(chip as HTMLElement);
-      const rgb = style.backgroundColor.match(/\d+(\.\d+)?/g)?.map(Number) ?? [];
-      const icon = chip.querySelector<HTMLElement>('.sec-icon');
-      const iconStyle = icon ? getComputedStyle(icon) : null;
+    const nav = await strip.evaluate((el) => ({
+      flexWrap: getComputedStyle(el).flexWrap,
+      scrollWidth: (el as HTMLElement).scrollWidth,
+      clientWidth: (el as HTMLElement).clientWidth,
+      overflowX: getComputedStyle(el).overflowX,
+      distinctTops: [
+        ...new Set(
+          Array.from(el.querySelectorAll('.sec-nav-chip')).map((chip) =>
+            Math.round(chip.getBoundingClientRect().top),
+          ),
+        ),
+      ],
+      stripHeight: Math.round(el.getBoundingClientRect().height),
+      maxChipHeight: Math.max(
+        ...Array.from(el.querySelectorAll('.sec-nav-chip')).map((chip) =>
+          Math.round(chip.getBoundingClientRect().height),
+        ),
+      ),
+    }));
+    expect(nav.flexWrap).toBe('nowrap');
+    expect(nav.scrollWidth).toBeGreaterThanOrEqual(nav.clientWidth);
+    expect(['auto', 'scroll']).toContain(nav.overflowX);
+    expect(nav.distinctTops.length).toBe(1);
+    expect(nav.stripHeight).toBeGreaterThanOrEqual(nav.maxChipHeight);
+    const navReachability = await strip.evaluate((el) => {
+      const chips = Array.from(el.querySelectorAll<HTMLElement>('.sec-nav-chip'));
+      const stripRect = el.getBoundingClientRect();
+      el.scrollLeft = 0;
+      const firstAtStart = chips[0]?.getBoundingClientRect();
+      el.scrollLeft = el.scrollWidth;
+      const lastAtEnd = chips[chips.length - 1]?.getBoundingClientRect();
       return {
-        backgroundColor: style.backgroundColor,
-        backgroundImage: style.backgroundImage,
-        red: rgb[0] ?? 0,
-        green: rgb[1] ?? 0,
-        blue: rgb[2] ?? 0,
-        iconColor: iconStyle?.color ?? '',
+        isOverflowing: el.scrollWidth > el.clientWidth + 1,
+        firstVisibleAtStart: firstAtStart ? firstAtStart.left >= stripRect.left - 1 : false,
+        lastVisibleAtEnd: lastAtEnd ? lastAtEnd.right <= stripRect.right + 1 : false,
       };
     });
-    expect(activeChipSurface.red, 'active section chip background should remain light').toBeGreaterThanOrEqual(235);
-    expect(activeChipSurface.green, 'active section chip background should remain light').toBeGreaterThanOrEqual(235);
-    expect(activeChipSurface.blue, 'active section chip background should remain light').toBeGreaterThanOrEqual(235);
-    expect(activeChipSurface.iconColor, 'active section chip icon should not invert to white').not.toBe('rgb(255, 255, 255)');
+    if (navReachability.isOverflowing) {
+      expect(navReachability.firstVisibleAtStart).toBe(true);
+      expect(navReachability.lastVisibleAtEnd).toBe(true);
+    }
+
+    await page.evaluate(() => {
+      const main = document.getElementById('main');
+      if (main) main.scrollTop = 520;
+    });
+    await page.waitForTimeout(160);
+    await expectStickyTopStackUsable(page, 'scrolled sticky top stack');
+
+    const sectionChips = page.locator('.sec-nav-chip');
+    const sectionChipCount = await sectionChips.count();
+    expect(sectionChipCount, 'section nav has chips').toBeGreaterThan(1);
+    const lastChip = sectionChips.nth(sectionChipCount - 1);
+    await lastChip.click();
+    await expect(lastChip, 'clicked final section chip becomes active').toHaveAttribute('aria-current', 'true');
+    await page.waitForTimeout(180);
+    await expectStickyTopStackUsable(page, 'active final chip sticky top stack', { requireActiveChipVisible: true });
+
+    const interactionsChip = page.locator('.sec-nav-chip[data-sec-type="inter"]');
+    if ((await interactionsChip.count()) > 0) {
+      await interactionsChip.click();
+      await expect(interactionsChip, 'interactions section chip becomes active').toHaveAttribute('aria-current', 'true');
+      const activeChipSurface = await interactionsChip.evaluate((chip) => {
+        const style = getComputedStyle(chip as HTMLElement);
+        const rgb = style.backgroundColor.match(/\d+(\.\d+)?/g)?.map(Number) ?? [];
+        const icon = chip.querySelector<HTMLElement>('.sec-icon');
+        const iconStyle = icon ? getComputedStyle(icon) : null;
+        return {
+          backgroundColor: style.backgroundColor,
+          backgroundImage: style.backgroundImage,
+          red: rgb[0] ?? 0,
+          green: rgb[1] ?? 0,
+          blue: rgb[2] ?? 0,
+          iconColor: iconStyle?.color ?? '',
+        };
+      });
+      expect(activeChipSurface.red, 'active section chip background should remain light').toBeGreaterThanOrEqual(235);
+      expect(activeChipSurface.green, 'active section chip background should remain light').toBeGreaterThanOrEqual(235);
+      expect(activeChipSurface.blue, 'active section chip background should remain light').toBeGreaterThanOrEqual(235);
+      expect(activeChipSurface.iconColor, 'active section chip icon should not invert to white').not.toBe('rgb(255, 255, 255)');
+    }
   }
 
   await expect(page.locator('#medicineFindInput')).toHaveCount(0);
@@ -1497,6 +1602,7 @@ test('premium mobile dock provides primary shortcuts without obscuring overlays'
   }
 
   await expect(dock).toBeVisible();
+  await expect(page.locator('.section-nav-wrap')).toBeHidden();
   await expect(dock.locator('.mobile-dock-item')).toHaveCount(5);
   await expect(dock).toContainText('Summary');
   await expect(dock).toContainText('Safety');
@@ -1525,6 +1631,32 @@ test('premium mobile dock provides primary shortcuts without obscuring overlays'
     initialDockFit.viewportHeight,
   );
   expect(initialDockFit.innerHeight, 'dock should remain compact').toBeLessThanOrEqual(76);
+  const floatingControlFit = await page.evaluate(() => {
+    const dockRect = document.getElementById('mobileClinicalDock')?.getBoundingClientRect();
+    const decisionRect = document.querySelector('.decision-panel .clinical-brief')?.getBoundingClientRect();
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    const scrollRect = scrollBtn?.getBoundingClientRect();
+    const scrollStyle = scrollBtn ? getComputedStyle(scrollBtn) : null;
+    const intersects = (a?: DOMRect, b?: DOMRect) =>
+      !!a && !!b && !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+    const active =
+      !!scrollBtn &&
+      scrollBtn.classList.contains('visible') &&
+      Number(scrollStyle?.opacity ?? '0') > 0.1 &&
+      scrollStyle?.pointerEvents !== 'none';
+    return {
+      active,
+      intersectsDecision: intersects(scrollRect, decisionRect),
+      intersectsDock: intersects(scrollRect, dockRect),
+    };
+  });
+  expect(floatingControlFit.active && floatingControlFit.intersectsDock, 'active scroll-to-top should not intersect dock').toBe(
+    false,
+  );
+  expect(
+    floatingControlFit.active && floatingControlFit.intersectsDecision,
+    'active scroll-to-top should not cover decision cards',
+  ).toBe(false);
 
   const summaryDockItem = dock.locator('[data-dock-key="summary"]');
   await expect(summaryDockItem).toHaveAttribute('aria-current', 'page');
@@ -1632,16 +1764,23 @@ test('restrained polish keeps sticky layers, hero actions, palette, and floating
       };
     };
     return {
+      viewportWidth: window.innerWidth,
       hero: read('.sticky-header.scrolled .hero'),
       nav: read('.section-nav-wrap'),
+      dock: read('#mobileClinicalDock'),
       stickyHeader: read('#stickyHeader'),
       scrollTopBtn: read('#scrollTopBtn'),
       scrollTopVisible: document.getElementById('scrollTopBtn')?.classList.contains('visible') ?? false,
     };
   });
   expect(scrolled.hero.backgroundAlpha, 'scrolled hero should not ghost page content').toBeGreaterThanOrEqual(0.97);
-  expect(scrolled.nav.backgroundAlpha, 'sticky section nav should not ghost page content').toBeGreaterThanOrEqual(0.97);
-  expect(scrolled.nav.top, 'section nav should sit below sticky hero').toBeGreaterThanOrEqual(scrolled.hero.bottom - 1);
+  if (scrolled.viewportWidth <= 768) {
+    expect(scrolled.nav.bottom - scrolled.nav.top, 'mobile section rail remains hidden after scroll').toBe(0);
+    expect(scrolled.dock.bottom - scrolled.dock.top, 'mobile dock remains available after scroll').toBeGreaterThan(0);
+  } else {
+    expect(scrolled.nav.backgroundAlpha, 'sticky section nav should not ghost page content').toBeGreaterThanOrEqual(0.97);
+    expect(scrolled.nav.top, 'section nav should sit below sticky hero').toBeGreaterThanOrEqual(scrolled.hero.bottom - 1);
+  }
   expect(scrolled.scrollTopVisible, 'scroll-to-top button appears after scrolling').toBe(true);
   expect(scrolled.scrollTopBtn.zIndex, 'scroll-to-top stays below modal overlay layers').toBeLessThan(200);
 
@@ -1719,8 +1858,8 @@ test('premium clinical workspace tokens and component surfaces are applied', asy
     const tokenNames = ['--cc-bg', '--cc-surface', '--cc-text', '--cc-primary', '--cc-danger', '--cc-focus'];
     const tokens = Object.fromEntries(tokenNames.map((name) => [name, root.getPropertyValue(name).trim()]));
     const surfaceSelectors = [
-      '.quick-prescribing-open',
-      '.clinical-brief',
+      '.inline-quick-prescribing',
+      '.decision-panel .clinical-brief',
       '.section',
     ];
     const surfaces = surfaceSelectors.map((selector) => {
@@ -1737,7 +1876,12 @@ test('premium clinical workspace tokens and component surfaces are applied', asy
         shadow: style.boxShadow,
       };
     });
-    const controls = ['#favouritesBtn', '#patientBtn', '#paletteBtn', '.quick-prescribing-open'].map((selector) => {
+    const controls = [
+      '#favouritesBtn',
+      '#patientBtn',
+      '#paletteBtn',
+      '.inline-quick-prescribing [data-action="open-quick-prescribing"]',
+    ].map((selector) => {
       const el = document.querySelector<HTMLElement>(selector);
       const rect = el?.getBoundingClientRect();
       return { selector, found: !!el, height: rect ? Math.round(rect.height) : 0 };

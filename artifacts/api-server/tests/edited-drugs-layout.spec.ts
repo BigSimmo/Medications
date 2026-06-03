@@ -2,6 +2,7 @@ import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import path from 'path';
+import { captureBrowserErrors, expectNoUnexpectedBrowserErrors } from './browser-error-helpers';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const snapshotPath = path.resolve(__dirname, '../../../scripts/src/drugs-snapshot.json');
@@ -10,22 +11,31 @@ const requestedSlugs = (process.env.EDITED_DRUG_SLUGS ?? defaultSlugs.join(','))
   .split(',')
   .map((slug) => slug.trim())
   .filter(Boolean);
+const parsedMaxSlugs = Number(process.env.EDITED_DRUG_MAX_SLUGS ?? 0);
+const maxSlugs = Number.isFinite(parsedMaxSlugs) && parsedMaxSlugs > 0 ? Math.floor(parsedMaxSlugs) : 0;
+const selectedSlugs = maxSlugs > 0 ? requestedSlugs.slice(0, maxSlugs) : requestedSlugs;
 const chunkSize = Math.max(1, Number(process.env.EDITED_DRUG_CHUNK_SIZE ?? 8));
 
 interface DrugFixture {
   slug: string;
   name: string;
+  quick?: unknown[];
   stats: unknown[];
   sections: Array<{ rows: unknown[] }>;
 }
 
 const allDrugs = JSON.parse(readFileSync(snapshotPath, 'utf8')) as DrugFixture[];
-const drugs = requestedSlugs.map((slug) => {
+const drugs = selectedSlugs.map((slug) => {
   const drug = allDrugs.find((entry) => entry.slug === slug);
   if (!drug) throw new Error(`Edited-drug layout fixture missing slug: ${slug}`);
   return drug;
 });
-const pageErrors = new WeakMap<Page, string[]>();
+const pageErrors = new WeakMap<Page, ReturnType<typeof captureBrowserErrors>>();
+
+console.log(
+  `[edited-drugs-layout] selected ${drugs.length}/${requestedSlugs.length} requested drugs, chunk size ${chunkSize}. ` +
+    `Set EDITED_DRUG_MAX_SLUGS or EDITED_DRUG_CHUNK_SIZE to tune coverage.`,
+);
 
 function chunkDrugs<T>(items: T[], size: number): T[][] {
   const chunks: T[][] = [];
@@ -99,22 +109,28 @@ async function expectHeroDoesNotIntersectActions(page: Page, context: string): P
 }
 
 async function loadDrug(page: Page, drug: DrugFixture): Promise<void> {
-  await page.goto(`/#${drug.slug}`);
+  await page.goto(`/#${drug.slug}`, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('html')).toHaveAttribute('data-drug-guide-ready', 'true', { timeout: 15_000 });
   await expect(page.locator('.hero-name')).toContainText(drug.name, { timeout: 15_000 });
 }
 
+async function expectResponsiveNavigation(page: Page): Promise<void> {
+  const viewportWidth = page.viewportSize()?.width ?? 1280;
+  if (viewportWidth <= 768) {
+    await expect(page.locator('.section-nav-wrap')).toBeHidden();
+    await expect(page.locator('#mobileClinicalDock')).toBeVisible();
+    return;
+  }
+  await expect(page.locator('.sec-nav-strip')).toBeVisible();
+}
+
 test.beforeEach(async ({ page }) => {
-  const errors: string[] = [];
-  page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(message.text());
-  });
-  page.on('pageerror', (error) => errors.push(error.message));
-  pageErrors.set(page, errors);
+  pageErrors.set(page, captureBrowserErrors(page));
 });
 
 test.afterEach(async ({ page }, testInfo: TestInfo) => {
   await expectNoHorizontalOverflow(page, `${testInfo.project.name} edited-drug sweep`);
-  expect(pageErrors.get(page) ?? [], `${testInfo.project.name}: browser console/page errors`).toEqual([]);
+  expectNoUnexpectedBrowserErrors(pageErrors.get(page)!, testInfo.project.name);
 });
 
 for (const [chunkIndex, drugChunk] of chunkDrugs(drugs, chunkSize).entries()) {
@@ -125,9 +141,11 @@ for (const [chunkIndex, drugChunk] of chunkDrugs(drugs, chunkSize).entries()) {
         await expect(page.locator('.hero-badge')).toBeVisible();
         await expect(page.locator('.hero-schedule')).toBeVisible();
         await expect(page.locator('.stat-item')).toHaveCount(drug.stats.length);
-        await expect(page.locator('.sec-nav-strip')).toBeVisible();
+        await expectResponsiveNavigation(page);
         await expect(page.locator('.section')).toHaveCount(drug.sections.filter((section) => section.rows.length > 0).length);
-        await expect(page.locator('.quick-prescribing-launch')).toBeVisible();
+        if ((drug.quick ?? []).length > 0) {
+          await expect(page.locator('.inline-quick-prescribing [data-action="open-quick-prescribing"]')).toBeVisible();
+        }
 
         await expectBadgeFit(page, `${testInfo.project.name} ${drug.slug}`);
         await expectHeroDoesNotIntersectActions(page, `${testInfo.project.name} ${drug.slug}`);

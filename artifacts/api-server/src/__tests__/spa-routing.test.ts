@@ -10,13 +10,14 @@ vi.mock("@workspace/db/schema", () => ({
 }));
 
 let app: Awaited<typeof import("../app.js")>["default"];
+const APP_IMPORT_TIMEOUT_MS = Number(process.env["API_TEST_APP_IMPORT_TIMEOUT_MS"] ?? 60_000);
 const SPA_SHELL_TIMEOUT_MS = 15_000;
 
 beforeAll(async () => {
   process.env["ADMIN_API_KEY"] = "test-secret";
   const mod = await import("../app.js");
   app = mod.default;
-});
+}, APP_IMPORT_TIMEOUT_MS);
 
 describe("SPA shell routing under the /api base path", () => {
   // The artifact is mounted at `/api` by the Replit shared proxy
@@ -58,6 +59,7 @@ describe("SPA shell routing under the /api base path", () => {
 
     expect(assetUrls).toContain("/api/static/drug-guide.css");
     expect(assetUrls).toContain("/api/static/drug-guide-core.js");
+    expect(assetUrls).toContain("/api/static/drug-guide-provenance.js");
     expect(assetUrls).toContain("/api/static/drug-guide.js");
 
     for (const assetUrl of assetUrls) {

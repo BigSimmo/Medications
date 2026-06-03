@@ -17,8 +17,10 @@ let utils: DrugGuideUtils;
 
 beforeAll(async () => {
   const corePath = path.resolve(__dirname, "../../static/drug-guide-core.js");
+  const provenancePath = path.resolve(__dirname, "../../static/drug-guide-provenance.js");
   const modulePath = path.resolve(__dirname, "../../static/drug-guide.js");
   await import(new URL(`file://${corePath}`).href);
+  await import(new URL(`file://${provenancePath}`).href);
   const moduleUrl = new URL(`file://${modulePath}`).href;
   await import(moduleUrl);
   utils = (globalThis as unknown as { drugGuideUtils: DrugGuideUtils })

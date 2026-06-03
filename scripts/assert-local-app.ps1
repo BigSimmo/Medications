@@ -7,6 +7,20 @@ $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $ProjectRoot = Split-Path -Parent $ScriptDir
 $ConfigPath = Join-Path $ProjectRoot ".project-boundary.json"
 $AssertProject = Join-Path $ScriptDir "assert-project-boundary.ps1"
+$LocalDir = Join-Path $ProjectRoot ".local"
+$VerificationStampPath = Join-Path $LocalDir "local-app-verification.json"
+
+function Get-EnvInt {
+  param(
+    [string]$Name,
+    [int]$Fallback
+  )
+  $Raw = [Environment]::GetEnvironmentVariable($Name)
+  if ([string]::IsNullOrWhiteSpace($Raw)) { return $Fallback }
+  $Parsed = 0
+  if ([int]::TryParse($Raw, [ref]$Parsed) -and $Parsed -gt 0) { return $Parsed }
+  return $Fallback
+}
 
 function Redact-CommandLine {
   param([string]$CommandLine)
@@ -23,18 +37,37 @@ function Add-CacheBuster {
   return "$Url`?$Suffix"
 }
 
+function Write-VerificationStamp {
+  param($Config, [int]$ExpectedPort, [int]$DrugCount, [object[]]$ListenerPids)
+  New-Item -ItemType Directory -Force -Path $LocalDir | Out-Null
+  $Stamp = [ordered]@{
+    projectId = [string]$Config.projectId
+    packageName = [string]$Config.packageName
+    displayName = [string]$Config.displayName
+    port = $ExpectedPort
+    expectedLocalUrl = [string]$Config.expectedLocalUrl
+    expectedIdentityUrl = "http://$($Config.expectedDevHost):$ExpectedPort/__app-identity.json"
+    drugCount = $DrugCount
+    listenerPids = @($ListenerPids | ForEach-Object { [int]$_ })
+    verifiedAt = [DateTimeOffset]::UtcNow.ToString("o")
+  }
+  $Stamp | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $VerificationStampPath -Encoding UTF8
+}
+
 Push-Location $ProjectRoot
 try {
   & $AssertProject
   $Config = Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
   $ExpectedPort = [int]$Config.expectedDevPort
+  $ProbeTimeoutSec = Get-EnvInt -Name "LOCAL_APP_HTTP_TIMEOUT_SEC" -Fallback 5
 
   $Listeners = @(Get-NetTCPConnection -LocalPort $ExpectedPort -State Listen -ErrorAction SilentlyContinue)
   if ($Listeners.Count -eq 0) {
     throw "[local-app] No listener found on expected port $ExpectedPort. Start this project with: npm run dev:safe"
   }
 
-  foreach ($ProcessId in @($Listeners | Select-Object -ExpandProperty OwningProcess -Unique)) {
+  $ListenerPids = @($Listeners | Select-Object -ExpandProperty OwningProcess -Unique)
+  foreach ($ProcessId in $ListenerPids) {
     $Proc = Get-CimInstance Win32_Process -Filter "ProcessId=$ProcessId" -ErrorAction SilentlyContinue
     if ($Proc) {
       Write-Host "[local-app] Port $ExpectedPort listener PID ${ProcessId}: $(Redact-CommandLine $Proc.CommandLine)"
@@ -44,7 +77,7 @@ try {
   }
 
   try {
-    $Health = Invoke-RestMethod -Uri (Add-CacheBuster $Config.expectedHealthUrl) -TimeoutSec 10
+    $Health = Invoke-RestMethod -Uri (Add-CacheBuster $Config.expectedHealthUrl) -TimeoutSec $ProbeTimeoutSec
   } catch {
     throw "[local-app] Expected health endpoint is not reachable at $($Config.expectedHealthUrl). Start the app from $($Config.expectedRoot)."
   }
@@ -61,7 +94,7 @@ try {
 
   $IdentityUrl = "http://$($Config.expectedDevHost):$ExpectedPort/__app-identity.json"
   try {
-    $Identity = Invoke-RestMethod -Uri (Add-CacheBuster $IdentityUrl) -TimeoutSec 10
+    $Identity = Invoke-RestMethod -Uri (Add-CacheBuster $IdentityUrl) -TimeoutSec $ProbeTimeoutSec
   } catch {
     throw "[local-app] Expected app identity endpoint is not reachable at $IdentityUrl."
   }
@@ -76,7 +109,7 @@ try {
   }
 
   try {
-    $Page = Invoke-WebRequest -Uri (Add-CacheBuster $Config.expectedLocalUrl) -UseBasicParsing -TimeoutSec 10
+    $Page = Invoke-WebRequest -Uri (Add-CacheBuster $Config.expectedLocalUrl) -UseBasicParsing -TimeoutSec $ProbeTimeoutSec
   } catch {
     throw "[local-app] Expected app shell is not reachable at $($Config.expectedLocalUrl)."
   }
@@ -91,7 +124,7 @@ try {
 
   $DrugsUrl = "http://$($Config.expectedDevHost):$ExpectedPort/api/drugs"
   try {
-    $Drugs = Invoke-RestMethod -Uri (Add-CacheBuster $DrugsUrl) -TimeoutSec 10
+    $Drugs = Invoke-RestMethod -Uri (Add-CacheBuster $DrugsUrl) -TimeoutSec $ProbeTimeoutSec
   } catch {
     throw "[local-app] Expected drugs endpoint is not reachable at $DrugsUrl."
   }
@@ -101,6 +134,7 @@ try {
     throw "[local-app] Drug count '$DrugCount' does not match expected '$($Config.expectedDrugCount)'."
   }
 
+  Write-VerificationStamp -Config $Config -ExpectedPort $ExpectedPort -DrugCount $DrugCount -ListenerPids $ListenerPids
   Write-Host "[local-app] OK: $($Config.displayName) ($($Config.projectId)) is running at $($Config.expectedLocalUrl) with $DrugCount drugs."
 }
 finally {

@@ -33,7 +33,7 @@
       "allDrugs": 19559,
       "design": 19560,
       "layoutBugs": 19561,
-      "editedDrugs": 19561,
+      "editedDrugs": 19563,
       "diagnostic": 19562
     }
   },
@@ -48,7 +48,8 @@
     19559,
     19560,
     19561,
-    19562
+    19562,
+    19563
   ],
   "commonDefaultPorts": [
     3000,

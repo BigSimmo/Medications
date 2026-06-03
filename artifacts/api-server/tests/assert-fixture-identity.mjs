@@ -34,7 +34,8 @@ export default async function assertFixtureIdentity(config) {
     ]);
   }
 
-  const context = await request.newContext({ baseURL });
+  const timeout = Number(process.env.PLAYWRIGHT_IDENTITY_TIMEOUT_MS ?? 5_000);
+  const context = await request.newContext({ baseURL, timeout });
   try {
     const identityResponse = await context.get(`${LOCAL_DEV_CONFIG.identityEndpointPath}?identityCheck=${Date.now()}`);
     if (!identityResponse.ok()) {

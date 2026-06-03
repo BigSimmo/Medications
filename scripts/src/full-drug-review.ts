@@ -352,7 +352,9 @@ function markdownReport(report: {
 
 function unresolvedGapsMarkdown(entries: DrugReviewEntry[]): string {
   const lines = [
-    "# Unresolved Source Gaps",
+    "# Unresolved Source Gaps From Full Review",
+    "",
+    "This source-gap marker report is not the current appraiser coverage ledger. Use `reports/appraiser-coverage.md` for the global implemented/source-gap coverage status.",
     "",
     "These gaps are intentional. They prevent silent clinical drift: clinical facts remain unchanged unless a future review records public source evidence.",
     "",

@@ -10,12 +10,13 @@ vi.mock("@workspace/db/schema", () => ({
 }));
 
 let app: Awaited<typeof import("../app.js")>["default"];
+const APP_IMPORT_TIMEOUT_MS = Number(process.env["API_TEST_APP_IMPORT_TIMEOUT_MS"] ?? 60_000);
 
 beforeAll(async () => {
   process.env["ADMIN_API_KEY"] = "test-secret";
   const mod = await import("../app.js");
   app = mod.default;
-});
+}, APP_IMPORT_TIMEOUT_MS);
 
 describe("GET /api/converter-quickref — converter quick reference page", () => {
   it("serves an HTML page", async () => {

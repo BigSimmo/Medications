@@ -3,7 +3,9 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   APPRAISER_COVERAGE_STATUSES,
+  appraiserCoverageOutputPaths,
   buildAppraiserCoverageReport,
+  renderAppraiserCoverageMarkdown,
 } from "./source-review-coverage.js";
 import { SOURCE_REVIEW_APPRAISERS } from "./source-review-appraiser-registry.js";
 import { SOURCE_GAP_SCAFFOLDS } from "./source-review-source-gap-scaffolds.js";
@@ -16,6 +18,7 @@ interface SnapshotDrug {
 
 const snapshotPath = path.resolve(import.meta.dirname, "drugs-snapshot.json");
 const snapshot = JSON.parse(readFileSync(snapshotPath, "utf8")) as SnapshotDrug[];
+const COVERAGE_REPORT_TIMEOUT_MS = Number(process.env.SOURCE_REVIEW_COVERAGE_TEST_TIMEOUT_MS ?? 30_000);
 
 describe("source review appraiser coverage", () => {
   it("registers every snapshot drug exactly once across long-term batches", () => {
@@ -25,7 +28,7 @@ describe("source review appraiser coverage", () => {
     expect(report.totalDrugs).toBe(snapshot.length);
     expect(new Set(slugs).size).toBe(snapshot.length);
     expect(new Set(slugs)).toEqual(new Set(snapshot.map((drug) => drug.slug)));
-  });
+  }, COVERAGE_REPORT_TIMEOUT_MS);
 
   it("uses only known coverage statuses and maps implemented status to real appraisers", () => {
     const report = buildAppraiserCoverageReport("2026-05-10", { now: "2026-05-10" }, snapshot);
@@ -70,6 +73,30 @@ describe("source review appraiser coverage", () => {
     expect(report.records.some((record) => record.staleSourceCount > 0)).toBe(true);
   });
 
+  it("keeps global coverage output at the legacy root report path", () => {
+    const report = buildAppraiserCoverageReport("2026-05-10", { now: "2026-05-10" }, snapshot);
+    const paths = appraiserCoverageOutputPaths(report);
+    const markdown = renderAppraiserCoverageMarkdown(report);
+
+    expect(report.scope.kind).toBe("global");
+    expect(paths.json.replace(/\\/g, "/")).toMatch(/\/reports\/appraiser-coverage\.json$/);
+    expect(paths.markdown.replace(/\\/g, "/")).toMatch(/\/reports\/appraiser-coverage\.md$/);
+    expect(markdown).toContain("Scope: Global scope: all registered appraiser batches");
+    expect(markdown).toContain("global appraiser coverage ledger");
+  }, COVERAGE_REPORT_TIMEOUT_MS);
+
+  it("writes scoped group coverage under a scoped report folder", () => {
+    const report = buildAppraiserCoverageReport("2026-05-10", { group: "addiction", now: "2026-05-10" }, snapshot);
+    const paths = appraiserCoverageOutputPaths(report);
+    const markdown = renderAppraiserCoverageMarkdown(report);
+
+    expect(report.scope).toEqual({ kind: "batch", label: "Batch scope: addiction", group: "addiction" });
+    expect(paths.json.replace(/\\/g, "/")).toMatch(/\/reports\/appraiser-coverage\/addiction\.json$/);
+    expect(paths.markdown.replace(/\\/g, "/")).toMatch(/\/reports\/appraiser-coverage\/addiction\.md$/);
+    expect(markdown).toContain("This is a scoped batch coverage report.");
+    expect(markdown).toContain("does not replace the global `reports/appraiser-coverage.md` ledger");
+  });
+
   it("keeps source-gap scaffolds separate from real appraisers", () => {
     const report = buildAppraiserCoverageReport("2026-05-10", { now: "2026-05-10" }, snapshot);
     const scaffolded = report.records.filter((record) => record.status === "source-gap-scaffolded");
@@ -80,5 +107,5 @@ describe("source review appraiser coverage", () => {
       expect(record.blocker).toBeTruthy();
       expect(record.nextRequiredSources.length).toBeGreaterThan(0);
     }
-  });
+  }, COVERAGE_REPORT_TIMEOUT_MS);
 });

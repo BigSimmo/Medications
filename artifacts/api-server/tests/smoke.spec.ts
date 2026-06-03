@@ -2,12 +2,24 @@ import { test, expect, type Page } from '@playwright/test';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
+async function waitForGuideReady(page: Page): Promise<void> {
+  await expect(page.locator('html')).toHaveAttribute('data-drug-guide-ready', 'true', { timeout: 15_000 });
+}
+
 /** Navigate to root and wait for the palette button to be ready. */
 async function goHome(page: Page): Promise<void> {
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page).toHaveTitle(/Clinical Drug Guide/);
   await expect(page.locator('html')).toHaveAttribute('data-project-id', 'medications');
   await page.locator('#paletteBtn').waitFor({ state: 'visible', timeout: 15_000 });
+  await waitForGuideReady(page);
+}
+
+async function openCompareFromHash(page: Page, hash: string, expectedDrugCount: number): Promise<void> {
+  await page.goto(hash, { waitUntil: 'domcontentloaded' });
+  await waitForGuideReady(page);
+  await expect(page.locator('#compareView')).toHaveAttribute('aria-hidden', 'false', { timeout: 15_000 });
+  await expect(page.locator('#compareTable .cv-drug-header')).toHaveCount(expectedDrugCount, { timeout: 15_000 });
 }
 
 /**
@@ -606,24 +618,17 @@ test.describe('Drug comparison', () => {
   });
 
   test('compare hash removes duplicates and ignores invalid slugs safely', async ({ page }) => {
-    await page.goto('/#compare=acamprosate,acamprosate,not-a-real-drug,bupropion-sr');
-    await page.waitForLoadState('networkidle');
+    await openCompareFromHash(page, '/#compare=acamprosate,acamprosate,not-a-real-drug,bupropion-sr', 2);
 
-    const compareView = page.locator('#compareView');
-    await expect(compareView).toHaveAttribute('aria-hidden', 'false', { timeout: 15_000 });
     await expect(page.locator('#cvCount')).toContainText('2');
-    await expect(page.locator('#compareTable .cv-drug-header')).toHaveCount(2);
     await expect(page.locator('#compareTable')).toContainText('Acamprosate');
     await expect(page.locator('#compareTable')).toContainText('Bupropion SR');
   });
 
   test('removing drugs from an open compare overlay re-renders or closes safely', async ({ page }) => {
-    await page.goto('/#compare=acamprosate,bupropion-sr,hydrochlorothiazide');
-    await page.waitForLoadState('networkidle');
+    await openCompareFromHash(page, '/#compare=acamprosate,bupropion-sr,hydrochlorothiazide', 3);
 
     const compareView = page.locator('#compareView');
-    await expect(compareView).toHaveAttribute('aria-hidden', 'false', { timeout: 15_000 });
-    await expect(page.locator('#compareTable .cv-drug-header')).toHaveCount(3);
 
     await page.locator('#compareTable .cv-drug-remove-btn[aria-label="Remove Hydrochlorothiazide"]').click();
     await expect(compareView).toHaveAttribute('aria-hidden', 'false');
@@ -664,14 +669,8 @@ test.describe('Drug comparison', () => {
 
   test('stats grid cells with differing numeric values get num-best and num-worst classes', async ({ page }) => {
     // Navigate via the compare hash — the app opens the overlay automatically.
-    // waitForLoadState('networkidle') ensures fetchDrugCategories() has settled
-    // before we poll for aria-hidden, avoiding a false timeout when the first
-    // categories request takes slightly longer than the polling window.
-    await page.goto('/#compare=acamprosate,bupropion-sr');
-    await page.waitForLoadState('networkidle');
+    await openCompareFromHash(page, '/#compare=acamprosate,bupropion-sr', 2);
 
-    const compareView = page.locator('#compareView');
-    await expect(compareView).toHaveAttribute('aria-hidden', 'false', { timeout: 15_000 });
     await expect(page.locator('#compareTable .cv-stat-row').first()).toBeAttached({ timeout: 15_000 });
 
     // When two drugs have differing numeric stat values, the engine marks
@@ -682,11 +681,8 @@ test.describe('Drug comparison', () => {
 
   test('section rows with differing content get the has-diff class', async ({ page }) => {
     // Navigate via the compare hash — the app opens the overlay automatically.
-    await page.goto('/#compare=acamprosate,bupropion-sr');
-    await page.waitForLoadState('networkidle');
+    await openCompareFromHash(page, '/#compare=acamprosate,bupropion-sr', 2);
 
-    const compareView = page.locator('#compareView');
-    await expect(compareView).toHaveAttribute('aria-hidden', 'false', { timeout: 15_000 });
     await expect(page.locator('#compareTable .cv-section-row').first()).toBeAttached({ timeout: 15_000 });
 
     // Acamprosate and Bupropion SR are clinically distinct drugs — at least one

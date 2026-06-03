@@ -190,7 +190,7 @@ function buildSummary(
   commandsRun: CommandResult[],
 ): BatchCompletionSummary {
   const coverage = buildAppraiserCoverageReport(checkedAt, { group: result.batch.group });
-  writeAppraiserCoverageReport(coverage);
+  const coveragePaths = writeAppraiserCoverageReport(coverage);
   const blockingRecords = getBatchCompletionBlockingRecords(coverage.records);
   return {
     generatedAt: new Date().toISOString(),
@@ -214,7 +214,7 @@ function buildSummary(
     commandsRun,
     reportFiles: {
       evidence: "reports/source-review-evidence.json",
-      coverage: "reports/appraiser-coverage.json",
+      coverage: rel(coveragePaths.json),
       review: "reports/full-drug-content-review.json",
       apply: "reports/source-review-apply.json",
       summaryJson: "",

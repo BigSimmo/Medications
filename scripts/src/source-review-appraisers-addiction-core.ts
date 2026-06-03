@@ -348,7 +348,12 @@ export function naltrexoneEvidence(drug: DrugRecord, checkedAt: string): TrialEv
       note: "PI advises caution in renal impairment because naltrexone/metabolite are primarily renally excreted.",
     }, "Adds missing PI-backed renal caution and patient metadata.", [ids.pi], "clinical", "tga-pi"),
     rowEdit(drug, "inter", "Pharmacodynamic", "CRITICAL — Opioid analgesia is antagonised. Attempts to overcome blockade can cause fatal overdose; emergency opioid analgesia may require higher opioid doses and closer respiratory monitoring because respiratory depression may be deeper and prolonged.", "Makes opioid interaction and emergency analgesia risk explicit from PI.", [ids.pi], "clinical", "tga-pi"),
-    rowEdit(drug, "mon", "Laboratory", "MANDATORY — Confirm opioid-free status before initiation; check baseline and clinically indicated LFTs. Acute hepatitis or liver failure is contraindicated; active liver disease requires careful benefit-risk review.", "Combines PI opioid-free and hepatic precautions into monitoring.", [ids.pi], "clinical", "tga-pi"),
+    rowEdit(drug, "mon", "Laboratory", "MANDATORY — Confirm opioid-free status before initiation; check baseline and clinically indicated LFTs. Acute hepatitis or liver failure is contraindicated; active liver disease requires careful benefit-risk review.", "Combines PI opioid-free and hepatic precautions into monitoring.", [ids.pi], "clinical", "tga-pi", {
+      factors: ["hepatic"],
+      action: "monitor",
+      severity: "caution",
+      note: "Existing row requires baseline/clinically indicated LFTs and repeats that acute hepatitis/liver failure is contraindicated.",
+    }),
     rowEdit(drug, "mon", "Bedside", "MONITOR — Counsel that opioid blockade changes pain-management options and overdose risk; advise patients to carry medical-alert information and warn clinicians before opioid analgesia or surgery.", "Strengthens counselling from PI emergency opioid analgesia and overdose warnings.", [ids.pi], "clinical", "tga-pi"),
     rowEdit(drug, "pearl", "The Washout Rule", "Do not initiate until the patient has been opioid-free for 7-10 days and has no withdrawal signs. If uncertain, use urine opioid screen and/or naloxone challenge before treatment.", "Refines washout rule to PI wording.", [ids.pi], "clinical", "tga-pi"),
     rowEdit(drug, "pearl", "Pain Crisis", "For planned or emergency pain care, prefer non-opioid, regional, or general anaesthesia strategies where possible. If opioids are required, higher doses and close monitoring may be needed.", "Replaces 'massive doses' wording with PI emergency-management language.", [ids.pi], "clinical", "tga-pi"),

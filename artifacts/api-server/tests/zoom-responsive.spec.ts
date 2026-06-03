@@ -34,6 +34,7 @@ async function expectKeySurfacesVisible(page: Page, label: string): Promise<void
     };
     return {
       hero: rect('.hero-name'),
+      mobileDock: rect('#mobileClinicalDock'),
       palette: rect('#palette.open #palettePanel'),
       sectionNav: rect('.section-nav-wrap'),
       stats: rect('.stats-bar'),
@@ -42,12 +43,18 @@ async function expectKeySurfacesVisible(page: Page, label: string): Promise<void
     };
   });
 
-  for (const [name, box] of Object.entries({
+  const expectedSurfaces: Record<string, typeof result.hero> = {
     hero: result.hero,
     palette: result.palette,
-    sectionNav: result.sectionNav,
     stats: result.stats,
-  })) {
+  };
+  if (result.viewportWidth <= 768) {
+    expectedSurfaces.mobileDock = result.mobileDock;
+  } else {
+    expectedSurfaces.sectionNav = result.sectionNav;
+  }
+
+  for (const [name, box] of Object.entries(expectedSurfaces)) {
     if (!box) continue;
     expect(box.width, `${label}: ${name} width`).toBeGreaterThan(0);
     expect(box.height, `${label}: ${name} height`).toBeGreaterThan(0);

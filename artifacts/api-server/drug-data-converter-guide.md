@@ -496,21 +496,21 @@ position.
 <!-- AUTO:SECTIONS:START -->
 | Code | Nav label | Severity-pill? | Notes |
 | --- | --- | --- | --- |
-| `summary` | Summary | no | ALWAYS first. Auto-expanded. Renders a "Start Here" badge. Standard 4 rows: Overview, Maximum Dose, Clinical Focus, Bottom Line. |
-| `risk` | Risk Profile | yes | Severity-pill + warn-row eligible. |
-| `dose` | Dosing | yes | Dose-changing safety instructions may use severity pills, especially renal/hepatic/elderly/paediatric/max-dose instructions. |
+| `summary` | Start here | no | ALWAYS first. Auto-expanded. Renders a "Start Here" badge. Standard 4 rows: Overview, Maximum Dose, Clinical Focus, Bottom Line. |
+| `risk` | Safety | yes | Severity-pill + warn-row eligible. |
+| `dose` | Dose | yes | Dose-changing safety instructions may use severity pills, especially renal/hepatic/elderly/paediatric/max-dose instructions. |
 | `form` | Formulation | no |  |
 | `ind` | Indications | no | Rows MAY carry tags ["PBS"\|"TGA"\|"OFF"]. |
-| `contra` | Contraindications | yes | Severity-pill + warn-row eligible. |
+| `contra` | Safety | yes | Severity-pill + warn-row eligible. |
 | `inter` | Interactions | yes | Severity-pill + warn-row eligible. |
-| `mon` | Monitoring | yes | Severity-pill + warn-row eligible. |
-| `pearl` | Clinical Pearls | no | Pearl icon prefixed. |
+| `mon` | Monitor | yes | Severity-pill + warn-row eligible. |
+| `pearl` | Counsel | no | Pearl icon prefixed. |
 | `evid` | Mechanism | no |  |
 | `spec` | Special Populations | yes | Severity-pill + warn-row eligible. |
 | `sel` | Best Uses | no |  |
 | `comp` | Pros & Cons | no |  |
-| `safe` | Class Safety | yes | Severity-pill + warn-row eligible. Optional, only for high-risk classes (LAIs, clozapine, MAOIs, OST opioids, lithium, insulin, anticoagulants). |
-| `src` | Sources | no | Always include if Source Notes provided. |
+| `safe` | Safety | yes | Severity-pill + warn-row eligible. Optional, only for high-risk classes (LAIs, clozapine, MAOIs, OST opioids, lithium, insulin, anticoagulants). |
+| `src` | Verify | no | Always include if Source Notes provided. |
 <!-- AUTO:SECTIONS:END -->
 
 ### Schedules (auto)

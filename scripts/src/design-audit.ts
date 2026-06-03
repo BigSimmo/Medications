@@ -194,7 +194,7 @@ function auditFixtureDesignConfig(): void {
   if (!layoutBugsConfig.includes("FIXTURE_MODE") || !layoutBugsConfig.includes("'1'")) {
     fail(LAYOUT_BUGS_CONFIG, "Layout-bug Playwright config must run in FIXTURE_MODE.");
   }
-  for (const guard of ["gapNavToAlert", "gapAlertToStats", "legacyCount", "expectNoPageOverflow", "expectHeroTextAndControlsFit", "hasAmbiguousClass"]) {
+  for (const guard of ["gapPreviousToAlert", "gapAlertToNext", "legacyCount", "expectNoPageOverflow", "expectHeroTextAndControlsFit", "hasAmbiguousClass"]) {
     if (!layoutBugsSpec.includes(guard)) {
       fail(LAYOUT_BUGS_SPEC, `Layout-bug guard spec missing ${guard}.`);
     }
@@ -262,8 +262,8 @@ function auditStaticAppAssumptions(): void {
   if (!js.includes("getPaletteFocusables") || !js.includes("e.key === 'Tab'")) {
     fail(JS, "Command palette must keep keyboard focus inside the open dialog.");
   }
-  if (!spec.includes("console/page errors")) {
-    fail(DESIGN_SPEC, "Design E2E must fail on relevant browser console or page errors.");
+  if (!spec.includes("captureBrowserErrors") || !spec.includes("expectNoUnexpectedBrowserErrors")) {
+    fail(DESIGN_SPEC, "Design E2E must fail on page errors and unexpected browser console errors.");
   }
 }
 

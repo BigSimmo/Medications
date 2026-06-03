@@ -4,7 +4,7 @@ Baseline branch: `codex/css-design-consolidation-prep`
 
 Pre-cleanup baseline HEAD: `96cc50417226ee827637b317655fd0d2781ef712`
 
-Status: current rendered UI is the design source of truth. This document is a consolidation reference, not a redesign proposal. CSS that is unclear, cascade-sensitive, dynamically driven, or only partly understood should be marked `investigate`, not deleted.
+Status: current rendered UI is the design source of truth. This document is a consolidation reference for the implemented V1 decision-workspace layout. CSS that is unclear, cascade-sensitive, dynamically driven, or only partly understood should be marked `investigate`, not deleted.
 
 ## Scope
 
@@ -36,7 +36,7 @@ Preserve:
 - Soft shadows with low opacity.
 - Compact but comfortable mobile spacing.
 - Semantic colours for safety and drug-section accents.
-- Mobile bottom dock as a shortcut layer.
+- Mobile bottom dock as the primary section shortcut layer.
 
 Avoid reintroducing:
 
@@ -50,8 +50,10 @@ Avoid reintroducing:
 
 - The app is mobile-first, with `#main` as the internal scroll container.
 - `html` and `body` are intentionally constrained; do not change the scroll model during CSS cleanup.
-- The medication detail view uses a sticky app bar, sticky hero area, horizontal section rail, stat ribbon, content sections, related medicines, footer, scroll-to-top control, and mobile bottom dock.
-- Desktop keeps the top app bar and section rail as primary navigation. Mobile adds the bottom dock for high-frequency shortcuts.
+- The medication detail view uses a sticky app bar, sticky hero area, desktop/tablet horizontal section rail, decision workspace, content sections, related medicines, footer, scroll-to-top control, and mobile bottom dock.
+- The decision workspace is the primary drug-page hierarchy: full clinical sections are the main column, while the decision panel contains "What matters now", inline quick prescribing, patient context summary, compact source status, stats, and compare action.
+- Desktop at clinical workspace widths uses a two-column layout with a sticky right decision panel.
+- Mobile hides the horizontal top section rail at `<=768px`; the bottom dock is the primary section shortcut layer.
 - Clinical cards should remain dense enough for ward use, but not cramped.
 - Horizontal rails are intentional for section chips, stats, related medicines, compare chips, and mode chips.
 - Safe-area spacing and dynamic viewport units are part of the mobile behaviour.
@@ -64,7 +66,7 @@ High-risk layouts to preserve:
 - command palette/search
 - favourites drawer
 - patient panel
-- quick prescribing panel
+- inline quick prescribing and full quick prescribing panel
 - user guide dialog
 - compare view and compare bar
 - mobile dock
@@ -227,12 +229,15 @@ Current direction:
 
 - Clinical cards are solid white/near-white with subtle borders.
 - Semantic accent lines and labels are used to orient users, but content remains dominant.
-- "What matters now" is a concise clinical snapshot with compact metadata labels.
+- "What matters now" is a concise clinical snapshot at the top of the decision panel with compact task labels: Can prescribe?, Dose, Avoid, and Monitor.
 - Related medicines are compact cards inside a polished related panel.
 
 Preserve:
 
-- Rapid Summary / "What matters now" prominence.
+- First-viewport "What matters now" prominence.
+- Inline quick-prescribing rows inside the decision panel.
+- Patient-context chips and top row matches inside the decision panel.
+- Compact source-status chip inside the decision panel.
 - Section rows and copy controls.
 - Related medicine horizontal rail on mobile.
 - Solid clinical readability.
@@ -248,8 +253,8 @@ Current direction:
 
 - App bar: brand/wordmark plus favourites, patient, and search.
 - Sticky hero: current drug context and primary action chips.
-- Section rail: complete list of drug sections.
-- Mobile dock: five high-frequency shortcuts only.
+- Section rail: complete list of drug sections on desktop and tablet widths above the mobile breakpoint.
+- Mobile dock: five high-frequency shortcuts only, and the primary mobile section shortcut layer.
 - Compare bar: bottom fixed workflow control when compare is active.
 
 Preserve:
@@ -377,7 +382,7 @@ Mark these as `investigate` until a computed-style baseline confirms safe remova
 - User guide launcher and dialog.
 - Related medicines panel and cards.
 - Copy controls.
-- Quick prescribing launcher and popup rows.
+- Inline quick prescribing and popup rows.
 - Clinical brief labels and item spacing.
 - Modal containment and mobile `dvh` rules.
 - Mobile dock rules.
@@ -389,13 +394,15 @@ Mark these as `investigate` until a computed-style baseline confirms safe remova
 Before later consolidation/removal, capture visual or computed-style baselines for:
 
 - app top at 390 and 1280
-- sticky scrolled header and section rail
-- "What matters now"
+- sticky scrolled header, desktop section rail, and mobile dock
+- decision panel and "What matters now"
+- inline quick prescribing
+- patient context summary and source status
 - section rows with copy controls
 - related medicines and footer
 - command palette
 - patient panel
-- quick prescribing
+- quick prescribing modal
 - user guide
 - compare view and compare bar
 - converter quick reference
@@ -416,7 +423,7 @@ Focused browser checks:
 - `pnpm --filter @workspace/api-server run test:layout-bugs-fast`
 - `pnpm --filter @workspace/api-server run test:smoke-critical`
 - `pnpm --filter @workspace/api-server run test:accessibility`
-- `pnpm --filter @workspace/api-server exec playwright test --config playwright.design.config.ts --project 390 --grep "drug detail layout|restrained polish|premium mobile dock|bottom user guide|copy controls|quick prescribing opens" --reporter=list`
+- `pnpm --filter @workspace/api-server exec playwright test --config playwright.design.config.ts --project 320 --project 390 --project 1280 --grep "drug detail layout|drug provenance status|quick prescribing opens|patient context|premium mobile dock" --reporter=list`
 
 Broader gates:
 

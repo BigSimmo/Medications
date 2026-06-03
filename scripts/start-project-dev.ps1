@@ -11,12 +11,54 @@ $ConfigPath = Join-Path $ProjectRoot ".project-boundary.json"
 $AssertProject = Join-Path $ScriptDir "assert-project-boundary.ps1"
 $EnsurePort = Join-Path $ScriptDir "ensure-project-port.ps1"
 $AssertLocalApp = Join-Path $ScriptDir "assert-local-app.ps1"
+$VerificationStampPath = Join-Path $ProjectRoot ".local\local-app-verification.json"
+
+function Get-EnvInt {
+  param(
+    [string]$Name,
+    [int]$Fallback
+  )
+  $Raw = [Environment]::GetEnvironmentVariable($Name)
+  if ([string]::IsNullOrWhiteSpace($Raw)) { return $Fallback }
+  $Parsed = 0
+  if ([int]::TryParse($Raw, [ref]$Parsed) -and $Parsed -gt 0) { return $Parsed }
+  return $Fallback
+}
+
+function Test-RecentVerificationStamp {
+  param($Config, [object[]]$Listeners)
+  if (-not (Test-Path -LiteralPath $VerificationStampPath)) { return $false }
+  try {
+    $Stamp = Get-Content -LiteralPath $VerificationStampPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($Stamp.projectId -ne $Config.projectId) { return $false }
+    if ($Stamp.packageName -ne $Config.packageName) { return $false }
+    if ([int]$Stamp.port -ne [int]$Config.expectedDevPort) { return $false }
+    if ([string]$Stamp.expectedLocalUrl -ne [string]$Config.expectedLocalUrl) { return $false }
+    $VerifiedAt = [DateTimeOffset]::Parse([string]$Stamp.verifiedAt)
+    $MaxAgeSec = Get-EnvInt -Name "LOCAL_APP_VERIFICATION_STAMP_MAX_AGE_SEC" -Fallback 300
+    if (([DateTimeOffset]::UtcNow - $VerifiedAt).TotalSeconds -gt $MaxAgeSec) { return $false }
+    $ActivePids = @($Listeners | Select-Object -ExpandProperty OwningProcess -Unique | ForEach-Object { [int]$_ })
+    $StampedPids = @($Stamp.listenerPids | ForEach-Object { [int]$_ })
+    if ($ActivePids.Count -eq 0 -or $StampedPids.Count -eq 0) { return $false }
+    foreach ($ActivePid in $ActivePids) {
+      if ($StampedPids -contains $ActivePid) { return $true }
+    }
+    return $false
+  } catch {
+    return $false
+  }
+}
 
 Push-Location $ProjectRoot
 try {
   & $AssertProject
   $Config = Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
   $ExpectedPort = [int]$Config.expectedDevPort
+  $ExistingListeners = @(Get-NetTCPConnection -LocalPort $ExpectedPort -State Listen -ErrorAction SilentlyContinue)
+  if ($ExistingListeners.Count -gt 0 -and (Test-RecentVerificationStamp -Config $Config -Listeners $ExistingListeners)) {
+    Write-Host "[dev-safe] Using recent verified listener for $($Config.projectId) at $($Config.expectedLocalUrl)."
+    return
+  }
 
   if ($StopWrongLocalDevServer) {
     & $EnsurePort -StopWrongLocalDevServer
@@ -76,16 +118,17 @@ try {
 
   Write-Host "[dev-safe] Started $($Config.projectId) fixture server on $($Config.expectedLocalUrl) (launcher PID $StartedPid)."
 
-  $Deadline = (Get-Date).AddSeconds(20)
+  $StartupTimeoutSec = Get-EnvInt -Name "LOCAL_APP_STARTUP_TIMEOUT_SEC" -Fallback 12
+  $Deadline = (Get-Date).AddSeconds($StartupTimeoutSec)
   do {
-    Start-Sleep -Milliseconds 750
+    Start-Sleep -Milliseconds 500
     try {
       & $AssertLocalApp
       Write-Host "[dev-safe] Logs: $OutLog"
       return
     } catch {
       if ((Get-Date) -gt $Deadline) {
-        throw "[dev-safe] Server started but identity verification did not pass within 20 seconds. Check $ErrLog"
+        throw "[dev-safe] Server started but identity verification did not pass within $StartupTimeoutSec seconds. Check $ErrLog"
       }
     }
   } while ($true)

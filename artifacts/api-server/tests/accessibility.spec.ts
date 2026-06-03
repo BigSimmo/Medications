@@ -94,11 +94,13 @@ test('clinical overlays pass axe, stay contained, and return focus', async ({ pa
     await page.locator('#favouritesBackdrop').click({ position: { x: 4, y: 4 } });
   }, `${label} favourites`);
 
-  await page.locator('.quick-prescribing-open').first().click();
+  const quickPrescribingLauncher = '[data-action="open-quick-prescribing"]';
+  await expect(page.locator(quickPrescribingLauncher).first()).toBeVisible({ timeout: 15_000 });
+  await page.locator(quickPrescribingLauncher).first().click();
   await expectDialogOpenAndFocused(page, '#quickPrescribingPanel', `${label} quick prescribing`);
   await expectNoPageOverflow(page, `${label} quick prescribing`);
   await expectNoAxeViolations(page, `${label} quick prescribing`, '#quickPrescribingPanel');
-  await expectFocusReturnsAfterClose(page, '.quick-prescribing-open', '#quickPrescribingPanel', async () => {
+  await expectFocusReturnsAfterClose(page, quickPrescribingLauncher, '#quickPrescribingPanel', async () => {
     await page.locator('#quickPrescribingBackdrop').click({ position: { x: 4, y: 4 } });
   }, `${label} quick prescribing`);
 
