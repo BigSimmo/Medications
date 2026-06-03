@@ -1207,6 +1207,7 @@ if (typeof document !== 'undefined') (() => {
     const compareLabel = isInCompare(drug.id) ? 'Remove from comparison' : 'Add to comparison';
     return `<aside class="decision-panel" aria-label="Clinical decision summary" style="--accent:${escHtml(drug.accent)}">
       ${renderClinicalSnapshot(drug)}
+      ${renderQuickPrescribingLauncher(drug)}
       ${renderInlineQuickPrescribing(drug)}
       <section id="patientContextSummary" class="patient-context-summary" aria-label="Patient context summary"></section>
       <div id="patientAlertRegion" class="patient-alert-region decision-patient-alert-region" hidden>

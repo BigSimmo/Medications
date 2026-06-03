@@ -125,7 +125,9 @@ async function collectDiagnostics(page: Page, label: string): Promise<Diagnostic
       });
     }
 
-    for (const selector of ['.hero', '.hero-name', '.section-nav-wrap', '.stats-bar', '.sections', '.quick-prescribing-launch']) {
+    const requiredSurfaces = ['.hero', '.hero-name', '.stats-bar', '.sections', '.quick-prescribing-launch'];
+    requiredSurfaces.push(viewportWidth <= 900 ? '#mobileClinicalDock' : '.section-nav-wrap');
+    for (const selector of requiredSurfaces) {
       const target = box(selector);
       if (!target || target.width <= 0 || target.height <= 0) {
         add({
@@ -173,12 +175,14 @@ async function collectDiagnostics(page: Page, label: string): Promise<Diagnostic
       });
     }
 
-    const nav = box('.section-nav-wrap');
+    const nav = viewportWidth <= 900 ? null : box('.section-nav-wrap');
     const stats = box('.stats-bar');
     const alertRegion = box('#patientAlertRegion');
     const alertBanner = box('#patientAlertBanner');
+    const alertInDecisionPanel = Boolean(document.querySelector('.decision-panel #patientAlertRegion'));
     const alertIsTheCurrentTopSurface =
       mainScrollTop <= 2 &&
+      !alertInDecisionPanel &&
       alertRegion &&
       alertRegion.display !== 'none' &&
       alertBanner &&
@@ -196,6 +200,26 @@ async function collectDiagnostics(page: Page, label: string): Promise<Diagnostic
           detail: `patient alert gaps are top=${topGap}px bottom=${bottomGap}px`,
           likelyCause: 'Spacing is owned by only one side of the alert, or the alert is inserted without a wrapper region.',
           selector: '#patientAlertBanner',
+        });
+      }
+    }
+    if (mainScrollTop <= 2 && alertInDecisionPanel && alertRegion && alertRegion.display !== 'none' && alertBanner && alertBanner.height > 0) {
+      const patientSummary = box('#patientContextSummary');
+      const sourceStatus = box('.source-status-card') ?? box('.stats-bar');
+      if (patientSummary && alertRegion.top < patientSummary.bottom - 1) {
+        add({
+          code: 'ALERT_DECISION_PANEL_ORDER',
+          detail: 'patient alert starts before the patient context summary ends',
+          likelyCause: 'Decision-panel alert markup was inserted into the wrong order.',
+          selector: '#patientAlertRegion',
+        });
+      }
+      if (sourceStatus && alertRegion.bottom > sourceStatus.top + 1) {
+        add({
+          code: 'ALERT_DECISION_PANEL_ORDER',
+          detail: 'patient alert overlaps the following decision-panel surface',
+          likelyCause: 'Decision-panel alert spacing or order is not reserving vertical space.',
+          selector: '#patientAlertRegion',
         });
       }
     }
@@ -407,7 +431,7 @@ test('patient-context alert remains structurally integrated, not just visually s
   await applyPatientEgfr(page, '3');
   await expect(page.locator('#patientAlertBanner')).toBeVisible();
   await expectNoDiagnostics(page, testInfo, 'patient-alert-active');
-  await page.locator('.pa-section-link').click();
+  await page.locator('#patientAlertBanner .pa-section-link').first().click();
   await expect(page.locator('.section').filter({ hasText: 'Contraindications' }).first()).toBeVisible();
   await expectNoDiagnostics(page, testInfo, 'patient-alert-after-jump');
 });
