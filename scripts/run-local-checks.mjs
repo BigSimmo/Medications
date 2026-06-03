@@ -84,6 +84,7 @@ const CSS_BASELINE_RELEVANT_PATHS = [
 ];
 const MINUTE_MS = 60_000;
 const DEFAULT_STEP_TIMEOUT_MS = readDurationEnv("LOCAL_CHECK_STEP_TIMEOUT_MS", 5 * MINUTE_MS);
+const ALL_DRUGS_STEP_TIMEOUT_MS = readDurationEnv("LOCAL_CHECK_ALL_DRUGS_STEP_TIMEOUT_MS", 12 * MINUTE_MS);
 const GIT_TIMEOUT_MS = readDurationEnv("LOCAL_CHECK_GIT_TIMEOUT_MS", 5_000);
 const MODE_TIMEOUTS_MS = {
   audit: 10 * MINUTE_MS,
@@ -744,7 +745,7 @@ const checks = {
       "test",
       "--config",
       "playwright.all-drugs.config.ts",
-    ], { cwd: API_DIR, env });
+    ], { cwd: API_DIR, env, timeoutMs: ALL_DRUGS_STEP_TIMEOUT_MS });
     await writeApiReportMetadata("fixture Playwright all-drugs layout", "playwright-report-all-drugs", env.PLAYWRIGHT_SHARED_FIXTURE_BASE_URL);
   },
 
