@@ -43,6 +43,7 @@ database-dump.sql.gz
 data/backups/
 
 # local test/build evidence
+codex-pr2-worktree/
 playwright-report/
 playwright-report-*/
 playwright-report-design/
@@ -59,11 +60,14 @@ artifacts/**/test-results/
 
 # generated review/audit reports
 reports/appraiser-coverage.*
+reports/appraiser-coverage/
 reports/badge-audit.*
+reports/csp-readiness-audit.*
 reports/full-drug-content-review.*
 reports/patient-context-review.*
 reports/proposed-drug-snapshot-edits.json
 reports/local-check-timings.json
+reports/local-check-timings.jsonl
 reports/source-cache-manifest.json
 reports/source-review-apply.json
 reports/unresolved-source-gaps.md

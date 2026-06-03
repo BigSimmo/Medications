@@ -40,14 +40,12 @@ jobs:
         run: npm ci
 
       - name: Audit dependencies
+        timeout-minutes: 5
         run: npm audit --audit-level=moderate
 
-      - name: Run fast check
+      - name: Run final preflight
         env:
           LOCAL_CHECK_FORCE_CSS_BASELINE: "1"
-        run: npm run check:fast
-
-      - name: Run final preflight
         run: npm run final:preflight
 
       - name: Upload Playwright failure artifacts

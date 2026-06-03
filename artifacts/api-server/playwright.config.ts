@@ -2,8 +2,9 @@ import { defineConfig, devices } from '@playwright/test';
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
-const { LOCAL_DEV_CONFIG, fixtureCommand, fixtureEnv } = require('./playwright.local-config.cjs');
+const { LOCAL_DEV_CONFIG, fixtureBaseUrl, fixtureWebServer } = require('./playwright.local-config.cjs');
 const smokePort = LOCAL_DEV_CONFIG.fixturePorts.smoke;
+const baseURL = fixtureBaseUrl(LOCAL_DEV_CONFIG.fixtureUrls.smoke);
 
 export default defineConfig({
   testDir: './tests',
@@ -20,7 +21,7 @@ export default defineConfig({
   ],
   reportSlowTests: { max: 5, threshold: 3_000 },
   use: {
-    baseURL: LOCAL_DEV_CONFIG.fixtureUrls.smoke,
+    baseURL,
     headless: true,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
@@ -31,17 +32,7 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
   ],
-  webServer: {
-    // Fixture HTML + API server. This is the default Playwright path so local
-    // smoke tests do not require DATABASE_URL.
-    command: fixtureCommand(smokePort),
-    port: smokePort,
-    reuseExistingServer: false,
-    env: fixtureEnv(smokePort, {
-      FIXTURE_MODE: '1',
-    }),
-    timeout: 15_000,
-    stdout: 'pipe',
-    stderr: 'pipe',
-  },
+  // Fixture HTML + API server. Standalone Playwright starts it; run-local-checks
+  // passes a verified shared fixture baseURL to avoid repeated server startup.
+  webServer: fixtureWebServer(smokePort, { FIXTURE_MODE: '1' }),
 });
