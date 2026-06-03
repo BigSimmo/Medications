@@ -39,6 +39,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install Playwright browsers
+        run: npm run playwright:install
+
       - name: Audit dependencies
         timeout-minutes: 5
         run: npm audit --audit-level=moderate
