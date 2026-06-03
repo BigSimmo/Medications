@@ -54,6 +54,19 @@ const sampleSectionRow = {
   rowSort: 0,
 };
 
+const sampleSourceReviewRow = {
+  id: 21,
+  drugId: 1,
+  sectionTitle: "Sources",
+  sectionType: "src",
+  sectionSort: 99,
+  rowKey: "Source Review",
+  rowVal: "Source Check - Australian PI and PBS records checked 2026-05-10 for this entry.",
+  rowTags: [],
+  rowPatient: null,
+  rowSort: 0,
+};
+
 const sampleQuick = {
   id: 30,
   drugId: 1,
@@ -84,12 +97,13 @@ vi.mock("drizzle-orm", () => ({
 }));
 
 let app: Awaited<typeof import("../app.js")>["default"];
+const APP_IMPORT_TIMEOUT_MS = Number(process.env["API_TEST_APP_IMPORT_TIMEOUT_MS"] ?? 60_000);
 
 beforeAll(async () => {
   process.env["ADMIN_API_KEY"] = "test-secret";
   const mod = await import("../app.js");
   app = mod.default;
-});
+}, APP_IMPORT_TIMEOUT_MS);
 
 describe("GET /api/drugs", () => {
   it("returns 200 with an array of drugs", async () => {
@@ -135,6 +149,23 @@ describe("GET /api/drugs", () => {
     expect(res.status).toBe(200);
     expect(Array.isArray(res.body)).toBe(true);
     expect(res.body.length).toBe(0);
+  });
+
+  it("adds optional sourceReview metadata from source rows", async () => {
+    mockDb.select
+      .mockReturnValueOnce(makeQueryChain([sampleDrug]))
+      .mockReturnValueOnce(makeQueryChain([sampleSourceReviewRow]));
+
+    const res = await request(app).get("/api/drugs");
+
+    expect(res.status).toBe(200);
+    expect(res.body[0].sourceReview).toMatchObject({
+      state: "reviewed",
+      confidence: "high",
+      checkedAt: "2026-05-10",
+      checkedAtText: "Checked 10/05/2026",
+      label: "Source-reviewed entry",
+    });
   });
 });
 
@@ -186,6 +217,21 @@ describe("GET /api/drugs/categories", () => {
     expect(res.body[0].category).toBe("Cardiology");
     expect(res.body[0].drugs.length).toBe(2);
   });
+
+  it("includes sourceReview metadata on category drug summaries", async () => {
+    mockDb.select
+      .mockReturnValueOnce(makeQueryChain([sampleDrug]))
+      .mockReturnValueOnce(makeQueryChain([sampleSourceReviewRow]));
+
+    const res = await request(app).get("/api/drugs/categories");
+
+    expect(res.status).toBe(200);
+    expect(res.body[0].drugs[0].sourceReview).toMatchObject({
+      state: "reviewed",
+      confidence: "high",
+      checkedAtText: "Checked 10/05/2026",
+    });
+  });
 });
 
 describe("GET /api/drugs/:id", () => {
@@ -211,7 +257,7 @@ describe("GET /api/drugs/:id", () => {
     mockDb.select
       .mockReturnValueOnce(makeQueryChain([sampleDrug]))
       .mockReturnValueOnce(makeQueryChain([sampleStat]))
-      .mockReturnValueOnce(makeQueryChain([sampleSectionRow]))
+      .mockReturnValueOnce(makeQueryChain([sampleSectionRow, sampleSourceReviewRow]))
       .mockReturnValueOnce(makeQueryChain([sampleQuick]));
 
     const res = await request(app).get("/api/drugs/1");
@@ -225,9 +271,14 @@ describe("GET /api/drugs/:id", () => {
     expect(res.body.stats.length).toBe(1);
     expect(res.body.stats[0].label).toBe("Onset");
     expect(Array.isArray(res.body.sections)).toBe(true);
-    expect(res.body.sections.length).toBe(1);
+    expect(res.body.sections.length).toBe(2);
     expect(res.body.sections[0].title).toBe("Dosing");
     expect(res.body.sections[0].rows[0].patient.factors).toEqual(["renal"]);
+    expect(res.body.sourceReview).toMatchObject({
+      state: "reviewed",
+      confidence: "high",
+      checkedAt: "2026-05-10",
+    });
     expect(res.body.quick).not.toBeNull();
     expect(res.body.quick[0].label).toBe("Route");
   });

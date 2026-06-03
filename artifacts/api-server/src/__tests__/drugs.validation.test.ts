@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeAll } from "vitest";
+import { describe, it, expect, vi, beforeAll, beforeEach } from "vitest";
 import request from "supertest";
 import { makeQueryChain } from "./helpers.js";
 
@@ -43,11 +43,16 @@ vi.mock("drizzle-orm", () => ({
 }));
 
 let app: Awaited<typeof import("../app.js")>["default"];
+const APP_IMPORT_TIMEOUT_MS = Number(process.env["API_TEST_APP_IMPORT_TIMEOUT_MS"] ?? 60_000);
 
 beforeAll(async () => {
   process.env["ADMIN_API_KEY"] = "test-secret";
   const mod = await import("../app.js");
   app = mod.default;
+}, APP_IMPORT_TIMEOUT_MS);
+
+beforeEach(() => {
+  vi.clearAllMocks();
 });
 
 const validDrugBody = {
@@ -173,6 +178,18 @@ describe("POST /api/drugs — validation", () => {
 });
 
 describe("PUT /api/drugs/:id — validation", () => {
+  it("rejects malformed numeric IDs instead of parsing their numeric prefix", async () => {
+    const res = await request(app)
+      .put("/api/drugs/1abc")
+      .set("Authorization", "Bearer test-secret")
+      .send({ accent: "#abc123" });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe("Drug id must be a numeric value");
+    expect(mockDb.select).not.toHaveBeenCalled();
+    expect(mockDb.transaction).not.toHaveBeenCalled();
+  });
+
   it("returns 400 with field-level errors when accent is not a valid hex colour", async () => {
     const res = await request(app)
       .put("/api/drugs/1")
@@ -185,5 +202,18 @@ describe("PUT /api/drugs/:id — validation", () => {
     expect(res.body.fields.accent).toBeDefined();
     const accentErrors: string[] = res.body.fields.accent;
     expect(accentErrors.some((msg) => msg.toLowerCase().includes("hex"))).toBe(true);
+  });
+});
+
+describe("DELETE /api/drugs/:id — validation", () => {
+  it("rejects malformed numeric IDs instead of parsing their numeric prefix", async () => {
+    const res = await request(app)
+      .delete("/api/drugs/1abc")
+      .set("Authorization", "Bearer test-secret");
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe("Drug id must be a numeric value");
+    expect(mockDb.select).not.toHaveBeenCalled();
+    expect(mockTx.delete).not.toHaveBeenCalled();
   });
 });

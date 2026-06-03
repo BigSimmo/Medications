@@ -6,9 +6,16 @@ import { requireApiKey } from "../middlewares/auth";
 import { z } from "zod/v4";
 import { drugCreateSchema, drugUpdateSchema } from "../drug-schema.js";
 import { randomUUID } from "node:crypto";
+import { sourceReviewFromRows, type SourceReviewPayload, type SourceReviewRowLike } from "../drug-source-review.js";
 
 const router: IRouter = Router();
 const SLUG_WRITE_ATTEMPTS = 3;
+
+function parseNumericIdParam(idParam: string): number | null {
+  if (!/^\d+$/.test(idParam)) return null;
+  const numericId = Number(idParam);
+  return Number.isSafeInteger(numericId) ? numericId : null;
+}
 
 function slugify(name: string): string {
   return (
@@ -45,6 +52,32 @@ async function fetchDrugIndex() {
     .orderBy(asc(drugs.category), asc(drugs.name));
 }
 
+async function fetchSourceReviewMap(drugIds: number[]): Promise<Map<number, SourceReviewPayload>> {
+  const sourceReviewMap = new Map<number, SourceReviewPayload>();
+  if (drugIds.length === 0) return sourceReviewMap;
+
+  const sectionRows = await db
+    .select({
+      drugId: drugSections.drugId,
+      rowKey: drugSections.rowKey,
+      rowVal: drugSections.rowVal,
+      rowSort: drugSections.rowSort,
+    })
+    .from(drugSections)
+    .where(and(inArray(drugSections.drugId, drugIds), eq(drugSections.sectionType, "src")))
+    .orderBy(asc(drugSections.drugId), asc(drugSections.rowSort));
+
+  const rowsByDrug = new Map<number, SourceReviewRowLike[]>();
+  for (const row of sectionRows) {
+    if (row.drugId == null) continue;
+    rowsByDrug.set(row.drugId, [...(rowsByDrug.get(row.drugId) ?? []), row]);
+  }
+  for (const drugId of drugIds) {
+    sourceReviewMap.set(drugId, sourceReviewFromRows(rowsByDrug.get(drugId) ?? []));
+  }
+  return sourceReviewMap;
+}
+
 /**
  * @deprecated Use GET /api/drugs/categories instead.
  * Kept for backward compatibility with external consumers.
@@ -53,12 +86,14 @@ async function fetchDrugIndex() {
 router.get("/drugs", async (req, res) => {
   try {
     const index = await fetchDrugIndex();
+    const sourceReviewMap = await fetchSourceReviewMap(index.map((drug) => drug.id));
+    const result = index.map((drug) => ({ ...drug, sourceReview: sourceReviewMap.get(drug.id) }));
     res.set("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
     res.set("Surrogate-Key", "drug-list");
     res.set("Cache-Tag", "drug-list");
     res.set("Deprecation", "true");
     res.set("Link", '</api/drugs/categories>; rel="successor-version"');
-    res.json(index);
+    res.json(result);
   } catch (err) {
     req.log.error(err, "Failed to fetch drug index");
     if (!res.headersSent) res.status(500).json({ error: "Failed to fetch drug index" });
@@ -71,12 +106,14 @@ router.get("/drugs/categories", async (req, res) => {
 
     let indicationsMap = new Map<number, string[]>();
     let summaryMap = new Map<number, string>();
+    let sourceReviewMap = new Map<number, SourceReviewPayload>();
     if (index.length > 0) {
       const drugIds = index.map((d) => d.id);
       const sectionRows = await db
         .select({
           drugId: drugSections.drugId,
           sectionType: drugSections.sectionType,
+          rowKey: drugSections.rowKey,
           rowVal: drugSections.rowVal,
           rowSort: drugSections.rowSort,
         })
@@ -84,13 +121,18 @@ router.get("/drugs/categories", async (req, res) => {
         .where(
           and(
             inArray(drugSections.drugId, drugIds),
-            inArray(drugSections.sectionType, ["ind", "summary"]),
+            inArray(drugSections.sectionType, ["ind", "summary", "src"]),
           ),
         )
         .orderBy(asc(drugSections.drugId), asc(drugSections.rowSort));
 
+      const sourceRowsByDrug = new Map<number, SourceReviewRowLike[]>();
       for (const row of sectionRows) {
         if (row.drugId == null || !row.rowVal) continue;
+        if (row.sectionType === "src") {
+          sourceRowsByDrug.set(row.drugId, [...(sourceRowsByDrug.get(row.drugId) ?? []), row]);
+          continue;
+        }
         const stripped = row.rowVal
           .replace(/\*\*(.*?)\*\*/g, "$1")
           .replace(/!!(.*?)!!/g, "$1")
@@ -105,6 +147,7 @@ router.get("/drugs/categories", async (req, res) => {
           summaryMap.set(row.drugId, stripped);
         }
       }
+      sourceReviewMap = new Map(drugIds.map((drugId) => [drugId, sourceReviewFromRows(sourceRowsByDrug.get(drugId) ?? [])]));
     }
 
     const categoryMap = new Map<string, typeof index>();
@@ -119,6 +162,7 @@ router.get("/drugs/categories", async (req, res) => {
         ...d,
         indications: indicationsMap.get(d.id) ?? [],
         summary: summaryMap.get(d.id) ?? null,
+        sourceReview: sourceReviewMap.get(d.id),
       })),
     }));
 
@@ -134,11 +178,11 @@ router.get("/drugs/categories", async (req, res) => {
 
 router.get("/drugs/:id", async (req, res) => {
   const idParam = req.params.id;
-  const numericId = /^\d+$/.test(idParam) ? parseInt(idParam, 10) : NaN;
+  const numericId = parseNumericIdParam(idParam);
 
   try {
     let drug;
-    if (!isNaN(numericId)) {
+    if (numericId !== null) {
       [drug] = await db.select().from(drugs).where(eq(drugs.id, numericId));
     } else {
       [drug] = await db.select().from(drugs).where(eq(drugs.slug, idParam));
@@ -211,6 +255,7 @@ router.get("/drugs/:id", async (req, res) => {
     res.set("Cache-Tag", surrogateKey);
     res.json({
       ...drug,
+      sourceReview: sourceReviewFromRows(sectionRows.filter((row) => row.sectionType === "src")),
       stats: stats.map(({ label, value, cls, flag }) => ({ label, value, cls, flag })),
       sections,
       quick: quick.length > 0 ? quick.map(({ label, value }) => ({ label, value })) : null,
@@ -324,9 +369,9 @@ router.post("/drugs", requireApiKey, async (req, res) => {
 
 router.put("/drugs/:id", requireApiKey, async (req, res) => {
   const idParam = req.params.id as string;
-  const numericId = parseInt(idParam, 10);
+  const numericId = parseNumericIdParam(idParam);
 
-  if (isNaN(numericId)) {
+  if (numericId === null) {
     res.status(400).json({ error: "Drug id must be a numeric value" });
     return;
   }
@@ -457,9 +502,9 @@ router.put("/drugs/:id", requireApiKey, async (req, res) => {
 
 router.delete("/drugs/:id", requireApiKey, async (req, res) => {
   const idParam = req.params.id as string;
-  const numericId = parseInt(idParam, 10);
+  const numericId = parseNumericIdParam(idParam);
 
-  if (isNaN(numericId)) {
+  if (numericId === null) {
     res.status(400).json({ error: "Drug id must be a numeric value" });
     return;
   }
