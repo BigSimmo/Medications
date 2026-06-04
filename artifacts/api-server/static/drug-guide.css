@@ -611,6 +611,7 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   padding: 0 1rem 0.55rem; border-bottom: 1px solid var(--rule);
   flex-shrink: 0; overflow-x: auto; scrollbar-width: none;
 }
+#paletteClassChips:not([hidden]) { display: flex; }
 #paletteClassChips::-webkit-scrollbar { display: none; }
 .palette-class-chip {
   font-family: var(--font-mono); font-size: 0.55rem; font-weight: 600;
