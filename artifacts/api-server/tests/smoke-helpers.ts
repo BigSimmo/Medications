@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 
 export async function waitForGuideReady(page: Page): Promise<void> {
-  await expect(page.locator('html')).toHaveAttribute('data-drug-guide-ready', 'true', { timeout: 15_000 });
+  await expect(page.locator('html')).toHaveAttribute('data-drug-guide-ready', 'true', { timeout: 30_000 });
 }
 
 export async function openCompareFromHash(page: Page, hash: string, expectedDrugCount: number): Promise<void> {

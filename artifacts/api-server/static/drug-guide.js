@@ -1976,9 +1976,9 @@ if (typeof document !== 'undefined') (() => {
       const stripLeft = strip.scrollLeft;
       const stripRight = stripLeft + strip.clientWidth;
       if (chipLeft < stripLeft + edgeBuffer) {
-        strip.scrollTo({ left: Math.max(0, chipLeft - edgeBuffer), behavior: 'smooth' });
+        strip.scrollTo({ left: Math.max(0, chipLeft - edgeBuffer), behavior: 'auto' });
       } else if (chipRight > stripRight - edgeBuffer) {
-        strip.scrollTo({ left: chipRight - strip.clientWidth + edgeBuffer, behavior: 'smooth' });
+        strip.scrollTo({ left: chipRight - strip.clientWidth + edgeBuffer, behavior: 'auto' });
       }
     };
     const setActiveChip = (chip) => {

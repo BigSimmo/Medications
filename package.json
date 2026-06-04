@@ -72,6 +72,7 @@
     "test:edited-drugs": "pnpm --filter @workspace/api-server run test:edited-drugs-layout",
     "check:fast": "npm run audit:ports && node ./scripts/run-local-checks.mjs fast",
     "verify:fast": "npm run check:fast",
+    "check:pwa-installability": "node ./scripts/check-pwa-installability.mjs",
     "playwright:install": "node ./scripts/ensure-playwright-browsers.mjs --force",
     "design:css-baseline": "pnpm --filter @workspace/api-server run test:computed-style-baseline",
     "verify:local": "node ./scripts/run-local-checks.mjs verify",

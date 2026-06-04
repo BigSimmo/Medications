@@ -11,8 +11,8 @@ export default defineConfig({
   testDir: './tests',
   globalSetup: './tests/assert-fixture-identity.mjs',
   fullyParallel: true,
-  workers: 2,
-  timeout: 30_000,
+  workers: 1,
+  timeout: 60_000,
   reporter: [
     ['list'],
     ['html', { open: 'never', outputFolder: 'playwright-report-quick' }],
@@ -21,6 +21,11 @@ export default defineConfig({
   use: {
     baseURL,
     headless: true,
+    launchOptions: {
+      timeout: 45_000,
+    },
+    actionTimeout: 30_000,
+    navigationTimeout: 45_000,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },

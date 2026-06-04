@@ -33,8 +33,13 @@ function buildHtml(): string {
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f8fbff">
 <meta name="description" content="One-page quick reference for the Clinical Drug Guide universal converter.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Clinical Drug Guide">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>How to add a drug — Clinical Drug Guide</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230f172a'/%3E%3Cpath d='M12 6v12M6 12h12' stroke='%2360a5fa' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="manifest" href="/api/static/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/api/static/app-icon.svg">
 <style>
   :root {
     --ink: #07111f; --ink-soft: #24344d; --muted: #60748e;
