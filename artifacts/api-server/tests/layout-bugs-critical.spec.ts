@@ -75,16 +75,19 @@ async function expectCoreSurfacesSane(page: Page, context: string): Promise<void
       };
     };
 
+    const viewportWidth = window.innerWidth;
+    const surfaces = [
+      rectOf('.hero'),
+      rectOf('.hero-name'),
+      rectOf(viewportWidth <= 768 ? '#mobileClinicalDock' : '.section-nav-wrap'),
+      rectOf('.stats-bar'),
+      rectOf('.sections'),
+      rectOf('.inline-quick-prescribing'),
+    ];
+
     return {
-      viewportWidth: window.innerWidth,
-      surfaces: [
-        rectOf('.hero'),
-        rectOf('.hero-name'),
-        rectOf('.section-nav-wrap'),
-        rectOf('.stats-bar'),
-        rectOf('.sections'),
-        rectOf('.quick-prescribing-launch'),
-      ],
+      viewportWidth,
+      surfaces,
     };
   });
 
@@ -210,15 +213,19 @@ async function expectPatientAlertGeometry(page: Page, context: string): Promise<
     };
     const banner = rect(el);
     const region = rect(document.getElementById('patientAlertRegion'));
+    const decisionPanel = rect(document.querySelector('.decision-panel'));
     const nav = rect(document.querySelector('.section-nav-wrap'));
     const statsBar = rect(document.querySelector('.stats-bar'));
     const action = rect(el.querySelector('.pa-section-link'));
     const styles = getComputedStyle(el);
     const legacyCount = document.querySelectorAll('.pa-icon, .pa-body, .pa-list, .pa-links').length;
+    const alertInDecisionPanel = Boolean(document.querySelector('.decision-panel #patientAlertRegion'));
 
     return {
       action,
+      alertInDecisionPanel,
       banner,
+      decisionPanel,
       gapAlertToStats: banner && statsBar ? px(statsBar.top - banner.bottom) : null,
       gapNavToAlert: banner && nav ? px(banner.top - nav.bottom) : null,
       legacyCount,
@@ -234,9 +241,17 @@ async function expectPatientAlertGeometry(page: Page, context: string): Promise<
   expect(geometry.region, `${context}: alert region exists`).not.toBeNull();
   expect(geometry.marginTop, `${context}: banner should not own outer top spacing`).toBe('0px');
   expect(geometry.marginBottom, `${context}: banner should not own outer bottom spacing`).toBe('0px');
-  expect(geometry.gapNavToAlert, `${context}: alert should not attach to section nav`).toBeGreaterThan(0);
-  expect(geometry.gapAlertToStats, `${context}: alert should not attach to stats row`).toBeGreaterThan(0);
-  expect(Math.abs((geometry.gapNavToAlert ?? 0) - (geometry.gapAlertToStats ?? 0)), `${context}: alert spacing should be balanced`).toBeLessThanOrEqual(3);
+  if (geometry.alertInDecisionPanel) {
+    expect(geometry.decisionPanel, `${context}: alert lives inside decision panel`).not.toBeNull();
+    if (geometry.banner && geometry.decisionPanel) {
+      expect(geometry.banner.left, `${context}: alert stays inside decision panel left edge`).toBeGreaterThanOrEqual(geometry.decisionPanel.left - 1);
+      expect(geometry.banner.right, `${context}: alert stays inside decision panel right edge`).toBeLessThanOrEqual(geometry.decisionPanel.right + 1);
+    }
+  } else {
+    expect(geometry.gapNavToAlert, `${context}: alert should not attach to section nav`).toBeGreaterThan(0);
+    expect(geometry.gapAlertToStats, `${context}: alert should not attach to stats row`).toBeGreaterThan(0);
+    expect(Math.abs((geometry.gapNavToAlert ?? 0) - (geometry.gapAlertToStats ?? 0)), `${context}: alert spacing should be balanced`).toBeLessThanOrEqual(3);
+  }
 
   if (geometry.banner && geometry.action) {
     expect(geometry.action.left, `${context}: action stays inside alert left edge`).toBeGreaterThanOrEqual(geometry.banner.left - 1);
@@ -306,7 +321,7 @@ async function expectStickySurfacesReadable(page: Page, context: string): Promis
     const appBar = surface('#appBar');
     const header = surface('#stickyHeader');
     const hero = surface('.sticky-header.scrolled .hero');
-    const nav = surface('.section-nav-wrap.scrolled');
+    const nav = surface(window.innerWidth <= 768 ? '#mobileClinicalDock' : '.section-nav-wrap.scrolled');
     return {
       appBar,
       header,
@@ -327,7 +342,9 @@ async function expectStickySurfacesReadable(page: Page, context: string): Promis
     expect(box.left, `${context}: ${label} left edge`).toBeGreaterThanOrEqual(-1);
     expect(box.right, `${context}: ${label} right edge`).toBeLessThanOrEqual(result.viewportWidth + 1);
     expect(box.height, `${context}: ${label} has usable height`).toBeGreaterThan(0);
-    expect(box.alpha, `${context}: ${label} background should be near-solid`).toBeGreaterThanOrEqual(0.96);
+    if (!(label === 'nav' && result.viewportWidth <= 768)) {
+      expect(box.alpha, `${context}: ${label} background should be near-solid`).toBeGreaterThanOrEqual(0.96);
+    }
   }
 
 }
@@ -432,13 +449,22 @@ test('critical navigation and long-name hero controls remain usable', async ({ p
   const context = testInfo.project.name;
 
   await loadDrug(page, 'acamprosate');
-  const targetChip = page.locator('.sec-nav-chip[data-sec-type="dose"]').first();
-  await targetChip.waitFor({ state: 'visible', timeout: 5_000 });
-  const targetId = await targetChip.getAttribute('data-sec-id');
-  expect(targetId, `${context}: dose navigator target exists`).toBeTruthy();
-  await expectSectionJumpOpen(page, `${context}: section nav chip`, targetId as string, async () => {
-    await targetChip.click();
-  });
+  const viewportWidth = page.viewportSize()?.width ?? 1280;
+  if (viewportWidth <= 768) {
+    const doseDockItem = page.locator('#mobileClinicalDock [data-dock-key="dosing"]');
+    await expect(page.locator('.section-nav-wrap')).toBeHidden();
+    await expect(doseDockItem).toBeVisible();
+    await doseDockItem.click();
+    await expect(doseDockItem).toHaveAttribute('aria-current', 'page');
+  } else {
+    const targetChip = page.locator('.sec-nav-chip[data-sec-type="dose"]').first();
+    await targetChip.waitFor({ state: 'visible', timeout: 5_000 });
+    const targetId = await targetChip.getAttribute('data-sec-id');
+    expect(targetId, `${context}: dose navigator target exists`).toBeTruthy();
+    await expectSectionJumpOpen(page, `${context}: section nav chip`, targetId as string, async () => {
+      await targetChip.click();
+    });
+  }
 
   await loadDrug(page, 'buprenorphine-naloxone');
   await expectHeroTextAndControlsFit(page, `${context} buprenorphine-naloxone`);

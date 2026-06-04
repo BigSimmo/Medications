@@ -7161,11 +7161,6 @@ textarea:focus-visible {
   margin-top: 1.15rem;
 }
 
-.siblings-card {
-  padding: 0.9rem 0.95rem;
-  border-radius: 13px;
-}
-
 .sibling-card-name {
   line-height: 1.24;
 }
@@ -8113,42 +8108,6 @@ textarea:focus-visible {
    Derived from the existing Sources section. This stays visually quiet while
    making review status visible before clinical use.
 ══════════════════════════════════════════════════ */
-.drug-provenance {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.38rem 0.55rem;
-  max-width: min(980px, calc(100% - 2rem));
-  margin: 0.55rem auto 0.15rem;
-  padding: 0.45rem 0.75rem;
-  border: 1px solid rgba(203, 213, 225, 0.78);
-  border-radius: 999px;
-  background: rgba(248, 250, 252, 0.78);
-  color: #475569;
-  font-size: 0.76rem;
-  line-height: 1.35;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-}
-
-.drug-provenance-status {
-  color: #0f172a;
-  font-weight: 800;
-}
-
-.drug-provenance-date,
-.drug-provenance-confidence,
-.drug-provenance-detail {
-  color: #64748b;
-  font-weight: 600;
-}
-
-.drug-provenance-confidence {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: #334155;
-}
-
 .drug-provenance-caution {
   border-color: rgba(245, 158, 11, 0.34);
   background: rgba(255, 251, 235, 0.76);
@@ -8160,26 +8119,10 @@ textarea:focus-visible {
   background: rgba(255, 241, 242, 0.62);
 }
 
-.drug-provenance-missing .drug-provenance-status,
-.drug-provenance-unknown .drug-provenance-status {
-  color: #9f1239;
-}
-
 .search-clear[hidden],
 #favsGroup[hidden],
 #recentGroup[hidden] {
   display: none !important;
-}
-
-@media (max-width: 600px) {
-  .drug-provenance {
-    justify-content: flex-start;
-    max-width: calc(100% - 1rem);
-    margin-top: 0.45rem;
-    border-radius: 14px;
-    padding: 0.48rem 0.65rem;
-    font-size: 0.74rem;
-  }
 }
 
 /* ══════════════════════════════════════════════════
@@ -8515,12 +8458,6 @@ body,
 .stat-value {
   color: var(--premium-ink);
   letter-spacing: -0.025em;
-}
-
-.drug-provenance {
-  background: rgba(255, 255, 255, 0.72);
-  border-color: rgba(203, 213, 225, 0.7);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.78);
 }
 
 .sections {
@@ -9115,12 +9052,6 @@ body,
 .sec-cell-label {
   font-weight: 820;
   letter-spacing: 0.092em;
-}
-
-.drug-provenance {
-  border-radius: 12px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 251, 255, 0.76) 100%);
 }
 
 .quick-prescribing-launch,
@@ -9806,7 +9737,6 @@ body,
   letter-spacing: 0.095em;
 }
 
-.drug-provenance,
 .patient-alert-banner {
   border-color: rgba(203, 213, 225, 0.7);
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 251, 255, 0.9) 100%);

@@ -862,26 +862,6 @@ if (typeof document !== 'undefined') (() => {
     return key && val ? `${key}: ${val}` : key || val;
   };
 
-  const sectionPlainText = (sec) => {
-    if (!sec) return '';
-    const rows = (sec.rows || []).map(rowPlainText).filter(Boolean);
-    return [`${sec.title || SEC_NAV_LABELS[sec.type] || sec.type}`, ...rows].join('\n');
-  };
-
-  const renderDrugProvenance = (drug) => {
-    const provenance = getDrugProvenance(drug);
-    const label = provenance.label || provenance.status || 'Source status requires review';
-    const checkedAtText = provenance.checkedAtText || provenance.reviewDateText || 'Review date not provided';
-    const confidence = provenance.confidence || (provenance.state === 'reviewed' ? 'high' : provenance.state === 'caution' ? 'caution' : 'unknown');
-    const confidenceLabel = confidence === 'high' ? 'Confidence: high' : confidence === 'caution' ? 'Confidence: caution' : 'Confidence: unknown';
-    return `<div class="drug-provenance drug-provenance-${escHtml(provenance.state)}" role="note" aria-label="Source review status">
-      <span class="drug-provenance-status">${escHtml(label)}</span>
-      <span class="drug-provenance-date">${escHtml(checkedAtText)}</span>
-      <span class="drug-provenance-confidence">${escHtml(confidenceLabel)}</span>
-      <span class="drug-provenance-detail">${escHtml(provenance.detail)}</span>
-    </div>`;
-  };
-
   const sourceReviewBadgeHtml = (drug) => {
     const provenance = getDrugProvenance(drug);
     if (!provenance) return '';
@@ -1008,16 +988,6 @@ if (typeof document !== 'undefined') (() => {
     ? drug.quick.filter(q => q && (q.label || q.value))
     : [];
 
-  const quickCardPlainText = (drug) => {
-    const rows = getQuickRows(drug).map(q => `${plainClinicalText(q.label)}: ${plainClinicalText(q.value)}`.trim()).filter(Boolean);
-    if (!rows.length) return '';
-    return [
-      `${drug.name} - Quick prescribing card`,
-      ...rows,
-      'Review the full medication sections before prescribing.',
-    ].join('\n');
-  };
-
   const prescribingCheckPlainText = (drug, alerts = []) => {
     if (!drug) return '';
     const provenance = getDrugProvenance(drug);
@@ -1048,25 +1018,6 @@ if (typeof document !== 'undefined') (() => {
       </div>
     </div>`
   ).join("");
-
-  const renderQuickPrescribingLauncher = (drug) => {
-    const rows = getQuickRows(drug);
-    if (!rows.length) return '';
-    const highlights = rows.slice(0, 3).map(q =>
-      `<span class="quick-launch-chip">${escHtml(q.label)}</span>`
-    ).join('');
-    return `<section class="quick-prescribing-launch" style="--accent:${escHtml(drug.accent)}" aria-label="Quick prescribing card">
-      <button type="button" class="quick-prescribing-open" data-action="open-quick-prescribing" aria-haspopup="dialog" aria-expanded="false" aria-controls="quickPrescribingPanel">
-        <span class="quick-launch-icon" aria-hidden="true">${jumpIconSVG}</span>
-        <span class="quick-launch-main">
-          <span class="quick-launch-kicker">Prescribing</span>
-          <span class="quick-launch-title">Quick prescribing</span>
-          <span class="quick-launch-subtitle">Existing rows only. Review full sections.</span>
-        </span>
-        <span class="quick-launch-meta" aria-hidden="true">${highlights}</span>
-      </button>
-    </section>`;
-  };
 
   const getInlineQuickRows = (drug) => {
     const rows = getQuickRows(drug);
