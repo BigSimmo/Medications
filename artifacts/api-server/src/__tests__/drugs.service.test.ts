@@ -93,6 +93,15 @@ const secondDrug = {
   schedule: "Schedule 4",
 };
 
+const missingSourceReview = {
+  state: "missing",
+  confidence: "unknown",
+  checkedAt: null,
+  checkedAtText: "Review date not provided",
+  label: "Source and review date required before clinical use",
+  detail: "No source review row was found for this medicine.",
+};
+
 function makeTx() {
   return {
     select: vi.fn(),
@@ -112,9 +121,12 @@ describe("drugs service", () => {
 
     const result = await getDrugList();
 
-    expect(result).toEqual([sampleDrug, secondDrug]);
-    expect(mockDb.select).toHaveBeenCalledOnce();
-    expect(ascMock).toHaveBeenCalledTimes(2);
+    expect(result).toEqual([
+      { ...sampleDrug, sourceReview: missingSourceReview },
+      { ...secondDrug, sourceReview: missingSourceReview },
+    ]);
+    expect(mockDb.select).toHaveBeenCalledTimes(2);
+    expect(ascMock).toHaveBeenCalledTimes(4);
   });
 
   it("builds category payloads with indications and summaries", async () => {
@@ -155,11 +167,13 @@ describe("drugs service", () => {
           ...sampleDrug,
           indications: ["Hypertension"],
           summary: "ACE inhibitor used for blood pressure.",
+          sourceReview: missingSourceReview,
         },
         {
           ...secondDrug,
           indications: ["Angina"],
           summary: "Calcium channel blocker.",
+          sourceReview: missingSourceReview,
         },
       ],
     });
