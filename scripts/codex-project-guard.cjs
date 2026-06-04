@@ -25,7 +25,15 @@ const textExtensions = new Set(["", ".cjs", ".css", ".env", ".example", ".html",
 const binaryExtensions = new Set([".db", ".gif", ".ico", ".jpg", ".jpeg", ".pdf", ".png", ".sqlite", ".webp", ".woff", ".woff2", ".zip"]);
 
 function run(command) {
-  const commands = { setupRootLock, assertIdentityCommand, checkServerOwner, checkBrowserPreview, checkCrossProjectRefs, doctor };
+  const commands = {
+    setupRootLock,
+    assertIdentityCommand,
+    checkServerOwner,
+    checkBrowserPreview,
+    checkCrossProjectRefs,
+    checkVerificationWorktree,
+    doctor,
+  };
   const fn = commands[command];
   if (!fn) fail("Unknown guard command.", [command]);
   fn();
@@ -51,6 +59,10 @@ function normalizePath(value) {
   let real = resolved;
   try { real = fs.realpathSync.native(resolved); } catch {}
   const normalized = path.normalize(real).replace(/[\\/]+$/, "");
+  return process.platform === "win32" ? normalized.toLowerCase() : normalized;
+}
+function normalizeLogicalPath(value) {
+  const normalized = path.normalize(path.resolve(String(value || ""))).replace(/[\\/]+$/, "");
   return process.platform === "win32" ? normalized.toLowerCase() : normalized;
 }
 function samePath(left, right) { return normalizePath(left) === normalizePath(right); }
@@ -236,6 +248,42 @@ function commandMentionsRoot(command, root) {
   const haystack = String(command || "").replaceAll("/", "\\").toLowerCase();
   const needle = path.normalize(root).replaceAll("/", "\\").toLowerCase();
   return haystack.includes(needle);
+}
+function hasDotPrefixedSegments(targetPath) {
+  const absolute = normalizeLogicalPath(targetPath);
+  const root = path.parse(absolute).root;
+  const relative = absolute.slice(root.length);
+  return relative
+    .split(path.sep)
+    .filter(Boolean)
+    .filter((segment) => segment.startsWith(".") && segment !== "." && segment !== "..");
+}
+function realPathMatchesLogical(targetPath) {
+  const logical = normalizeLogicalPath(targetPath);
+  let physical = logical;
+  try { physical = normalizePath(targetPath); } catch {}
+  return { logical, physical, same: logical === physical };
+}
+function checkVerificationWorktree() {
+  const context = assertBase({ requireRootLock: true, prefix: "verification-worktree" });
+  const { logical, physical, same } = realPathMatchesLogical(repoRoot);
+  const dotSegments = hasDotPrefixedSegments(logical);
+  const issues = [];
+  if (!same) {
+    issues.push("Repository root resolves through a filesystem link: " + logical + " -> " + physical);
+  }
+  if (dotSegments.length > 0) {
+    issues.push("Repository root uses dot-prefixed path segment(s): " + dotSegments.join(", "));
+  }
+  if (issues.length > 0) {
+    fail("Unsafe worktree path for verification guard.", [
+      "project: " + (context.identity.projectId || context.pkg.name),
+      "gitRoot: " + context.gitRoot,
+      "issues: " + issues.join(" | "),
+      "Use a canonical repo checkout under a stable, non-symlink, non-dot-prefixed worktree before running verification.",
+    ], "verification-worktree");
+  }
+  info("Verification worktree guard passed for " + (context.identity.projectId || context.pkg.name) + ".", "verification-worktree");
 }
 function checkServerOwner() {
   const context = assertBase({ requireRootLock: true, prefix: "server-owner" });

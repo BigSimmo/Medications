@@ -41,15 +41,15 @@
     "identity:audit": "tsx ./src/identity-audit.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.94.0",
+    "@anthropic-ai/sdk": "^0.100.1",
     "@workspace/db": "file:../lib/db",
     "drizzle-orm": "^0.45.2",
-    "zod": "3.25.76"
+    "zod": "4.4.3"
   },
   "devDependencies": {
-    "@types/node": "^24.12.4",
-    "@vitest/coverage-v8": "^4.1.5",
-    "tsx": "^4.21.0",
-    "vitest": "^4.1.5"
+    "@types/node": "^25.9.1",
+    "@vitest/coverage-v8": "^4.1.8",
+    "tsx": "^4.22.4",
+    "vitest": "^4.1.8"
   }
 }

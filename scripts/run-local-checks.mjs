@@ -87,6 +87,9 @@ const DEFAULT_STEP_TIMEOUT_MS = readDurationEnv("LOCAL_CHECK_STEP_TIMEOUT_MS", 5
 const ALL_DRUGS_STEP_TIMEOUT_MS = readDurationEnv("LOCAL_CHECK_ALL_DRUGS_STEP_TIMEOUT_MS", 12 * MINUTE_MS);
 const GIT_TIMEOUT_MS = readDurationEnv("LOCAL_CHECK_GIT_TIMEOUT_MS", 5_000);
 const MODE_TIMEOUTS_MS = {
+  "codegen-drift": 2 * MINUTE_MS,
+  "codegen-drift-assertions": 1 * MINUTE_MS,
+  "branch-fast": 5 * MINUTE_MS,
   audit: 10 * MINUTE_MS,
   "design:audit": 10 * MINUTE_MS,
   unit: 12 * MINUTE_MS,
@@ -267,6 +270,15 @@ function collectChangedFilesForCssBaseline() {
 
 function isCssBaselineRelevantPath(file) {
   return CSS_BASELINE_RELEVANT_PATHS.some((candidate) => file === candidate || file.startsWith(`${candidate}/`));
+}
+
+function currentBranchName() {
+  const branch = gitLines(["rev-parse", "--abbrev-ref", "HEAD"], { optional: true })[0];
+  return branch && branch !== "HEAD" ? branch : null;
+}
+
+function isFollowupBranch(branch) {
+  return /^codex\/(?:backup|local-backup|spark|temporary)(?:\/|$)/.test(branch);
 }
 
 function cssBaselineDecision() {
@@ -548,6 +560,48 @@ function editedDrugSlugsEnv() {
 const checks = {
   async audit() {
     await run("project audit", tools.scriptsTsx, ["src/project-audit.ts"], { cwd: SCRIPTS_DIR });
+  },
+
+  async branchPolicy() {
+    const branch = currentBranchName();
+    if (!branch) {
+      throw new Error("branch-fast failed: checkout is detached; a branch is required for follow-up validation.");
+    }
+    if (!isFollowupBranch(branch)) {
+      throw new Error(
+        `branch-fast failed: current branch "${branch}" is outside the allowed follow-up namespaces. ` +
+          "Expected codex/backup, codex/local-backup, codex/spark, or codex/temporary (slash-scoped variants are also accepted).",
+      );
+    }
+    console.log(`[local-checks] branch-fast follow-up scope passed on ${branch}`);
+  },
+
+  async branchIdentity() {
+    await run("project identity guard", process.execPath, ["scripts/assert-project-identity.cjs"], { cwd: ROOT });
+  },
+
+  async branchServerOwner() {
+    await run("server ownership guard", process.execPath, ["scripts/check-dev-server-ownership.cjs"], { cwd: ROOT });
+  },
+
+  async branchCrossProjectRefs() {
+    await run("cross-project references guard", process.execPath, ["scripts/check-cross-project-refs.cjs"], { cwd: ROOT });
+  },
+
+  async apiSpecCodegenDriftCheck() {
+    const base = process.env.LOCAL_CHECK_API_SPEC_CODEGEN_BASE || "origin/main";
+    const head = process.env.LOCAL_CHECK_API_SPEC_CODEGEN_HEAD || "HEAD";
+    const strictMissingRefs =
+      truthyEnv("LOCAL_CHECK_API_SPEC_CODEGEN_STRICT_MISSING_REFS") ||
+      truthyEnv("CI") ||
+      truthyEnv("GITHUB_ACTIONS");
+    const args = ["scripts/codegen-drift-check.mjs", "--base", base, "--head", head];
+    if (strictMissingRefs) args.push("--strict-missing-refs");
+    await run("api-spec codegen drift check", process.execPath, args, { cwd: ROOT });
+  },
+
+  async apiSpecCodegenDriftHarness() {
+    await run("api-spec codegen drift harness assertions", process.execPath, ["scripts/codegen-drift-harness.mjs"], { cwd: ROOT });
   },
 
   async contentReview() {
@@ -847,6 +901,11 @@ function preflightChecks() {
 }
 
 const modes = {
+  "codegen-drift": [
+    checks.apiSpecCodegenDriftHarness,
+    checks.apiSpecCodegenDriftCheck,
+  ],
+  "codegen-drift-assertions": [checks.apiSpecCodegenDriftHarness],
   pwa: [checks.pwaInstallability],
   audit: [checks.audit],
   "design:audit": [checks.designAudit],
@@ -973,6 +1032,7 @@ const modes = {
     checks.build,
     checks.pwaInstallability,
   ],
+  "branch-fast": [checks.branchPolicy, checks.branchIdentity, checks.branchServerOwner, checks.branchCrossProjectRefs],
   preflight: preflightChecks(),
 };
 
@@ -1031,6 +1091,9 @@ function printUsage() {
   console.log(`Usage: node scripts/run-local-checks.mjs <mode>
 
 Modes:
+  codegen-drift Contract-aware OpenAPI check-only guard for @workspace/api-spec using origin/main -> HEAD (overridable via env).
+  codegen-drift-assertions  Execute strict/non-strict drift guard assertions directly.
+  branch-fast   Follow-up branch guard for codex/backup, codex/local-backup, codex/spark, codex/temporary: branch scope, project identity, server ownership, and cross-project refs.
   quick         Fast everyday patch gate: audits, unit tests, quick browser gate, and optional CSS baseline.
   changed       Patch gate with full typecheck, accessibility, and capped edited-drug layout sweep.
   full          Exhaustive local verification, including content gates, full UI, accessibility, all-drugs, and build.
