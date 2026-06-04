@@ -142,6 +142,7 @@ Use the safe command variants for local work when you want fail-fast protection 
 
 ```powershell
 npm run check:quick
+npm run check:branch:fast
 npm run check:changed
 npm run check:full
 npm run check:safe
@@ -152,6 +153,8 @@ npm run final:preflight:safe
 Generated Playwright reports are cleared before each local Playwright run and receive a `project-identity.json` file with the tested URL, project id, display name, command, and timestamp.
 Local check timings are written to `reports/local-check-timings.json` after every `scripts/run-local-checks.mjs` mode, with recent run history retained in `reports/local-check-timings.jsonl`.
 Local check modes use a repo-local `.local/local-checks.lock` because Playwright fixture ports are fixed by project identity; wait for an active check to finish before starting another one.
+`npm run check:branch:fast` is for follow-up work on `codex/backup`, `codex/local-backup`, `codex/spark`, and `codex/temporary` branches and runs deterministic guardrails (branch policy, project identity, dev-server ownership, and cross-project references) without Playwright/browser steps.
+On this machine, if that command fails immediately at `audit:ports` because of the sibling workspace collision with `C:\\Dev\\Apps\\Medications-main-check`, use `node ./scripts/run-local-checks.mjs branch-fast` to run the same branch-policy checks directly.
 
 See `docs/port-isolation.md` for the assigned local ports and collision procedure.
 
@@ -185,6 +188,7 @@ npm run setup:root-lock
 npm run verify:ci
 npm run check:env
 npm run check:quick
+npm run check:branch:fast
 npm run check:changed
 npm run check:full
 npm run final:preflight
@@ -279,7 +283,7 @@ Troubleshooting:
 
 - Work on focused branches.
 - Keep commits small and descriptive.
-- Run `npm run check:quick` before routine commits.
+- On follow-up branches (`codex/backup`, `codex/local-backup`, `codex/spark`, `codex/temporary`), run `npm run check:branch:fast` before routine commits and `npm run check:quick` on other branches.
 - Run `npm run verify:ci` before pushing feature branches.
 - Run `npm run final:preflight` before opening a pull request or release-level handoff.
 - Never commit `.env` files, generated reports, database dumps, local backups, or build outputs.

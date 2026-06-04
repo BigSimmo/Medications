@@ -320,8 +320,43 @@ node .\scripts\run-local-checks.mjs smoke
 When API contracts change:
 
 ```powershell
-pnpm --filter @workspace/api-spec run codegen
+pnpm --filter @workspace/api-spec run codegen -- --check-only --base origin/main --head HEAD
 ```
+
+If this reports drift, run the real generation step:
+
+```powershell
+pnpm --filter @workspace/api-spec run codegen -- --base origin/main --head HEAD
+```
+
+For a guard-only local check harness (non-strict by default, with optional strict mode), use:
+
+```powershell
+npm run codegen-drift-check
+```
+
+To execute the assertion harness only (strict/non-strict behavior contract):
+
+```powershell
+npm run codegen-drift-harness
+```
+
+or with explicit refs:
+
+```powershell
+node .\scripts\codegen-drift-check.mjs --base origin/main --head HEAD --strict-missing-refs
+```
+
+Without strict mode, missing refs are reported and treated as signal only so local diagnostics stay non-failing by default.
+When `CI=1` (or in GitHub Actions), strict behavior is enabled automatically.
+
+For the local-checks mode wrapper:
+
+```powershell
+npm run check:codegen-drift
+```
+
+Use this in CI or other reproducible environments; it uses strict missing-ref behavior for check-only and fails fast when refs are unavailable.
 
 When converter docs drift:
 

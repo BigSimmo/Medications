@@ -42,6 +42,34 @@ async function applyPatientEgfr(page: Page, value: string): Promise<void> {
   await expect(page.locator('#patientPanel')).toHaveAttribute('aria-hidden', 'true');
 }
 
+function patientAlertTargetSection(page: Page): Promise<string> {
+  return page.locator('#patientAlertBanner .pa-section-link').first().evaluate((link) => {
+    const secType = link.getAttribute('data-sec-type');
+    const secIdx = Number(link.getAttribute('data-sec-idx'));
+    if (!secType || Number.isNaN(secIdx) || secIdx < 0) return '';
+    return `sec-${secType}-${secIdx}`;
+  });
+}
+
+async function expectPatientAlertJumpTargetActive(page: Page, testInfo: TestInfo, targetSectionId: string): Promise<void> {
+  await page.waitForFunction((id) => {
+    const section = document.getElementById(id);
+    if (!section) return false;
+    const activeChip = document.querySelector<HTMLElement>(`.sec-nav-chip[data-sec-id="${id}"]`);
+    if (!activeChip || activeChip.getAttribute('aria-current') !== 'true') return false;
+    const head = section.querySelector<HTMLElement>('.section-head');
+    const body = section.querySelector<HTMLElement>('.section-body');
+    if (!head || !body) return false;
+    if (head.getAttribute('aria-expanded') !== 'true') return false;
+    if (body.getBoundingClientRect().height <= 0) return false;
+    if (section.getBoundingClientRect().height <= 0) return false;
+    if (document.querySelectorAll('.sec-nav-chip[aria-current="true"]').length !== 1) return false;
+    return true;
+  }, targetSectionId, { timeout: 3_000 });
+  const activeChipCount = await page.locator('.sec-nav-chip[aria-current="true"]').count();
+  expect(activeChipCount, `${testInfo.project.name} patient alert jump should leave only one chip active`).toBe(1);
+}
+
 async function collectDiagnostics(page: Page, label: string): Promise<DiagnosticIssue[]> {
   return page.evaluate((contextLabel) => {
     type Box = Rect & {
@@ -431,7 +459,25 @@ test('patient-context alert remains structurally integrated, not just visually s
   await applyPatientEgfr(page, '3');
   await expect(page.locator('#patientAlertBanner')).toBeVisible();
   await expectNoDiagnostics(page, testInfo, 'patient-alert-active');
+  const targetSectionId = await patientAlertTargetSection(page);
+  expect(targetSectionId, 'patient alert provides a concrete section target').not.toBe('');
   await page.locator('#patientAlertBanner .pa-section-link').first().click();
-  await expect(page.locator('.section').filter({ hasText: 'Contraindications' }).first()).toBeVisible();
+  await expectPatientAlertJumpTargetActive(page, testInfo, targetSectionId);
+  await expectNoDiagnostics(page, testInfo, 'patient-alert-after-jump');
+});
+
+test('patient-context alert jump remains structurally active on phone viewport', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'phone-390', 'narrow viewport companion regression');
+  // Regression check cadence for this surface:
+  // - pnpm --filter @workspace/api-server run test:diagnostic
+  // - node .\scripts\run-local-checks.mjs smoke
+  await loadDrug(page, 'hydrochlorothiazide');
+  await applyPatientEgfr(page, '3');
+  await expect(page.locator('#patientAlertBanner')).toBeVisible();
+  await expectNoDiagnostics(page, testInfo, 'patient-alert-active');
+  const targetSectionId = await patientAlertTargetSection(page);
+  expect(targetSectionId, 'patient alert provides a concrete section target').not.toBe('');
+  await page.locator('#patientAlertBanner .pa-section-link').first().click();
+  await expectPatientAlertJumpTargetActive(page, testInfo, targetSectionId);
   await expectNoDiagnostics(page, testInfo, 'patient-alert-after-jump');
 });

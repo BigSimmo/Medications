@@ -34,10 +34,14 @@
     "check:safe": "npm run assert:project && npm run check",
     "test:ui:safe": "npm run assert:project && npm run test:ui",
     "final:preflight:safe": "npm run clean:local-artifacts && npm run assert:project && npm run final:preflight",
-    "final:preflight": "node scripts/assert-project-identity.cjs && npm run audit:workspace && npm run ensure:port && node scripts/check-cross-project-refs.cjs && node ./scripts/run-local-checks.mjs preflight",
+    "final:preflight": "npm run check:verification-worktree && node scripts/assert-project-identity.cjs && npm run audit:workspace && npm run ensure:port && node scripts/check-cross-project-refs.cjs && node ./scripts/run-local-checks.mjs preflight",
     "check": "npm run check:quick",
+    "check:branch:fast": "npm run audit:ports && node ./scripts/run-local-checks.mjs branch-fast",
     "check:quick": "npm run audit:ports && node ./scripts/run-local-checks.mjs quick",
     "check:changed": "npm run audit:ports && node ./scripts/run-local-checks.mjs changed",
+    "check:codegen-drift": "npm run audit:ports && node ./scripts/run-local-checks.mjs codegen-drift",
+    "codegen-drift-check": "node ./scripts/codegen-drift-check.mjs",
+    "codegen-drift-harness": "node ./scripts/codegen-drift-harness.mjs",
     "check:full": "npm run audit:ports && node ./scripts/run-local-checks.mjs full",
     "test:ui": "npm run audit:ports && node ./scripts/run-local-checks.mjs design && node ./scripts/run-local-checks.mjs all-drugs",
     "audit": "pnpm --filter @workspace/scripts run project:audit && pnpm --filter @workspace/scripts run identity:audit",
@@ -106,12 +110,13 @@
     "pretest": "node scripts/assert-project-identity.cjs && node scripts/check-cross-project-refs.cjs",
     "app:guard": "node ../.local-dev/local-app-guard.mjs --project medications --mode dev --require-running --print-url",
     "app:guard:timing": "node ../.local-dev/guard-timing-check.mjs --project medications --max-ms 5000",
-    "audit:local-apps": "node ../.local-dev/audit-projects.mjs"
+    "audit:local-apps": "node ../.local-dev/audit-projects.mjs",
+    "check:verification-worktree": "node ./scripts/check-verification-worktree.cjs"
   },
   "private": true,
   "devDependencies": {
-    "prettier": "^3.8.1",
-    "typescript": "~5.9.2"
+    "prettier": "^3.8.3",
+    "typescript": "~6.0.3"
   },
   "description": "Clean standalone Medications / Clinical Drug Guide workspace."
 }

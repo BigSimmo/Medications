@@ -6,6 +6,7 @@ const VERIFY_CI_STAMP_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const VERIFY_CI_STEPS = [
   "setup:root-lock",
   "check:env",
+  "check:verification-worktree",
   "check:identity",
   "check:server-owner",
   "check:cross-project-refs",

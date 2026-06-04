@@ -207,6 +207,28 @@ const formatClinicalText = (text, sectionType = "default", totalLimit = INLINE_B
   return formatDoseWithClasses(text, INLINE_BADGE_CLASSES, totalLimit);
 };
 
+const setBodyOverflow = (locked) => {
+  if (!document?.body) return;
+  if (locked) {
+    document.body.setAttribute('style', 'overflow:hidden');
+  } else {
+    document.body.removeAttribute('style');
+  }
+};
+
+const setHidden = (node, hidden) => {
+  if (node) node.hidden = hidden;
+};
+
+const setStyleText = (node, styleText) => {
+  if (!node) return;
+  if (!styleText) {
+    node.removeAttribute('style');
+    return;
+  }
+  node.setAttribute('style', styleText);
+};
+
 const getRiskStyle = (t) => {
   if (!t) return null;
   const classification = classifySeverityLabel(t);
@@ -226,8 +248,7 @@ const renderRisk = (text, sectionType = "default") => {
   const s = classification && classification.bucket !== "unknown" ? classification.style : null;
 
   if(s) {
-      const borderAlpha = s.b.startsWith('var') ? s.b : s.b.replace('rgb', 'rgba').replace(')', ', 0.3)');
-      return `<span class="risk-pill" style="background:${s.bg};color:${s.fg};border-color:${borderAlpha}">${escHtml(level)}</span> <span class="risk-detail">${formatClinicalText(detail, sectionType, INLINE_BADGE_TOTAL_LIMIT - 1)}</span>`;
+      return `<span class="risk-pill" data-risk-level="${classification.css}">${escHtml(level)}</span> <span class="risk-detail">${formatClinicalText(detail, sectionType, INLINE_BADGE_TOTAL_LIMIT - 1)}</span>`;
   }
   return `<span>${formatClinicalText(safeText, sectionType)}</span>`;
 };
@@ -1561,7 +1582,7 @@ if (typeof document !== 'undefined') (() => {
     DOM.favouritesPanel.setAttribute('aria-hidden', 'true');
     DOM.favouritesPanel.setAttribute('inert', '');
     DOM.favouritesBtn?.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
+    setBodyOverflow(false);
     if (DOM.favouritesSearch) DOM.favouritesSearch.value = '';
     if (restoreFocus) {
       const fallback = DOM.favouritesBtn;
@@ -1582,7 +1603,7 @@ if (typeof document !== 'undefined') (() => {
     DOM.favouritesBtn?.setAttribute('aria-expanded', 'true');
     if (DOM.favouritesSearch) DOM.favouritesSearch.value = '';
     renderFavouritesPanel();
-    document.body.style.overflow = 'hidden';
+    setBodyOverflow(true);
     const initialFavouritesFocus = DOM.favouritesSearch && getFavouriteDrugs().length
       ? DOM.favouritesSearch
       : (document.getElementById('favouritesPanelClose') || DOM.favouritesPanelClose);
@@ -1596,7 +1617,7 @@ if (typeof document !== 'undefined') (() => {
     DOM.quickPrescribingPanel.classList.remove('open');
     DOM.quickPrescribingPanel.setAttribute('aria-hidden', 'true');
     DOM.quickPrescribingPanel.setAttribute('inert', '');
-    document.body.style.overflow = '';
+    setBodyOverflow(false);
     const opener = document.querySelector('[data-action="open-quick-prescribing"]');
     opener?.setAttribute('aria-expanded', 'false');
     if (restoreFocus) {
@@ -1613,7 +1634,7 @@ if (typeof document !== 'undefined') (() => {
     const rows = getQuickRows(drug);
     if (!drug || !rows.length) return false;
     const copyText = prescribingCheckPlainText(drug, getCurrentPatientAlerts());
-    DOM.quickPrescribingPanel?.style.setProperty('--accent', drug.accent || '#4338ca');
+    setStyleText(DOM.quickPrescribingPanel, `--accent:${drug.accent || '#4338ca'}`);
     DOM.quickPrescribingHeader.innerHTML = `
       <div class="quick-prescribing-head-main">
         <div class="quick-prescribing-kicker">Rapid reference</div>
@@ -1643,7 +1664,7 @@ if (typeof document !== 'undefined') (() => {
     DOM.quickPrescribingPanel.classList.add('open');
     DOM.quickPrescribingPanel.setAttribute('aria-hidden', 'false');
     DOM.quickPrescribingPanel.removeAttribute('inert');
-    document.body.style.overflow = 'hidden';
+    setBodyOverflow(true);
     document.querySelector('[data-action="open-quick-prescribing"]')?.setAttribute('aria-expanded', 'true');
     focusDialogTarget(DOM.quickPrescribingPanel, getFocusableElements(DOM.quickPrescribingPanel)[0]);
   };
@@ -1745,7 +1766,7 @@ if (typeof document !== 'undefined') (() => {
     DOM.userGuidePanel.classList.remove('open');
     DOM.userGuidePanel.setAttribute('aria-hidden', 'true');
     DOM.userGuidePanel.setAttribute('inert', '');
-    document.body.style.overflow = '';
+    setBodyOverflow(false);
     const opener = document.querySelector('[data-action="open-user-guide"]');
     opener?.setAttribute('aria-expanded', 'false');
     if (restoreFocus) {
@@ -1766,7 +1787,7 @@ if (typeof document !== 'undefined') (() => {
     DOM.userGuidePanel.classList.add('open');
     DOM.userGuidePanel.setAttribute('aria-hidden', 'false');
     DOM.userGuidePanel.removeAttribute('inert');
-    document.body.style.overflow = 'hidden';
+    setBodyOverflow(true);
     document.querySelector('[data-action="open-user-guide"]')?.setAttribute('aria-expanded', 'true');
     focusDialogTarget(DOM.userGuidePanel, getFocusableElements(DOM.userGuidePanel)[0]);
   };
@@ -1778,19 +1799,19 @@ if (typeof document !== 'undefined') (() => {
     const term = searchTerm.trim().toLowerCase();
     ['recentGroup', 'favsGroup'].forEach(groupId => {
       const group = document.getElementById(groupId);
-      if (!group || group.hidden || group.style.display === 'none') return;
+      if (!group || group.hidden) return;
       let anyVisible = false;
       group.querySelectorAll('.nav-item').forEach(btn => {
         const id = btn.getAttribute('data-id');
         const d = drugMap.get(id);
         const matchText = d ? `${d.name} ${d.class} ${d.subclass} ${d.category} ${d.tag}`.toLowerCase() : (btn.textContent || '').toLowerCase();
         const visible = term === '' || matchText.includes(term);
-        btn.style.display = visible ? 'flex' : 'none';
+        setHidden(btn, !visible);
         if (visible) anyVisible = true;
       });
       // Hide the whole pinned group heading when nothing inside matches
       const header = group.querySelector('.cat-label');
-      if (header) header.style.display = anyVisible ? '' : 'none';
+      if (header) setHidden(header, !anyVisible);
     });
   };
 
@@ -1815,13 +1836,13 @@ if (typeof document !== 'undefined') (() => {
       paletteFocusTimer = null;
       if (DOM.palette.classList.contains('open')) DOM.paletteInput.focus();
     }, 30);
-    document.body.style.overflow = 'hidden';
+    setBodyOverflow(true);
   };
 
   const resetClassFilter = () => {
     activeClassFilter = null;
     if (DOM.paletteClassChips) {
-      DOM.paletteClassChips.style.display = 'none';
+      setHidden(DOM.paletteClassChips, true);
       DOM.paletteClassChips.innerHTML = '';
     }
   };
@@ -1839,7 +1860,7 @@ if (typeof document !== 'undefined') (() => {
     DOM.palette.setAttribute('aria-hidden', 'true');
     DOM.palette.setAttribute('inert', '');
     DOM.paletteBtn.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
+    setBodyOverflow(false);
     resetClassFilter();
     if (_prevFocused && _prevFocused !== document.body) {
       try { _prevFocused.focus(); } catch(e) { DOM.paletteBtn.focus(); }
@@ -1952,9 +1973,9 @@ if (typeof document !== 'undefined') (() => {
     const stickyHeader = document.getElementById('stickyHeader');
     const updateNavTop = () => {
       const heroH = stickyHeader ? stickyHeader.offsetHeight : 0;
-      navEl.style.top = `${heroH}px`;
+      setStyleText(navEl, `top:${heroH}px`);
       if (DOM.main) {
-        DOM.main.style.scrollPaddingTop = `${heroH + navEl.offsetHeight + 8}px`;
+        setStyleText(DOM.main, `scroll-padding-top:${heroH + navEl.offsetHeight + 8}px`);
       }
     };
     updateNavTop();
@@ -2303,7 +2324,7 @@ if (typeof document !== 'undefined') (() => {
     // Update app bar chip immediately with lightweight data
     if (DOM.currentDrugChip) {
       DOM.currentDrugChip.innerHTML = `${escHtml(drug.name)} <span class="chip-class">· ${escHtml(drug.class)}</span>`;
-      DOM.currentDrugChip.style.color = drug.accent;
+      setStyleText(DOM.currentDrugChip, `color:${drug.accent}`);
       DOM.currentDrugChip.classList.add('has-drug');
     }
 
@@ -2524,7 +2545,7 @@ if (typeof document !== 'undefined') (() => {
         const matchesClass = !activeClassFilter || i.drug.class === activeClassFilter || i.drug.subclass === activeClassFilter;
         const match = matchesChip && matchesClass && (searchTerm === '' || i.search.includes(searchTerm));
         if (i.visible !== match) {
-          if (i.el) i.el.style.display = match ? 'flex' : 'none';
+          if (i.el) setHidden(i.el, !match);
           i.visible = match;
         }
         if (i.el) {
@@ -2542,7 +2563,7 @@ if (typeof document !== 'undefined') (() => {
         }
       });
       if (g.visible !== gVisible) {
-        g.el.style.display = gVisible ? 'block' : 'none';
+        setHidden(g.el, !gVisible);
         g.visible = gVisible;
       }
     });
@@ -2588,7 +2609,7 @@ if (typeof document !== 'undefined') (() => {
           let html = visibleEntries.map(renderEntry).join('');
           if (hiddenEntries.length > 0) {
             const hiddenHtml = hiddenEntries.map(renderEntry).join('');
-            html += `<div class="ind-more-wrap"><div class="ind-hidden-items" style="display:none">${hiddenHtml}</div><button type="button" class="ind-show-more-btn">Show ${hiddenEntries.length} more\u2026</button></div>`;
+            html += `<div class="ind-more-wrap"><div class="ind-hidden-items" hidden>${hiddenHtml}</div><button type="button" class="ind-show-more-btn">Show ${hiddenEntries.length} more\u2026</button></div>`;
           }
           itemsEl.innerHTML = html;
           const showMoreBtn = itemsEl.querySelector('.ind-show-more-btn');
@@ -2596,21 +2617,21 @@ if (typeof document !== 'undefined') (() => {
             showMoreBtn.addEventListener('click', () => {
               const hiddenEl = showMoreBtn.closest('.ind-more-wrap').querySelector('.ind-hidden-items');
               if (!hiddenEl) return;
-              const expanded = hiddenEl.style.display !== 'none';
-              hiddenEl.style.display = expanded ? 'none' : '';
+              const expanded = !hiddenEl.hidden;
+              setHidden(hiddenEl, expanded);
               showMoreBtn.textContent = expanded
                 ? `Show ${hiddenEntries.length} more\u2026`
                 : 'Show fewer';
             });
           }
         }
-        indGroupEl.style.display = 'block';
+        setHidden(indGroupEl, false);
         hasVisible = true;
       } else {
-        indGroupEl.style.display = 'none';
+        setHidden(indGroupEl, true);
       }
     } else if (indGroupEl) {
-      indGroupEl.style.display = 'none';
+      setHidden(indGroupEl, true);
     }
 
     // Mechanism index search — shows drugs matched by class/subclass keyword
@@ -2653,7 +2674,7 @@ if (typeof document !== 'undefined') (() => {
           let mechHtml = visibleMechEntries.map(renderMechEntry).join('');
           if (hiddenMechEntries.length > 0) {
             const hiddenMechHtml = hiddenMechEntries.map(renderMechEntry).join('');
-            mechHtml += `<div class="ind-more-wrap"><div class="ind-hidden-items" style="display:none">${hiddenMechHtml}</div><button type="button" class="ind-show-more-btn">Show ${hiddenMechEntries.length} more\u2026</button></div>`;
+            mechHtml += `<div class="ind-more-wrap"><div class="ind-hidden-items" hidden>${hiddenMechHtml}</div><button type="button" class="ind-show-more-btn">Show ${hiddenMechEntries.length} more\u2026</button></div>`;
           }
           itemsEl.innerHTML = mechHtml;
           const showMoreBtn = itemsEl.querySelector('.ind-show-more-btn');
@@ -2661,21 +2682,21 @@ if (typeof document !== 'undefined') (() => {
             showMoreBtn.addEventListener('click', () => {
               const hiddenEl = showMoreBtn.closest('.ind-more-wrap').querySelector('.ind-hidden-items');
               if (!hiddenEl) return;
-              const expanded = hiddenEl.style.display !== 'none';
-              hiddenEl.style.display = expanded ? 'none' : '';
+              const expanded = !hiddenEl.hidden;
+              setHidden(hiddenEl, expanded);
               showMoreBtn.textContent = expanded
                 ? `Show ${hiddenMechEntries.length} more\u2026`
                 : 'Show fewer';
             });
           }
         }
-        mechGroupEl.style.display = 'block';
+        setHidden(mechGroupEl, false);
         hasVisible = true;
       } else {
-        mechGroupEl.style.display = 'none';
+        setHidden(mechGroupEl, true);
       }
     } else if (mechGroupEl) {
-      mechGroupEl.style.display = 'none';
+      setHidden(mechGroupEl, true);
     }
 
     DOM.emptyState.classList.toggle('visible', !hasVisible);
@@ -2700,7 +2721,7 @@ if (typeof document !== 'undefined') (() => {
     // Only show class chips when a specific category is active.
     // Showing them for 'All' produces 50+ chips and clutters the search bar.
     if (activeChip === 'All') {
-      DOM.paletteClassChips.style.display = 'none';
+      setHidden(DOM.paletteClassChips, true);
       DOM.paletteClassChips.innerHTML = '';
       return;
     }
@@ -2716,7 +2737,7 @@ if (typeof document !== 'undefined') (() => {
     });
 
     if (classCount.size <= 1) {
-      DOM.paletteClassChips.style.display = 'none';
+      setHidden(DOM.paletteClassChips, true);
       DOM.paletteClassChips.innerHTML = '';
       return;
     }
@@ -2728,7 +2749,7 @@ if (typeof document !== 'undefined') (() => {
       sorted.map(c =>
         `<button type="button" class="palette-class-chip${activeClassFilter === c ? ' active' : ''}" data-class="${escHtml(c)}" aria-pressed="${activeClassFilter === c ? 'true' : 'false'}">${escHtml(c)} <span class="chip-count">${classCount.get(c)}</span></button>`
       ).join('');
-    DOM.paletteClassChips.style.display = 'flex';
+    setHidden(DOM.paletteClassChips, false);
   };
 
   const openPaletteWithClassFilter = (className) => {
@@ -3654,8 +3675,7 @@ if (typeof document !== 'undefined') (() => {
         btn.classList.toggle('active', isActive);
         btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
         btn.setAttribute('tabindex', isActive ? '0' : '-1');
-        btn.style.borderBottomColor = isActive ? drug.accent : 'transparent';
-        btn.style.color = isActive ? 'var(--ink)' : '';
+        setStyleText(btn, isActive ? `border-bottom-color:${drug.accent};color:var(--ink)` : "");
       });
 
       const view = document.getElementById('compareView');
@@ -3665,26 +3685,26 @@ if (typeof document !== 'undefined') (() => {
 
         // Drug headers: collapse to single column and show only active card
         const headersGrid = tableEl.querySelector('.cv-drug-headers');
-        if (headersGrid) headersGrid.style.gridTemplateColumns = '1fr';
+        if (headersGrid) setStyleText(headersGrid, 'grid-template-columns:1fr');
         tableEl.querySelectorAll('.cv-drug-header').forEach((el, i) => {
-          el.style.display = i === idx ? '' : 'none';
+          setHidden(el, i !== idx);
           el.setAttribute('aria-hidden', i === idx ? 'false' : 'true');
         });
 
         // Stats: show label + only active drug value per row
         tableEl.querySelectorAll('.cv-stat-row').forEach(row => {
           row.querySelectorAll('.cv-stat-value').forEach((el, i) => {
-            el.style.display = i === idx ? '' : 'none';
+            setHidden(el, i !== idx);
             el.setAttribute('aria-hidden', i === idx ? 'false' : 'true');
           });
-          row.style.gridTemplateColumns = 'minmax(90px,120px) 1fr';
+          setStyleText(row, 'grid-template-columns:minmax(90px,120px) 1fr');
         });
 
         // Section cells: collapse to single column and show only active cell
         tableEl.querySelectorAll('.cv-section-cells').forEach(grid => {
-          grid.style.gridTemplateColumns = '1fr';
+          setStyleText(grid, 'grid-template-columns:1fr');
           grid.querySelectorAll('.cv-section-cell').forEach((el, i) => {
-            el.style.display = i === idx ? '' : 'none';
+            setHidden(el, i !== idx);
             el.setAttribute('aria-hidden', i === idx ? 'false' : 'true');
           });
         });
@@ -3692,15 +3712,15 @@ if (typeof document !== 'undefined') (() => {
         // Desktop: remove mobile-tab marker and restore all inline grid overrides
         view?.classList.remove('cv-mobile-tab-mode');
         const headersGrid = tableEl.querySelector('.cv-drug-headers');
-        if (headersGrid) headersGrid.style.gridTemplateColumns = colsDrugValue;
-        tableEl.querySelectorAll('.cv-drug-header').forEach(el => { el.style.display = ''; el.removeAttribute('aria-hidden'); });
+        if (headersGrid) setStyleText(headersGrid, `grid-template-columns:${colsDrugValue}`);
+        tableEl.querySelectorAll('.cv-drug-header').forEach(el => { setHidden(el, false); el.removeAttribute('aria-hidden'); });
         tableEl.querySelectorAll('.cv-stat-row').forEach(row => {
-          row.querySelectorAll('.cv-stat-value').forEach(el => { el.style.display = ''; el.removeAttribute('aria-hidden'); });
-          row.style.gridTemplateColumns = colsStatsValue;
+          row.querySelectorAll('.cv-stat-value').forEach(el => { setHidden(el, false); el.removeAttribute('aria-hidden'); });
+          setStyleText(row, `grid-template-columns:${colsStatsValue}`);
         });
         tableEl.querySelectorAll('.cv-section-cells').forEach(grid => {
-          grid.style.gridTemplateColumns = colsDrugValue;
-          grid.querySelectorAll('.cv-section-cell').forEach(el => { el.style.display = ''; el.removeAttribute('aria-hidden'); });
+          setStyleText(grid, `grid-template-columns:${colsDrugValue}`);
+          grid.querySelectorAll('.cv-section-cell').forEach(el => { setHidden(el, false); el.removeAttribute('aria-hidden'); });
         });
       }
     };
@@ -3976,10 +3996,10 @@ if (typeof document !== 'undefined') (() => {
     DOM.paletteList.insertAdjacentHTML('beforeend', html);
 
     // Append indication group after category groups so it renders below name results
-    DOM.paletteList.insertAdjacentHTML('beforeend', `<div id="indicationGroup" style="display:none"><div class="cat-label ind-search-label"><svg aria-hidden="true" focusable="false" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Matching Indications</div><div class="indication-items"></div></div>`);
+    DOM.paletteList.insertAdjacentHTML('beforeend', `<div id="indicationGroup" class="palette-search-group" hidden><div class="cat-label ind-search-label"><svg aria-hidden="true" focusable="false" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Matching Indications</div><div class="indication-items"></div></div>`);
 
     // Append mechanism group after indication group
-    DOM.paletteList.insertAdjacentHTML('beforeend', `<div id="mechanismGroup" style="display:none"><div class="cat-label mech-search-label"><svg aria-hidden="true" focusable="false" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>By Mechanism</div><div class="mechanism-items"></div></div>`);
+    DOM.paletteList.insertAdjacentHTML('beforeend', `<div id="mechanismGroup" class="palette-search-group" hidden><div class="cat-label mech-search-label"><svg aria-hidden="true" focusable="false" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12 2.12M17.66 6.34l2.12 2.12"/></svg>By Mechanism</div><div class="mechanism-items"></div></div>`);
 
     const groupNodes = DOM.paletteList.querySelectorAll('.cat-group');
     groupNodes.forEach((gel, i) => {
@@ -4014,7 +4034,7 @@ if (typeof document !== 'undefined') (() => {
     });
 
     DOM.paletteClassChips = document.getElementById('paletteClassChips');
-    DOM.paletteClassChips.style.display = 'none';
+    setHidden(DOM.paletteClassChips, true);
     DOM.paletteClassChips.addEventListener('click', e => {
       const chip = e.target.closest('.palette-class-chip');
       if (!chip) return;

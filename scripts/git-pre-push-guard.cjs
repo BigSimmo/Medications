@@ -13,6 +13,7 @@ const {
 const protectedBranch = "main";
 const zeroOid = /^0+$/;
 const repoRoot = path.resolve(__dirname, "..");
+const FOLLOWUP_BRANCH_PATTERN = /^codex\/(?:backup|local-backup|spark|temporary)(?:\/|$)/;
 
 function parsePrePushInput(input) {
   return String(input || "")
@@ -23,6 +24,10 @@ function parsePrePushInput(input) {
       const [localRef = "", localOid = "", remoteRef = "", remoteOid = ""] = line.split(/\s+/);
       return { localRef, localOid, remoteRef, remoteOid };
     });
+}
+
+function isFollowupBranch(branch) {
+  return typeof branch === "string" && FOLLOWUP_BRANCH_PATTERN.test(branch);
 }
 
 function branchFromRef(ref) {
@@ -115,6 +120,44 @@ function currentGitState() {
   }
 }
 
+function currentBranchName() {
+  try {
+    const branch = runGit(["symbolic-ref", "--short", "HEAD"]);
+    return branch ? branch.trim() : null;
+  } catch {
+    return null;
+  }
+}
+
+function runBranchFastGuard() {
+  const command = process.platform === "win32" ? "cmd.exe" : "npm";
+  const args = process.platform === "win32" ? ["/d", "/s", "/c", "npm.cmd", "run", "check:branch:fast"] : ["run", "check:branch:fast"];
+  const logPath = path.join(repoRoot, ".local", "pre-push-verify.log");
+  fs.mkdirSync(path.dirname(logPath), { recursive: true });
+
+  const result = spawnSync(command, args, {
+    cwd: repoRoot,
+    env: { ...process.env, MEDICATIONS_PRE_PUSH_GUARD: "1" },
+    encoding: "utf8",
+    maxBuffer: 50 * 1024 * 1024,
+    stdio: ["ignore", "pipe", "pipe"],
+    windowsHide: true,
+  });
+  const output = `${result.stdout || ""}${result.stderr || ""}`;
+  fs.writeFileSync(logPath, output);
+  if (result.error) {
+    console.error("[pre-push] FAIL: could not start npm run check:branch:fast: " + result.error.message);
+    console.error("[pre-push] Full pre-push log: " + logPath);
+    return 1;
+  }
+  if ((result.status ?? 1) !== 0) {
+    const tail = output.trim().split(/\r?\n/).slice(-80).join("\n");
+    if (tail) console.error(tail);
+    console.error("[pre-push] Full pre-push log: " + logPath);
+  }
+  return result.status ?? 1;
+}
+
 function readVerifyStamp() {
   const stampPath = path.join(repoRoot, VERIFY_CI_STAMP_RELATIVE_PATH);
   if (!fs.existsSync(stampPath)) return null;
@@ -171,6 +214,16 @@ function main() {
   }
 
   console.log("[pre-push] Feature branch push detected: " + decision.featureBranches.join(", "));
+  const currentBranch = currentBranchName();
+  if (currentBranch && isFollowupBranch(currentBranch)) {
+    console.log("[pre-push] Follow-up branch detected: " + currentBranch + ". Running check:branch:fast before verify:ci.");
+    const branchFastStatus = runBranchFastGuard();
+    if (branchFastStatus !== 0) {
+      console.error("[pre-push] FAIL: npm run check:branch:fast failed. Push was blocked.");
+      process.exit(branchFastStatus || 1);
+    }
+    console.log("[pre-push] npm run check:branch:fast passed.");
+  }
   const stampDecision = assessVerifyStamp({ ...currentGitState(), stamp: readVerifyStamp() });
   if (!stampDecision.shouldRun) {
     console.log("[pre-push] " + stampDecision.reason + "; skipping npm run verify:ci.");

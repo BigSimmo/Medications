@@ -80,11 +80,15 @@ Common validation commands:
 
 ```powershell
 npm run check:quick
+npm run check:branch:fast
 npm run final:preflight
 npm run lint
 npm run test
 pnpm run build
 ```
+
+Use `npm run check:branch:fast` when working on follow-up branches like `codex/backup`, `codex/local-backup`, `codex/spark`, or `codex/temporary` when you want deterministic, non-Playwright validation.
+If this fails because of the `C:\\Dev\\Apps\\Medications-main-check` sibling port overlap, use `node ./scripts/run-local-checks.mjs branch-fast` to run just the deterministic branch-policy checks.
 
 Use `npm run check:quick` for normal local work. Use `npm run final:preflight` before a major handoff or pull request.
 
