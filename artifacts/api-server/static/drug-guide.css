@@ -1177,95 +1177,6 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   background: rgba(0,0,0,0.1);
 }
 
-/* ══════════════════════════════════════════════════
-   QUICK PRESCRIBING POPUP LAUNCHER
-══════════════════════════════════════════════════ */
-.quick-prescribing-launch {
-  width: 100%;
-  animation: sectionFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  animation-delay: 0.03s;
-}
-.quick-prescribing-open {
-  width: 100%;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1rem;
-  min-height: 86px;
-  padding: 1.05rem 1.15rem;
-  text-align: left;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent, #4338ca) 12%, #fff) 0%, #fff 58%, color-mix(in srgb, var(--accent, #4338ca) 7%, #f8fafc) 100%);
-  border: 1px solid color-mix(in srgb, var(--accent, #4338ca) 26%, #e2e8f0);
-  border-top: 4px solid var(--accent, #4338ca);
-  border-radius: 14px;
-  box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 10px 28px color-mix(in srgb, var(--accent, #4338ca) 9%, transparent);
-  color: var(--ink);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-}
-.quick-prescribing-open:hover {
-  transform: translateY(-1px);
-  border-color: color-mix(in srgb, var(--accent, #4338ca) 34%, #cbd5e1);
-  box-shadow: 0 3px 8px rgba(15,23,42,0.07), 0 16px 36px color-mix(in srgb, var(--accent, #4338ca) 12%, transparent);
-}
-.quick-launch-icon {
-  width: 40px; height: 40px; border-radius: 11px;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: var(--accent, #4338ca);
-  color: #fff;
-  box-shadow: 0 7px 18px color-mix(in srgb, var(--accent, #4338ca) 30%, transparent);
-}
-.quick-launch-main {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.16rem;
-}
-.quick-launch-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent, #4338ca);
-}
-.quick-launch-title {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-.quick-launch-subtitle {
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  line-height: 1.35;
-  color: var(--ink3);
-}
-.quick-launch-meta {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.35rem;
-  max-width: 360px;
-  min-width: 0;
-}
-.quick-launch-chip {
-  max-width: 120px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent, #4338ca);
-  background: color-mix(in srgb, var(--accent, #4338ca) 9%, #fff);
-  border: 1px solid color-mix(in srgb, var(--accent, #4338ca) 22%, #e2e8f0);
-  border-radius: 999px;
-  padding: 0.22rem 0.5rem;
-}
-
 #quickPrescribingPanel {
   position: fixed; inset: 0; z-index: 230;
   visibility: hidden; opacity: 0;
@@ -1599,29 +1510,6 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   .sec-cell-label { font-size: 0.67rem; letter-spacing: 0.09em; padding: 0.4rem 1.1rem 0.35rem; margin: 0 -1.1rem; }
   .sec-cell-value { font-size: 0.9rem; overflow-wrap: anywhere; padding-top: 0.5rem; }
 
-  .quick-prescribing-open {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: flex-start;
-    gap: 0.75rem;
-    min-height: 74px;
-    padding: 0.9rem 0.95rem;
-    border-radius: 12px;
-  }
-  .quick-launch-icon { width: 34px; height: 34px; border-radius: 9px; }
-  .quick-launch-title { font-size: 0.94rem; }
-  .quick-launch-subtitle { font-size: 0.76rem; }
-  .quick-launch-meta {
-    grid-column: 1 / -1;
-    justify-content: flex-start;
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .quick-launch-meta::-webkit-scrollbar { display: none; }
-  .quick-launch-chip { flex: 0 0 auto; max-width: 140px; }
-
   #quickPrescribingContent {
     left: max(0.55rem, env(safe-area-inset-left));
     right: max(0.55rem, env(safe-area-inset-right));
@@ -1900,16 +1788,6 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   .sections { padding: 1.25rem 1.1rem; gap: 1.2rem; }
   .sec-type-label { font-size: 0.58rem; }
   /* section-head padding and section-title size are handled by clamp() on the base rules */
-
-  .quick-prescribing-open {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: flex-start;
-  }
-  .quick-launch-meta {
-    grid-column: 1 / -1;
-    justify-content: flex-start;
-    max-width: 100%;
-  }
   #quickPrescribingContent {
     width: min(720px, calc(100vw - 2rem));
   }
@@ -3966,8 +3844,6 @@ textarea:focus-visible {
   padding-top: 1.85rem;
   gap: 1.35rem;
 }
-
-.quick-prescribing-open,
 .clinical-brief,
 .section,
 .siblings-panel,
@@ -3978,20 +3854,6 @@ textarea:focus-visible {
   border-radius: var(--cc-radius-lg);
   box-shadow: var(--cc-shadow-md);
 }
-
-.quick-prescribing-open {
-  border-top: 0;
-  border-left: 4px solid var(--accent, var(--cc-primary));
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--accent, #4338ca) 7%, #ffffff) 0%, #ffffff 62%, #f8fafc 100%);
-}
-
-.quick-launch-icon {
-  border-radius: 12px;
-  box-shadow: 0 12px 24px color-mix(in srgb, var(--accent, #4338ca) 26%, transparent);
-}
-
-.quick-launch-kicker,
 
 
 .clinical-brief-label,
@@ -4030,7 +3892,6 @@ textarea:focus-visible {
 
 .clinical-brief-title,
 .section-title,
-.quick-launch-title,
 .user-guide-launch-title,
 .siblings-panel-title,
 .clinical-footer-title {
@@ -4039,9 +3900,6 @@ textarea:focus-visible {
 }
 
 .clinical-brief-subtitle,
-
-
-.quick-launch-subtitle,
 
 
 .clinical-footer-text {
@@ -4580,22 +4438,9 @@ textarea:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     overflow: visible;
   }
-
-  .quick-prescribing-open,
   .user-guide-open {
     border-radius: 14px;
     min-height: 64px;
-  }
-
-  .quick-launch-meta {
-    flex-wrap: wrap;
-    overflow: visible;
-    row-gap: 0.35rem;
-  }
-
-  .quick-launch-chip {
-    flex: 0 1 auto;
-    max-width: 100%;
   }
 
   .section,
@@ -5183,7 +5028,6 @@ textarea:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .quick-prescribing-open,
   .user-guide-open,
   .section,
   .sec-nav-chip,
@@ -5879,72 +5723,6 @@ textarea:focus-visible {
    Tightens the mobile clinical workspace without changing clinical content,
    routes, copy payloads, or modal behaviour.
 ══════════════════════════════════════════════════ */
-.quick-prescribing-launch {
-  margin-top: clamp(0.62rem, 1.7vw, 0.95rem);
-}
-
-.quick-prescribing-open {
-  min-height: 4.35rem;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.78rem;
-  padding: 0.72rem 0.88rem;
-  border: 1px solid rgba(203, 213, 225, 0.82);
-  border-radius: 16px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.76)),
-    color-mix(in srgb, var(--accent, var(--cc-primary)) 3%, transparent);
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.055);
-}
-
-.quick-prescribing-open::before {
-  content: none;
-}
-
-.quick-prescribing-open:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.075);
-}
-
-.quick-launch-icon {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 10px;
-  color: color-mix(in srgb, var(--accent, var(--cc-primary)) 68%, #334155);
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(203, 213, 225, 0.78);
-  box-shadow: none;
-}
-
-.quick-launch-kicker {
-  color: #64748b;
-  letter-spacing: 0.12em;
-}
-
-.quick-launch-title {
-  font-size: clamp(0.96rem, 1.4vw, 1.08rem);
-  letter-spacing: -0.018em;
-}
-
-.quick-launch-subtitle {
-  max-width: 38rem;
-  font-size: 0.76rem;
-  line-height: 1.28;
-  color: #64748b;
-}
-
-.quick-launch-meta {
-  justify-content: flex-end;
-  gap: 0.32rem;
-}
-
-.quick-launch-chip {
-  padding: 0.24rem 0.48rem;
-  border-color: rgba(203, 213, 225, 0.86);
-  background: rgba(255, 255, 255, 0.78);
-  color: color-mix(in srgb, var(--accent, var(--cc-primary)) 68%, #475569);
-  font-size: 0.54rem;
-}
 
 .copy-action,
 .cell-copy,
@@ -6105,28 +5883,6 @@ textarea:focus-visible {
     min-height: 44px;
   }
 
-  .quick-prescribing-open {
-    min-height: 4rem;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 0.56rem;
-    padding: 0.64rem 0.72rem;
-  }
-
-  .quick-launch-icon {
-    width: 1.82rem;
-    height: 1.82rem;
-  }
-
-  .quick-launch-subtitle {
-    display: none;
-  }
-
-  .quick-launch-meta {
-    grid-column: 1 / -1;
-    justify-content: flex-start;
-    padding-left: 0;
-  }
-
   .copy-action,
   .cell-copy,
   .quick-prescribing-copy-card,
@@ -6188,14 +5944,6 @@ textarea:focus-visible {
   .hero-right > .fav-btn {
     width: 44px;
   }
-
-  .quick-launch-meta {
-    display: none;
-  }
-
-  .quick-prescribing-open {
-    min-height: 3.55rem;
-  }
 }
 
 /* ══════════════════════════════════════════════════
@@ -6255,10 +6003,6 @@ textarea:focus-visible {
 
   .sections {
     gap: 1.05rem;
-  }
-
-  .quick-prescribing-launch {
-    margin-top: 0.5rem;
   }
 }
 
@@ -7693,18 +7437,12 @@ textarea:focus-visible {
 }
 
 /* Clinical Cards And Section Rows */
-.quick-prescribing-launch,
 .clinical-brief,
 .section,
 .siblings-panel {
   border-color: var(--ui-border-soft);
   border-radius: var(--ui-radius-card);
   box-shadow: var(--ui-shadow-soft);
-}
-
-.quick-prescribing-open {
-  min-height: 5rem;
-  padding: 0.82rem 1rem;
 }
 
 .clinical-brief-title,
@@ -7924,14 +7662,8 @@ textarea:focus-visible {
     border-left: 0;
   }
 
-  .quick-prescribing-open {
-    min-height: 4.7rem;
-    padding: 0.78rem 0.9rem;
-  }
-
   .section,
   .clinical-brief,
-  .quick-prescribing-launch,
   .siblings-panel {
     border-radius: 13px;
   }
@@ -8166,7 +7898,6 @@ textarea:focus-visible {
 .pp-btn-secondary,
 .pp-storage-remove,
 .pp-checkbox-row,
-.quick-prescribing-open,
 .quick-prescribing-close,
 .user-guide-open,
 .user-guide-close,
@@ -8184,7 +7915,6 @@ textarea:focus-visible {
 .stats-inner,
 .hero-right,
 .siblings-cards,
-.quick-launch-meta,
 #paletteChips,
 #paletteClassChips,
 .cv-mode-bar,
@@ -8310,7 +8040,6 @@ textarea:focus-visible {
 .stats-inner,
 .stat-item,
 .sections,
-.quick-prescribing-launch,
 .clinical-brief,
 .section,
 .siblings-panel,
@@ -8318,31 +8047,6 @@ textarea:focus-visible {
   animation: none !important;
   opacity: 1 !important;
   transform: none !important;
-}
-
-/* Quick Prescribing */
-.quick-launch-main {
-  gap: 0.12rem;
-}
-
-.quick-launch-subtitle {
-  display: block;
-  color: #64748b;
-  font-size: 0.78rem;
-  font-weight: 650;
-  line-height: 1.28;
-}
-
-@media (max-width: 430px) {
-  .quick-prescribing-open {
-    align-items: center;
-    gap: 0.72rem;
-  }
-
-  .quick-launch-subtitle {
-    max-width: 18rem;
-    font-size: 0.74rem;
-  }
 }
 
 /* ══════════════════════════════════════════════════
@@ -8463,8 +8167,6 @@ body,
 .sections {
   gap: clamp(1rem, 2vw, 1.55rem);
 }
-
-.quick-prescribing-launch,
 .clinical-brief,
 .section,
 .siblings-panel {
@@ -8472,18 +8174,6 @@ body,
   border-radius: var(--premium-radius);
   background: rgba(255, 255, 255, 0.96);
   box-shadow: var(--premium-shadow-card);
-}
-
-.quick-prescribing-open {
-  border-radius: var(--premium-radius);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 251, 255, 0.96) 100%),
-    radial-gradient(circle at 4% 0%, color-mix(in srgb, var(--accent, #4f46e5) 8%, transparent) 0, transparent 12rem);
-}
-
-.quick-prescribing-open:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.045), 0 16px 32px rgba(15, 23, 42, 0.075);
 }
 
 .sec-type-label {
@@ -8523,7 +8213,6 @@ body,
 }
 
 .section:hover,
-.quick-prescribing-launch:hover,
 .clinical-brief:hover {
   border-color: color-mix(in srgb, var(--sec-acc, var(--accent, #4f46e5)) 24%, var(--premium-rule));
 }
@@ -8652,8 +8341,6 @@ body,
   .clinical-footer {
     padding-bottom: calc(6rem + env(safe-area-inset-bottom));
   }
-
-  .quick-prescribing-open,
   .clinical-brief,
   .section {
     border-radius: 12px;
@@ -9053,8 +8740,6 @@ body,
   font-weight: 820;
   letter-spacing: 0.092em;
 }
-
-.quick-prescribing-launch,
 .clinical-brief,
 .section,
 .siblings-panel,
@@ -9742,8 +9427,6 @@ body,
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 251, 255, 0.9) 100%);
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 }
-
-.quick-prescribing-launch,
 .clinical-brief,
 .section,
 .siblings-panel {
@@ -9808,17 +9491,6 @@ body,
   border-color: color-mix(in srgb, var(--accent, #2563eb) 34%, rgba(203, 213, 225, 0.72));
   background-color: color-mix(in srgb, var(--accent, #2563eb) 7%, #ffffff);
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-}
-
-.quick-prescribing-open {
-  border-color: rgba(203, 213, 225, 0.72);
-  background:
-    linear-gradient(180deg, #ffffff 0%, #f8fbff 100%),
-    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--accent, #2563eb) 8%, transparent) 0, transparent 11rem);
-}
-
-.quick-prescribing-open:hover {
-  transform: translateY(-1px);
 }
 
 .siblings-panel {
@@ -10045,8 +9717,6 @@ body,
     padding-inline: 0.82rem;
     gap: 1.05rem;
   }
-
-  .quick-prescribing-launch,
   .clinical-brief,
   .section,
   .siblings-panel {
@@ -10355,7 +10025,6 @@ body {
 .hero-schedule,
 .hero-compare-btn,
 .fav-btn,
-.quick-prescribing-open,
 .clinical-brief,
 .section {
   border-color: var(--finish-border) !important;
@@ -10443,14 +10112,6 @@ body {
 #sectionNav .sec-nav-strip .sec-nav-chip:hover,
 #sectionNav .sec-nav-strip .sec-nav-chip[aria-current="true"] {
   background-color: #ffffff !important;
-}
-
-.quick-prescribing-launch {
-  border-radius: var(--finish-radius) !important;
-}
-
-.quick-prescribing-open {
-  padding: 1rem 1.06rem !important;
 }
 
 #quickPrescribingContent,
@@ -10965,10 +10626,6 @@ body {
     height: 44px;
     min-height: 44px;
     padding-inline: 0.8rem !important;
-  }
-
-  .quick-prescribing-open {
-    padding: 0.94rem !important;
   }
 
   .section,
@@ -12199,7 +11856,6 @@ body {
   .hero-compare-btn,
   .fav-btn,
   .siblings-panel,
-  .quick-prescribing-launch,
   .user-guide-launch-panel,
   .copy-action,
   .cell-copy,

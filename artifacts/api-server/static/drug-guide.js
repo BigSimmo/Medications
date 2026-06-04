@@ -2224,7 +2224,7 @@ if (typeof document !== 'undefined') (() => {
   };
 
   const setupHorizontalDragScroll = (root = document) => {
-    root.querySelectorAll('.sec-nav-strip, .stats-inner, .siblings-cards, .quick-launch-meta, .cv-mode-bar, .compare-bar-drugs').forEach(rail => {
+    root.querySelectorAll('.sec-nav-strip, .stats-inner, .siblings-cards, .cv-mode-bar, .compare-bar-drugs').forEach(rail => {
       if (rail.dataset.dragScrollReady === 'true') return;
       rail.dataset.dragScrollReady = 'true';
       let startX = 0;
