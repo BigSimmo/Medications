@@ -468,6 +468,9 @@ test('patient-context alert remains structurally integrated, not just visually s
 
 test('patient-context alert jump remains structurally active on phone viewport', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'phone-390', 'narrow viewport companion regression');
+  // Regression check cadence for this surface:
+  // - pnpm --filter @workspace/api-server run test:diagnostic
+  // - node .\scripts\run-local-checks.mjs smoke
   await loadDrug(page, 'hydrochlorothiazide');
   await applyPatientEgfr(page, '3');
   await expect(page.locator('#patientAlertBanner')).toBeVisible();
