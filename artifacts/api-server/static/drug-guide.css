@@ -577,6 +577,17 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
 #paletteList .nav-name mark.ind-hl { background: rgba(251,191,36,0.22); color: inherit; font-style: inherit; border-radius: 2px; padding: 0 1px; }
 .ind-show-more-btn { display: block; width: 100%; padding: 0.45rem 1rem; font-family: var(--font-sans); font-size: 0.72rem; font-weight: 500; color: var(--ink3); background: none; border: none; border-top: 1px solid var(--rule); cursor: pointer; text-align: left; letter-spacing: 0.01em; transition: color 0.12s ease, background-color 0.12s ease; }
 .ind-show-more-btn:hover { color: var(--ink); background: var(--surface2); }
+#paletteList .nav-item[hidden],
+#paletteList .cat-group[hidden],
+#paletteList .cat-label[hidden],
+#paletteClassChips[hidden],
+.ind-hidden-items[hidden],
+.palette-search-group[hidden],
+.cv-drug-header[hidden],
+.cv-stat-value[hidden],
+.cv-section-cell[hidden] {
+  display: none !important;
+}
 
 #paletteChips {
   display: flex; flex-wrap: wrap; gap: 0.35rem;
@@ -1385,6 +1396,14 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   letter-spacing: 0.07em; white-space: nowrap; line-height: 1.2; margin-right: 0.5rem;
   vertical-align: middle; margin-bottom: 0.15rem;
 }
+
+.risk-pill[data-risk-level="rc"] { background: var(--rc-bg); color: var(--rc-fg); border-color: var(--rc-b); }
+.risk-pill[data-risk-level="rp"] { background: var(--rp-bg); color: var(--rp-fg); border-color: var(--rp-b); }
+.risk-pill[data-risk-level="rh"] { background: var(--rh-bg); color: var(--rh-fg); border-color: var(--rh-b); }
+.risk-pill[data-risk-level="rm"] { background: var(--rm-bg); color: var(--rm-fg); border-color: var(--rm-b); }
+.risk-pill[data-risk-level="rl"] { background: var(--rl-bg); color: var(--rl-fg); border-color: var(--rl-b); }
+.risk-pill[data-risk-level="rn"] { background: var(--rn-bg); color: var(--rn-fg); border-color: var(--rn-b); }
+.risk-pill[data-risk-level="rd"] { background: var(--rd-bg); color: var(--rd-fg); border-color: var(--rd-b); }
 
 /* Ensure tags perfectly match table sizing */
 .risk-detail, .ind-detail { display: inline; font-family: var(--font-sans); font-size: inherit; font-weight: 400; color: var(--ink); line-height: inherit; }
