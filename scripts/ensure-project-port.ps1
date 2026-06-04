@@ -25,27 +25,40 @@ function Add-CacheBuster {
   return "$Url`?$Suffix"
 }
 
+function Get-EnvInt {
+  param(
+    [string]$Name,
+    [int]$Fallback
+  )
+  $Raw = [Environment]::GetEnvironmentVariable($Name)
+  if ([string]::IsNullOrWhiteSpace($Raw)) { return $Fallback }
+  $Parsed = 0
+  if ([int]::TryParse($Raw, [ref]$Parsed) -and $Parsed -gt 0) { return $Parsed }
+  return $Fallback
+}
+
 function Test-ExpectedAppIdentity {
   param($Config)
+  $ProbeTimeoutSec = Get-EnvInt -Name "LOCAL_APP_HTTP_TIMEOUT_SEC" -Fallback 5
 
   try {
-    $Health = Invoke-RestMethod -Uri (Add-CacheBuster $Config.expectedHealthUrl) -TimeoutSec 5
+    $Health = Invoke-RestMethod -Uri (Add-CacheBuster $Config.expectedHealthUrl) -TimeoutSec $ProbeTimeoutSec
     if ($Health.status -ne $Config.expectedHealthStatus) { return $false }
     if ($Config.expectedHealthSource -and $Health.source -ne $Config.expectedHealthSource) { return $false }
     if ($Health.projectId -ne $Config.projectId) { return $false }
 
     $IdentityUrl = "http://$($Config.expectedDevHost):$($Config.expectedDevPort)/__app-identity.json"
-    $Identity = Invoke-RestMethod -Uri (Add-CacheBuster $IdentityUrl) -TimeoutSec 5
+    $Identity = Invoke-RestMethod -Uri (Add-CacheBuster $IdentityUrl) -TimeoutSec $ProbeTimeoutSec
     if ($Identity.projectId -ne $Config.projectId) { return $false }
     if ($Identity.packageName -ne $Config.packageName) { return $false }
     if ([int]$Identity.port -ne [int]$Config.expectedDevPort) { return $false }
 
-    $Page = Invoke-WebRequest -Uri (Add-CacheBuster $Config.expectedLocalUrl) -UseBasicParsing -TimeoutSec 5
+    $Page = Invoke-WebRequest -Uri (Add-CacheBuster $Config.expectedLocalUrl) -UseBasicParsing -TimeoutSec $ProbeTimeoutSec
     $Content = [string]$Page.Content
     if (-not ($Content.Contains($Config.projectId) -and $Content.Contains($Config.displayName))) { return $false }
 
     $DrugsUrl = "http://$($Config.expectedDevHost):$($Config.expectedDevPort)/api/drugs"
-    $Drugs = Invoke-RestMethod -Uri (Add-CacheBuster $DrugsUrl) -TimeoutSec 10
+    $Drugs = Invoke-RestMethod -Uri (Add-CacheBuster $DrugsUrl) -TimeoutSec $ProbeTimeoutSec
     if (@($Drugs).Count -ne [int]$Config.expectedDrugCount) { return $false }
     return $true
   } catch {

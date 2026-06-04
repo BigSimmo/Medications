@@ -1,6 +1,7 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { DEFAULT_SNAPSHOT_PATH, ROOT, readJsonFile, readSnapshotFile } from "./content-workflow-files.js";
 import {
   type AppraiserCoverageRecord,
   buildAppraiserCoverageReport,
@@ -9,12 +10,13 @@ import {
 import { BATCH_GROUP_ORDER, resolveBatch } from "./source-review-seed-batch.js";
 import type { SourceEvidence } from "./source-review-policy.js";
 
-const ROOT = path.resolve(import.meta.dirname, "../..");
-const SNAPSHOT_PATH = path.resolve(ROOT, "scripts/src/drugs-snapshot.json");
+const SNAPSHOT_PATH = DEFAULT_SNAPSHOT_PATH;
 const REPORTS_DIR = path.resolve(ROOT, "reports");
 const SOURCE_CACHE_DIR = path.resolve(REPORTS_DIR, "source-cache");
 const SOURCE_RECHECK_DIR = path.resolve(REPORTS_DIR, "source-recheck");
 const SOURCE_STALE_DAYS = 180;
+const DEFAULT_SOURCE_RECHECK_CONCURRENCY = 4;
+const DEFAULT_SOURCE_RECHECK_TIMEOUT_MS = 10_000;
 
 interface SnapshotDrug {
   slug: string;
@@ -67,8 +69,13 @@ function hasFlag(name: string): boolean {
   return process.argv.slice(2).includes(name);
 }
 
+function positiveIntegerEnv(name: string, fallback: number): number {
+  const parsed = Number(process.env[name]);
+  return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : fallback;
+}
+
 function readSnapshot(): SnapshotDrug[] {
-  return JSON.parse(readFileSync(SNAPSHOT_PATH, "utf8")) as SnapshotDrug[];
+  return readSnapshotFile<SnapshotDrug[]>(SNAPSHOT_PATH);
 }
 
 function rel(file: string): string {
@@ -92,7 +99,7 @@ function readCachedSources(slugs: string[]): SourceEvidence[] {
   for (const slug of slugs) {
     const cachePath = path.resolve(SOURCE_CACHE_DIR, slug, "source-cache.json");
     if (!existsSync(cachePath)) continue;
-    const parsed = JSON.parse(readFileSync(cachePath, "utf8")) as SourceCacheFile;
+    const parsed = readJsonFile<SourceCacheFile>(cachePath);
     for (const source of parsed.sources ?? []) {
       byId.set(source.sourceId, source);
     }
@@ -101,17 +108,18 @@ function readCachedSources(slugs: string[]): SourceEvidence[] {
 }
 
 async function checkUrl(source: SourceEvidence): Promise<BrokenUrlRecord> {
+  const timeoutMs = positiveIntegerEnv("SOURCE_RECHECK_TIMEOUT_MS", DEFAULT_SOURCE_RECHECK_TIMEOUT_MS);
   try {
     let response = await fetch(source.url, {
       method: "HEAD",
       redirect: "follow",
-      signal: AbortSignal.timeout(10_000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     if (response.status === 405 || response.status === 403) {
       response = await fetch(source.url, {
         method: "GET",
         redirect: "follow",
-        signal: AbortSignal.timeout(10_000),
+        signal: AbortSignal.timeout(timeoutMs),
       });
     }
     if (response.ok) {
@@ -142,11 +150,22 @@ async function checkUrl(source: SourceEvidence): Promise<BrokenUrlRecord> {
 }
 
 async function checkUrls(sources: SourceEvidence[]): Promise<BrokenUrlRecord[]> {
-  const checked: BrokenUrlRecord[] = [];
-  for (const source of sources) {
-    checked.push(await checkUrl(source));
+  const concurrency = Math.min(
+    sources.length || 1,
+    positiveIntegerEnv("SOURCE_RECHECK_CONCURRENCY", DEFAULT_SOURCE_RECHECK_CONCURRENCY),
+  );
+  const checked = new Array<BrokenUrlRecord | undefined>(sources.length);
+  let nextIndex = 0;
+  async function worker(): Promise<void> {
+    while (nextIndex < sources.length) {
+      const index = nextIndex;
+      nextIndex += 1;
+      const source = sources[index];
+      if (source) checked[index] = await checkUrl(source);
+    }
   }
-  return checked.filter((record) => record.status === "broken");
+  await Promise.all(Array.from({ length: concurrency }, () => worker()));
+  return checked.filter((record): record is BrokenUrlRecord => record !== undefined && record.status === "broken");
 }
 
 function renderMarkdown(summary: SourceRecheckSummary): string {

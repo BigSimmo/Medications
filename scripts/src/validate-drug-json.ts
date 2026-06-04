@@ -77,6 +77,7 @@ function loadEntries(filePath: string): unknown[] {
 
 // ─── Main ─────────────────────────────────────────────────────────────────
 
+const verbose = process.env.VALIDATE_DRUG_JSON_VERBOSE === "1" || process.argv.includes("--verbose");
 const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 
 if (args.length === 0) {
@@ -102,9 +103,9 @@ for (const filePath of filePaths) {
     const name = typeof d.name === "string" ? d.name : `entry[${i}]`;
     const violations = lintEntry(entry);
 
-    if (violations.length === 0) {
+    if (violations.length === 0 && verbose) {
       console.log(`  ✓  ${name}  (${label})`);
-    } else {
+    } else if (violations.length > 0) {
       totalViolations += violations.length;
       console.log(`  ✗  ${name}  (${label}) — ${violations.length} violation(s):`);
       for (const v of violations) {

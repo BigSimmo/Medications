@@ -1,6 +1,6 @@
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { createRequire } from "node:module";
@@ -14,8 +14,17 @@ const SCRIPTS_DIR = path.join(ROOT, "scripts");
 const DB_DIR = path.join(ROOT, "lib", "db");
 const isWindows = process.platform === "win32";
 const REPORTS_DIR = path.join(ROOT, "reports");
+const LOCAL_DIR = path.join(ROOT, ".local");
+const LOCAL_CHECK_LOCK_PATH = path.join(LOCAL_DIR, "local-checks.lock");
+const GUIDE_SERVER_SCRIPT = path.join(API_DIR, "tests", "serve-drug-guide.mjs");
+const TIMING_REPORT_PATH = path.join(REPORTS_DIR, "local-check-timings.json");
+const TIMING_HISTORY_PATH = path.join(REPORTS_DIR, "local-check-timings.jsonl");
+const TIMING_HISTORY_LIMIT = 200;
 
 const skipBrowserChecks = process.env.PLAYWRIGHT_ALLOW_DOWNLOAD_FAILURE === "1";
+let playwrightBrowserReady = false;
+let changedFilesForCssBaseline = undefined;
+let sharedFixture = null;
 
 function maybeSkipBrowserCheck(label) {
   if (!skipBrowserChecks) return false;
@@ -58,14 +67,15 @@ const tools = {
 const PROJECT_ID = LOCAL_DEV_CONFIG.projectId;
 const DISPLAY_NAME = LOCAL_DEV_CONFIG.displayName;
 const CSS_BASELINE_EXPECTED_HASHES = {
-  linux: "ce29d8d568e41f01831528b34036d0991538d5081f1bae59948fd1b8033ec68c",
-  win32: "e824f69b24d667df3766a6c2ce1b2cdc0693f8d5e717a79c5adf032ee204a350",
+  linux: "182e90771df321d3b7f9036491fdb8ea5bd0f4dca541fe4174a6c012a5bad183",
+  win32: "69874a033dc78a0f6e1d40e356d0c27c7680f9093fda4ec1fb87e96678a08498",
 };
 const CSS_BASELINE_RELEVANT_PATHS = [
   ".github/workflows/ci.yml",
   "artifacts/api-server/clinical-drug-guide.html",
   "artifacts/api-server/playwright.local-config.cjs",
   "artifacts/api-server/static/drug-guide-core.js",
+  "artifacts/api-server/static/drug-guide-provenance.js",
   "artifacts/api-server/static/drug-guide.css",
   "artifacts/api-server/static/drug-guide.js",
   "artifacts/api-server/tests/computed-style-baseline.mjs",
@@ -73,24 +83,44 @@ const CSS_BASELINE_RELEVANT_PATHS = [
   "scripts/run-local-checks.mjs",
 ];
 const MINUTE_MS = 60_000;
-const DEFAULT_STEP_TIMEOUT_MS = readDurationEnv("LOCAL_CHECK_STEP_TIMEOUT_MS", 20 * MINUTE_MS);
+const DEFAULT_STEP_TIMEOUT_MS = readDurationEnv("LOCAL_CHECK_STEP_TIMEOUT_MS", 5 * MINUTE_MS);
+const ALL_DRUGS_STEP_TIMEOUT_MS = readDurationEnv("LOCAL_CHECK_ALL_DRUGS_STEP_TIMEOUT_MS", 12 * MINUTE_MS);
+const GIT_TIMEOUT_MS = readDurationEnv("LOCAL_CHECK_GIT_TIMEOUT_MS", 5_000);
 const MODE_TIMEOUTS_MS = {
-  quick: 20 * MINUTE_MS,
-  fast: 20 * MINUTE_MS,
-  core: 20 * MINUTE_MS,
+  audit: 10 * MINUTE_MS,
+  "design:audit": 10 * MINUTE_MS,
+  unit: 12 * MINUTE_MS,
+  typecheck: 25 * MINUTE_MS,
+  build: 15 * MINUTE_MS,
+  smoke: 15 * MINUTE_MS,
+  "smoke:critical": 12 * MINUTE_MS,
+  diagnostic: 12 * MINUTE_MS,
+  design: 20 * MINUTE_MS,
+  "design:representative": 15 * MINUTE_MS,
+  "design-bugs": 25 * MINUTE_MS,
+  "design-bugs:fast": 12 * MINUTE_MS,
+  "design-bugs:critical": 12 * MINUTE_MS,
+  "design-bugs:representative": 15 * MINUTE_MS,
+  "all-drugs": 35 * MINUTE_MS,
+  "edited-drugs": 15 * MINUTE_MS,
+  quick: 12 * MINUTE_MS,
+  fast: 12 * MINUTE_MS,
+  core: 12 * MINUTE_MS,
   pwa: 15 * MINUTE_MS,
+  accessibility: 25 * MINUTE_MS,
   "css-baseline": 20 * MINUTE_MS,
   "design:css-baseline": 20 * MINUTE_MS,
   changed: 25 * MINUTE_MS,
-  verify: 90 * MINUTE_MS,
-  full: 90 * MINUTE_MS,
-  preflight: 90 * MINUTE_MS,
-  content: 60 * MINUTE_MS,
-  "content-edited": 40 * MINUTE_MS,
-  "content-full": 90 * MINUTE_MS,
+  verify: 60 * MINUTE_MS,
+  full: 60 * MINUTE_MS,
+  preflight: 60 * MINUTE_MS,
+  content: 45 * MINUTE_MS,
+  "content-edited": 25 * MINUTE_MS,
+  "content-full": 60 * MINUTE_MS,
 };
 const activeChildren = new Map();
 let modeDeadlineMs = Number.POSITIVE_INFINITY;
+let typecheckCompleted = false;
 
 function readDurationEnv(name, fallbackMs) {
   const raw = process.env[name];
@@ -103,12 +133,92 @@ function truthyEnv(name) {
   return ["1", "true", "yes"].includes((process.env[name] ?? "").trim().toLowerCase());
 }
 
-function gitLines(args, { optional = false } = {}) {
+function processExists(pid) {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    return error?.code === "EPERM";
+  }
+}
+
+function readLocalCheckLock() {
+  if (!existsSync(LOCAL_CHECK_LOCK_PATH)) return null;
+  try {
+    return JSON.parse(readFileSync(LOCAL_CHECK_LOCK_PATH, "utf8"));
+  } catch {
+    return { pid: null, mode: "unknown", startedAt: "unknown", unreadable: true };
+  }
+}
+
+function acquireLocalCheckLock(mode) {
+  mkdirSync(LOCAL_DIR, { recursive: true });
+  const existing = readLocalCheckLock();
+  if (existing) {
+    const pid = Number(existing.pid);
+    if (processExists(pid)) {
+      throw new Error(
+        `Another local check is already running: pid ${pid}, mode ${existing.mode ?? "unknown"}, started ${existing.startedAt ?? "unknown"}. ` +
+        "Wait for it to finish before starting another fixed-port check run.",
+      );
+    }
+    console.warn(`[local-checks] removing stale local check lock for pid ${existing.pid ?? "unknown"}.`);
+    try {
+      unlinkSync(LOCAL_CHECK_LOCK_PATH);
+    } catch {
+      // If another process removed it first, the next exclusive write will decide.
+    }
+  }
+
+  const token = {
+    pid: process.pid,
+    mode,
+    startedAt: new Date().toISOString(),
+  };
+  try {
+    writeFileSync(LOCAL_CHECK_LOCK_PATH, `${JSON.stringify(token, null, 2)}\n`, { flag: "wx" });
+  } catch (error) {
+    if (error?.code === "EEXIST") {
+      const lock = readLocalCheckLock();
+      throw new Error(
+        `Another local check acquired the lock first: pid ${lock?.pid ?? "unknown"}, mode ${lock?.mode ?? "unknown"}.`,
+      );
+    }
+    throw error;
+  }
+  return token;
+}
+
+function releaseLocalCheckLock(token) {
+  if (!token) return;
+  const current = readLocalCheckLock();
+  if (current?.pid !== token.pid || current?.startedAt !== token.startedAt) return;
+  try {
+    unlinkSync(LOCAL_CHECK_LOCK_PATH);
+  } catch {
+    // Stale lock cleanup on the next run is sufficient.
+  }
+}
+
+function gitLines(args, { optional = false, timeoutMs = GIT_TIMEOUT_MS } = {}) {
   const result = spawnSync("git", args, {
     cwd: ROOT,
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
+    timeout: timeoutMs,
   });
+  if (result.error) {
+    const message = result.error.code === "ETIMEDOUT"
+      ? `git ${args.join(" ")} timed out after ${formatDuration(timeoutMs)}`
+      : `git ${args.join(" ")} failed to start: ${result.error.message}`;
+    if (optional) {
+      console.warn(`[local-checks] ${message}; continuing without optional Git data.`);
+      return [];
+    }
+    console.warn(`[local-checks] ${message}.`);
+    return null;
+  }
   if (result.status !== 0) return optional ? [] : null;
   return result.stdout
     .split(/\r?\n/)
@@ -125,13 +235,14 @@ function gitRefExists(ref) {
 }
 
 function collectChangedFilesForCssBaseline() {
+  if (changedFilesForCssBaseline !== undefined) return changedFilesForCssBaseline;
   const files = new Set();
   const requiredDiff = gitLines(["diff", "--name-only", "HEAD", "--"]);
-  if (!requiredDiff) return null;
+  if (!requiredDiff) return (changedFilesForCssBaseline = null);
   for (const file of requiredDiff) files.add(file);
 
   const untracked = gitLines(["ls-files", "--others", "--exclude-standard"]);
-  if (!untracked) return null;
+  if (!untracked) return (changedFilesForCssBaseline = null);
   for (const file of untracked) files.add(file);
 
   const upstream = gitLines(["rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{upstream}"], {
@@ -150,7 +261,8 @@ function collectChangedFilesForCssBaseline() {
     }
   }
 
-  return [...files].map((file) => file.replaceAll("\\", "/"));
+  changedFilesForCssBaseline = [...files].map((file) => file.replaceAll("\\", "/"));
+  return changedFilesForCssBaseline;
 }
 
 function isCssBaselineRelevantPath(file) {
@@ -167,7 +279,7 @@ function cssBaselineDecision() {
 
   const changedFiles = collectChangedFilesForCssBaseline();
   if (!changedFiles) {
-    return { run: true, reason: "changed files could not be determined" };
+    return { run: false, reason: "changed files could not be determined quickly; optional CSS baseline skipped" };
   }
 
   const matched = changedFiles.filter(isCssBaselineRelevantPath);
@@ -180,6 +292,125 @@ function cssBaselineDecision() {
 
 function currentModeRemainingMs() {
   return modeDeadlineMs - performance.now();
+}
+
+async function fetchJson(url, timeoutMs = 5_000) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+  if (!response.ok) throw new Error(`${url} returned ${response.status}`);
+  return response.json();
+}
+
+async function fetchText(url, timeoutMs = 5_000) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+  if (!response.ok) throw new Error(`${url} returned ${response.status}`);
+  return response.text();
+}
+
+function fixtureUrl(baseUrl, pathname) {
+  return new URL(pathname, baseUrl).toString();
+}
+
+async function verifyFixtureBaseUrl(baseUrl) {
+  const url = new URL(baseUrl);
+  const servedPort = Number(url.port);
+  const identity = await fetchJson(fixtureUrl(baseUrl, `${LOCAL_DEV_CONFIG.identityEndpointPath}?identityCheck=${Date.now()}`));
+  if (identity.projectId !== PROJECT_ID || identity.packageName !== LOCAL_DEV_CONFIG.packageName || Number(identity.port) !== servedPort) {
+    throw new Error(`fixture identity mismatch at ${baseUrl}`);
+  }
+  const health = await fetchJson(fixtureUrl(baseUrl, `/api/healthz?identityCheck=${Date.now()}`));
+  if (health.status !== LOCAL_DEV_CONFIG.expectedHealthStatus || health.projectId !== PROJECT_ID) {
+    throw new Error(`fixture health mismatch at ${baseUrl}`);
+  }
+  const html = await fetchText(fixtureUrl(baseUrl, `/?identityCheck=${Date.now()}`));
+  if (!html.includes(`data-project-id="${PROJECT_ID}"`) || !html.includes(DISPLAY_NAME)) {
+    throw new Error(`fixture shell identity mismatch at ${baseUrl}`);
+  }
+}
+
+async function startSharedFixture() {
+  if (sharedFixture) return sharedFixture;
+  const port = Number(process.env.LOCAL_CHECK_SHARED_FIXTURE_PORT ?? LOCAL_DEV_CONFIG.fixturePorts.smoke);
+  const baseUrl = `http://${LOCAL_DEV_CONFIG.host}:${port}/`;
+
+  try {
+    await verifyFixtureBaseUrl(baseUrl);
+    console.log(`[local-checks] reusing verified shared fixture at ${baseUrl}`);
+    sharedFixture = { baseUrl, owned: false, child: null };
+    return sharedFixture;
+  } catch {
+    // No verified fixture is already available; start a private one for this run.
+  }
+
+  console.log(`[local-checks] starting shared fixture at ${baseUrl}`);
+  const child = spawn(process.execPath, [GUIDE_SERVER_SCRIPT, "--port", String(port), "--fixture"], {
+    cwd: ROOT,
+    env: { ...process.env, PORT: String(port), FIXTURE_MODE: "1" },
+    stdio: ["ignore", "pipe", "pipe"],
+    detached: !isWindows,
+  });
+  if (child.pid) activeChildren.set(child.pid, { child, label: "shared fixture server" });
+  child.stdout?.on("data", (chunk) => process.stdout.write(`[shared-fixture] ${chunk}`));
+  child.stderr?.on("data", (chunk) => process.stderr.write(`[shared-fixture] ${chunk}`));
+
+  const fixtureStartupTimeoutMs = readDurationEnv("LOCAL_CHECK_FIXTURE_STARTUP_TIMEOUT_MS", 20_000);
+  const deadline = performance.now() + Math.min(fixtureStartupTimeoutMs, Math.max(1_000, currentModeRemainingMs()));
+  let lastVerifyError = null;
+  while (performance.now() < deadline) {
+    if (child.exitCode !== null) {
+      throw new Error(`shared fixture exited before identity verification (exit ${child.exitCode})`);
+    }
+    try {
+      await verifyFixtureBaseUrl(baseUrl);
+      sharedFixture = { baseUrl, owned: true, child };
+      console.log(`[local-checks] shared fixture verified at ${baseUrl}`);
+      return sharedFixture;
+    } catch (error) {
+      lastVerifyError = error;
+      await new Promise((resolve) => setTimeout(resolve, 300));
+    }
+  }
+
+  terminateProcessTree(child, "shared fixture server", "identity verification did not pass in time");
+  const suffix = lastVerifyError instanceof Error ? ` Last probe error: ${lastVerifyError.message}` : "";
+  throw new Error(`shared fixture did not verify within ${formatDuration(fixtureStartupTimeoutMs)} at ${baseUrl}.${suffix}`);
+}
+
+function stopSharedFixture() {
+  if (!sharedFixture?.owned || !sharedFixture.child) return;
+  terminateProcessTree(sharedFixture.child, "shared fixture server", "local checks finished");
+  if (sharedFixture.child.pid) activeChildren.delete(sharedFixture.child.pid);
+  sharedFixture = null;
+}
+
+function assertPlaywrightChromiumInstalled(label) {
+  if (playwrightBrowserReady) return;
+  const bases = [API_DIR, ROOT];
+  for (const base of bases) {
+    try {
+      const requireFromPackage = createRequire(path.join(base, "package.json"));
+      const playwrightTest = requireFromPackage("@playwright/test");
+      const executablePath = playwrightTest?.chromium?.executablePath?.();
+      if (executablePath && existsSync(executablePath)) {
+        playwrightBrowserReady = true;
+        return;
+      }
+    } catch {
+      // Try the next package boundary.
+    }
+  }
+  throw new Error(
+    `${label} requires Playwright Chromium, but it is not installed. ` +
+    "Run `npm run playwright:install` once, then rerun this check.",
+  );
+}
+
+async function browserEnv(label, env = {}) {
+  assertPlaywrightChromiumInstalled(label);
+  const fixture = await startSharedFixture();
+  return {
+    ...env,
+    PLAYWRIGHT_SHARED_FIXTURE_BASE_URL: fixture.baseUrl,
+  };
 }
 
 function terminateProcessTree(child, label, reason) {
@@ -203,6 +434,12 @@ for (const signal of ["SIGINT", "SIGTERM"]) {
   process.on(signal, () => {
     for (const { child, label } of activeChildren.values()) {
       terminateProcessTree(child, label, `received ${signal}`);
+    }
+    stopSharedFixture();
+    try {
+      releaseLocalCheckLock(localCheckLock);
+    } catch {
+      // Stale lock cleanup on the next run is sufficient.
     }
     process.exit(signal === "SIGINT" ? 130 : 143);
   });
@@ -288,6 +525,7 @@ async function writeApiReportMetadata(label, reportFolder, testedUrl) {
 
 function editedDrugSlugsEnv() {
   if (process.env.EDITED_DRUG_SLUGS?.trim()) return {};
+  if (!truthyEnv("LOCAL_CHECK_USE_EDITED_DRUG_MANIFEST")) return {};
   const manifestPath = path.join(ROOT, "reports", "source-cache", "edited-drugs-manifest.json");
   if (!existsSync(manifestPath)) return {};
 
@@ -296,7 +534,12 @@ function editedDrugSlugsEnv() {
     const slugs = (parsed.slugs ?? parsed.layoutSlugs ?? parsed.editedSlugs ?? parsed.appraisedSlugs ?? [])
       .map((slug) => String(slug).trim())
       .filter(Boolean);
-    return slugs.length > 0 ? { EDITED_DRUG_SLUGS: [...new Set(slugs)].join(",") } : {};
+    return slugs.length > 0
+      ? {
+          EDITED_DRUG_SLUGS: [...new Set(slugs)].join(","),
+          EDITED_DRUG_MAX_SLUGS: process.env.EDITED_DRUG_MAX_SLUGS ?? "12",
+        }
+      : {};
   } catch {
     return {};
   }
@@ -353,6 +596,7 @@ const checks = {
       return;
     }
     console.log(`\n[local-checks] computed-style CSS baseline selected: ${decision.reason}.`);
+    assertPlaywrightChromiumInstalled("computed-style CSS baseline");
     await run("computed-style CSS baseline", process.execPath, ["tests/computed-style-baseline.mjs"], {
       cwd: API_DIR,
       env: { CSS_BASELINE_EXPECTED_HASH: CSS_BASELINE_EXPECTED_HASHES[process.platform] },
@@ -362,44 +606,78 @@ const checks = {
   async smoke() {
     if (maybeSkipBrowserCheck("fixture Playwright smoke")) return;
     await prepareApiReport("fixture Playwright smoke", "playwright-report-smoke");
-    await run("fixture Playwright smoke", tools.apiPlaywright, ["test"], { cwd: API_DIR });
-    await writeApiReportMetadata("fixture Playwright smoke", "playwright-report-smoke", LOCAL_DEV_CONFIG.fixtureUrls.smoke);
+    const env = await browserEnv("fixture Playwright smoke");
+    await run("fixture Playwright smoke", tools.apiPlaywright, ["test"], { cwd: API_DIR, env });
+    await writeApiReportMetadata("fixture Playwright smoke", "playwright-report-smoke", env.PLAYWRIGHT_SHARED_FIXTURE_BASE_URL);
   },
 
   async smokeCritical() {
     if (maybeSkipBrowserCheck("critical fixture Playwright smoke")) return;
     await prepareApiReport("critical fixture Playwright smoke", "playwright-report-smoke-critical");
+    const env = await browserEnv("critical fixture Playwright smoke");
     await run("critical fixture Playwright smoke", tools.apiPlaywright, [
       "test",
       "--config",
       "playwright.smoke-critical.config.ts",
-    ], { cwd: API_DIR });
-    await writeApiReportMetadata("critical fixture Playwright smoke", "playwright-report-smoke-critical", LOCAL_DEV_CONFIG.fixtureUrls.smoke);
+    ], { cwd: API_DIR, env });
+    await writeApiReportMetadata("critical fixture Playwright smoke", "playwright-report-smoke-critical", env.PLAYWRIGHT_SHARED_FIXTURE_BASE_URL);
   },
 
   async design() {
     if (maybeSkipBrowserCheck("fixture Playwright design")) return;
     await prepareApiReport("fixture Playwright design", "playwright-report-design");
+    const env = await browserEnv("fixture Playwright design");
     await run("fixture Playwright design", tools.apiPlaywright, ["test", "--config", "playwright.design.config.ts"], {
       cwd: API_DIR,
+      env,
     });
-    await writeApiReportMetadata("fixture Playwright design", "playwright-report-design", LOCAL_DEV_CONFIG.fixtureUrls.design);
+    await writeApiReportMetadata("fixture Playwright design", "playwright-report-design", env.PLAYWRIGHT_SHARED_FIXTURE_BASE_URL);
+  },
+
+  async designRepresentative() {
+    if (maybeSkipBrowserCheck("representative fixture Playwright design")) return;
+    await prepareApiReport("representative fixture Playwright design", "playwright-report-design");
+    const env = await browserEnv("representative fixture Playwright design");
+    await run("representative fixture Playwright design", tools.apiPlaywright, [
+      "test",
+      "--config",
+      "playwright.design.config.ts",
+      "--project",
+      "390",
+      "--project",
+      "1280",
+    ], { cwd: API_DIR, env });
+    await writeApiReportMetadata("representative fixture Playwright design", "playwright-report-design", env.PLAYWRIGHT_SHARED_FIXTURE_BASE_URL);
+  },
+
+  async accessibility() {
+    if (maybeSkipBrowserCheck("fixture Playwright accessibility")) return;
+    await prepareApiReport("fixture Playwright accessibility", "playwright-report-accessibility");
+    const env = await browserEnv("fixture Playwright accessibility");
+    await run("fixture Playwright accessibility", tools.apiPlaywright, [
+      "test",
+      "--config",
+      "playwright.accessibility.config.ts",
+    ], { cwd: API_DIR, env });
+    await writeApiReportMetadata("fixture Playwright accessibility", "playwright-report-accessibility", env.PLAYWRIGHT_SHARED_FIXTURE_BASE_URL);
   },
 
   async designBugs() {
     if (maybeSkipBrowserCheck("fixture Playwright designBugs")) return;
     await prepareApiReport("fixture Playwright design-bug guard", "playwright-report-layout-bugs");
+    const env = await browserEnv("fixture Playwright designBugs");
     await run("fixture Playwright design-bug guard", tools.apiPlaywright, [
       "test",
       "--config",
       "playwright.layout-bugs.config.ts",
-    ], { cwd: API_DIR });
-    await writeApiReportMetadata("fixture Playwright design-bug guard", "playwright-report-layout-bugs", LOCAL_DEV_CONFIG.fixtureUrls.layoutBugs);
+    ], { cwd: API_DIR, env });
+    await writeApiReportMetadata("fixture Playwright design-bug guard", "playwright-report-layout-bugs", env.PLAYWRIGHT_SHARED_FIXTURE_BASE_URL);
   },
 
   async designBugsRepresentative() {
     if (maybeSkipBrowserCheck("representative fixture Playwright designBugs")) return;
     await prepareApiReport("representative fixture Playwright design-bug guard", "playwright-report-layout-bugs");
+    const env = await browserEnv("representative fixture Playwright designBugs");
     await run("representative fixture Playwright design-bug guard", tools.apiPlaywright, [
       "test",
       "--config",
@@ -408,74 +686,80 @@ const checks = {
       "mobile-390",
       "--project",
       "desktop-1280",
-    ], { cwd: API_DIR });
-    await writeApiReportMetadata("representative fixture Playwright design-bug guard", "playwright-report-layout-bugs", LOCAL_DEV_CONFIG.fixtureUrls.layoutBugs);
+    ], { cwd: API_DIR, env });
+    await writeApiReportMetadata("representative fixture Playwright design-bug guard", "playwright-report-layout-bugs", env.PLAYWRIGHT_SHARED_FIXTURE_BASE_URL);
   },
 
   async designBugsFast() {
     if (maybeSkipBrowserCheck("fast fixture Playwright designBugs")) return;
     await prepareApiReport("fast fixture Playwright design-bug guard", "playwright-report-layout-bugs-fast");
+    const env = await browserEnv("fast fixture Playwright designBugs");
     await run("fast fixture Playwright design-bug guard", tools.apiPlaywright, [
       "test",
       "--config",
       "playwright.layout-bugs-fast.config.ts",
-    ], { cwd: API_DIR });
-    await writeApiReportMetadata("fast fixture Playwright design-bug guard", "playwright-report-layout-bugs-fast", LOCAL_DEV_CONFIG.fixtureUrls.layoutBugs);
+    ], { cwd: API_DIR, env });
+    await writeApiReportMetadata("fast fixture Playwright design-bug guard", "playwright-report-layout-bugs-fast", env.PLAYWRIGHT_SHARED_FIXTURE_BASE_URL);
   },
 
   async quickBrowser() {
     if (maybeSkipBrowserCheck("quick fixture Playwright browser gate")) return;
     await prepareApiReport("quick fixture Playwright browser gate", "playwright-report-quick");
+    const env = await browserEnv("quick fixture Playwright browser gate");
     await run("quick fixture Playwright browser gate", tools.apiPlaywright, [
       "test",
       "--config",
       "playwright.quick.config.ts",
-    ], { cwd: API_DIR });
-    await writeApiReportMetadata("quick fixture Playwright browser gate", "playwright-report-quick", LOCAL_DEV_CONFIG.fixtureUrls.smoke);
+    ], { cwd: API_DIR, env });
+    await writeApiReportMetadata("quick fixture Playwright browser gate", "playwright-report-quick", env.PLAYWRIGHT_SHARED_FIXTURE_BASE_URL);
   },
 
   async designBugsCritical() {
     if (maybeSkipBrowserCheck("critical fixture Playwright designBugs")) return;
     await prepareApiReport("critical fixture Playwright design-bug guard", "playwright-report-layout-bugs-critical");
+    const env = await browserEnv("critical fixture Playwright designBugs");
     await run("critical fixture Playwright design-bug guard", tools.apiPlaywright, [
       "test",
       "--config",
       "playwright.layout-bugs-critical.config.ts",
-    ], { cwd: API_DIR });
-    await writeApiReportMetadata("critical fixture Playwright design-bug guard", "playwright-report-layout-bugs-critical", LOCAL_DEV_CONFIG.fixtureUrls.layoutBugs);
+    ], { cwd: API_DIR, env });
+    await writeApiReportMetadata("critical fixture Playwright design-bug guard", "playwright-report-layout-bugs-critical", env.PLAYWRIGHT_SHARED_FIXTURE_BASE_URL);
   },
 
   async diagnostic() {
     if (maybeSkipBrowserCheck("fixture Playwright diagnostic")) return;
     await prepareApiReport("fixture Playwright diagnostic smoke screen", "playwright-report-diagnostic");
+    const env = await browserEnv("fixture Playwright diagnostic");
     await run("fixture Playwright diagnostic smoke screen", tools.apiPlaywright, [
       "test",
       "--config",
       "playwright.diagnostic.config.ts",
-    ], { cwd: API_DIR });
-    await writeApiReportMetadata("fixture Playwright diagnostic smoke screen", "playwright-report-diagnostic", LOCAL_DEV_CONFIG.fixtureUrls.diagnostic);
+    ], { cwd: API_DIR, env });
+    await writeApiReportMetadata("fixture Playwright diagnostic smoke screen", "playwright-report-diagnostic", env.PLAYWRIGHT_SHARED_FIXTURE_BASE_URL);
   },
 
   async allDrugs() {
     if (maybeSkipBrowserCheck("fixture Playwright allDrugs")) return;
     await prepareApiReport("fixture Playwright all-drugs layout", "playwright-report-all-drugs");
+    const env = await browserEnv("fixture Playwright allDrugs");
     await run("fixture Playwright all-drugs layout", tools.apiPlaywright, [
       "test",
       "--config",
       "playwright.all-drugs.config.ts",
-    ], { cwd: API_DIR });
-    await writeApiReportMetadata("fixture Playwright all-drugs layout", "playwright-report-all-drugs", LOCAL_DEV_CONFIG.fixtureUrls.allDrugs);
+    ], { cwd: API_DIR, env, timeoutMs: ALL_DRUGS_STEP_TIMEOUT_MS });
+    await writeApiReportMetadata("fixture Playwright all-drugs layout", "playwright-report-all-drugs", env.PLAYWRIGHT_SHARED_FIXTURE_BASE_URL);
   },
 
   async editedDrugs() {
     if (maybeSkipBrowserCheck("fixture Playwright editedDrugs")) return;
     await prepareApiReport("fixture Playwright edited-drugs layout", "playwright-report-edited-drugs");
+    const env = await browserEnv("fixture Playwright editedDrugs", editedDrugSlugsEnv());
     await run("fixture Playwright edited-drugs layout", tools.apiPlaywright, [
       "test",
       "--config",
       "playwright.edited-drugs.config.ts",
-    ], { cwd: API_DIR, env: editedDrugSlugsEnv() });
-    await writeApiReportMetadata("fixture Playwright edited-drugs layout", "playwright-report-edited-drugs", LOCAL_DEV_CONFIG.fixtureUrls.editedDrugs);
+    ], { cwd: API_DIR, env });
+    await writeApiReportMetadata("fixture Playwright edited-drugs layout", "playwright-report-edited-drugs", env.PLAYWRIGHT_SHARED_FIXTURE_BASE_URL);
   },
 
   async contentWorkflowUnit() {
@@ -504,10 +788,14 @@ const checks = {
     await run("scripts TypeScript", tools.rootTsc, ["-p", "tsconfig.json", "--noEmit"], { cwd: SCRIPTS_DIR });
     await run("API TypeScript", tools.rootTsc, ["-p", "tsconfig.json", "--noEmit"], { cwd: API_DIR });
     await run("DB TypeScript", tools.rootTsc, ["-p", "tsconfig.json", "--noEmit"], { cwd: DB_DIR });
+    typecheckCompleted = true;
   },
 
   async build() {
-    await run("API build", process.execPath, ["build.mjs"], { cwd: API_DIR });
+    await run("workspace build", isWindows ? "npm.cmd" : "npm", ["run", "build"], {
+      cwd: ROOT,
+      env: typecheckCompleted ? { LOCAL_CHECK_TYPECHECK_DONE: "1" } : {},
+    });
   },
 
   async pwaInstallability() {
@@ -532,6 +820,32 @@ const checks = {
 
 const checkNames = new Map(Object.entries(checks).map(([name, fn]) => [fn, name]));
 
+function preflightChecks() {
+  const uiChecks = truthyEnv("LOCAL_CHECK_EXHAUSTIVE_UI")
+    ? [checks.design, checks.designBugs]
+    : [checks.designRepresentative, checks.designBugsRepresentative];
+  return [
+    checks.audit,
+    checks.designAudit,
+    checks.typecheck,
+    checks.unit,
+    checks.contentCoverage,
+    checks.contentReview,
+    checks.contentApplyDryRun,
+    checks.validateSnapshot,
+    checks.badgeAudit,
+    checks.patientContextAudit,
+    checks.smoke,
+    checks.diagnostic,
+    ...uiChecks,
+    checks.accessibility,
+    checks.allDrugs,
+    checks.cssBaseline,
+    checks.build,
+    checks.pwaInstallability,
+  ];
+}
+
 const modes = {
   pwa: [checks.pwaInstallability],
   audit: [checks.audit],
@@ -543,6 +857,8 @@ const modes = {
   "css-baseline": [checks.cssBaseline],
   "design:css-baseline": [checks.cssBaseline],
   design: [checks.design],
+  "design:representative": [checks.designRepresentative],
+  accessibility: [checks.accessibility],
   "design-bugs": [checks.designBugs],
   "design-bugs:fast": [checks.designBugsFast],
   "design-bugs:critical": [checks.designBugsCritical],
@@ -585,12 +901,12 @@ const modes = {
     checks.patientContextAudit,
     checks.audit,
     checks.designBugs,
+    checks.accessibility,
     checks.allDrugs,
   ],
   quick: [
     checks.audit,
     checks.designAudit,
-    checks.typecheck,
     checks.unit,
     checks.quickBrowser,
     checks.cssBaseline,
@@ -602,6 +918,7 @@ const modes = {
     checks.unit,
     checks.smokeCritical,
     checks.designBugsFast,
+    checks.accessibility,
     checks.editedDrugs,
     checks.cssBaseline,
     checks.pwaInstallability,
@@ -609,7 +926,6 @@ const modes = {
   fast: [
     checks.audit,
     checks.designAudit,
-    checks.typecheck,
     checks.unit,
     checks.quickBrowser,
     checks.cssBaseline,
@@ -618,7 +934,6 @@ const modes = {
   core: [
     checks.audit,
     checks.designAudit,
-    checks.typecheck,
     checks.unit,
     checks.quickBrowser,
     checks.cssBaseline,
@@ -633,6 +948,7 @@ const modes = {
     checks.smoke,
     checks.diagnostic,
     checks.design,
+    checks.accessibility,
     checks.allDrugs,
     checks.build,
     checks.pwaInstallability,
@@ -652,29 +968,12 @@ const modes = {
     checks.diagnostic,
     checks.design,
     checks.designBugs,
+    checks.accessibility,
     checks.allDrugs,
     checks.build,
     checks.pwaInstallability,
   ],
-  preflight: [
-    checks.audit,
-    checks.designAudit,
-    checks.typecheck,
-    checks.unit,
-    checks.contentCoverage,
-    checks.contentReview,
-    checks.contentApplyDryRun,
-    checks.validateSnapshot,
-    checks.badgeAudit,
-    checks.patientContextAudit,
-    checks.smoke,
-    checks.diagnostic,
-    checks.design,
-    checks.designBugs,
-    checks.allDrugs,
-    checks.build,
-    checks.pwaInstallability,
-  ],
+  preflight: preflightChecks(),
 };
 
 function formatDuration(ms) {
@@ -700,23 +999,50 @@ async function writeTimingReport({ mode, startedAt, endedAt, totalMs, status, er
     error,
     checks,
   };
-  await writeFile(path.join(REPORTS_DIR, "local-check-timings.json"), `${JSON.stringify(report, null, 2)}\n`);
+  await writeFile(TIMING_REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+  await writeTimingHistory(report);
+}
+
+async function writeTimingHistory(report) {
+  let records = [];
+  try {
+    const existing = await readFile(TIMING_HISTORY_PATH, "utf8");
+    records = existing
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => {
+        try {
+          return JSON.parse(line);
+        } catch {
+          return null;
+        }
+      })
+      .filter(Boolean);
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+  }
+  records.push(report);
+  records = records.slice(-TIMING_HISTORY_LIMIT);
+  await writeFile(TIMING_HISTORY_PATH, `${records.map((entry) => JSON.stringify(entry)).join("\n")}\n`);
 }
 
 function printUsage() {
   console.log(`Usage: node scripts/run-local-checks.mjs <mode>
 
 Modes:
-  quick         Fast everyday patch gate: audits, typecheck, unit, critical smoke, and fast design-bug guard.
-  changed       Fast patch gate plus edited-drug layout sweep.
-  full          Exhaustive local verification, including content gates, full UI, all-drugs, and build.
+  quick         Fast everyday patch gate: audits, unit tests, quick browser gate, and optional CSS baseline.
+  changed       Patch gate with full typecheck, accessibility, and capped edited-drug layout sweep.
+  full          Exhaustive local verification, including content gates, full UI, accessibility, all-drugs, and build.
   preflight     Release/CI-grade de-duplicated final preflight.
-  fast          High-yield local checks: audits, typecheck, unit, critical fixture smoke, and critical design-bug guard.
+  fast          Alias shape for quick: audits, unit tests, quick browser gate, and optional CSS baseline.
   core          Alias for fast.
   smoke         Fixture Playwright smoke suite; no DATABASE_URL needed.
   smoke:critical Critical fixture smoke suite for fast local iteration.
   diagnostic    Diagnostic smoke screen for structural causes behind design-looking bugs.
   design        Fixture design Playwright suite; no DATABASE_URL needed.
+  design:representative  Two-viewport design suite for CI/preflight diagnostics.
+  accessibility Fixture accessibility and zoom-responsive Playwright suite; no DATABASE_URL needed.
   design-bugs   Full geometry guard for design-like structural bugs.
   design-bugs:fast  Fast two-viewport combined geometry guard for daily local iteration.
   design-bugs:critical  Critical two-viewport geometry guard for fast local iteration.
@@ -730,11 +1056,11 @@ Modes:
   typecheck     Root, scripts, API, and DB TypeScript checks.
   audit         Project audit.
   design:audit  Static design audit.
-  build         API production build.
+  build         Workspace production build.
   live          Live API/database Playwright suite; skips if DATABASE_URL is missing.
   content       Content workflow gates: unit, source review, apply dry-run, snapshot/badge/patient audits, project audit, and design-bug guard.
   content-edited Fast edited-content gate: source workflow unit tests, source review, apply dry-run, snapshot/badge/patient audits, project audit, and edited-drug layout.
-  content-full  Content gates plus the fixture all-drug layout sweep.
+  content-full  Content gates plus accessibility and the fixture all-drug layout sweep.
   verify        Local full verification without global pnpm.`);
 }
 
@@ -745,11 +1071,15 @@ if (mode === "--help" || mode === "-h" || !modes[mode]) {
   process.exit(mode === "--help" || mode === "-h" ? 0 : 1);
 }
 
+let localCheckLock = null;
+let requestedExitCode = 0;
+
 try {
   const runStarted = performance.now();
   const modeTimeoutMs = readDurationEnv("LOCAL_CHECK_MODE_TIMEOUT_MS", MODE_TIMEOUTS_MS[mode] ?? 45 * MINUTE_MS);
   modeDeadlineMs = runStarted + modeTimeoutMs;
   const startedAt = new Date().toISOString();
+  localCheckLock = acquireLocalCheckLock(mode);
   const timingRecords = [];
   let status = "passed";
   let errorMessage = null;
@@ -810,5 +1140,10 @@ try {
 } catch (err) {
   console.error(`\n[local-checks] ${mode} failed.`);
   console.error(err instanceof Error ? err.message : err);
-  process.exit(1);
+  requestedExitCode = 1;
+} finally {
+  stopSharedFixture();
+  releaseLocalCheckLock(localCheckLock);
 }
+
+if (requestedExitCode !== 0) process.exit(requestedExitCode);

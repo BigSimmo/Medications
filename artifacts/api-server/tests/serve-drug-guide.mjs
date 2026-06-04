@@ -66,6 +66,57 @@ function sendJson(res, statusCode, payload) {
   res.end(JSON.stringify(payload));
 }
 
+function plainSourceText(value) {
+  return String(value || '')
+    .replace(/\*\*(.*?)\*\*/g, '$1')
+    .replace(/!!(.*?)!!/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function sourceRowPlainText(row) {
+  const key = plainSourceText(row?.key || '');
+  const val = plainSourceText(row?.val || '');
+  return key && val ? `${key}: ${val}` : key || val;
+}
+
+function sourceReviewFromDrug(drug) {
+  const sourceSection = (drug.sections || []).find((section) =>
+    section?.type === 'src' || /\bsource/i.test(String(section?.title || ''))
+  );
+  const rows = sourceSection?.rows || [];
+  const fallback = {
+    state: 'missing',
+    confidence: 'unknown',
+    checkedAt: null,
+    checkedAtText: 'Review date not provided',
+    label: 'Source and review date required before clinical use',
+    detail: 'No source review row was found for this medicine.',
+  };
+  if (!rows.length) return fallback;
+
+  const sourceRow = rows.find((row) =>
+    /source\s*(review|check)|review/i.test(String(row?.key || '')) ||
+    /source[- ]?backed|source\s+check|checked|source\s+review|source\s+gap|pending/i.test(String(row?.val || ''))
+  ) || rows[0];
+  const sourceText = sourceRowPlainText(sourceRow);
+  if (!sourceText) return fallback;
+  const dateMatch = sourceText.match(/\b(20\d{2})-(\d{2})-(\d{2})\b/);
+  const checkedAt = dateMatch ? `${dateMatch[1]}-${dateMatch[2]}-${dateMatch[3]}` : null;
+  const checkedAtText = dateMatch ? `Checked ${dateMatch[3]}/${dateMatch[2]}/${dateMatch[1]}` : 'Review date not provided';
+  const caveat = /\b(pending|source\s+gap|source-gap|not\s+supported|do\s+not\s+rely|separately\s+source-reviewed|off-label)\b/i.test(sourceText);
+  const reviewed = /\b(source[- ]?backed|source\s+check|checked|review)\b/i.test(sourceText);
+  const state = caveat ? 'caution' : reviewed ? 'reviewed' : 'unknown';
+  return {
+    state,
+    confidence: state === 'reviewed' ? 'high' : state === 'caution' ? 'caution' : 'unknown',
+    checkedAt,
+    checkedAtText,
+    label: state === 'reviewed' ? 'Source-reviewed entry' : state === 'caution' ? 'Source review caveat' : 'Source status requires review',
+    detail: 'See Sources section for the full source row.',
+  };
+}
+
 function loadFixtureDrugs() {
   if (fixtureDrugs) return fixtureDrugs;
   const raw = fs.readFileSync(SNAPSHOT_PATH, 'utf8');
@@ -75,6 +126,7 @@ function loadFixtureDrugs() {
   }
   fixtureDrugs = parsed.map((drug) => ({
     ...drug,
+    sourceReview: sourceReviewFromDrug(drug),
     indications: Array.isArray(drug.indications) && drug.indications.length > 0
       ? drug.indications
       : (drug.sections || [])

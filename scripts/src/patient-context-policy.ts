@@ -56,17 +56,19 @@ const fallbackSectionSet = new Set<string>(PATIENT_FALLBACK_SECTIONS);
 
 const KW_PREG = ["pregnancy", "pregnant", "category b", "category c", "category d", "category x", "teratogen", "fetal", "foetal", "embryotoxic"];
 const KW_LACT = ["lactation", "breastfeed", "breast-feed", "breast milk", "neonatal"];
-const KW_HEP = ["hepatic", "liver impairment", "child-pugh", "cirrhosis", "hepatotoxic", "hepatic failure"];
+const RE_HEPATIC_PATIENT = /\b(?:hepatic|liver)\s+(?:impairment|failure|disease|dysfunction)|\bsevere\s+hepatic\b|\bchild-pugh\b|\bcirrhosis\b|\bhepatotoxic\b/i;
 const RE_ELDERLY = /elderly|geriatric|frail|older\s+adult/i;
 const RE_PAEDS = /\bpaediatric\b|\bpediatric\b|\bchildren\b|\bneonates?\b|\bneonatal\b|\binfants?\b/i;
-const RE_PCN = /penicillin|amoxicillin|ampicillin|[βb][- ]?lactam|cephalosporin\s+cross|cross[- ]?react/i;
+const RE_PCN = /penicillin|amoxicillin|ampicillin|[βb][- ]?lactam|cephalosporin\s+cross/i;
 const RE_SULFA = /sulfa|sulfonamide|cotrimoxazole|co-trimoxazole|tmp[- ]?smx/i;
-const RE_NSAID = /nsaid|aspirin|ibuprofen|naproxen|cox[- ]?[12]|cyclo-?oxygenase|anti-?inflammatory/i;
+const RE_NSAID_ALLERGY = /(?:nsaid|aspirin|ibuprofen|naproxen|cox[- ]?[12]|cyclo-?oxygenase|anti-?inflammatory).{0,42}(?:allerg|hypersensitiv|intoleran|anaphyl|urticaria|bronchospasm)|(?:allerg|hypersensitiv|intoleran|anaphyl|urticaria|bronchospasm).{0,42}(?:nsaid|aspirin|ibuprofen|naproxen|cox[- ]?[12]|cyclo-?oxygenase|anti-?inflammatory)/i;
 const RE_CEPH = /cephalosporin|cefazolin|cephalexin|ceftriaxone|cefoxitin|cefuroxime|cephalothin/i;
 const RE_MACRO = /macrolide|azithromycin|erythromycin|clarithromycin|roxithromycin/i;
 const RE_FLUORO = /fluoroquinolone|ciprofloxacin|levofloxacin|moxifloxacin|norfloxacin/i;
 const RE_QT = /\bqtc?\b|torsades?|torsade de pointes|qt\s*prolong/i;
 const RE_NO_RENAL_ACTION = /\b(no|not)\s+(renal\s+)?dose\s+adjust|safe\s+in\s+renal|no\s+adjustment/i;
+const RE_NEGATED_HEPATIC = /\bnot\s+(?:liver|hepatic)\s+(?:failure|disease|impairment)|\bis\s+not\s+liver\s+failure/i;
+const RE_SAFE_INFO_ROW = /^\s*(safe|none|minimal|low)\b|relative\s+(?:hepatic|renal|pregnancy|lactation|paediatric)\s+safety/i;
 
 export function isPatientMetadata(value: unknown): value is PatientMetadata {
   if (!value || typeof value !== "object") return false;
@@ -123,7 +125,7 @@ export function inferPatientMetadata(sectionType: string, row: DrugRowLike): Inf
   }
   if (KW_PREG.some((keyword) => text.includes(keyword))) factors.add("pregnancy");
   if (KW_LACT.some((keyword) => text.includes(keyword))) factors.add("lactation");
-  if (KW_HEP.some((keyword) => text.includes(keyword))) factors.add("hepatic");
+  if (!RE_NEGATED_HEPATIC.test(text) && RE_HEPATIC_PATIENT.test(text)) factors.add("hepatic");
   if (RE_ELDERLY.test(text)) {
     factors.add("elderly");
     match = { ...(match ?? {}), age: { gte: 65 } };
@@ -138,16 +140,21 @@ export function inferPatientMetadata(sectionType: string, row: DrugRowLike): Inf
   }
   if (RE_PCN.test(text)) factors.add("allergy-pcn");
   if (RE_SULFA.test(text)) factors.add("allergy-sulfa");
-  if (RE_NSAID.test(text)) factors.add("allergy-nsaid");
+  if (RE_NSAID_ALLERGY.test(text)) factors.add("allergy-nsaid");
   if (RE_CEPH.test(text)) factors.add("allergy-ceph");
   if (RE_MACRO.test(text)) factors.add("allergy-macrolide");
   if (RE_FLUORO.test(text)) factors.add("allergy-fluoro");
 
   if (factors.size === 0) return null;
-  const severity: PatientSeverity = sectionType === "contra" || [...factors].some((factor) => factor.startsWith("allergy-"))
+  const safeInfo = RE_SAFE_INFO_ROW.test(`${row.val || ""} ${row.key || ""}`.trim());
+  const severity: PatientSeverity = safeInfo
+    ? "info"
+    : sectionType === "contra" || [...factors].some((factor) => factor.startsWith("allergy-"))
     ? "danger"
     : "caution";
-  const action: PatientAction = sectionType === "contra"
+  const action: PatientAction = safeInfo
+    ? "info"
+    : sectionType === "contra"
     ? "contraindication"
     : factors.has("renal") || factors.has("hepatic") || factors.has("elderly") || factors.has("paediatric")
       ? "dose-adjust"

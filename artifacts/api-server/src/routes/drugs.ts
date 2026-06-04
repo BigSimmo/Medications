@@ -1,17 +1,17 @@
-import { Router, type IRouter, type Response } from "express";
+import { Router, type IRouter, type RequestHandler, type Response } from "express";
 
 import { requireApiKey } from "../middlewares/auth";
 import { sendValidatedError, sendValidatedJson, validateRequest } from "../middlewares/validation";
 import {
-  drugCreateSchema,
   apiErrorResponseSchema,
+  drugCreateSchema,
   drugIdParamsSchema,
   drugUpdateSchema,
-  numericDrugIdParamsSchema,
-  getDrugsResponseSchema,
+  drugWriteResultSchema,
   getDrugCategoriesResponseSchema,
   getDrugResponseSchema,
-  drugWriteResultSchema,
+  getDrugsResponseSchema,
+  numericDrugIdParamsSchema,
   type DrugCreateRequest,
   type DrugIdParams,
   type DrugNumericIdParams,
@@ -41,6 +41,15 @@ function setDrugCacheHeaders(res: Response, drugId: number): void {
   res.set("Cache-Tag", surrogateKey);
   res.set("Surrogate-Control", "no-store");
 }
+
+const rejectMalformedNumericPrefixId: RequestHandler = (req, res, next) => {
+  const { id } = req.params as DrugIdParams;
+  if (/^\d+\D/.test(id)) {
+    sendValidatedError(res, apiErrorResponseSchema, { error: "Drug id must be a numeric value" }, 400);
+    return;
+  }
+  next();
+};
 
 router.get("/drugs", async (req, res) => {
   try {
@@ -75,6 +84,7 @@ router.get(
   validateRequest("params", drugIdParamsSchema),
   async (req, res) => {
     const { id } = req.params as DrugIdParams;
+
     try {
       const drug = await getDrugByIdentifier(id);
       if (!drug) {
@@ -116,6 +126,8 @@ router.post(
 router.put(
   "/drugs/:id",
   requireApiKey,
+  validateRequest("params", drugIdParamsSchema),
+  rejectMalformedNumericPrefixId,
   validateRequest("params", numericDrugIdParamsSchema),
   validateRequest("body", drugUpdateSchema),
   async (req, res) => {
@@ -144,10 +156,13 @@ router.put(
 router.delete(
   "/drugs/:id",
   requireApiKey,
+  validateRequest("params", drugIdParamsSchema),
+  rejectMalformedNumericPrefixId,
   validateRequest("params", numericDrugIdParamsSchema),
   async (req, res) => {
     const { id } = req.params as DrugNumericIdParams;
     const drugId = Number.parseInt(id, 10);
+
     try {
       const deleted = await deleteDrugById(drugId);
       if (!deleted) {

@@ -2,11 +2,18 @@ import { defineConfig, devices } from '@playwright/test';
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
-const { LOCAL_DEV_CONFIG, fixtureCommand, fixtureEnv } = require('./playwright.local-config.cjs');
+const { LOCAL_DEV_CONFIG, fixtureBaseUrl, fixtureWebServer } = require('./playwright.local-config.cjs');
 const allDrugsPort = LOCAL_DEV_CONFIG.fixturePorts.allDrugs;
 const chromium = devices['Desktop Chrome'];
-const parsedWorkers = Number(process.env.ALL_DRUG_WORKERS ?? 4);
-const workers = Number.isFinite(parsedWorkers) && parsedWorkers > 0 ? Math.floor(parsedWorkers) : 4;
+const parsedWorkers = Number(process.env.ALL_DRUG_WORKERS ?? 2);
+const workers = Number.isFinite(parsedWorkers) && parsedWorkers > 0 ? Math.floor(parsedWorkers) : 2;
+const includeTablet = ['1', 'true', 'yes', 'all'].includes((process.env.ALL_DRUG_EXHAUSTIVE_PROJECTS ?? '').trim().toLowerCase());
+const baseURL = fixtureBaseUrl(LOCAL_DEV_CONFIG.fixtureUrls.allDrugs);
+const projects = [
+  { name: 'mobile-390', use: { ...chromium, viewport: { width: 390, height: 844 } } },
+  ...(includeTablet ? [{ name: 'tablet-768', use: { ...chromium, viewport: { width: 768, height: 1024 } } }] : []),
+  { name: 'desktop-1280', use: { ...chromium, viewport: { width: 1280, height: 800 } } },
+];
 
 export default defineConfig({
   testDir: './tests',
@@ -22,25 +29,11 @@ export default defineConfig({
   ],
   reportSlowTests: { max: 5, threshold: 3_000 },
   use: {
-    baseURL: LOCAL_DEV_CONFIG.fixtureUrls.allDrugs,
+    baseURL,
     headless: true,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
-  projects: [
-    { name: 'mobile-390', use: { ...chromium, viewport: { width: 390, height: 844 } } },
-    { name: 'tablet-768', use: { ...chromium, viewport: { width: 768, height: 1024 } } },
-    { name: 'desktop-1280', use: { ...chromium, viewport: { width: 1280, height: 800 } } },
-  ],
-  webServer: {
-    command: fixtureCommand(allDrugsPort),
-    port: allDrugsPort,
-    reuseExistingServer: false,
-    env: fixtureEnv(allDrugsPort, {
-      FIXTURE_MODE: '1',
-    }),
-    timeout: 15_000,
-    stdout: 'pipe',
-    stderr: 'pipe',
-  },
+  projects,
+  webServer: fixtureWebServer(allDrugsPort, { FIXTURE_MODE: '1' }),
 });

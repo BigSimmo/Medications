@@ -15,9 +15,9 @@ try {
   & $StartProjectDev
 
   if ([string]::IsNullOrWhiteSpace($Slug)) {
-    & $ShowAppLink
+    & $ShowAppLink -TrustRecentVerification
   } else {
-    & $ShowAppLink -Slug $Slug
+    & $ShowAppLink -Slug $Slug -TrustRecentVerification
   }
 }
 finally {

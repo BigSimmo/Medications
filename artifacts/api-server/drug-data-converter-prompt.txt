@@ -951,21 +951,21 @@ Use `UNSCHEDULED` only when the source supports general-sale / non-scheduled sta
 <!-- AUTO:SECTIONS:START -->
   Code     Nav label             Notes
   --------  --------------------   ----------------------------------------
-  summary  Summary               ALWAYS first. Auto-expanded. Renders a "Start Here" badge. Standard 4 rows: Overview, Maximum Dose, Clinical Focus, Bottom Line.
-  risk     Risk Profile          Severity-pill + warn-row eligible.
-  dose     Dosing                Dose-changing safety instructions may use severity pills, especially renal/hepatic/elderly/paediatric/max-dose instructions.
+  summary  Start here            ALWAYS first. Auto-expanded. Renders a "Start Here" badge. Standard 4 rows: Overview, Maximum Dose, Clinical Focus, Bottom Line.
+  risk     Safety                Severity-pill + warn-row eligible.
+  dose     Dose                  Dose-changing safety instructions may use severity pills, especially renal/hepatic/elderly/paediatric/max-dose instructions.
   form     Formulation
   ind      Indications           Rows MAY carry tags ["PBS"|"TGA"|"OFF"].
-  contra   Contraindications     Severity-pill + warn-row eligible.
+  contra   Safety                Severity-pill + warn-row eligible.
   inter    Interactions          Severity-pill + warn-row eligible.
-  mon      Monitoring            Severity-pill + warn-row eligible.
-  pearl    Clinical Pearls       Pearl icon prefixed.
+  mon      Monitor               Severity-pill + warn-row eligible.
+  pearl    Counsel               Pearl icon prefixed.
   evid     Mechanism
   spec     Special Populations   Severity-pill + warn-row eligible.
   sel      Best Uses
   comp     Pros & Cons
-  safe     Class Safety          Severity-pill + warn-row eligible. Optional, only for high-risk classes (LAIs, clozapine, MAOIs, OST opioids, lithium, insulin, anticoagulants).
-  src      Sources               Always include if Source Notes provided.
+  safe     Safety                Severity-pill + warn-row eligible. Optional, only for high-risk classes (LAIs, clozapine, MAOIs, OST opioids, lithium, insulin, anticoagulants).
+  src      Verify                Always include if Source Notes provided.
 <!-- AUTO:SECTIONS:END -->
 
 ────────────────────────────────────────────────────────────────────────────────

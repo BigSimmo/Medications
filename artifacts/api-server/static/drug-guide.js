@@ -11,6 +11,10 @@ const drugGuideCore = globalThis.drugGuideCore;
 if (!drugGuideCore) {
   throw new Error("drug-guide-core.js must be loaded before drug-guide.js");
 }
+const drugGuideProvenance = globalThis.DrugGuideProvenance;
+if (!drugGuideProvenance) {
+  throw new Error("drug-guide-provenance.js must be loaded before drug-guide.js");
+}
 const {
   escHtml,
   slugify,
@@ -18,6 +22,9 @@ const {
   sanitizeCssColor,
   renderAppState,
 } = drugGuideCore;
+const {
+  getDrugProvenance,
+} = drugGuideProvenance;
 
 const parseMarkdown = (s) => s ? s.replace(/\*\*(.*?)\*\*/g, "<b>$1</b>").replace(/!!(.*?)!!/g, "<strong class='text-rose-600'>$1</strong>") : "";
 
@@ -243,17 +250,18 @@ const checkEgfrRelevance = (text, egfr) => {
 // fallbacks keep older rows useful without highlighting source/prose sections.
 const PC_KW_PREG    = ['pregnancy','pregnant','category b','category c','category d','category x','teratogen','fetal','foetal','embryotoxic'];
 const PC_KW_LACT    = ['lactation','breastfeed','breast-feed','breast milk','neonatal'];
-const PC_KW_HEP     = ['hepatic','liver impairment','child-pugh','cirrhosis','hepatotoxic','hepatic failure'];
+const PC_RE_HEPATIC_PATIENT = /\b(?:hepatic|liver)\s+(?:impairment|failure|disease|dysfunction)|\bsevere\s+hepatic\b|\bchild-pugh\b|\bcirrhosis\b|\bhepatotoxic\b/i;
 const PC_RE_ELDERLY = /elderly|geriatric|frail|older\s+adult/i;
 const PC_RE_PAEDS   = /\bpaediatric\b|\bpediatric\b|\bchildren\b|\bneonates?\b|\bneonatal\b|\binfants?\b/i;
-const PC_RE_PCN     = /penicillin|amoxicillin|ampicillin|[βb][- ]?lactam|cephalosporin\s+cross|cross[- ]?react/i;
+const PC_RE_PCN     = /penicillin|amoxicillin|ampicillin|[βb][- ]?lactam|cephalosporin\s+cross/i;
 const PC_RE_SULFA   = /sulfa|sulfonamide|cotrimoxazole|co-trimoxazole|tmp[- ]?smx/i;
-const PC_RE_NSAID   = /nsaid|aspirin|ibuprofen|naproxen|cox[- ]?[12]|cyclo-?oxygenase|anti-?inflammatory/i;
+const PC_RE_NSAID   = /(?:nsaid|aspirin|ibuprofen|naproxen|cox[- ]?[12]|cyclo-?oxygenase|anti-?inflammatory).{0,42}(?:allerg|hypersensitiv|intoleran|anaphyl|urticaria|bronchospasm)|(?:allerg|hypersensitiv|intoleran|anaphyl|urticaria|bronchospasm).{0,42}(?:nsaid|aspirin|ibuprofen|naproxen|cox[- ]?[12]|cyclo-?oxygenase|anti-?inflammatory)/i;
 const PC_RE_CEPH    = /cephalosporin|cefazolin|cephalexin|ceftriaxone|cefoxitin|cefuroxime|cephalothin/i;
 const PC_RE_MACRO   = /macrolide|azithromycin|erythromycin|clarithromycin|roxithromycin/i;
 const PC_RE_FLUORO  = /fluoroquinolone|ciprofloxacin|levofloxacin|moxifloxacin|norfloxacin/i;
 const PC_RE_QT      = /\bqtc?\b|torsades?|torsade de pointes|qt\s*prolong/i;
 const PC_RE_NO_RENAL_ACTION = /\b(no|not)\s+(renal\s+)?dose\s+adjust|safe\s+in\s+renal|no\s+adjustment/i;
+const PC_RE_NEGATED_HEPATIC = /\bnot\s+(?:liver|hepatic)\s+(?:failure|disease|impairment)|\bis\s+not\s+liver\s+failure/i;
 
 const PC_DECISION_FALLBACK_TYPES = new Set(['contra', 'risk', 'mon', 'spec']);
 const PC_ALLOWED_FACTORS = new Set([
@@ -418,10 +426,12 @@ const patientFactorDisplay = (factor, ctxInfo) => {
 
 const PATIENT_FALLBACK_NOTE = 'Inferred text match. Verify against the full row before using.';
 
-const makePatientAlert = ({ factor, row, sec, secIndex, rowIndex, severity, action, source, ctxInfo }) => {
+const makePatientAlert = ({ factor, row, sec, secIndex, rowIndex, severity, action, source, ctxInfo, note }) => {
   const factorLabel = patientFactorDisplay(factor, ctxInfo);
   const actionLabel = PC_ACTION_LABEL[action] || 'Relevant';
   const label = factor === 'renal' ? factorLabel : factorLabel;
+  const whyText = source === 'fallback' ? PATIENT_FALLBACK_NOTE : (note || 'Matched structured patient metadata on this row.');
+  const rowReference = `${sec.title || SEC_NAV_LABELS[sec.type] || sec.type} / ${row.key}`;
   return {
     severity,
     factor,
@@ -433,6 +443,8 @@ const makePatientAlert = ({ factor, row, sec, secIndex, rowIndex, severity, acti
     sectionTitle: sec.title,
     secIndex,
     rowIndex,
+    whyText,
+    rowReference,
     verificationText: source === 'fallback' ? PATIENT_FALLBACK_NOTE : '',
   };
 };
@@ -444,7 +456,7 @@ const getMetadataPatientAlerts = (row, sec, secIndex, rowIndex, ctxInfo) => {
   const severity = PC_ALLOWED_SEVERITIES.has(meta.severity) ? meta.severity : 'caution';
   return meta.factors
     .filter((factor) => PC_ALLOWED_FACTORS.has(factor) && patientFactorMatches(factor, meta.match, ctxInfo))
-    .map((factor) => makePatientAlert({ factor, row, sec, secIndex, rowIndex, severity, action, source: 'metadata', ctxInfo }));
+    .map((factor) => makePatientAlert({ factor, row, sec, secIndex, rowIndex, severity, action, source: 'metadata', ctxInfo, note: meta.note }));
 };
 
 const getFallbackPatientAlerts = (row, sec, secIndex, rowIndex, ctxInfo) => {
@@ -458,7 +470,7 @@ const getFallbackPatientAlerts = (row, sec, secIndex, rowIndex, ctxInfo) => {
   if (ctxInfo.renalMetric != null && !PC_RE_NO_RENAL_ACTION.test(txt) && checkEgfrRelevance(txt, ctxInfo.renalMetric)) add('renal');
   if (ctxInfo.pregnancy === 'pregnant' && PC_KW_PREG.some(k => txt.includes(k))) add('pregnancy');
   if (ctxInfo.pregnancy === 'lactating' && PC_KW_LACT.some(k => txt.includes(k))) add('lactation');
-  if (ctxInfo.hepatic !== 'normal' && PC_KW_HEP.some(k => txt.includes(k))) add('hepatic');
+  if (ctxInfo.hepatic !== 'normal' && !PC_RE_NEGATED_HEPATIC.test(txt) && PC_RE_HEPATIC_PATIENT.test(txt)) add('hepatic');
   if (ctxInfo.allergies.includes('pcn') && PC_RE_PCN.test(txt)) add('allergy-pcn', 'danger', 'contraindication');
   if (ctxInfo.allergies.includes('sulfa') && PC_RE_SULFA.test(txt)) add('allergy-sulfa', 'danger', 'contraindication');
   if (ctxInfo.allergies.includes('nsaid') && PC_RE_NSAID.test(txt)) add('allergy-nsaid', 'danger', 'contraindication');
@@ -492,61 +504,6 @@ const getPatientAlerts = (drug, ctx) => {
     });
   });
   return alerts;
-};
-
-const plainProvenanceText = (value) => String(value || '')
-  .replace(/\*\*(.*?)\*\*/g, '$1')
-  .replace(/!!(.*?)!!/g, '$1')
-  .replace(/\s+/g, ' ')
-  .trim();
-
-const sourceRowPlainText = (row) => {
-  const key = plainProvenanceText(row?.key || '');
-  const val = plainProvenanceText(row?.val || '');
-  return key && val ? `${key}: ${val}` : key || val;
-};
-
-const formatAustralianDate = (yyyy, mm, dd) => `${dd}/${mm}/${yyyy}`;
-
-const getDrugProvenance = (drug) => {
-  const fallback = {
-    state: 'missing',
-    status: 'Source and review date required before clinical use',
-    reviewDateText: 'Review date not provided',
-    detail: 'No source review row was found for this medicine.',
-  };
-  const sourceSection = (drug?.sections || []).find(sec =>
-    sec?.type === 'src' || /\bsource/i.test(String(sec?.title || ''))
-  );
-  const rows = sourceSection?.rows || [];
-  if (!rows.length) return fallback;
-
-  const sourceRow = rows.find(row =>
-    /source\s*(review|check)|review/i.test(String(row?.key || '')) ||
-    /source[- ]?backed|source\s+check|checked|source\s+review|source\s+gap|pending/i.test(String(row?.val || ''))
-  ) || rows[0];
-  const sourceText = sourceRowPlainText(sourceRow);
-  if (!sourceText) return fallback;
-
-  const dateMatch = sourceText.match(/\b(20\d{2})-(\d{2})-(\d{2})\b/);
-  const reviewDateText = dateMatch
-    ? `Checked ${formatAustralianDate(dateMatch[1], dateMatch[2], dateMatch[3])}`
-    : 'Review date not provided';
-  const caveat = /\b(pending|source\s+gap|source-gap|not\s+supported|do\s+not\s+rely|separately\s+source-reviewed|off-label)\b/i.test(sourceText);
-  const reviewed = /\b(source[- ]?backed|source\s+check|checked|review)\b/i.test(sourceText);
-  const state = caveat ? 'caution' : reviewed ? 'reviewed' : 'unknown';
-  const status = state === 'reviewed'
-    ? 'Source-reviewed entry'
-    : state === 'caution'
-      ? 'Source review caveat'
-      : 'Source status requires review';
-
-  return {
-    state,
-    status,
-    reviewDateText,
-    detail: 'See Sources section for the full source row.',
-  };
 };
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -863,8 +820,8 @@ if (typeof document !== 'undefined') (() => {
   const C_FGA = "#2563eb", C_SGA = "#059669", C_LAI = "#0d9488", C_MOOD = "#0891b2", C_AD = "#7c3aed", C_SED = "#6366f1", C_ADJ = "#d97706", C_EMERG = "#e11d48", C_MED = "#475569", C_INFECT = "#ea580c", C_ANALGESIA = "#be123c", C_CV = "#0284c7", C_GI = "#b45309", C_ENDO = "#16a34a", C_NUTRI = "#0891b2";
 
   const SEC_CLS = {summary:"summary", risk:"risk", dose:"dose", form:"form", ind:"ind", contra:"contra", inter:"inter", mon:"mon", pearl:"pearl", evid:"evid", spec:"spec", sel:"sel", comp:"comp", safe:"safe", src:"src"};
-  const SEC_NAV_LABELS = {summary:'Summary', dose:'Dosing', form:'Formulation', ind:'Indications', evid:'Mechanism', risk:'Risk Profile', contra:'Contraindications', inter:'Interactions', mon:'Monitoring', pearl:'Clinical Pearls', spec:'Special Populations', sel:'Best Uses', comp:'Pros & Cons', safe:'Class Safety', src:'Sources'};
-  const SEC_NAV_SHORT_LABELS = {summary:'Summary', dose:'Dosing', form:'Formulation', ind:'Indications', evid:'Mechanism', risk:'Risk', contra:'Contra', inter:'Interactions', mon:'Monitoring', pearl:'Pearls', spec:'Special', sel:'Best Uses', comp:'Pros & Cons', safe:'Safety', src:'Sources'};
+  const SEC_NAV_LABELS = {summary:'Start here', dose:'Dose', form:'Formulation', ind:'Indications', evid:'Mechanism', risk:'Safety', contra:'Safety', inter:'Interactions', mon:'Monitor', pearl:'Counsel', spec:'Special Populations', sel:'Best Uses', comp:'Pros & Cons', safe:'Safety', src:'Verify'};
+  const SEC_NAV_SHORT_LABELS = {summary:'Start', dose:'Dose', form:'Form', ind:'Indications', evid:'Mechanism', risk:'Safety', contra:'Safety', inter:'Interactions', mon:'Monitor', pearl:'Counsel', spec:'Special', sel:'Best Uses', comp:'Pros & Cons', safe:'Safety', src:'Verify'};
   const SEC_ICONS = {
     summary: `<svg class="sec-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="10" height="12" rx="1.5"/><line x1="6" y1="6" x2="10" y2="6"/><line x1="6" y1="9" x2="10" y2="9"/><line x1="6" y1="12" x2="8.5" y2="12"/></svg>`,
     dose:    `<svg class="sec-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2l4 4-7 7-4-4z"/><line x1="2" y1="14" x2="4.5" y2="11.5"/><line x1="11.5" y1="1" x2="15" y2="4.5"/><line x1="6.5" y1="6" x2="10" y2="9.5"/></svg>`,
@@ -905,19 +862,15 @@ if (typeof document !== 'undefined') (() => {
     return key && val ? `${key}: ${val}` : key || val;
   };
 
-  const sectionPlainText = (sec) => {
-    if (!sec) return '';
-    const rows = (sec.rows || []).map(rowPlainText).filter(Boolean);
-    return [`${sec.title || SEC_NAV_LABELS[sec.type] || sec.type}`, ...rows].join('\n');
-  };
-
-  const renderDrugProvenance = (drug) => {
+  const sourceReviewBadgeHtml = (drug) => {
     const provenance = getDrugProvenance(drug);
-    return `<div class="drug-provenance drug-provenance-${escHtml(provenance.state)}" role="note" aria-label="Source review status">
-      <span class="drug-provenance-status">${escHtml(provenance.status)}</span>
-      <span class="drug-provenance-date">${escHtml(provenance.reviewDateText)}</span>
-      <span class="drug-provenance-detail">${escHtml(provenance.detail)}</span>
-    </div>`;
+    if (!provenance) return '';
+    const confidence = provenance.confidence || (provenance.state === 'reviewed' ? 'high' : provenance.state === 'caution' ? 'caution' : 'unknown');
+    const confidenceLabel = confidence === 'high' ? 'High confidence' : confidence === 'caution' ? 'Caution' : 'Unverified';
+    const checkedAtText = provenance.checkedAtText || provenance.reviewDateText || 'Review date not provided';
+    const shortDate = checkedAtText.replace(/^Checked\s+/i, '');
+    const title = `${provenance.label || provenance.status || 'Source status'} · ${checkedAtText}`;
+    return `<div class="nav-source-row" title="${escHtml(title)}"><span class="nav-source-badge nav-source-${escHtml(provenance.state)}">${escHtml(confidenceLabel)}</span><span class="nav-source-date">${escHtml(shortDate)}</span></div>`;
   };
 
   const renderCopyButton = (text, label = 'Copy', extraClass = '') => {
@@ -966,22 +919,29 @@ if (typeof document !== 'undefined') (() => {
 
   const buildClinicalSnapshotItems = (drug) => {
     const items = [];
+    const usedTargets = new Set();
     const addFromTask = (label, sectionTypes) => {
       const match = getFirstSection(drug, sectionTypes);
       const row = getPriorityRow(match?.section);
       const text = rowPlainText(row);
       if (match && text) {
+        const rowIndex = Math.max(0, match.section.rows.indexOf(row));
+        const targetKey = `${match.index}:${rowIndex}`;
+        if (usedTargets.has(targetKey)) return;
+        usedTargets.add(targetKey);
         items.push({
           label,
           sectionTitle: match.section.title,
           sectionType: match.section.type,
           sectionIndex: match.index,
+          rowIndex,
           text,
         });
       }
     };
-    addFromTask('Prescribe', ['dose', 'form']);
-    addFromTask('Check safety', ['contra', 'risk', 'inter', 'safe', 'spec']);
+    addFromTask('Can prescribe?', ['contra', 'safe', 'spec', 'ind']);
+    addFromTask('Dose', ['dose', 'form']);
+    addFromTask('Avoid', ['risk', 'contra', 'inter', 'safe', 'spec']);
     addFromTask('Monitor', ['mon']);
     return items.slice(0, 4);
   };
@@ -1028,13 +988,24 @@ if (typeof document !== 'undefined') (() => {
     ? drug.quick.filter(q => q && (q.label || q.value))
     : [];
 
-  const quickCardPlainText = (drug) => {
+  const prescribingCheckPlainText = (drug, alerts = []) => {
+    if (!drug) return '';
+    const provenance = getDrugProvenance(drug);
     const rows = getQuickRows(drug).map(q => `${plainClinicalText(q.label)}: ${plainClinicalText(q.value)}`.trim()).filter(Boolean);
-    if (!rows.length) return '';
+    const patientRows = alerts.length
+      ? alerts.slice(0, 8).map(alert => `${plainClinicalText(alert.label || alert.factor)}: ${plainClinicalText(alert.text.replace(/^.*?—\s*/, ''))} (${plainClinicalText(alert.rowReference || alert.sectionTitle || 'source row')})`)
+      : ['No active patient-context matches.'];
     return [
-      `${drug.name} - Quick prescribing card`,
-      ...rows,
-      'Review the full medication sections before prescribing.',
+      `${drug.name} - Prescribing check`,
+      `Source status: ${plainClinicalText(provenance.label || provenance.status)}; ${plainClinicalText(provenance.checkedAtText || provenance.reviewDateText)}; confidence ${plainClinicalText(provenance.confidence || 'unknown')}`,
+      '',
+      'Quick prescribing rows:',
+      ...(rows.length ? rows : ['No quick prescribing rows available.']),
+      '',
+      'Patient-context matches:',
+      ...patientRows,
+      '',
+      'Local review aid only. Review full sections before prescribing.',
     ].join('\n');
   };
 
@@ -1048,23 +1019,156 @@ if (typeof document !== 'undefined') (() => {
     </div>`
   ).join("");
 
-  const renderQuickPrescribingLauncher = (drug) => {
+  const getInlineQuickRows = (drug) => {
     const rows = getQuickRows(drug);
+    if (!rows.length) return [];
+    const selected = [];
+    const hasRow = (row) => selected.includes(row);
+    const addByLabel = (pattern) => {
+      const match = rows.find(row => !hasRow(row) && pattern.test(String(row.label || '')));
+      if (match) selected.push(match);
+    };
+    [
+      /class\s*&?\s*role|class|role/i,
+      /route|formulation/i,
+      /usual.*dose|dose.*max|max/i,
+      /avoid|caution|contra/i,
+      /monitor/i,
+    ].forEach(addByLabel);
+    rows.forEach(row => {
+      if (selected.length >= 5 || hasRow(row)) return;
+      if (/(dose|route|form|avoid|caution|contra|monitor|risk|interaction)/i.test(String(row.label || row.value || ''))) {
+        selected.push(row);
+      }
+    });
+    rows.forEach(row => {
+      if (selected.length < 5 && !hasRow(row)) selected.push(row);
+    });
+    return selected.slice(0, 5);
+  };
+
+  const renderInlineQuickPrescribing = (drug) => {
+    const rows = getInlineQuickRows(drug);
     if (!rows.length) return '';
-    const highlights = rows.slice(0, 3).map(q =>
-      `<span class="quick-launch-chip">${escHtml(q.label)}</span>`
-    ).join('');
-    return `<section class="quick-prescribing-launch" style="--accent:${escHtml(drug.accent)}" aria-label="Quick prescribing card">
-      <button type="button" class="quick-prescribing-open" data-action="open-quick-prescribing" aria-haspopup="dialog" aria-expanded="false" aria-controls="quickPrescribingPanel">
-        <span class="quick-launch-icon" aria-hidden="true">${jumpIconSVG}</span>
-        <span class="quick-launch-main">
-          <span class="quick-launch-kicker">Prescribing</span>
-          <span class="quick-launch-title">Quick prescribing</span>
-          <span class="quick-launch-subtitle">Existing rows only. Review full sections.</span>
-        </span>
-        <span class="quick-launch-meta" aria-hidden="true">${highlights}</span>
-      </button>
+    const copyText = prescribingCheckPlainText(drug, getCurrentPatientAlerts());
+    const rowsHtml = rows.map(q => `
+      <div class="inline-quick-row">
+        <div class="inline-quick-label">${escHtml(q.label)}</div>
+        <div class="inline-quick-value">${formatClinicalText(q.value, "quick")}</div>
+        ${renderCopyButton(`${q.label}: ${q.value}`, `Copy ${q.label}`, 'cell-copy inline-quick-copy')}
+      </div>`).join('');
+    return `<section class="inline-quick-prescribing" style="--accent:${escHtml(drug.accent)}" aria-label="Inline quick prescribing">
+      <div class="decision-card-head">
+        <div>
+          <div class="decision-card-kicker">Prescribing</div>
+          <div class="decision-card-title">Quick prescribing</div>
+        </div>
+        ${renderCopyButton(copyText, 'Copy prescribing check', 'inline-quick-copy-card')}
+      </div>
+      <div class="inline-quick-grid">${rowsHtml}</div>
+      <button type="button" class="decision-link-btn" data-action="open-quick-prescribing" aria-haspopup="dialog" aria-expanded="false" aria-controls="quickPrescribingPanel">Full rapid reference</button>
     </section>`;
+  };
+
+  const renderSourceStatusCard = (drug) => {
+    const provenance = getDrugProvenance(drug);
+    const label = provenance.label || provenance.status || 'Source status requires review';
+    const checkedAtText = provenance.checkedAtText || provenance.reviewDateText || 'Review date not provided';
+    const confidence = provenance.confidence || (provenance.state === 'reviewed' ? 'high' : provenance.state === 'caution' ? 'caution' : 'unknown');
+    const confidenceLabel = confidence === 'high' ? 'Confidence: high' : confidence === 'caution' ? 'Confidence: caution' : 'Confidence: unknown';
+    const srcIndex = getFirstSectionIndex(drug, ['src']);
+    const sourceJump = srcIndex >= 0
+      ? `<button type="button" class="source-status-jump pa-section-link" data-sec-type="src" data-sec-idx="${srcIndex}">Sources<span aria-hidden="true">↓</span></button>`
+      : '';
+    return `<section class="source-status-card drug-provenance-${escHtml(provenance.state)}" role="note" aria-label="Source review status">
+      <div class="source-status-main">
+        <span class="source-status-label">${escHtml(label)}</span>
+        <span class="source-status-meta">${escHtml(checkedAtText)} · ${escHtml(confidenceLabel)}</span>
+      </div>
+      ${sourceJump}
+    </section>`;
+  };
+
+  const getPatientContextChips = () => {
+    const ctx = normalizePatientContext(patientCtx);
+    const chips = [];
+    if (ctx.age != null) chips.push(`${Math.round(ctx.age)} years`);
+    if (ctx.weight != null) chips.push(`${ctx.weight} kg`);
+    if (ctx.sex) chips.push(ctx.sex === 'm' ? 'Male' : 'Female');
+    if (ctx.manualEgfr != null) chips.push(`eGFR ${Math.round(ctx.manualEgfr)}`);
+    else if (ctx.crcl != null) chips.push(`CrCl ${Math.round(ctx.crcl)}`);
+    else if (ctx.scr != null) chips.push(`SCr ${Math.round(ctx.scr)}`);
+    if (ctx.pregnancy !== 'none') chips.push(ctx.pregnancy === 'pregnant' ? 'Pregnant' : 'Lactating');
+    if (ctx.hepatic !== 'normal') chips.push({ mild: 'Child-Pugh A', moderate: 'Child-Pugh B', severe: 'Child-Pugh C' }[ctx.hepatic]);
+    if (ctx.qtc != null) chips.push(`QTc ${Math.round(ctx.qtc)}`);
+    ctx.allergies.forEach(a => chips.push({ pcn: 'PCN allergy', sulfa: 'Sulfa', nsaid: 'NSAID', ceph: 'Ceph', macro: 'Macrolide', fluoro: 'Fluoro' }[a] || a));
+    return chips.filter(Boolean);
+  };
+
+  const renderPatientContextSummary = (alerts = []) => {
+    const active = isPatientCtxActive();
+    if (!active) {
+      return `<div class="patient-context-summary-inner is-empty">
+        <div>
+          <div class="decision-card-kicker">Patient context</div>
+          <div class="decision-card-title">No context applied</div>
+          <div class="decision-card-subtitle">Use temporary parameters to highlight relevant rows on this medicine only.</div>
+        </div>
+        <button type="button" class="decision-link-btn" data-action="open-patient-context">Set patient context</button>
+      </div>`;
+    }
+    const chips = getPatientContextChips();
+    const matches = alerts.slice(0, 3).map(alert => {
+      const secIdx = typeof alert.secIndex === 'number' ? alert.secIndex : null;
+      const jump = secIdx == null ? '' : ` data-sec-type="${escHtml(alert.sectionType)}" data-sec-idx="${secIdx}"`;
+      return `<button type="button" class="patient-context-match pa-item-${escHtml(alert.severity || 'info')}"${jump}>
+        <span>${escHtml(alert.label || alert.factor || 'Relevant')}</span>
+        <strong>${escHtml(alert.text.replace(/^.*?—\s*/, ''))}</strong>
+      </button>`;
+    }).join('');
+    return `<div class="patient-context-summary-inner has-context">
+      <div class="decision-card-head">
+        <div>
+          <div class="decision-card-kicker">Patient context</div>
+          <div class="decision-card-title">${alerts.length ? `${alerts.length} matching row${alerts.length === 1 ? '' : 's'}` : 'No matching rows'}</div>
+        </div>
+        <button type="button" class="decision-link-btn" data-action="open-patient-context">Edit</button>
+      </div>
+      <div class="patient-context-chip-row">${chips.map(chip => `<span class="patient-context-chip">${escHtml(chip)}</span>`).join('')}</div>
+      ${matches ? `<div class="patient-context-match-list">${matches}</div>` : '<div class="patient-context-empty-note">No patient-specific rows matched this medicine.</div>'}
+    </div>`;
+  };
+
+  const updatePatientContextSummary = (alerts = getCurrentPatientAlerts()) => {
+    const summary = document.getElementById('patientContextSummary');
+    if (summary) summary.innerHTML = renderPatientContextSummary(alerts);
+  };
+
+  const updateInlinePrescribingCopy = (alerts = getCurrentPatientAlerts()) => {
+    const copyText = prescribingCheckPlainText(currentDrug, alerts);
+    document.querySelectorAll('.inline-quick-copy-card').forEach((btn) => {
+      btn.setAttribute('data-copy-text', copyClinicalText(copyText));
+      btn.setAttribute('data-copy-label', 'Copy prescribing check');
+      btn.setAttribute('aria-label', 'Copy prescribing check');
+      btn.setAttribute('title', 'Copy prescribing check');
+    });
+  };
+
+  const renderDecisionPanel = (drug, statsHTML) => {
+    const compareLabel = isInCompare(drug.id) ? 'Remove from comparison' : 'Add to comparison';
+    return `<aside class="decision-panel" aria-label="Clinical decision summary" style="--accent:${escHtml(drug.accent)}">
+      ${renderClinicalSnapshot(drug)}
+      ${renderInlineQuickPrescribing(drug)}
+      <section id="patientContextSummary" class="patient-context-summary" aria-label="Patient context summary"></section>
+      <div id="patientAlertRegion" class="patient-alert-region decision-patient-alert-region" hidden>
+        <div id="patientAlertBanner" class="patient-alert-banner" hidden></div>
+      </div>
+      ${renderSourceStatusCard(drug)}
+      <div class="stats-bar decision-stats" style="--accent:${drug.accent}"><div class="stats-inner">${statsHTML}</div></div>
+      <div class="decision-actions">
+        <button type="button" class="decision-compare-btn${isInCompare(drug.id) ? ' active' : ''}" data-action="toggle-compare" data-id="${escHtml(drug.id)}">${escHtml(compareLabel)}</button>
+      </div>
+    </aside>`;
   };
 
   const APP_GUIDE_CONTENT = [
@@ -1332,14 +1436,14 @@ if (typeof document !== 'undefined') (() => {
   };
 
   const makeNavItemHtml = (d, isCurrent) =>
-    `<button type="button" class="nav-item${isCurrent ? ' active' : ''}" data-id="${escHtml(d.id)}"${isCurrent ? ' aria-current="true"' : ''} style="--item-acc:${escHtml(d.accent)}"><div class="nav-dot" style="background:${escHtml(d.accent)}"></div><div class="nav-name-wrap"><div class="nav-name">${escHtml(d.name)}${d.variantLabel ? ` <span class="nav-variant">(${escHtml(d.variantLabel)})</span>` : ''}</div><div class="nav-sub">${escHtml(d.subclass)}</div></div><div class="nav-tag">${escHtml(d.tag)}</div></button>`;
+    `<button type="button" class="nav-item${isCurrent ? ' active' : ''}" data-id="${escHtml(d.id)}"${isCurrent ? ' aria-current="true"' : ''} style="--item-acc:${escHtml(d.accent)}"><div class="nav-dot" style="background:${escHtml(d.accent)}"></div><div class="nav-name-wrap"><div class="nav-name">${escHtml(d.name)}${d.variantLabel ? ` <span class="nav-variant">(${escHtml(d.variantLabel)})</span>` : ''}</div><div class="nav-sub">${escHtml(d.subclass)}</div>${sourceReviewBadgeHtml(d)}</div><div class="nav-tag">${escHtml(d.tag)}</div></button>`;
 
   // snippetHtml must already be HTML-safe (escaped + optional <mark> tags injected).
   const makeIndicationNavItemHtml = (d, isCurrent, snippetHtml) =>
-    `<button type="button" class="nav-item${isCurrent ? ' active' : ''}" data-id="${escHtml(d.id)}"${isCurrent ? ' aria-current="true"' : ''} style="--item-acc:${escHtml(d.accent)}"><div class="nav-dot" style="background:${escHtml(d.accent)}"></div><div class="nav-name-wrap"><div class="nav-name">${escHtml(d.name)}${d.variantLabel ? ` <span class="nav-variant">(${escHtml(d.variantLabel)})</span>` : ''}</div><div class="nav-sub">${escHtml(d.subclass)}</div>${snippetHtml ? `<div class="nav-ind-snippet">${snippetHtml}</div>` : ''}</div><div class="nav-tag">${escHtml(d.tag)}</div></button>`;
+    `<button type="button" class="nav-item${isCurrent ? ' active' : ''}" data-id="${escHtml(d.id)}"${isCurrent ? ' aria-current="true"' : ''} style="--item-acc:${escHtml(d.accent)}"><div class="nav-dot" style="background:${escHtml(d.accent)}"></div><div class="nav-name-wrap"><div class="nav-name">${escHtml(d.name)}${d.variantLabel ? ` <span class="nav-variant">(${escHtml(d.variantLabel)})</span>` : ''}</div><div class="nav-sub">${escHtml(d.subclass)}</div>${sourceReviewBadgeHtml(d)}${snippetHtml ? `<div class="nav-ind-snippet">${snippetHtml}</div>` : ''}</div><div class="nav-tag">${escHtml(d.tag)}</div></button>`;
 
   const renderRecents = () => {
-    const ids = getRecents().filter(id => drugMap.has(id));
+    const ids = getRecents().filter(id => drugMap.has(id) && (!currentDrug || currentDrug.id !== id));
     const el = document.getElementById('recentGroup');
     if (!el) return;
     if (!ids.length) {
@@ -1508,7 +1612,7 @@ if (typeof document !== 'undefined') (() => {
     if (!DOM.quickPrescribingHeader || !DOM.quickPrescribingBody) return false;
     const rows = getQuickRows(drug);
     if (!drug || !rows.length) return false;
-    const copyText = quickCardPlainText(drug);
+    const copyText = prescribingCheckPlainText(drug, getCurrentPatientAlerts());
     DOM.quickPrescribingPanel?.style.setProperty('--accent', drug.accent || '#4338ca');
     DOM.quickPrescribingHeader.innerHTML = `
       <div class="quick-prescribing-head-main">
@@ -1518,7 +1622,7 @@ if (typeof document !== 'undefined') (() => {
       </div>
       <div class="quick-prescribing-head-actions">
         <span class="quick-prescribing-badge">Quick prescribing</span>
-        ${renderCopyButton(copyText, 'Copy card', 'quick-prescribing-copy-card')}
+        ${renderCopyButton(copyText, 'Copy prescribing check', 'quick-prescribing-copy-card')}
         <button id="quickPrescribingClose" class="quick-prescribing-close" type="button" aria-label="Close quick prescribing card">×</button>
       </div>`;
     DOM.quickPrescribingBody.innerHTML = `
@@ -1632,7 +1736,7 @@ if (typeof document !== 'undefined') (() => {
       return;
     }
     if (action === 'copy') {
-      runAfterUserGuideClose(() => scrollGuideTargetIntoView('.clinical-brief, .quick-prescribing-launch, .section'));
+      runAfterUserGuideClose(() => scrollGuideTargetIntoView('.clinical-brief, .inline-quick-prescribing, .section'));
     }
   };
 
@@ -2120,7 +2224,7 @@ if (typeof document !== 'undefined') (() => {
   };
 
   const setupHorizontalDragScroll = (root = document) => {
-    root.querySelectorAll('.sec-nav-strip, .stats-inner, .siblings-cards, .quick-launch-meta, .cv-mode-bar, .compare-bar-drugs').forEach(rail => {
+    root.querySelectorAll('.sec-nav-strip, .stats-inner, .siblings-cards, .cv-mode-bar, .compare-bar-drugs').forEach(rail => {
       if (rail.dataset.dragScrollReady === 'true') return;
       rail.dataset.dragScrollReady = 'true';
       let startX = 0;
@@ -2240,8 +2344,6 @@ if (typeof document !== 'undefined') (() => {
 
     const statsHTML = renderTopStats(drug);
 
-    const quickPrescribingLauncherHTML = renderQuickPrescribingLauncher(drug);
-
     const favs = getFavs();
     const isFav = favs.includes(drug.id);
 
@@ -2292,15 +2394,13 @@ if (typeof document !== 'undefined') (() => {
         </div>
         ${renderSectionNav(drug.sections, drug.accent)}
         ${renderMobileClinicalDock(drug.sections, drug.accent)}
-        <div id="patientAlertRegion" class="patient-alert-region" hidden>
-          <div id="patientAlertBanner" class="patient-alert-banner" hidden></div>
-        </div>
-        <div class="stats-bar" style="--accent:${drug.accent}"><div class="stats-inner">${statsHTML}</div></div>
-        ${renderDrugProvenance(drug)}
-        <div class="sections" style="--accent:${drug.accent}">
-          ${quickPrescribingLauncherHTML}
-          ${sectionsHTML}
-          ${renderClinicalSnapshot(drug)}
+        <div class="clinical-workspace" style="--accent:${drug.accent}">
+          ${renderDecisionPanel(drug, statsHTML)}
+          <div class="clinical-main-column">
+            <div class="sections" style="--accent:${drug.accent}">
+              ${sectionsHTML}
+            </div>
+          </div>
         </div>
       </div>`;
 
@@ -2323,6 +2423,7 @@ if (typeof document !== 'undefined') (() => {
     }
 
     if (opts.scroll !== false) DOM.main.scrollTop = 0;
+    document.getElementById('scrollTopBtn')?.classList.toggle('visible', DOM.main.scrollTop > 400);
 
     applyPatientContext();
     updateCompareToggleBtn();
@@ -2853,7 +2954,9 @@ if (typeof document !== 'undefined') (() => {
     const itemsHtml = alerts.slice(0, 8).map(a => {
       const inferredClass = a.source === 'fallback' ? ' pa-item-inferred' : '';
       const verificationHtml = a.verificationText ? `<span class="pa-inferred-note">${escHtml(a.verificationText)}</span>` : '';
-      return `<div class="pa-summary-item pa-item-${a.severity}${inferredClass}"><span class="pa-factor">${escHtml(a.label || a.factor || 'Relevant')}</span><span class="pa-summary-text">${escHtml(a.text.replace(/^.*?—\s*/, ''))}${verificationHtml}</span></div>`;
+      const whyHtml = a.whyText ? `<span class="pa-why">Why matched: ${escHtml(a.whyText)}</span>` : '';
+      const rowReferenceHtml = a.rowReference ? `<span class="pa-row-ref">Source row: ${escHtml(a.rowReference)}</span>` : '';
+      return `<div class="pa-summary-item pa-item-${a.severity}${inferredClass}"><span class="pa-factor">${escHtml(a.label || a.factor || 'Relevant')}</span><span class="pa-summary-stack"><span class="pa-summary-text">${escHtml(a.text.replace(/^.*?—\s*/, ''))}${verificationHtml}</span>${whyHtml}${rowReferenceHtml}</span></div>`;
     }).join('');
     const moreHtml = alerts.length > 8 ? `<div class="pa-summary-item pa-item-${tier}"><span class="pa-summary-text">${alerts.length - 8} more relevant ${alerts.length - 8 === 1 ? 'row' : 'rows'}</span></div>` : '';
     if (region) region.hidden = false;
@@ -2879,6 +2982,8 @@ if (typeof document !== 'undefined') (() => {
   const applyPatientContext = () => {
     clearPatientDecorations();
     const alerts = getCurrentPatientAlerts();
+    updatePatientContextSummary(alerts);
+    updateInlinePrescribingCopy(alerts);
     renderPatientAlertBanner(alerts);
     if (!isPatientCtxActive()) {
       updateMatchCountPill();
@@ -3221,12 +3326,16 @@ if (typeof document !== 'undefined') (() => {
   };
 
   const updateCompareToggleBtn = () => {
-    const btn = document.getElementById('compareToggleBtn');
-    if (!btn || !currentDrug) return;
+    if (!currentDrug) return;
     const active = isInCompare(currentDrug.id);
-    btn.classList.toggle('active', active);
-    btn.setAttribute('aria-label', active ? 'Remove from comparison' : 'Add to comparison');
-    btn.title = active ? 'Remove from comparison (C)' : 'Compare with another drug (C)';
+    document.querySelectorAll('#compareToggleBtn, .decision-compare-btn').forEach((btn) => {
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-label', active ? 'Remove from comparison' : 'Add to comparison');
+      btn.title = active ? 'Remove from comparison (C)' : 'Compare with another drug (C)';
+      if (btn.classList.contains('decision-compare-btn')) {
+        btn.textContent = active ? 'Remove from comparison' : 'Add to comparison';
+      }
+    });
   };
 
   const addToCompare = (id) => {
@@ -4201,10 +4310,34 @@ if (typeof document !== 'undefined') (() => {
         return;
       }
 
+      const patientContextBtn = e.target.closest('[data-action="open-patient-context"]');
+      if (patientContextBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        document.getElementById('patientBtn')?.click();
+        return;
+      }
+
+      const decisionCompareBtn = e.target.closest('[data-action="toggle-compare"]');
+      if (decisionCompareBtn) {
+        e.preventDefault();
+        const id = decisionCompareBtn.getAttribute('data-id');
+        if (id) toggleCompare(id);
+        return;
+      }
+
       const taskJump = e.target.closest('.clinical-brief-item');
       if (taskJump) {
         const secType = taskJump.getAttribute('data-sec-type');
         const secIdx = taskJump.getAttribute('data-sec-idx');
+        if (secType != null && secIdx != null) jumpToClinicalSection(secType, secIdx);
+        return;
+      }
+
+      const patientContextMatch = e.target.closest('.patient-context-match');
+      if (patientContextMatch) {
+        const secType = patientContextMatch.getAttribute('data-sec-type');
+        const secIdx = patientContextMatch.getAttribute('data-sec-idx');
         if (secType != null && secIdx != null) jumpToClinicalSection(secType, secIdx);
         return;
       }

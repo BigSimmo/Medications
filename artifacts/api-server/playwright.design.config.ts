@@ -2,10 +2,11 @@ import { defineConfig, devices } from '@playwright/test';
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
-const { LOCAL_DEV_CONFIG, fixtureCommand, fixtureEnv } = require('./playwright.local-config.cjs');
+const { LOCAL_DEV_CONFIG, fixtureBaseUrl, fixtureWebServer } = require('./playwright.local-config.cjs');
 const designPort = LOCAL_DEV_CONFIG.fixturePorts.design;
 
 const chromium = devices['Desktop Chrome'];
+const baseURL = fixtureBaseUrl(LOCAL_DEV_CONFIG.fixtureUrls.design);
 
 export default defineConfig({
   testDir: './tests',
@@ -21,7 +22,7 @@ export default defineConfig({
   ],
   reportSlowTests: { max: 5, threshold: 3_000 },
   use: {
-    baseURL: LOCAL_DEV_CONFIG.fixtureUrls.design,
+    baseURL,
     headless: true,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
@@ -39,15 +40,5 @@ export default defineConfig({
     { name: '1280', use: { ...chromium, viewport: { width: 1280, height: 800 } } },
     { name: '1440', use: { ...chromium, viewport: { width: 1440, height: 900 } } },
   ],
-  webServer: {
-    command: fixtureCommand(designPort),
-    port: designPort,
-    reuseExistingServer: false,
-    env: fixtureEnv(designPort, {
-      FIXTURE_MODE: '1',
-    }),
-    timeout: 15_000,
-    stdout: 'pipe',
-    stderr: 'pipe',
-  },
+  webServer: fixtureWebServer(designPort, { FIXTURE_MODE: '1' }),
 });

@@ -4,6 +4,13 @@ export async function waitForGuideReady(page: Page): Promise<void> {
   await expect(page.locator('html')).toHaveAttribute('data-drug-guide-ready', 'true', { timeout: 30_000 });
 }
 
+export async function openCompareFromHash(page: Page, hash: string, expectedDrugCount: number): Promise<void> {
+  await page.goto(hash, { waitUntil: 'domcontentloaded' });
+  await waitForGuideReady(page);
+  await expect(page.locator('#compareView')).toHaveAttribute('aria-hidden', 'false', { timeout: 15_000 });
+  await expect(page.locator('#compareTable .cv-drug-header')).toHaveCount(expectedDrugCount, { timeout: 15_000 });
+}
+
 /** Navigate to root and wait for the palette button to be ready. */
 export async function goHome(page: Page): Promise<void> {
   await page.goto('/', { waitUntil: 'domcontentloaded' });

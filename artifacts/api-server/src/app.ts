@@ -16,11 +16,27 @@ const __dirname = path.dirname(__filename);
 const PROJECT_ID = "medications";
 const DISPLAY_NAME = "Clinical Drug Guide — WA Health";
 const PACKAGE_NAME = "medications";
+const isProduction = process.env["NODE_ENV"] === "production";
 
 const app: Express = express();
 
-// Trust the Replit reverse proxy so req.ip and rate-limiting work correctly
-app.set("trust proxy", 1);
+function parseTrustProxy(value: string | undefined): boolean | number | string {
+  const trimmed = value?.trim();
+  if (!trimmed) return isProduction ? "loopback, linklocal, uniquelocal" : false;
+
+  const normalized = trimmed.toLowerCase();
+  if (["0", "false", "no", "off"].includes(normalized)) return false;
+  if (["1", "true", "yes", "on"].includes(normalized)) return true;
+
+  const numericValue = Number(trimmed);
+  if (Number.isInteger(numericValue) && numericValue >= 0) return numericValue;
+
+  return trimmed;
+}
+
+// Trust only configured/private reverse proxies so rate limiting can use the
+// real client IP without accepting spoofed X-Forwarded-For headers directly.
+app.set("trust proxy", parseTrustProxy(process.env["TRUST_PROXY"]));
 
 app.use(
   pinoHttp({
@@ -45,8 +61,9 @@ app.use(
 // Security headers — CSP allows same-origin assets only.
 // style-src retains 'unsafe-inline' because drug-guide.js injects per-drug
 // accent colours as inline style attributes via insertAdjacentHTML (CSS custom
-// properties on palette buttons, section nav, etc.).  Removing it would
-// require a significant JS refactor outside the scope of this change.
+// properties on palette buttons, section nav, etc.).  Use
+// `npm run security:csp-audit` to inventory remaining inline style work before
+// removing it in a later rendering-helper refactor.
 // script-src has no unsafe directives, which is the critical protection.
 app.use(
   helmet({
@@ -82,7 +99,6 @@ function resolveStaticDir(): string {
 // module with different environment values.
 // getAllowedOrigins reads process.env["ALLOWED_ORIGINS"] for hosted/custom origins.
 const allowedOrigins = getAllowedOrigins();
-const isProduction = process.env["NODE_ENV"] === "production";
 
 app.use(
   cors({

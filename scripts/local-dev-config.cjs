@@ -41,7 +41,7 @@ const fixturePortMap = {
   allDrugs: Number(fixturePorts.allDrugs ?? 19559),
   design: Number(fixturePorts.design ?? 19560),
   layoutBugs: Number(fixturePorts.layoutBugs ?? 19561),
-  editedDrugs: Number(fixturePorts.editedDrugs ?? fixturePorts.layoutBugs ?? 19561),
+  editedDrugs: Number(fixturePorts.editedDrugs ?? 19563),
   diagnostic: Number(fixturePorts.diagnostic ?? 19562),
 };
 

@@ -23,13 +23,26 @@ export const drugListItemSchema = z.object({
   schedule: z.string().trim().min(1),
 });
 
-export const getDrugsResponseSchema = z.array(drugListItemSchema);
+export const sourceReviewPayloadSchema = z.object({
+  state: z.enum(["reviewed", "caution", "unknown", "missing"]),
+  confidence: z.enum(["high", "caution", "unknown"]),
+  checkedAt: z.string().nullable(),
+  checkedAtText: z.string(),
+  label: z.string(),
+  detail: z.string(),
+});
+
+export const drugListItemWithSourceReviewSchema = drugListItemSchema.extend({
+  sourceReview: sourceReviewPayloadSchema.optional(),
+});
+
+export const getDrugsResponseSchema = z.array(drugListItemWithSourceReviewSchema);
 
 export const getDrugCategoriesResponseSchema = z.array(
   z.object({
     category: z.string().trim().min(1),
     drugs: z.array(
-      drugListItemSchema.extend({
+      drugListItemWithSourceReviewSchema.extend({
         indications: z.array(z.string()),
         summary: z.string().nullable(),
       }),
@@ -46,6 +59,7 @@ export const drugSectionResponseSchema = sectionSchema.extend({
 });
 
 export const getDrugResponseSchema = drugListItemSchema.extend({
+  sourceReview: sourceReviewPayloadSchema.optional(),
   stats: z.array(statSchema),
   sections: z.array(drugSectionResponseSchema),
   quick: z.array(
@@ -80,6 +94,7 @@ export type DrugUpdateRequest = DrugUpdateInput;
 export type DrugIdParams = z.infer<typeof drugIdParamsSchema>;
 export type DrugNumericIdParams = z.infer<typeof numericDrugIdParamsSchema>;
 export type DrugListItem = z.infer<typeof drugListItemSchema>;
+export type DrugListItemWithSourceReview = z.infer<typeof drugListItemWithSourceReviewSchema>;
 export type DrugCategoryItem = z.infer<typeof getDrugCategoriesResponseSchema>[number]["drugs"][number];
 export type DrugCategoriesResponse = z.infer<typeof getDrugCategoriesResponseSchema>;
 export type GetDrugResponse = z.infer<typeof getDrugResponseSchema>;

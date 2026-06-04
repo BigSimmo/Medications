@@ -22,9 +22,38 @@ function fixtureEnv(port, values = {}) {
   };
 }
 
+function sharedFixtureBaseUrl() {
+  const value = process.env.PLAYWRIGHT_SHARED_FIXTURE_BASE_URL;
+  return value && value.trim() ? value.trim() : "";
+}
+
+function fixtureBaseUrl(fallback) {
+  return sharedFixtureBaseUrl() || fallback;
+}
+
+function readPositiveIntEnv(name, fallback) {
+  const value = Number(process.env[name]);
+  return Number.isFinite(value) && value > 0 ? Math.floor(value) : fallback;
+}
+
+function fixtureWebServer(port, values = {}, options = {}) {
+  if (sharedFixtureBaseUrl()) return undefined;
+  return {
+    command: fixtureCommand(port, options),
+    port,
+    reuseExistingServer: false,
+    env: fixtureEnv(port, values),
+    timeout: readPositiveIntEnv('PLAYWRIGHT_FIXTURE_SERVER_TIMEOUT_MS', 15_000),
+    stdout: 'pipe',
+    stderr: 'pipe',
+  };
+}
+
 module.exports = {
   LOCAL_DEV_CONFIG,
+  fixtureBaseUrl,
   fixtureCommand,
   fixtureEnv,
+  fixtureWebServer,
   guideServerScript,
 };

@@ -1,12 +1,19 @@
 const fs = require("node:fs");
 const http = require("node:http");
+const net = require("node:net");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { LOCAL_DEV_CONFIG } = require("./local-dev-config.cjs");
 
 const root = LOCAL_DEV_CONFIG.repoRoot;
+const localDir = path.join(root, ".local");
+const cachePath = path.join(localDir, "port-audit-cache.json");
+const cacheTtlMs = 10 * 60 * 1000;
+const hotCacheTtlMs = 5 * 60 * 1000;
 const failures = [];
 const warnings = [];
+let windowsPortOwnerCache = null;
+const windowsProcessDetailCache = new Map();
 const localUrlPattern = /\b(?:localhost|127\.0\.0\.1):(\d+)\b/g;
 const excludedDirs = new Set([
   ".git",
@@ -65,6 +72,120 @@ function git(args, cwd = root) {
   }
 }
 
+function truthyEnv(name) {
+  return ["1", "true", "yes"].includes(String(process.env[name] || "").trim().toLowerCase());
+}
+
+function fileSignature(relativePath) {
+  const fullPath = path.join(root, relativePath);
+  try {
+    const stats = fs.statSync(fullPath);
+    return { path: relativePath, size: stats.size, mtimeMs: Math.round(stats.mtimeMs) };
+  } catch {
+    return { path: relativePath, missing: true };
+  }
+}
+
+function fileSignatureForPath(filePath) {
+  const stats = fs.statSync(filePath);
+  return { path: rel(filePath), size: stats.size, mtimeMs: Math.round(stats.mtimeMs) };
+}
+
+function siblingConfigSignatures() {
+  const parent = path.dirname(root);
+  if (!fs.existsSync(parent)) return [];
+  const files = [
+    "package.json",
+    ".project-identity.json",
+    ".project-boundary.json",
+    "vite.config.ts",
+    "vite.config.js",
+    "next.config.js",
+    "playwright.config.ts",
+    "docker-compose.yml",
+    ".env.example",
+  ];
+  const signatures = [];
+  for (const entry of fs.readdirSync(parent, { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name === path.basename(root)) continue;
+    const candidate = path.join(parent, entry.name);
+    const packagePath = path.join(candidate, "package.json");
+    const identityPath = path.join(candidate, ".project-identity.json");
+    const boundaryPath = path.join(candidate, ".project-boundary.json");
+    if (!fs.existsSync(packagePath) && !fs.existsSync(identityPath) && !fs.existsSync(boundaryPath)) continue;
+    for (const file of files) {
+      const fullPath = path.join(candidate, file);
+      try {
+        const stats = fs.statSync(fullPath);
+        signatures.push({
+          path: path.relative(path.dirname(root), fullPath).replace(/\\/g, "/"),
+          size: stats.size,
+          mtimeMs: Math.round(stats.mtimeMs),
+        });
+      } catch {}
+    }
+  }
+  return signatures.sort((a, b) => a.path.localeCompare(b.path));
+}
+
+function staticAuditCacheKey() {
+  return JSON.stringify({
+    version: 1,
+    projectId: LOCAL_DEV_CONFIG.projectId,
+    ports: {
+      allowedLocalPorts: LOCAL_DEV_CONFIG.allowedLocalPorts,
+      ownedHttpPorts: LOCAL_DEV_CONFIG.ownedHttpPorts,
+      requiredFreePorts: LOCAL_DEV_CONFIG.requiredFreePorts,
+      commonDefaultPorts: LOCAL_DEV_CONFIG.commonDefaultPorts,
+      safeLocalUrlExceptions: LOCAL_DEV_CONFIG.safeLocalUrlExceptions,
+    },
+    rootFiles: [
+      "package.json",
+      ".project-identity.json",
+      ".project-boundary.json",
+      "scripts/local-dev-config.cjs",
+      "scripts/audit-local-port-isolation.cjs",
+    ].map(fileSignature),
+    sourceFiles: walkFiles(root).map(fileSignatureForPath),
+    siblings: siblingConfigSignatures(),
+  });
+}
+
+function readFreshStaticAuditCache() {
+  if (truthyEnv("LOCAL_PORT_AUDIT_FORCE")) return null;
+  try {
+    const cached = JSON.parse(fs.readFileSync(cachePath, "utf8"));
+    if (cached.status !== "passed") return null;
+    if (Date.parse(cached.expiresAt) <= Date.now()) return null;
+    return cached;
+  } catch {
+    return null;
+  }
+}
+
+function isHotStaticAuditCache(cached) {
+  const auditScriptMtimeMs = Math.round(fs.statSync(__filename).mtimeMs);
+  return cached.auditScriptMtimeMs === auditScriptMtimeMs && Date.now() - Date.parse(cached.createdAt) <= hotCacheTtlMs;
+}
+
+function writeStaticAuditCache(key, cachedWarnings) {
+  try {
+    fs.mkdirSync(localDir, { recursive: true });
+    const now = Date.now();
+    const auditScriptMtimeMs = Math.round(fs.statSync(__filename).mtimeMs);
+    fs.writeFileSync(cachePath, `${JSON.stringify({
+      status: "passed",
+      key,
+      warnings: cachedWarnings,
+      auditScriptMtimeMs,
+      createdAt: new Date(now).toISOString(),
+      expiresAt: new Date(now + cacheTtlMs).toISOString(),
+    }, null, 2)}\n`);
+  } catch (error) {
+    warn(`Could not write port audit cache: ${error.message}`);
+  }
+}
+
 function assertRepoRoot() {
   const cwd = process.cwd();
   const gitRoot = git(["rev-parse", "--show-toplevel"], cwd);
@@ -78,6 +199,7 @@ function powershellJson(script) {
     cwd: root,
     encoding: "utf8",
     stdio: ["ignore", "pipe", "ignore"],
+    timeout: 15_000,
     windowsHide: true,
   }).trim();
   if (!output) return [];
@@ -85,15 +207,39 @@ function powershellJson(script) {
   return Array.isArray(parsed) ? parsed : [parsed];
 }
 
-function getWindowsPortOwners(port) {
+function listeningPidRowsFromNetstat(ports) {
+  const wanted = new Set(ports.map((port) => Number(port)));
+  const rows = [];
+  try {
+    const output = execFileSync("netstat", ["-ano", "-p", "tcp"], {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+      timeout: 5_000,
+      windowsHide: true,
+    });
+    for (const line of output.split(/\r?\n/)) {
+      const parts = line.trim().split(/\s+/);
+      if (parts.length < 5 || parts[0].toUpperCase() !== "TCP" || parts[3].toUpperCase() !== "LISTENING") continue;
+      const port = Number(parts[1].match(/:(\d+)$/)?.[1]);
+      const pid = Number(parts[4]);
+      if (wanted.has(port) && Number.isInteger(pid)) rows.push({ port, pid });
+    }
+  } catch {}
+  return rows;
+}
+
+function getWindowsProcessDetails(pids) {
+  const uniquePids = [...new Set(pids.map((pid) => Number(pid)).filter((pid) => Number.isInteger(pid) && pid > 0))];
+  const byPid = new Map();
+  if (!uniquePids.length) return byPid;
   const script = `
-$listeners = @(Get-NetTCPConnection -LocalPort ${Number(port)} -State Listen -ErrorAction SilentlyContinue)
-$rows = foreach ($listener in $listeners) {
-  $proc = Get-CimInstance Win32_Process -Filter "ProcessId=$($listener.OwningProcess)" -ErrorAction SilentlyContinue
+$pids = @(${uniquePids.join(",")})
+$rows = foreach ($id in $pids) {
+  $proc = Get-CimInstance Win32_Process -Filter "ProcessId=$id" -ErrorAction SilentlyContinue
   $parent = if ($proc) { Get-CimInstance Win32_Process -Filter "ProcessId=$($proc.ParentProcessId)" -ErrorAction SilentlyContinue } else { $null }
   [pscustomobject]@{
-    port = $listener.LocalPort
-    pid = $listener.OwningProcess
+    pid = $id
     name = $proc.Name
     commandLine = $proc.CommandLine
     parentCommandLine = $parent.CommandLine
@@ -102,10 +248,36 @@ $rows = foreach ($listener in $listeners) {
 $rows | ConvertTo-Json -Compress
 `;
   try {
-    return powershellJson(script);
-  } catch {
-    return [];
+    for (const detail of powershellJson(script)) byPid.set(Number(detail.pid), detail);
+  } catch {}
+  return byPid;
+}
+
+function getWindowsPortOwnersForPorts(ports) {
+  const uniquePorts = [...new Set(ports.map((port) => Number(port)).filter((port) => Number.isInteger(port) && port > 0))];
+  const byPort = new Map(uniquePorts.map((port) => [port, []]));
+  if (!uniquePorts.length) return byPort;
+  const listeners = listeningPidRowsFromNetstat(uniquePorts);
+  for (const listener of listeners) {
+    byPort.set(listener.port, [
+      ...(byPort.get(listener.port) ?? []),
+      {
+        port: listener.port,
+        pid: listener.pid,
+      },
+    ]);
   }
+  return byPort;
+}
+
+function getWindowsPortOwners(port) {
+  if (!windowsPortOwnerCache) {
+    windowsPortOwnerCache = getWindowsPortOwnersForPorts([
+      ...LOCAL_DEV_CONFIG.ownedHttpPorts,
+      ...LOCAL_DEV_CONFIG.requiredFreePorts,
+    ]);
+  }
+  return windowsPortOwnerCache.get(Number(port)) ?? [];
 }
 
 function getUnixPortOwners(port) {
@@ -137,7 +309,19 @@ function getPortOwners(port) {
 }
 
 function ownerText(owner) {
+  hydrateOwnerDetails(owner);
   return [owner.commandLine, owner.parentCommandLine].filter(Boolean).map(redact).join("\n");
+}
+
+function hydrateOwnerDetails(owner) {
+  if (process.platform !== "win32" || !owner?.pid || owner.commandLine || owner.name) return;
+  if (!windowsProcessDetailCache.has(owner.pid)) {
+    windowsProcessDetailCache.set(owner.pid, getWindowsProcessDetails([owner.pid]).get(owner.pid) ?? {});
+  }
+  const detail = windowsProcessDetailCache.get(owner.pid);
+  owner.name = detail.name;
+  owner.commandLine = detail.commandLine;
+  owner.parentCommandLine = detail.parentCommandLine;
 }
 
 function ownerMentionsRoot(owner) {
@@ -171,6 +355,22 @@ function requestJson(url, timeoutMs = 3000) {
   });
 }
 
+function isPortListening(port, timeoutMs = 500) {
+  return new Promise((resolve) => {
+    const socket = net.createConnection({ host: LOCAL_DEV_CONFIG.host, port: Number(port) });
+    let settled = false;
+    function finish(value) {
+      if (settled) return;
+      settled = true;
+      socket.destroy();
+      resolve(value);
+    }
+    socket.setTimeout(timeoutMs, () => finish(false));
+    socket.on("connect", () => finish(true));
+    socket.on("error", () => finish(false));
+  });
+}
+
 async function verifyOwnedHttpPort(port) {
   const url = port === LOCAL_DEV_CONFIG.devPort
     ? LOCAL_DEV_CONFIG.identityUrl
@@ -190,8 +390,7 @@ async function verifyOwnedHttpPort(port) {
 
 async function auditLivePorts() {
   for (const port of LOCAL_DEV_CONFIG.ownedHttpPorts) {
-    const owners = getPortOwners(port);
-    if (!owners.length) {
+    if (!(await isPortListening(port))) {
       console.log(`[port-isolation] port ${port}: free`);
       continue;
     }
@@ -199,6 +398,11 @@ async function auditLivePorts() {
     const verified = await verifyOwnedHttpPort(port);
     if (verified) {
       console.log(`[port-isolation] port ${port}: identity verified for ${LOCAL_DEV_CONFIG.projectId}`);
+      continue;
+    }
+    const owners = getPortOwners(port);
+    if (!owners.length) {
+      fail(`Port ${port} is listening but process ownership could not be resolved and HTTP identity did not verify.`);
       continue;
     }
     for (const owner of owners) {
@@ -209,9 +413,13 @@ async function auditLivePorts() {
   }
 
   for (const port of LOCAL_DEV_CONFIG.requiredFreePorts) {
+    if (!(await isPortListening(port))) {
+      console.log(`[port-isolation] fixture/proof port ${port}: free`);
+      continue;
+    }
     const owners = getPortOwners(port);
     if (!owners.length) {
-      console.log(`[port-isolation] fixture/proof port ${port}: free`);
+      fail(`Fixture/proof port ${port} must be free before Playwright/proof runs, but it is listening and process ownership could not be resolved.`);
       continue;
     }
     for (const owner of owners) {
@@ -347,8 +555,20 @@ async function main() {
   console.log(`[port-isolation] project: ${LOCAL_DEV_CONFIG.projectId}`);
   console.log(`[port-isolation] dev URL: ${LOCAL_DEV_CONFIG.devUrl}`);
   console.log(`[port-isolation] fixture/proof ports: ${LOCAL_DEV_CONFIG.requiredFreePorts.join(", ")}`);
-  auditHardcodedPorts();
-  auditSiblingProjects();
+  const freshCache = readFreshStaticAuditCache();
+  const cacheKey = freshCache && isHotStaticAuditCache(freshCache) ? null : staticAuditCacheKey();
+  const cached = freshCache && (cacheKey === null || freshCache.key === cacheKey) ? freshCache : null;
+  if (cached) {
+    console.log(`[port-isolation] static audit cache hit; live port ownership will still be checked.`);
+    for (const message of cached.warnings ?? []) warn(message);
+  } else {
+    if (truthyEnv("LOCAL_PORT_AUDIT_FORCE")) {
+      console.log("[port-isolation] static audit cache bypassed by LOCAL_PORT_AUDIT_FORCE=1.");
+    }
+    auditHardcodedPorts();
+    auditSiblingProjects();
+    if (!failures.length) writeStaticAuditCache(cacheKey, [...warnings]);
+  }
   await auditLivePorts();
 
   for (const message of warnings) console.warn(`[port-isolation] warning: ${message}`);

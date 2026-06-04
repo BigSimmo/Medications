@@ -7,10 +7,15 @@ import { drugs, drugQuick, drugSections, drugStats } from "@workspace/db/schema"
 
 import { patientMetadataSchema } from "../drug-schema.js";
 import {
+  sourceReviewFromRows,
+  type SourceReviewPayload,
+  type SourceReviewRowLike,
+} from "../drug-source-review.js";
+import {
   type DrugCategoriesResponse,
   type DrugCategoryItem,
   type DrugCreateRequest,
-  type DrugListItem,
+  type DrugListItemWithSourceReview,
   type DrugUpdateRequest,
   type GetDrugResponse,
   type DrugWriteResult,
@@ -19,8 +24,8 @@ import {
 const SLUG_WRITE_ATTEMPTS = 3;
 type DrugResponseRow = GetDrugResponse["sections"][number]["rows"][number];
 
-function stripSectionText(value: string): string {
-  return value
+function stripSectionText(value: unknown): string {
+  return String(value ?? "")
     .replace(/\*\*(.*?)\*\*/g, "$1")
     .replace(/!!(.*?)!!/g, "$1")
     .trim();
@@ -56,18 +61,26 @@ const DRUG_LIST_SELECT = {
   schedule: drugs.schedule,
 } as const;
 
-export async function getDrugList(): Promise<DrugListItem[]> {
+async function fetchDrugIndex(): Promise<DrugListItemWithSourceReview[]> {
   return db
     .select(DRUG_LIST_SELECT)
     .from(drugs)
     .orderBy(asc(drugs.category), asc(drugs.name));
 }
 
+export async function getDrugList(): Promise<DrugListItemWithSourceReview[]> {
+  const index = await fetchDrugIndex();
+
+  const sourceReviewMap = await fetchSourceReviewMap(index.map((drug) => drug.id));
+  return index.map((drug) => ({ ...drug, sourceReview: sourceReviewMap.get(drug.id) }));
+}
+
 export async function getDrugCategories(): Promise<DrugCategoriesResponse> {
-  const index = await getDrugList();
+  const index = await fetchDrugIndex();
 
   const indicationsMap = new Map<number, string[]>();
   const summaryMap = new Map<number, string>();
+  let sourceReviewMap = new Map<number, SourceReviewPayload>();
 
   if (index.length > 0) {
     const ids = index.map((drug) => drug.id);
@@ -75,19 +88,27 @@ export async function getDrugCategories(): Promise<DrugCategoriesResponse> {
       .select({
         drugId: drugSections.drugId,
         sectionType: drugSections.sectionType,
+        rowKey: drugSections.rowKey,
         rowVal: drugSections.rowVal,
+        rowSort: drugSections.rowSort,
       })
       .from(drugSections)
       .where(
         and(
           inArray(drugSections.drugId, ids),
-          inArray(drugSections.sectionType, ["ind", "summary"]),
+          inArray(drugSections.sectionType, ["ind", "summary", "src"]),
         ),
       )
       .orderBy(asc(drugSections.drugId), asc(drugSections.rowSort));
 
+    const sourceRowsByDrug = new Map<number, SourceReviewRowLike[]>();
     for (const row of sectionRows) {
       if (row.drugId == null) continue;
+      if (row.sectionType === "src") {
+        sourceRowsByDrug.set(row.drugId, [...(sourceRowsByDrug.get(row.drugId) ?? []), row]);
+        continue;
+      }
+
       const stripped = stripSectionText(row.rowVal);
       if (!stripped) continue;
 
@@ -99,6 +120,9 @@ export async function getDrugCategories(): Promise<DrugCategoriesResponse> {
         summaryMap.set(row.drugId, stripped);
       }
     }
+    sourceReviewMap = new Map(
+      ids.map((drugId) => [drugId, sourceReviewFromRows(sourceRowsByDrug.get(drugId) ?? [])]),
+    );
   }
 
   const categoryMap = new Map<string, DrugCategoryItem[]>();
@@ -109,6 +133,7 @@ export async function getDrugCategories(): Promise<DrugCategoriesResponse> {
       ...drug,
       indications: indicationsMap.get(drug.id) ?? [],
       summary: summaryMap.get(drug.id) ?? null,
+      sourceReview: sourceReviewMap.get(drug.id),
     });
   }
 
@@ -214,10 +239,41 @@ export async function getDrugByIdentifier(identifier: string): Promise<GetDrugRe
 
   return {
     ...drug,
+    sourceReview: sourceReviewFromRows(sectionRows.filter((row) => row.sectionType === "src")),
     stats,
     sections,
     quick: quick.length > 0 ? quick : null,
   };
+}
+
+async function fetchSourceReviewMap(
+  drugIds: number[],
+): Promise<Map<number, SourceReviewPayload>> {
+  const sourceReviewMap = new Map<number, SourceReviewPayload>();
+  if (drugIds.length === 0) return sourceReviewMap;
+
+  const sectionRows = await db
+    .select({
+      drugId: drugSections.drugId,
+      rowKey: drugSections.rowKey,
+      rowVal: drugSections.rowVal,
+      rowSort: drugSections.rowSort,
+    })
+    .from(drugSections)
+    .where(and(inArray(drugSections.drugId, drugIds), eq(drugSections.sectionType, "src")))
+    .orderBy(asc(drugSections.drugId), asc(drugSections.rowSort));
+
+  const rowsByDrug = new Map<number, SourceReviewRowLike[]>();
+  for (const row of sectionRows) {
+    if (row.drugId == null) continue;
+    rowsByDrug.set(row.drugId, [...(rowsByDrug.get(row.drugId) ?? []), row]);
+  }
+
+  for (const drugId of drugIds) {
+    sourceReviewMap.set(drugId, sourceReviewFromRows(rowsByDrug.get(drugId) ?? []));
+  }
+
+  return sourceReviewMap;
 }
 
 export async function createDrug(payload: DrugCreateRequest): Promise<DrugWriteResult> {

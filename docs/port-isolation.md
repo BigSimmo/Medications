@@ -10,7 +10,7 @@ This project uses fixed local ports so browser previews, smoke tests, Playwright
 - Local fixture identity: `http://127.0.0.1:8081/__app-identity.json`
 - Live API development port: `8080`
 - Database example ports: `5432` and `55432`
-- Playwright fixture/proof ports: `19556`, `19558`, `19559`, `19560`, `19561`, `19562`
+- Playwright fixture/proof ports: `19556`, `19558`, `19559`, `19560`, `19561`, `19562`, `19563`
 
 Do not run this project on common framework defaults such as `3000`, `4173`, `5000`, `5001`, `5173`, `5174`, or `8000`.
 
