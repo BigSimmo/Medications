@@ -51,14 +51,14 @@
     const role = normalizedTone === "error" ? "alert" : "status";
     const busyAttr = normalizedTone === "loading" ? ' aria-busy="true"' : "";
     const safeAccent = sanitizeCssColor(accent);
-    const styleAttr = safeAccent ? ` style="--accent:${safeAccent}"` : "";
+    const styleData = safeAccent ? ` data-css-vars="--accent:${safeAccent}"` : "";
     const icon = normalizedTone === "loading"
       ? '<div class="app-state-spinner" aria-hidden="true"></div>'
       : `<div class="app-state-icon" aria-hidden="true">${normalizedTone === "error" ? "!" : "0"}</div>`;
     const action = actionLabel && actionId
       ? `<button type="button" class="app-state-action" id="${escHtml(actionId)}">${escHtml(actionLabel)}</button>`
       : "";
-    return `<div class="app-state app-state--${normalizedTone}" role="${role}" aria-live="polite"${busyAttr}${styleAttr}>${icon}<div class="app-state-title">${escHtml(title)}</div>${message ? `<div class="app-state-message">${escHtml(message)}</div>` : ""}${action}</div>`;
+    return `<div class="app-state app-state--${normalizedTone}" role="${role}" aria-live="polite"${busyAttr}${styleData}>${icon}<div class="app-state-title">${escHtml(title)}</div>${message ? `<div class="app-state-message">${escHtml(message)}</div>` : ""}${action}</div>`;
   };
 
   const helpers = {
