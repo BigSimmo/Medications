@@ -144,7 +144,7 @@ for (const [chunkIndex, drugChunk] of chunkDrugs(drugs, chunkSize).entries()) {
         await expectResponsiveNavigation(page);
         await expect(page.locator('.section')).toHaveCount(drug.sections.filter((section) => section.rows.length > 0).length);
         if ((drug.quick ?? []).length > 0) {
-          await expect(page.locator('.inline-quick-prescribing [data-action="open-quick-prescribing"]')).toBeVisible();
+          await expect(page.locator('.quick-prescribing-launch [data-action="open-quick-prescribing"]')).toBeVisible();
         }
 
         await expectBadgeFit(page, `${testInfo.project.name} ${drug.slug}`);

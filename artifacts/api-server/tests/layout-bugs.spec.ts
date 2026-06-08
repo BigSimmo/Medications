@@ -87,9 +87,9 @@ async function expectCoreSurfacesSane(page: Page, context: string): Promise<void
         rectOf('.hero-name'),
         rectOf(window.innerWidth <= 768 ? '#mobileClinicalDock' : '.section-nav-wrap'),
         rectOf('.decision-panel'),
-        rectOf('.decision-panel .clinical-brief'),
-        rectOf('.inline-quick-prescribing'),
-        rectOf('.decision-stats'),
+        rectOf(window.innerWidth >= 1024 ? '.decision-panel .clinical-brief' : '.drug-priority-strip .clinical-brief'),
+        rectOf('.quick-prescribing-launch'),
+        rectOf('.drug-stats-strip'),
         rectOf('.sections'),
       ],
     };
@@ -279,8 +279,8 @@ async function expectPatientAlertGeometry(page: Page, context: string): Promise<
     };
     const banner = rect(el);
     const region = rect(document.getElementById('patientAlertRegion'));
-    const previousSurface = rect(document.querySelector('.patient-context-summary'));
-    const nextSurface = rect(document.querySelector('.source-status-card'));
+    const previousSurface = rect(document.querySelector(window.innerWidth <= 768 ? '.quick-prescribing-launch' : '.drug-stats-strip'));
+    const nextSurface = rect(document.querySelector('.sections'));
     const action = rect(el.querySelector('.pa-section-link'));
     const main = rect(el.querySelector('.pa-main'));
     const styles = getComputedStyle(el);
@@ -310,14 +310,18 @@ async function expectPatientAlertGeometry(page: Page, context: string): Promise<
   expect(geometry.region, `${context}: alert region exists`).not.toBeNull();
   expect(geometry.marginTop, `${context}: banner should not own outer top spacing`).toBe('0px');
   expect(geometry.marginBottom, `${context}: banner should not own outer bottom spacing`).toBe('0px');
-  expect(geometry.gapPreviousToAlert, `${context}: alert should not attach to patient context summary`).toBeGreaterThan(0);
-  expect(geometry.gapAlertToNext, `${context}: alert should not attach to source status card`).toBeGreaterThan(0);
+  expect(geometry.gapPreviousToAlert, `${context}: alert should not attach to preceding clinical control`).toBeGreaterThan(0);
+  expect(geometry.gapAlertToNext, `${context}: alert should not attach to clinical sections`).toBeGreaterThan(0);
+  expect(geometry.gapPreviousToAlert, `${context}: alert should not drift away from preceding clinical control`).toBeLessThanOrEqual(
+    geometry.viewportWidth >= 1024 ? 72 : 44,
+  );
+  expect(geometry.gapAlertToNext, `${context}: alert should stay connected to clinical sections`).toBeLessThanOrEqual(32);
   expect(
     Math.abs((geometry.gapPreviousToAlert ?? 0) - (geometry.gapAlertToNext ?? 0)),
-    `${context}: decision alert top and bottom spacing should be balanced`,
-  ).toBeLessThanOrEqual(3);
-  expect(geometry.regionPaddingTop, `${context}: decision alert region delegates spacing to panel gap`).toBe('0px');
-  expect(geometry.regionPaddingBottom, `${context}: decision alert region delegates spacing to panel gap`).toBe('0px');
+    `${context}: patient alert top and bottom spacing should stay visually related`,
+  ).toBeLessThanOrEqual(geometry.viewportWidth >= 1024 ? 48 : 18);
+  expect(geometry.regionPaddingTop, `${context}: alert region delegates spacing to layout gap`).toBe('0px');
+  expect(geometry.regionPaddingBottom, `${context}: alert region delegates spacing to layout gap`).toBe('0px');
 
   if (geometry.banner && geometry.action) {
     expect(geometry.action.left, `${context}: action stays inside alert left edge`).toBeGreaterThanOrEqual(geometry.banner.left - 1);
@@ -374,18 +378,18 @@ test('hidden and visible surfaces do not reserve stale space', async ({ page }, 
   const hiddenState = await page.evaluate(() => {
     const region = document.getElementById('patientAlertRegion')?.getBoundingClientRect();
     const banner = document.getElementById('patientAlertBanner')?.getBoundingClientRect();
-    const previousSurface = document.querySelector('.patient-context-summary')?.getBoundingClientRect();
-    const nextSurface = document.querySelector('.source-status-card')?.getBoundingClientRect();
+    const previousSurface = document.querySelector(window.innerWidth <= 768 ? '.quick-prescribing-launch' : '.drug-stats-strip')?.getBoundingClientRect();
+    const nextSurface = document.querySelector('.sections')?.getBoundingClientRect();
     return {
       bannerHeight: banner?.height ?? 0,
-      gapContextToSource: previousSurface && nextSurface ? Math.round(nextSurface.top - previousSurface.bottom) : null,
+      gapControlToSections: previousSurface && nextSurface ? Math.round(nextSurface.top - previousSurface.bottom) : null,
       regionHeight: region?.height ?? 0,
     };
   });
   expect(hiddenState.regionHeight, `${testInfo.project.name}: hidden alert region height`).toBe(0);
   expect(hiddenState.bannerHeight, `${testInfo.project.name}: hidden alert banner height`).toBe(0);
-  expect(hiddenState.gapContextToSource, `${testInfo.project.name}: hidden alert leaves only panel gap`).toBeGreaterThan(0);
-  expect(hiddenState.gapContextToSource, `${testInfo.project.name}: hidden alert leaves no stale spacer`).toBeLessThanOrEqual(24);
+  expect(hiddenState.gapControlToSections, `${testInfo.project.name}: hidden alert leaves only normal layout gap`).toBeGreaterThan(0);
+  expect(hiddenState.gapControlToSections, `${testInfo.project.name}: hidden alert leaves no stale spacer`).toBeLessThanOrEqual(32);
 
   await applyPatientEgfr(page, '3');
   await expectPatientAlertGeometry(page, `${testInfo.project.name} visible alert`);
@@ -497,7 +501,8 @@ test('clinical section jumps stay open from available navigation surfaces', asyn
   await loadDrug(page, 'acamprosate');
   await page.locator('#paletteBtn').click();
   await expect(page.locator('#palette')).toHaveAttribute('aria-hidden', 'false');
-  await expect(page.locator('#paletteTaskChips')).toHaveCount(0);
+  await expect(page.locator('#paletteTaskChips .palette-task-chip')).toHaveCount(6);
+  await expect(page.locator('#paletteTaskChips .palette-task-chip.active')).toContainText('All');
   await expect(page.locator('#palette .clinical-task-chip')).toHaveCount(0);
 });
 

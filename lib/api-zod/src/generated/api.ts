@@ -12,50 +12,59 @@ import * as zod from "zod";
  */
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
-  projectId: zod.string().optional(),
-  serviceName: zod.string().optional(),
+  projectId: zod
+    .string()
+    .optional()
+    .describe("Non-secret project identity marker for local runtime checks."),
+  serviceName: zod
+    .string()
+    .optional()
+    .describe("Non-secret service identity marker for local runtime checks."),
 });
 
 /**
  * @deprecated
  * @summary List drugs as a flat index
  */
+
 export const GetDrugsResponseItem = zod.object({
-  id: zod.number(),
-  slug: zod.string(),
-  name: zod.string(),
-  class: zod.string(),
-  subclass: zod.string(),
-  category: zod.string(),
-  accent: zod.string(),
-  tag: zod.string(),
-  schedule: zod.string(),
+  id: zod.number().min(1),
+  slug: zod.string().min(1),
+  name: zod.string().min(1),
+  class: zod.string().min(1),
+  subclass: zod.string().min(1),
+  category: zod.string().min(1),
+  accent: zod.string().min(1),
+  tag: zod.string().min(1),
+  schedule: zod.string().min(1),
 });
 export const GetDrugsResponse = zod.array(GetDrugsResponseItem);
 
 /**
  * @summary Create a drug entry
  */
+
 export const createDrugBodyAccentRegExp = new RegExp(
   "^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$",
 );
+
 export const createDrugBodyStatsMax = 4;
 
 export const createDrugBodyQuickMax = 11;
 
 export const CreateDrugBody = zod.object({
-  name: zod.string(),
-  class: zod.string(),
-  subclass: zod.string(),
-  category: zod.string(),
+  name: zod.string().min(1),
+  class: zod.string().min(1),
+  subclass: zod.string().min(1),
+  category: zod.string().min(1),
   accent: zod.string().regex(createDrugBodyAccentRegExp),
-  tag: zod.string(),
-  schedule: zod.string(),
+  tag: zod.string().min(1),
+  schedule: zod.string().min(1),
   stats: zod
     .array(
       zod.object({
-        label: zod.string(),
-        value: zod.string(),
+        label: zod.string().min(1),
+        value: zod.string().min(1),
         cls: zod.string().optional(),
         flag: zod.string().optional(),
       }),
@@ -65,14 +74,103 @@ export const CreateDrugBody = zod.object({
   sections: zod
     .array(
       zod.object({
-        title: zod.string(),
-        type: zod.string(),
+        title: zod.string().min(1),
+        type: zod.string().min(1),
         rows: zod
           .array(
             zod.object({
-              key: zod.string(),
-              val: zod.string(),
+              key: zod.string().min(1),
+              val: zod.string().min(1),
               tags: zod.array(zod.string()).optional(),
+              patient: zod
+                .object({
+                  factors: zod
+                    .array(
+                      zod.enum([
+                        "renal",
+                        "pregnancy",
+                        "lactation",
+                        "hepatic",
+                        "elderly",
+                        "paediatric",
+                        "qtc",
+                        "allergy-pcn",
+                        "allergy-sulfa",
+                        "allergy-nsaid",
+                        "allergy-ceph",
+                        "allergy-macrolide",
+                        "allergy-fluoro",
+                      ]),
+                    )
+                    .min(1),
+                  action: zod.enum([
+                    "contraindication",
+                    "dose-adjust",
+                    "monitor",
+                    "caution",
+                    "info",
+                  ]),
+                  severity: zod.enum(["danger", "caution", "info"]),
+                  match: zod
+                    .object({
+                      egfr: zod
+                        .object({
+                          lt: zod.number().optional(),
+                          lte: zod.number().optional(),
+                          gt: zod.number().optional(),
+                          gte: zod.number().optional(),
+                          min: zod.number().optional(),
+                          max: zod.number().optional(),
+                        })
+                        .optional(),
+                      crcl: zod
+                        .object({
+                          lt: zod.number().optional(),
+                          lte: zod.number().optional(),
+                          gt: zod.number().optional(),
+                          gte: zod.number().optional(),
+                          min: zod.number().optional(),
+                          max: zod.number().optional(),
+                        })
+                        .optional(),
+                      scr: zod
+                        .object({
+                          lt: zod.number().optional(),
+                          lte: zod.number().optional(),
+                          gt: zod.number().optional(),
+                          gte: zod.number().optional(),
+                          min: zod.number().optional(),
+                          max: zod.number().optional(),
+                        })
+                        .optional(),
+                      age: zod
+                        .object({
+                          lt: zod.number().optional(),
+                          lte: zod.number().optional(),
+                          gt: zod.number().optional(),
+                          gte: zod.number().optional(),
+                          min: zod.number().optional(),
+                          max: zod.number().optional(),
+                        })
+                        .optional(),
+                      qtc: zod
+                        .object({
+                          lt: zod.number().optional(),
+                          lte: zod.number().optional(),
+                          gt: zod.number().optional(),
+                          gte: zod.number().optional(),
+                          min: zod.number().optional(),
+                          max: zod.number().optional(),
+                        })
+                        .optional(),
+                      hepatic: zod
+                        .array(zod.enum(["mild", "moderate", "severe"]))
+                        .optional(),
+                    })
+                    .optional(),
+                  note: zod.string().min(1).optional(),
+                })
+                .optional(),
             }),
           )
           .min(1),
@@ -82,8 +180,8 @@ export const CreateDrugBody = zod.object({
   quick: zod
     .array(
       zod.object({
-        label: zod.string(),
-        value: zod.string(),
+        label: zod.string().min(1),
+        value: zod.string().min(1),
       }),
     )
     .max(createDrugBodyQuickMax)
@@ -94,20 +192,21 @@ export const CreateDrugBody = zod.object({
  * Returns all drugs organised into category groups.
  * @summary List drugs grouped by category
  */
+
 export const GetDrugCategoriesResponseItem = zod.object({
-  category: zod.string(),
+  category: zod.string().min(1),
   drugs: zod.array(
     zod
       .object({
-        id: zod.number(),
-        slug: zod.string(),
-        name: zod.string(),
-        class: zod.string(),
-        subclass: zod.string(),
-        category: zod.string(),
-        accent: zod.string(),
-        tag: zod.string(),
-        schedule: zod.string(),
+        id: zod.number().min(1),
+        slug: zod.string().min(1),
+        name: zod.string().min(1),
+        class: zod.string().min(1),
+        subclass: zod.string().min(1),
+        category: zod.string().min(1),
+        accent: zod.string().min(1),
+        tag: zod.string().min(1),
+        schedule: zod.string().min(1),
       })
       .and(
         zod.object({
@@ -124,44 +223,132 @@ export const GetDrugCategoriesResponse = zod.array(
 /**
  * @summary Get a drug by numeric id or slug
  */
-export const GetDrugParams = zod.object({
-  idOrSlug: zod.coerce.string().describe("Numeric drug id or URL slug."),
-});
 
-export const getDrugResponseTwoQuickMax = 11;
+export const GetDrugParams = zod.object({
+  idOrSlug: zod.coerce.string().min(1).describe("Numeric drug id or URL slug."),
+});
 
 export const GetDrugResponse = zod
   .object({
-    id: zod.number(),
-    slug: zod.string(),
-    name: zod.string(),
-    class: zod.string(),
-    subclass: zod.string(),
-    category: zod.string(),
-    accent: zod.string(),
-    tag: zod.string(),
-    schedule: zod.string(),
+    id: zod.number().min(1),
+    slug: zod.string().min(1),
+    name: zod.string().min(1),
+    class: zod.string().min(1),
+    subclass: zod.string().min(1),
+    category: zod.string().min(1),
+    accent: zod.string().min(1),
+    tag: zod.string().min(1),
+    schedule: zod.string().min(1),
   })
   .and(
     zod.object({
       stats: zod.array(
         zod.object({
-          label: zod.string(),
-          value: zod.string(),
+          label: zod.string().min(1),
+          value: zod.string().min(1),
           cls: zod.string().optional(),
           flag: zod.string().optional(),
         }),
       ),
       sections: zod.array(
         zod.object({
-          title: zod.string(),
-          type: zod.string(),
+          title: zod.string().min(1),
+          type: zod.string().min(1),
           rows: zod
             .array(
               zod.object({
-                key: zod.string(),
-                val: zod.string(),
+                key: zod.string().min(1),
+                val: zod.string().min(1),
                 tags: zod.array(zod.string()).optional(),
+                patient: zod
+                  .object({
+                    factors: zod
+                      .array(
+                        zod.enum([
+                          "renal",
+                          "pregnancy",
+                          "lactation",
+                          "hepatic",
+                          "elderly",
+                          "paediatric",
+                          "qtc",
+                          "allergy-pcn",
+                          "allergy-sulfa",
+                          "allergy-nsaid",
+                          "allergy-ceph",
+                          "allergy-macrolide",
+                          "allergy-fluoro",
+                        ]),
+                      )
+                      .min(1),
+                    action: zod.enum([
+                      "contraindication",
+                      "dose-adjust",
+                      "monitor",
+                      "caution",
+                      "info",
+                    ]),
+                    severity: zod.enum(["danger", "caution", "info"]),
+                    match: zod
+                      .object({
+                        egfr: zod
+                          .object({
+                            lt: zod.number().optional(),
+                            lte: zod.number().optional(),
+                            gt: zod.number().optional(),
+                            gte: zod.number().optional(),
+                            min: zod.number().optional(),
+                            max: zod.number().optional(),
+                          })
+                          .optional(),
+                        crcl: zod
+                          .object({
+                            lt: zod.number().optional(),
+                            lte: zod.number().optional(),
+                            gt: zod.number().optional(),
+                            gte: zod.number().optional(),
+                            min: zod.number().optional(),
+                            max: zod.number().optional(),
+                          })
+                          .optional(),
+                        scr: zod
+                          .object({
+                            lt: zod.number().optional(),
+                            lte: zod.number().optional(),
+                            gt: zod.number().optional(),
+                            gte: zod.number().optional(),
+                            min: zod.number().optional(),
+                            max: zod.number().optional(),
+                          })
+                          .optional(),
+                        age: zod
+                          .object({
+                            lt: zod.number().optional(),
+                            lte: zod.number().optional(),
+                            gt: zod.number().optional(),
+                            gte: zod.number().optional(),
+                            min: zod.number().optional(),
+                            max: zod.number().optional(),
+                          })
+                          .optional(),
+                        qtc: zod
+                          .object({
+                            lt: zod.number().optional(),
+                            lte: zod.number().optional(),
+                            gt: zod.number().optional(),
+                            gte: zod.number().optional(),
+                            min: zod.number().optional(),
+                            max: zod.number().optional(),
+                          })
+                          .optional(),
+                        hepatic: zod
+                          .array(zod.enum(["mild", "moderate", "severe"]))
+                          .optional(),
+                      })
+                      .optional(),
+                    note: zod.string().min(1).optional(),
+                  })
+                  .optional(),
               }),
             )
             .min(1),
@@ -170,11 +357,10 @@ export const GetDrugResponse = zod
       quick: zod
         .array(
           zod.object({
-            label: zod.string(),
-            value: zod.string(),
+            label: zod.string().min(1),
+            value: zod.string().min(1),
           }),
         )
-        .max(getDrugResponseTwoQuickMax)
         .nullable(),
     }),
   );
@@ -182,47 +368,142 @@ export const GetDrugResponse = zod
 /**
  * @summary Update a drug by numeric id
  */
+export const updateDrugPathIdOrSlugRegExp = new RegExp("^\\d+$");
+
 export const UpdateDrugParams = zod.object({
-  idOrSlug: zod.coerce.string().describe("Numeric drug id or URL slug."),
+  idOrSlug: zod.coerce
+    .string()
+    .regex(updateDrugPathIdOrSlugRegExp)
+    .describe("Numeric drug id."),
 });
 
-export const updateDrugBodyOneAccentRegExp = new RegExp(
+export const updateDrugBodyAccentRegExp = new RegExp(
   "^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$",
 );
-export const updateDrugBodyOneStatsMax = 4;
 
-export const updateDrugBodyOneQuickMax = 11;
+export const updateDrugBodyStatsMax = 4;
+
+export const updateDrugBodyQuickMax = 11;
 
 export const UpdateDrugBody = zod.object({
-  name: zod.string(),
-  class: zod.string(),
-  subclass: zod.string(),
-  category: zod.string(),
-  accent: zod.string().regex(updateDrugBodyOneAccentRegExp),
-  tag: zod.string(),
-  schedule: zod.string(),
+  name: zod.string().min(1).optional(),
+  class: zod.string().min(1).optional(),
+  subclass: zod.string().min(1).optional(),
+  category: zod.string().min(1).optional(),
+  accent: zod.string().regex(updateDrugBodyAccentRegExp).optional(),
+  tag: zod.string().min(1).optional(),
+  schedule: zod.string().min(1).optional(),
   stats: zod
     .array(
       zod.object({
-        label: zod.string(),
-        value: zod.string(),
+        label: zod.string().min(1),
+        value: zod.string().min(1),
         cls: zod.string().optional(),
         flag: zod.string().optional(),
       }),
     )
-    .max(updateDrugBodyOneStatsMax)
+    .max(updateDrugBodyStatsMax)
     .optional(),
   sections: zod
     .array(
       zod.object({
-        title: zod.string(),
-        type: zod.string(),
+        title: zod.string().min(1),
+        type: zod.string().min(1),
         rows: zod
           .array(
             zod.object({
-              key: zod.string(),
-              val: zod.string(),
+              key: zod.string().min(1),
+              val: zod.string().min(1),
               tags: zod.array(zod.string()).optional(),
+              patient: zod
+                .object({
+                  factors: zod
+                    .array(
+                      zod.enum([
+                        "renal",
+                        "pregnancy",
+                        "lactation",
+                        "hepatic",
+                        "elderly",
+                        "paediatric",
+                        "qtc",
+                        "allergy-pcn",
+                        "allergy-sulfa",
+                        "allergy-nsaid",
+                        "allergy-ceph",
+                        "allergy-macrolide",
+                        "allergy-fluoro",
+                      ]),
+                    )
+                    .min(1),
+                  action: zod.enum([
+                    "contraindication",
+                    "dose-adjust",
+                    "monitor",
+                    "caution",
+                    "info",
+                  ]),
+                  severity: zod.enum(["danger", "caution", "info"]),
+                  match: zod
+                    .object({
+                      egfr: zod
+                        .object({
+                          lt: zod.number().optional(),
+                          lte: zod.number().optional(),
+                          gt: zod.number().optional(),
+                          gte: zod.number().optional(),
+                          min: zod.number().optional(),
+                          max: zod.number().optional(),
+                        })
+                        .optional(),
+                      crcl: zod
+                        .object({
+                          lt: zod.number().optional(),
+                          lte: zod.number().optional(),
+                          gt: zod.number().optional(),
+                          gte: zod.number().optional(),
+                          min: zod.number().optional(),
+                          max: zod.number().optional(),
+                        })
+                        .optional(),
+                      scr: zod
+                        .object({
+                          lt: zod.number().optional(),
+                          lte: zod.number().optional(),
+                          gt: zod.number().optional(),
+                          gte: zod.number().optional(),
+                          min: zod.number().optional(),
+                          max: zod.number().optional(),
+                        })
+                        .optional(),
+                      age: zod
+                        .object({
+                          lt: zod.number().optional(),
+                          lte: zod.number().optional(),
+                          gt: zod.number().optional(),
+                          gte: zod.number().optional(),
+                          min: zod.number().optional(),
+                          max: zod.number().optional(),
+                        })
+                        .optional(),
+                      qtc: zod
+                        .object({
+                          lt: zod.number().optional(),
+                          lte: zod.number().optional(),
+                          gt: zod.number().optional(),
+                          gte: zod.number().optional(),
+                          min: zod.number().optional(),
+                          max: zod.number().optional(),
+                        })
+                        .optional(),
+                      hepatic: zod
+                        .array(zod.enum(["mild", "moderate", "severe"]))
+                        .optional(),
+                    })
+                    .optional(),
+                  note: zod.string().min(1).optional(),
+                })
+                .optional(),
             }),
           )
           .min(1),
@@ -232,23 +513,28 @@ export const UpdateDrugBody = zod.object({
   quick: zod
     .array(
       zod.object({
-        label: zod.string(),
-        value: zod.string(),
+        label: zod.string().min(1),
+        value: zod.string().min(1),
       }),
     )
-    .max(updateDrugBodyOneQuickMax)
+    .max(updateDrugBodyQuickMax)
     .optional(),
 });
 
 export const UpdateDrugResponse = zod.object({
-  id: zod.number(),
-  slug: zod.string(),
-  name: zod.string(),
+  id: zod.number().min(1),
+  slug: zod.string().min(1),
+  name: zod.string().min(1),
 });
 
 /**
  * @summary Delete a drug by numeric id
  */
+export const deleteDrugPathIdOrSlugRegExp = new RegExp("^\\d+$");
+
 export const DeleteDrugParams = zod.object({
-  idOrSlug: zod.coerce.string().describe("Numeric drug id or URL slug."),
+  idOrSlug: zod.coerce
+    .string()
+    .regex(deleteDrugPathIdOrSlugRegExp)
+    .describe("Numeric drug id."),
 });

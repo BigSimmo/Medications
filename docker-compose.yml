@@ -26,6 +26,7 @@ services:
       ADMIN_API_KEY: ${ADMIN_API_KEY:?set ADMIN_API_KEY in .env}
       PORT: 8080
       NODE_ENV: production
+      TRUST_PROXY: loopback, linklocal, uniquelocal
     depends_on:
       db:
         condition: service_healthy

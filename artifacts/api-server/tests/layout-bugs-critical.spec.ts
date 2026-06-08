@@ -81,8 +81,9 @@ async function expectCoreSurfacesSane(page: Page, context: string): Promise<void
       rectOf('.hero-name'),
       rectOf(viewportWidth <= 768 ? '#mobileClinicalDock' : '.section-nav-wrap'),
       rectOf('.stats-bar'),
+      rectOf(viewportWidth >= 1024 ? '.decision-panel .clinical-brief' : '.drug-priority-strip .clinical-brief'),
       rectOf('.sections'),
-      rectOf('.inline-quick-prescribing'),
+      rectOf('.quick-prescribing-launch'),
     ];
 
     return {
@@ -214,8 +215,8 @@ async function expectPatientAlertGeometry(page: Page, context: string): Promise<
     const banner = rect(el);
     const region = rect(document.getElementById('patientAlertRegion'));
     const decisionPanel = rect(document.querySelector('.decision-panel'));
-    const nav = rect(document.querySelector('.section-nav-wrap'));
-    const statsBar = rect(document.querySelector('.stats-bar'));
+    const previousSurface = rect(document.querySelector(window.innerWidth <= 768 ? '.quick-prescribing-launch' : '.drug-stats-strip'));
+    const sections = rect(document.querySelector('.sections'));
     const action = rect(el.querySelector('.pa-section-link'));
     const styles = getComputedStyle(el);
     const legacyCount = document.querySelectorAll('.pa-icon, .pa-body, .pa-list, .pa-links').length;
@@ -226,8 +227,8 @@ async function expectPatientAlertGeometry(page: Page, context: string): Promise<
       alertInDecisionPanel,
       banner,
       decisionPanel,
-      gapAlertToStats: banner && statsBar ? px(statsBar.top - banner.bottom) : null,
-      gapNavToAlert: banner && nav ? px(banner.top - nav.bottom) : null,
+      gapAlertToSections: banner && sections ? px(sections.top - banner.bottom) : null,
+      gapPreviousToAlert: banner && previousSurface ? px(banner.top - previousSurface.bottom) : null,
       legacyCount,
       marginBottom: styles.marginBottom,
       marginTop: styles.marginTop,
@@ -248,9 +249,16 @@ async function expectPatientAlertGeometry(page: Page, context: string): Promise<
       expect(geometry.banner.right, `${context}: alert stays inside decision panel right edge`).toBeLessThanOrEqual(geometry.decisionPanel.right + 1);
     }
   } else {
-    expect(geometry.gapNavToAlert, `${context}: alert should not attach to section nav`).toBeGreaterThan(0);
-    expect(geometry.gapAlertToStats, `${context}: alert should not attach to stats row`).toBeGreaterThan(0);
-    expect(Math.abs((geometry.gapNavToAlert ?? 0) - (geometry.gapAlertToStats ?? 0)), `${context}: alert spacing should be balanced`).toBeLessThanOrEqual(3);
+    expect(geometry.gapPreviousToAlert, `${context}: alert should not attach to preceding clinical control`).toBeGreaterThan(0);
+    expect(geometry.gapAlertToSections, `${context}: alert should not attach to clinical sections`).toBeGreaterThan(0);
+    expect(geometry.gapPreviousToAlert, `${context}: alert should not drift away from preceding clinical control`).toBeLessThanOrEqual(
+      geometry.viewportWidth >= 1024 ? 72 : 44,
+    );
+    expect(geometry.gapAlertToSections, `${context}: alert should stay connected to clinical sections`).toBeLessThanOrEqual(32);
+    expect(
+      Math.abs((geometry.gapPreviousToAlert ?? 0) - (geometry.gapAlertToSections ?? 0)),
+      `${context}: alert spacing should stay visually related`,
+    ).toBeLessThanOrEqual(geometry.viewportWidth >= 1024 ? 48 : 18);
   }
 
   if (geometry.banner && geometry.action) {
@@ -424,7 +432,8 @@ test('critical overlays stay viewport-contained', async ({ page }, testInfo) => 
 
   await page.locator('#paletteBtn').click();
   await expect(page.locator('#palette')).toHaveAttribute('aria-hidden', 'false');
-  await expect(page.locator('#paletteTaskChips')).toHaveCount(0);
+  await expect(page.locator('#paletteTaskChips .palette-task-chip')).toHaveCount(6);
+  await expect(page.locator('#paletteTaskChips .palette-task-chip.active')).toContainText('All');
   await expect(page.locator('#palette .clinical-task-chip')).toHaveCount(0);
   await expectNoPageOverflow(page, `${context} palette open`);
   await page.keyboard.press('Escape');

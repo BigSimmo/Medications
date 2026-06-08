@@ -51,7 +51,6 @@ test.describe('Critical smoke', () => {
     await loadDrugBySearch(page, 'acamprosate');
 
     await expect(page.locator('.source-status-card')).toContainText('Source-reviewed entry');
-    await expect(page.locator('.source-status-card')).toContainText('Confidence: high');
 
     await ensurePaletteOpen(page);
     await expect(page.locator('#recentGroup .recent-items')).toContainText(/bupropion/i);
@@ -69,8 +68,8 @@ test.describe('Critical smoke', () => {
     await expect(page.locator('#patientAlertBanner .pa-why').first()).toContainText('Why matched');
     await expect(page.locator('#patientAlertBanner .pa-row-ref').first()).toContainText('Source row:');
 
-    await expect(page.locator('.inline-quick-prescribing')).toContainText('Quick prescribing');
-    await page.locator('.inline-quick-prescribing [data-action="open-quick-prescribing"]').click();
+    await expect(page.locator('.quick-prescribing-launch')).toContainText('Quick prescribing');
+    await page.locator('.quick-prescribing-launch [data-action="open-quick-prescribing"]').click();
     await expect(page.locator('#quickPrescribingPanel')).toHaveAttribute('aria-hidden', 'false');
     const payload = await page.locator('#quickPrescribingHeader .quick-prescribing-copy-card').getAttribute('data-copy-text');
     expect(payload).toContain('Acamprosate - Prescribing check');

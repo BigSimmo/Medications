@@ -8,6 +8,7 @@
 import type { ApiErrorFields } from "./apiErrorFields";
 
 export interface ApiError {
+  /** @minLength 1 */
   error: string;
   fields?: ApiErrorFields;
 }

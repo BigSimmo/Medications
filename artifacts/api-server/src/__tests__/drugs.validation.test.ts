@@ -56,6 +56,10 @@ beforeEach(() => {
   vi.clearAllMocks();
 });
 
+beforeEach(() => {
+  vi.clearAllMocks();
+});
+
 const validDrugBody = {
   name: "Test Drug",
   class: "ACE Inhibitor",
@@ -264,6 +268,19 @@ describe("DELETE /api/drugs/:id — validation and outcomes", () => {
 
     expect(res.status).toBe(204);
     expect(res.text).toBe("");
+  });
+});
+
+describe("DELETE /api/drugs/:id — validation", () => {
+  it("rejects malformed numeric IDs instead of parsing their numeric prefix", async () => {
+    const res = await request(app)
+      .delete("/api/drugs/1abc")
+      .set("Authorization", "Bearer test-secret");
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe("Drug id must be a numeric value");
+    expect(mockDb.select).not.toHaveBeenCalled();
+    expect(mockTx.delete).not.toHaveBeenCalled();
   });
 });
 

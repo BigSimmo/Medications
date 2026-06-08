@@ -7,48 +7,142 @@
  */
 export interface HealthStatus {
   status: string;
+  /** Non-secret project identity marker for local runtime checks. */
+  projectId?: string;
+  /** Non-secret service identity marker for local runtime checks. */
+  serviceName?: string;
 }
 
 export type ApiErrorFields = { [key: string]: string[] };
 
 export interface ApiError {
+  /** @minLength 1 */
   error: string;
   fields?: ApiErrorFields;
 }
 
 export interface DrugStat {
+  /** @minLength 1 */
   label: string;
+  /** @minLength 1 */
   value: string;
   cls?: string;
   flag?: string;
 }
 
+export type PatientFactor = (typeof PatientFactor)[keyof typeof PatientFactor];
+
+export const PatientFactor = {
+  renal: "renal",
+  pregnancy: "pregnancy",
+  lactation: "lactation",
+  hepatic: "hepatic",
+  elderly: "elderly",
+  paediatric: "paediatric",
+  qtc: "qtc",
+  "allergy-pcn": "allergy-pcn",
+  "allergy-sulfa": "allergy-sulfa",
+  "allergy-nsaid": "allergy-nsaid",
+  "allergy-ceph": "allergy-ceph",
+  "allergy-macrolide": "allergy-macrolide",
+  "allergy-fluoro": "allergy-fluoro",
+} as const;
+
+export type PatientAction = (typeof PatientAction)[keyof typeof PatientAction];
+
+export const PatientAction = {
+  contraindication: "contraindication",
+  "dose-adjust": "dose-adjust",
+  monitor: "monitor",
+  caution: "caution",
+  info: "info",
+} as const;
+
+export type PatientSeverity =
+  (typeof PatientSeverity)[keyof typeof PatientSeverity];
+
+export const PatientSeverity = {
+  danger: "danger",
+  caution: "caution",
+  info: "info",
+} as const;
+
+export interface NumericThreshold {
+  lt?: number;
+  lte?: number;
+  gt?: number;
+  gte?: number;
+  min?: number;
+  max?: number;
+}
+
+export type PatientMatchHepaticItem =
+  (typeof PatientMatchHepaticItem)[keyof typeof PatientMatchHepaticItem];
+
+export const PatientMatchHepaticItem = {
+  mild: "mild",
+  moderate: "moderate",
+  severe: "severe",
+} as const;
+
+export interface PatientMatch {
+  egfr?: NumericThreshold;
+  crcl?: NumericThreshold;
+  scr?: NumericThreshold;
+  age?: NumericThreshold;
+  qtc?: NumericThreshold;
+  hepatic?: PatientMatchHepaticItem[];
+}
+
+export interface PatientMetadata {
+  /** @minItems 1 */
+  factors: PatientFactor[];
+  action: PatientAction;
+  severity: PatientSeverity;
+  match?: PatientMatch;
+  /** @minLength 1 */
+  note?: string;
+}
+
 export interface DrugSectionRow {
+  /** @minLength 1 */
   key: string;
+  /** @minLength 1 */
   val: string;
   tags?: string[];
+  patient?: PatientMetadata;
 }
 
 export interface DrugSection {
+  /** @minLength 1 */
   title: string;
+  /** @minLength 1 */
   type: string;
   /** @minItems 1 */
   rows: DrugSectionRow[];
 }
 
 export interface DrugQuickRow {
+  /** @minLength 1 */
   label: string;
+  /** @minLength 1 */
   value: string;
 }
 
 export interface DrugBase {
+  /** @minLength 1 */
   name: string;
+  /** @minLength 1 */
   class: string;
+  /** @minLength 1 */
   subclass: string;
+  /** @minLength 1 */
   category: string;
   /** @pattern ^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$ */
   accent: string;
+  /** @minLength 1 */
   tag: string;
+  /** @minLength 1 */
   schedule: string;
   /** @maxItems 4 */
   stats?: DrugStat[];
@@ -59,17 +153,46 @@ export interface DrugBase {
 
 export type DrugCreate = DrugBase;
 
-export type DrugUpdate = DrugBase;
+export interface DrugUpdate {
+  /** @minLength 1 */
+  name?: string;
+  /** @minLength 1 */
+  class?: string;
+  /** @minLength 1 */
+  subclass?: string;
+  /** @minLength 1 */
+  category?: string;
+  /** @pattern ^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$ */
+  accent?: string;
+  /** @minLength 1 */
+  tag?: string;
+  /** @minLength 1 */
+  schedule?: string;
+  /** @maxItems 4 */
+  stats?: DrugStat[];
+  sections?: DrugSection[];
+  /** @maxItems 11 */
+  quick?: DrugQuickRow[];
+}
 
 export interface DrugIndexItem {
+  /** @minimum 1 */
   id: number;
+  /** @minLength 1 */
   slug: string;
+  /** @minLength 1 */
   name: string;
+  /** @minLength 1 */
   class: string;
+  /** @minLength 1 */
   subclass: string;
+  /** @minLength 1 */
   category: string;
+  /** @minLength 1 */
   accent: string;
+  /** @minLength 1 */
   tag: string;
+  /** @minLength 1 */
   schedule: string;
 }
 
@@ -80,6 +203,7 @@ export type DrugSummary = DrugIndexItem & {
 };
 
 export interface DrugCategoryGroup {
+  /** @minLength 1 */
   category: string;
   drugs: DrugSummary[];
 }
@@ -87,16 +211,16 @@ export interface DrugCategoryGroup {
 export type Drug = DrugIndexItem & {
   stats: DrugStat[];
   sections: DrugSection[];
-  /**
-   * @maxItems 11
-   * @nullable
-   */
+  /** @nullable */
   quick: DrugQuickRow[] | null;
 };
 
 export interface DrugWriteResult {
+  /** @minimum 1 */
   id: number;
+  /** @minLength 1 */
   slug: string;
+  /** @minLength 1 */
   name: string;
 }
 

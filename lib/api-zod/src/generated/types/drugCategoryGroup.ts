@@ -8,6 +8,7 @@
 import type { DrugSummary } from "./drugSummary";
 
 export interface DrugCategoryGroup {
+  /** @minLength 1 */
   category: string;
   drugs: DrugSummary[];
 }

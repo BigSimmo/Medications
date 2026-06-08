@@ -3,12 +3,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { db } from "@workspace/db";
 import { drugs, drugStats, drugSections, drugQuick } from "@workspace/db/schema";
+import { sql } from "drizzle-orm";
 import { drugCreateSchema } from "../../artifacts/api-server/src/drug-schema.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const SNAPSHOT_PATH = path.resolve(__dirname, "./drugs-snapshot.json");
+const ALLOW_REMOTE = process.argv.includes("--allow-remote");
 
 interface DrugStat {
   label: string;
@@ -74,90 +76,124 @@ function validateSnapshot(rawData: DrugRecord[]): void {
   }
 }
 
+function assertDatabaseUrlIsAllowed(): void {
+  const raw = process.env.DATABASE_URL;
+  if (!raw) throw new Error("DATABASE_URL must be set.");
+
+  const url = new URL(raw);
+  const host = url.hostname.toLowerCase();
+  const localHosts = new Set(["localhost", "127.0.0.1", "::1", "host.docker.internal", "db"]);
+
+  if (!ALLOW_REMOTE && !localHosts.has(host)) {
+    throw new Error(
+      `Refusing to reset non-local database "${host}". ` +
+        "Use a local DATABASE_URL, or pass --allow-remote only after explicit approval.",
+    );
+  }
+}
+
 async function seed() {
+  assertDatabaseUrlIsAllowed();
   console.log(`Loading drug data from snapshot: ${SNAPSHOT_PATH}`);
   const rawData = JSON.parse(readFileSync(SNAPSHOT_PATH, "utf-8")) as DrugRecord[];
   console.log(`Found ${rawData.length} drugs in snapshot`);
   validateSnapshot(rawData);
 
-  console.log("Clearing existing drug data...");
-  await db.delete(drugQuick);
-  await db.delete(drugSections);
-  await db.delete(drugStats);
-  await db.delete(drugs);
+  const [{ count: previousCount }] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(drugs);
 
-  console.log("Inserting drugs...");
+  console.log(`Resetting database inside a single transaction. Existing drug rows: ${previousCount}`);
+
   let inserted = 0;
+  await db.transaction(async (tx) => {
+    console.log("Clearing existing drug data...");
+    await tx.delete(drugQuick);
+    await tx.delete(drugSections);
+    await tx.delete(drugStats);
+    await tx.delete(drugs);
 
-  for (const drug of rawData) {
-    const [dbDrug] = await db
-      .insert(drugs)
-      .values({
-        slug: drug.slug,
-        name: drug.name,
-        class: drug.class,
-        subclass: drug.subclass,
-        category: drug.category,
-        accent: drug.accent,
-        tag: drug.tag,
-        schedule: drug.schedule,
-      })
-      .returning({ id: drugs.id });
+    console.log("Inserting drugs...");
+    for (const drug of rawData) {
+      const [dbDrug] = await tx
+        .insert(drugs)
+        .values({
+          slug: drug.slug,
+          name: drug.name,
+          class: drug.class,
+          subclass: drug.subclass,
+          category: drug.category,
+          accent: drug.accent,
+          tag: drug.tag,
+          schedule: drug.schedule,
+        })
+        .returning({ id: drugs.id });
 
-    if (drug.stats && drug.stats.length > 0) {
-      await db.insert(drugStats).values(
-        drug.stats.map((s, i) => ({
-          drugId: dbDrug.id,
-          label: s.label,
-          value: s.value,
-          cls: s.cls || "",
-          flag: s.flag || "",
-          sortOrder: i,
-        })),
-      );
-    }
+      if (!dbDrug) throw new Error(`Failed to insert drug ${drug.slug}.`);
 
-    const sectionRows: typeof drugSections.$inferInsert[] = [];
-    if (drug.sections && drug.sections.length > 0) {
-      drug.sections.forEach((sec, secIdx) => {
-        if (!sec.rows || sec.rows.length === 0) return;
-        sec.rows.forEach((row, rowIdx) => {
-          sectionRows.push({
+      if (drug.stats && drug.stats.length > 0) {
+        await tx.insert(drugStats).values(
+          drug.stats.map((s, i) => ({
             drugId: dbDrug.id,
-            sectionTitle: sec.title,
-            sectionType: sec.type,
-            sectionSort: secIdx,
-            rowKey: row.key,
-            rowVal: row.val,
-            rowTags: Array.isArray(row.tags) ? row.tags : [],
-            rowPatient: row.patient ?? null,
-            rowSort: rowIdx,
+            label: s.label,
+            value: s.value,
+            cls: s.cls || "",
+            flag: s.flag || "",
+            sortOrder: i,
+          })),
+        );
+      }
+
+      const sectionRows: typeof drugSections.$inferInsert[] = [];
+      if (drug.sections && drug.sections.length > 0) {
+        drug.sections.forEach((sec, secIdx) => {
+          if (!sec.rows || sec.rows.length === 0) return;
+          sec.rows.forEach((row, rowIdx) => {
+            sectionRows.push({
+              drugId: dbDrug.id,
+              sectionTitle: sec.title,
+              sectionType: sec.type,
+              sectionSort: secIdx,
+              rowKey: row.key,
+              rowVal: row.val,
+              rowTags: Array.isArray(row.tags) ? row.tags : [],
+              rowPatient: row.patient ?? null,
+              rowSort: rowIdx,
+            });
           });
         });
-      });
-    }
-    if (sectionRows.length > 0) {
-      await db.insert(drugSections).values(sectionRows);
-    }
+      }
+      if (sectionRows.length > 0) {
+        await tx.insert(drugSections).values(sectionRows);
+      }
 
-    if (drug.quick && drug.quick.length > 0) {
-      await db.insert(drugQuick).values(
-        drug.quick.map((q, i) => ({
-          drugId: dbDrug.id,
-          label: q.label,
-          value: q.value,
-          sortOrder: i,
-        })),
-      );
-    }
+      if (drug.quick && drug.quick.length > 0) {
+        await tx.insert(drugQuick).values(
+          drug.quick.map((q, i) => ({
+            drugId: dbDrug.id,
+            label: q.label,
+            value: q.value,
+            sortOrder: i,
+          })),
+        );
+      }
 
-    inserted++;
-    if (inserted % 50 === 0) {
-      console.log(`  Inserted ${inserted}/${rawData.length}...`);
+      inserted++;
+      if (inserted % 50 === 0) {
+        console.log(`  Inserted ${inserted}/${rawData.length}...`);
+      }
     }
+  });
+
+  const [{ count: finalCount }] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(drugs);
+
+  if (finalCount !== rawData.length) {
+    throw new Error(`Post-seed count mismatch: expected ${rawData.length}, got ${finalCount}.`);
   }
 
-  console.log(`\nDone! Inserted ${inserted} drugs.`);
+  console.log(`\nDone! Inserted ${inserted} drugs and verified ${finalCount} rows.`);
 
   const perindopril = rawData.find((d) => d.name === "Perindopril");
   if (perindopril) {

@@ -7,7 +7,10 @@
  */
 
 export interface DrugWriteResult {
+  /** @minimum 1 */
   id: number;
+  /** @minLength 1 */
   slug: string;
+  /** @minLength 1 */
   name: string;
 }

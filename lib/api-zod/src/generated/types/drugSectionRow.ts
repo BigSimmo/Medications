@@ -5,9 +5,13 @@
  * Clinical Drug Guide API specification.
  * OpenAPI spec version: 0.1.0
  */
+import type { PatientMetadata } from "./patientMetadata";
 
 export interface DrugSectionRow {
+  /** @minLength 1 */
   key: string;
+  /** @minLength 1 */
   val: string;
   tags?: string[];
+  patient?: PatientMetadata;
 }
