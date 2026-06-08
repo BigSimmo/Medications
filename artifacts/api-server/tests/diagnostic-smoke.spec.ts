@@ -153,7 +153,8 @@ async function collectDiagnostics(page: Page, label: string): Promise<Diagnostic
       });
     }
 
-    const requiredSurfaces = ['.hero', '.hero-name', '.stats-bar', '.drug-priority-strip .clinical-brief', '.sections', '.quick-prescribing-launch'];
+    const criticalBriefSelector = viewportWidth >= 1024 ? '.decision-panel .clinical-brief' : '.drug-priority-strip .clinical-brief';
+    const requiredSurfaces = ['.hero', '.hero-name', '.stats-bar', criticalBriefSelector, '.sections', '.quick-prescribing-launch'];
     requiredSurfaces.push(viewportWidth <= 900 ? '#mobileClinicalDock' : '.section-nav-wrap');
     for (const selector of requiredSurfaces) {
       const target = box(selector);
