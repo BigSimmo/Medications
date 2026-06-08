@@ -192,11 +192,11 @@ test.describe('Palette show-more expansion', () => {
     await ensurePaletteOpen(page);
 
     // Switch to the Psychiatry category chip so name-match results are limited
-    // to psychiatry drugs.  The 34 antibiotic drugs are then surfaced
-    // exclusively via the Mechanism section — giving 34 > IND_RESULTS_LIMIT (12)
+    // to psychiatry drugs.  "Happy pill" resolves via mechanism synonyms to
+    // the psychiatry antidepressant-class drugs, giving 23 > IND_RESULTS_LIMIT (12)
     // results which forces the cap + show-more button to appear.
     await page.locator('#paletteChips [data-chip="Psychiatry"]').click();
-    await page.locator('#paletteInput').fill('antibiotic');
+    await page.locator('#paletteInput').fill('happy pill');
 
     const mechGroup = page.locator('#mechanismGroup');
     await expect(mechGroup).toBeVisible({ timeout: 5_000 });
