@@ -517,7 +517,7 @@ test.describe('Drug comparison', () => {
     await expect(page.locator('#compareViewBtn')).toBeDisabled();
   });
 
-  test('drug chips use the drug accent colour as their inline background', async ({ page }) => {
+  test('drug chips use the drug accent colour through CSP-safe token classes', async ({ page }) => {
     // Fetch the drug record first so we have the ground-truth accent hex.
     const accentRes = await page.request.get('/api/drugs/acamprosate');
     const { accent: accentHex }: { accent: string } = await accentRes.json();
@@ -531,17 +531,19 @@ test.describe('Drug comparison', () => {
     const chip = page.locator('#compareBarDrugs .compare-bar-chip').first();
     await expect(chip).toBeVisible();
 
-    // The chip background is rendered as `accent + "cc"` (hex + opacity suffix).
-    // Read the browser-computed backgroundColor and verify it contains the
-    // expected RGB components derived from the drug's accent hex.
-    const r = parseInt(accentHex.slice(1, 3), 16);
-    const g = parseInt(accentHex.slice(3, 5), 16);
-    const b = parseInt(accentHex.slice(5, 7), 16);
-    const computedBg = await chip.evaluate(
-      (el) => getComputedStyle(el).backgroundColor,
-    );
-    // Computed value is "rgba(r, g, b, a)" — assert the correct RGB triple
-    expect(computedBg).toContain(`${r}, ${g}, ${b}`);
+    const computed = await chip.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return {
+        accent: style.getPropertyValue('--accent').trim().toLowerCase(),
+        backgroundColor: style.backgroundColor,
+        className: el.className,
+        inlineStyle: el.getAttribute('style'),
+      };
+    });
+    expect(computed.accent).toBe(accentHex.toLowerCase());
+    expect(computed.className).toContain('cg-accent-');
+    expect(computed.backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+    expect(computed.inlineStyle).toBeNull();
   });
 
   test('stats grid cells with differing numeric values get num-best and num-worst classes', async ({ page }) => {
