@@ -853,6 +853,24 @@ if (typeof document !== 'undefined') (() => {
   // 1. ENGINE CONSTANTS & FORMATTING PIPELINE
   // ═══════════════════════════════════════════════════════════════════════════
   const C_FGA = "#2563eb", C_SGA = "#059669", C_LAI = "#0d9488", C_MOOD = "#0891b2", C_AD = "#7c3aed", C_SED = "#6366f1", C_ADJ = "#d97706", C_EMERG = "#e11d48", C_MED = "#475569", C_INFECT = "#ea580c", C_ANALGESIA = "#be123c", C_CV = "#0284c7", C_GI = "#b45309", C_ENDO = "#16a34a", C_NUTRI = "#0891b2";
+  const ACCENT_TOKEN_BY_VALUE = new Map([
+    [C_FGA, 'fga'],
+    [C_SGA, 'sga'],
+    [C_LAI, 'lai'],
+    [C_MOOD, 'mood'],
+    [C_AD, 'ad'],
+    [C_SED, 'sed'],
+    [C_ADJ, 'adj'],
+    [C_EMERG, 'emerg'],
+    [C_MED, 'med'],
+    [C_INFECT, 'infect'],
+    [C_ANALGESIA, 'analgesia'],
+    [C_CV, 'cv'],
+    [C_GI, 'gi'],
+    [C_ENDO, 'endo'],
+  ]);
+  const accentClass = (accent) => `cg-accent-${ACCENT_TOKEN_BY_VALUE.get(String(accent || '').toLowerCase()) || 'default'}`;
+  const withAccentClass = (className, accent) => `${className} ${accentClass(accent)}`;
 
   const SEC_CLS = {summary:"summary", risk:"risk", dose:"dose", form:"form", ind:"ind", contra:"contra", inter:"inter", mon:"mon", pearl:"pearl", evid:"evid", spec:"spec", sel:"sel", comp:"comp", safe:"safe", src:"src"};
   const SEC_NAV_LABELS = {summary:'Start here', dose:'Dose', form:'Formulation', ind:'Indications', evid:'Mechanism', risk:'Safety', contra:'Safety', inter:'Interactions', mon:'Monitor', pearl:'Counsel', spec:'Special Populations', sel:'Best Uses', comp:'Pros & Cons', safe:'Safety', src:'Verify'};
@@ -1016,19 +1034,19 @@ if (typeof document !== 'undefined') (() => {
   const renderClinicalSnapshot = (drug, extraClass = '') => {
     const items = buildClinicalSnapshotItems(drug);
     if (!items.length) return '';
-    const className = extraClass ? `clinical-brief ${extraClass}` : 'clinical-brief';
+    const className = withAccentClass(extraClass ? `clinical-brief ${extraClass}` : 'clinical-brief', drug.accent);
     const noteText = [
       drug.name,
       ...items.map(item => `${item.label} - ${item.text}`),
       'Review full section content before prescribing.',
     ].join('\n');
     const itemHtml = items.map(item => `
-      <button type="button" class="clinical-brief-item" data-sec-type="${escHtml(item.sectionType)}" data-sec-idx="${item.sectionIndex}">
+      <button type="button" class="clinical-brief-item" data-sec-type="${escHtml(item.sectionType)}" data-sec-idx="${item.sectionIndex}" data-brief-sec-type="${escHtml(item.sectionType)}" data-brief-sec-idx="${item.sectionIndex}">
         <span class="clinical-brief-label">${escHtml(item.label)}</span>
         <span class="clinical-brief-text">${escHtml(item.text)}</span>
         <span class="clinical-brief-source">${escHtml(item.sectionTitle)}</span>
       </button>`).join('');
-    return `<section class="${escHtml(className)}" style="--accent:${escHtml(drug.accent)}" aria-label="What matters now">
+    return `<section class="${escHtml(className)}" aria-label="What matters now">
       <div class="clinical-brief-head">
         <div>
           <div class="clinical-brief-title">What matters now</div>
@@ -1043,12 +1061,11 @@ if (typeof document !== 'undefined') (() => {
   const renderTopStats = (drug) => (drug.stats || []).slice(0, 4).map(stat => {
     const isFlagged = ['hi', 'warn', 'flagged'].includes(stat.cls) || ['hi', 'warn'].includes(stat.flag);
     const flagClass = isFlagged ? ' flagged' : '';
-    const valueClass = stat.cls && !['flagged', 'accent'].includes(stat.cls) ? ` ${stat.cls}` : '';
-    const valueStyle = stat.cls === 'accent' ? `color:${escHtml(drug.accent)}` : '';
+    const valueClass = stat.cls && !['flagged'].includes(stat.cls) ? ` ${stat.cls}` : '';
     return `
-      <div class="stat-item${flagClass}" style="--accent:${escHtml(drug.accent)}">
+      <div class="${escHtml(withAccentClass(`stat-item${flagClass}`, drug.accent))}">
         <div class="stat-label">${escHtml(stat.label)}</div>
-        <div class="stat-value${valueClass}" style="${valueStyle}">${escHtml(stat.value)}</div>
+        <div class="stat-value${valueClass}">${escHtml(stat.value)}</div>
       </div>`;
   }).join('');
 
@@ -1093,7 +1110,7 @@ if (typeof document !== 'undefined') (() => {
     const highlights = rows.slice(0, 3).map(q =>
       `<span class="quick-launch-chip">${escHtml(q.label)}</span>`
     ).join('');
-    return `<section class="quick-prescribing-launch" style="--accent:${escHtml(drug.accent)}" aria-label="Quick prescribing card">
+    return `<section class="${escHtml(withAccentClass('quick-prescribing-launch', drug.accent))}" aria-label="Quick prescribing card">
       <button type="button" class="quick-prescribing-open" data-action="open-quick-prescribing" aria-haspopup="dialog" aria-expanded="false" aria-controls="quickPrescribingPanel">
         <span class="quick-launch-icon" aria-hidden="true">${jumpIconSVG}</span>
         <span class="quick-launch-main">
@@ -1188,7 +1205,7 @@ if (typeof document !== 'undefined') (() => {
 
   const renderStatsStrip = (drug, statsHTML) => {
     if (!statsHTML) return '';
-    return `<div class="stats-bar drug-stats-strip" style="--accent:${escHtml(drug.accent)}"><div class="stats-inner">${statsHTML}</div></div>`;
+    return `<div class="${escHtml(withAccentClass('stats-bar drug-stats-strip', drug.accent))}"><div class="stats-inner">${statsHTML}</div></div>`;
   };
 
   const renderPatientAlertRegion = () => `
@@ -1199,7 +1216,7 @@ if (typeof document !== 'undefined') (() => {
   const renderDecisionPanel = (drug, siblings = []) => {
     const compareLabel = isInCompare(drug.id) ? 'Remove from comparison' : 'Add to comparison';
     const contextActive = isPatientCtxActive();
-    return `<aside class="decision-panel" aria-label="Clinical decision summary" style="--accent:${escHtml(drug.accent)}">
+    return `<aside class="${escHtml(withAccentClass('decision-panel', drug.accent))}" aria-label="Clinical decision summary">
       <div class="decision-important-column" aria-label="Important support actions">
         ${renderQuickPrescribingLauncher(drug)}
         ${renderSourceStatusCard(drug)}
@@ -1272,7 +1289,7 @@ if (typeof document !== 'undefined') (() => {
   };
 
   const renderUserGuideLauncher = (drug) => `
-    <section class="user-guide-launch-panel" style="--accent:${escHtml(drug?.accent || '#4338ca')}" aria-label="User guide">
+    <section class="${escHtml(withAccentClass('user-guide-launch-panel', drug?.accent || '#4338ca'))}" aria-label="User guide">
       <button type="button" class="user-guide-open" data-action="open-user-guide" aria-haspopup="dialog" aria-expanded="false" aria-controls="userGuidePanel">
         <span class="user-guide-launch-title">User guide</span>
       </button>
@@ -1487,11 +1504,11 @@ if (typeof document !== 'undefined') (() => {
   };
 
   const makeNavItemHtml = (d, isCurrent) =>
-    `<button type="button" class="nav-item${isCurrent ? ' active' : ''}" data-id="${escHtml(d.id)}"${isCurrent ? ' aria-current="true"' : ''} style="--item-acc:${escHtml(d.accent)}"><div class="nav-dot" style="background:${escHtml(d.accent)}"></div><div class="nav-name-wrap"><div class="nav-name">${escHtml(d.name)}${d.variantLabel ? ` <span class="nav-variant">(${escHtml(d.variantLabel)})</span>` : ''}</div><div class="nav-sub">${escHtml(d.subclass)}</div>${sourceReviewBadgeHtml(d)}</div><div class="nav-tag">${escHtml(d.tag)}</div></button>`;
+    `<button type="button" class="${escHtml(withAccentClass(`nav-item${isCurrent ? ' active' : ''}`, d.accent))}" data-id="${escHtml(d.id)}"${isCurrent ? ' aria-current="true"' : ''}><div class="nav-dot"></div><div class="nav-name-wrap"><div class="nav-name">${escHtml(d.name)}${d.variantLabel ? ` <span class="nav-variant">(${escHtml(d.variantLabel)})</span>` : ''}</div><div class="nav-sub">${escHtml(d.subclass)}</div>${sourceReviewBadgeHtml(d)}</div><div class="nav-tag">${escHtml(d.tag)}</div></button>`;
 
   // snippetHtml must already be HTML-safe (escaped + optional <mark> tags injected).
   const makeIndicationNavItemHtml = (d, isCurrent, snippetHtml) =>
-    `<button type="button" class="nav-item${isCurrent ? ' active' : ''}" data-id="${escHtml(d.id)}"${isCurrent ? ' aria-current="true"' : ''} style="--item-acc:${escHtml(d.accent)}"><div class="nav-dot" style="background:${escHtml(d.accent)}"></div><div class="nav-name-wrap"><div class="nav-name">${escHtml(d.name)}${d.variantLabel ? ` <span class="nav-variant">(${escHtml(d.variantLabel)})</span>` : ''}</div><div class="nav-sub">${escHtml(d.subclass)}</div>${sourceReviewBadgeHtml(d)}${snippetHtml ? `<div class="nav-ind-snippet">${snippetHtml}</div>` : ''}</div><div class="nav-tag">${escHtml(d.tag)}</div></button>`;
+    `<button type="button" class="${escHtml(withAccentClass(`nav-item${isCurrent ? ' active' : ''}`, d.accent))}" data-id="${escHtml(d.id)}"${isCurrent ? ' aria-current="true"' : ''}><div class="nav-dot"></div><div class="nav-name-wrap"><div class="nav-name">${escHtml(d.name)}${d.variantLabel ? ` <span class="nav-variant">(${escHtml(d.variantLabel)})</span>` : ''}</div><div class="nav-sub">${escHtml(d.subclass)}</div>${sourceReviewBadgeHtml(d)}${snippetHtml ? `<div class="nav-ind-snippet">${snippetHtml}</div>` : ''}</div><div class="nav-tag">${escHtml(d.tag)}</div></button>`;
 
   const renderRecents = () => {
     const ids = getRecents().filter(id => drugMap.has(id) && (!currentDrug || currentDrug.id !== id));
@@ -1545,7 +1562,7 @@ if (typeof document !== 'undefined') (() => {
     `${drug.name} ${drug.class} ${drug.subclass} ${drug.category} ${drug.tag} ${drug.variantLabel || ''}`.toLowerCase();
 
   const makeFavouriteItemHtml = (drug) =>
-    `<div class="favourite-item${currentDrug && currentDrug.id === drug.id ? ' active' : ''}" role="listitem" style="--fav-accent:${escHtml(drug.accent)}">
+    `<div class="${escHtml(withAccentClass(`favourite-item${currentDrug && currentDrug.id === drug.id ? ' active' : ''}`, drug.accent))}" role="listitem">
       <button type="button" class="favourite-open" data-id="${escHtml(drug.id)}" aria-label="Open ${escHtml(drug.name)}">
         <span class="favourite-dot" aria-hidden="true"></span>
         <span class="favourite-main">
@@ -2227,7 +2244,7 @@ if (typeof document !== 'undefined') (() => {
           freshTarget.classList.add('sec-flash');
           setTimeout(() => freshTarget.classList.remove('sec-flash'), 900);
         }
-        sectionNavSettleTimer = setTimeout(() => releasePendingNavigation(targetId), 1600);
+        sectionNavSettleTimer = setTimeout(() => releasePendingNavigation(targetId), 2600);
       };
 
       sectionNavScrollTimer = setTimeout(doScroll, wasCollapsed ? expandMs + 60 : 0);
@@ -2251,6 +2268,23 @@ if (typeof document !== 'undefined') (() => {
       const targetId = item.dataset.secId;
       if (targetId && sectionNavNavigate) sectionNavNavigate(targetId);
     }, { passive: true });
+  };
+
+  const syncClinicalBriefJumpTargets = () => {
+    const desktop = window.matchMedia('(min-width: 1024px)').matches;
+    document.querySelectorAll('.clinical-brief-sidebar .clinical-brief-item, .clinical-brief-bottom .clinical-brief-item').forEach((item) => {
+      const inSidebar = Boolean(item.closest('.clinical-brief-sidebar'));
+      const shouldExpose = desktop ? inSidebar : !inSidebar;
+      const secType = item.getAttribute('data-brief-sec-type');
+      const secIdx = item.getAttribute('data-brief-sec-idx');
+      if (shouldExpose && secType != null && secIdx != null) {
+        item.setAttribute('data-sec-type', secType);
+        item.setAttribute('data-sec-idx', secIdx);
+      } else {
+        item.removeAttribute('data-sec-type');
+        item.removeAttribute('data-sec-idx');
+      }
+    });
   };
 
   const jumpToClinicalSection = (secType, secIdx) => {
@@ -2331,17 +2365,17 @@ if (typeof document !== 'undefined') (() => {
   const renderSiblingsPanel = (siblings, drug) => {
     const cardsHTML = siblings.map(s => {
       const subtitle = escHtml(s.summary || s.subclass || s.class || '');
-      return `<button type="button" class="sibling-card" data-id="${escHtml(s.id)}" aria-label="View ${escHtml(s.name)}" style="--sib-accent:${escHtml(s.accent)}">
-        <div class="sibling-card-bar" style="background:${escHtml(s.accent)}"></div>
+      return `<button type="button" class="${escHtml(withAccentClass('sibling-card', s.accent))}" data-id="${escHtml(s.id)}" aria-label="View ${escHtml(s.name)}">
+        <div class="sibling-card-bar"></div>
         <div class="sibling-card-body">
           <div class="sibling-card-name" title="${escHtml(s.name)}">${escHtml(s.name)}</div>
-          <div class="sibling-card-tag" style="color:${escHtml(s.accent)}">${escHtml(s.tag)}</div>
+          <div class="sibling-card-tag">${escHtml(s.tag)}</div>
           <div class="sibling-card-sub">${subtitle}</div>
         </div>
       </button>`;
     }).join('');
     const classLabel = siblings[0].subclass && (siblings.filter(s => s.subclass === drug.subclass).length >= 2) ? drug.subclass : drug.class;
-    return `<div class="siblings-panel" style="--accent:${escHtml(drug.accent)}">
+    return `<div class="${escHtml(withAccentClass('siblings-panel', drug.accent))}">
       <div class="siblings-panel-header">
         <svg class="siblings-panel-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
         <span class="siblings-panel-title">Also in this class</span>
@@ -2450,8 +2484,8 @@ if (typeof document !== 'undefined') (() => {
     DOM.content.innerHTML = `
       <div class="drug-page">
         <div id="scroll-sentinel" aria-hidden="true"></div>
-        <div class="sticky-header" id="stickyHeader" style="--accent:${drug.accent};--accent-wash:${drug.accent}12">
-          <div class="hero" style="--accent:${drug.accent}">
+        <div class="${escHtml(withAccentClass('sticky-header', drug.accent))}" id="stickyHeader">
+          <div class="${escHtml(withAccentClass('hero', drug.accent))}">
             <div class="hero-inner">
               <div class="hero-left">
                 <div class="hero-eyebrow">${escHtml(drug.category)}</div>
@@ -2470,18 +2504,19 @@ if (typeof document !== 'undefined') (() => {
         ${renderSectionNav(drug.sections, drug.accent)}
         ${renderStatsStrip(drug, statsHTML)}
         ${renderMobileClinicalDock(drug.sections, drug.accent)}
-        <div class="clinical-workspace" style="--accent:${drug.accent}">
+        <div class="${escHtml(withAccentClass('clinical-workspace', drug.accent))}">
           ${renderDecisionPanel(drug, siblings)}
           ${renderDrugSupportStack(drug, siblings, 'bottom')}
           <div class="clinical-main-column">
             ${renderPatientAlertRegion()}
-            <div class="sections" style="--accent:${drug.accent}">
+            <div class="${escHtml(withAccentClass('sections', drug.accent))}">
               ${sectionsHTML}
             </div>
           </div>
         </div>
       </div>`;
     applyDataStyleText(DOM.content);
+    syncClinicalBriefJumpTargets();
 
     const footer = document.querySelector('.clinical-footer');
     footer?.querySelector('.user-guide-launch-panel')?.remove();
@@ -3399,7 +3434,7 @@ if (typeof document !== 'undefined') (() => {
       slotsEl.innerHTML = Array.from({ length: MAX_COMPARE }, (_, i) => {
         const id = compareList[i];
         const d = id ? getDrugById(id) : null;
-        if (d) return `<div class="compare-bar-slot filled" style="background:${escHtml(d.accent)}" title="${escHtml(d.name)}"></div>`;
+        if (d) return `<div class="${escHtml(withAccentClass('compare-bar-slot filled', d.accent))}" title="${escHtml(d.name)}"></div>`;
         return `<div class="compare-bar-slot" title="Empty slot"></div>`;
       }).join('');
     }
@@ -3415,9 +3450,7 @@ if (typeof document !== 'undefined') (() => {
       drugsEl.innerHTML = compareList.map(id => {
         const d = getDrugById(id);
         if (!d) return '';
-        const bg = d.accent + 'cc';
-        const border = d.accent + '80';
-        return `<div class="compare-bar-chip" style="background:${escHtml(bg)};border:1px solid ${escHtml(border)}">
+        return `<div class="${escHtml(withAccentClass('compare-bar-chip', d.accent))}">
           <span class="compare-bar-chip-name">${escHtml(d.name)}</span>
           <button class="compare-bar-chip-remove" data-remove="${escHtml(id)}" aria-label="Remove ${escHtml(d.name)}">×</button>
         </div>`;
@@ -3566,31 +3599,30 @@ if (typeof document !== 'undefined') (() => {
   };
 
   const renderCompareDrugHeader = (drug) => `
-      <div class="cv-drug-header" style="background:${drug.accent}14">
-        <div class="cv-drug-accent-bar" style="background:linear-gradient(90deg,${drug.accent} 0%,${drug.accent}bb 100%)"></div>
+      <div class="${escHtml(withAccentClass('cv-drug-header', drug.accent))}">
+        <div class="cv-drug-accent-bar"></div>
         <button class="cv-drug-remove-btn" data-remove="${escHtml(drug.slug)}" aria-label="Remove ${escHtml(drug.name)}" title="Remove ${escHtml(drug.name)}">×</button>
-        <div class="cv-drug-tag" style="border-color:${drug.accent}60;background:${drug.accent}14">${escHtml(drug.tag)}</div>
+        <div class="cv-drug-tag">${escHtml(drug.tag)}</div>
         <div class="cv-drug-name">${escHtml(drug.name)}</div>
         <div class="cv-drug-sub">${escHtml(drug.class)} · ${escHtml(drug.subclass)}</div>
         ${renderSourceStatusChip(drug, 'cv-source-chip')}
       </div>`;
 
   const renderCompareMobileTabs = (drugs) => `<div class="cv-mobile-tabs" role="tablist" aria-label="Drug tabs">${
-    drugs.map((drug, i) => `<button class="cv-mobile-tab${i === 0 ? ' active' : ''}" data-tab-idx="${i}" role="tab" aria-selected="${i === 0}" tabindex="${i === 0 ? '0' : '-1'}" style="${i === 0 ? `border-bottom-color:${drug.accent};color:var(--ink)` : ''}">${escHtml(drug.name)}</button>`).join('')
+    drugs.map((drug, i) => `<button class="${escHtml(withAccentClass(`cv-mobile-tab${i === 0 ? ' active' : ''}`, drug.accent))}" data-tab-idx="${i}" role="tab" aria-selected="${i === 0}" tabindex="${i === 0 ? '0' : '-1'}">${escHtml(drug.name)}</button>`).join('')
   }</div>`;
 
   const renderCompareSectionCell = (drug, sectionKey) => {
     const sec = (drug.sections || []).find(s => s.type === sectionKey);
-    const border = `border-left:3px solid ${drug.accent}60`;
-    const drugLabel = `<div class="cv-stack-drug-label" style="color:${drug.accent}">${escHtml(drug.name)}</div>`;
-    if (!sec) return `<div class="cv-section-cell" style="${border}">${drugLabel}<div class="cv-empty-cell">Not available</div></div>`;
+    const drugLabel = `<div class="${escHtml(withAccentClass('cv-stack-drug-label', drug.accent))}">${escHtml(drug.name)}</div>`;
+    if (!sec) return `<div class="${escHtml(withAccentClass('cv-section-cell', drug.accent))}">${drugLabel}<div class="cv-empty-cell">Not available</div></div>`;
     const entries = (sec.rows || []).map(row => {
       const val = ["risk", "contra", "inter", "mon", "spec", "safe", "dose"].includes(sectionKey)
         ? renderRisk(row.val || '', sectionKey)
         : formatClinicalText(row.val || '', sectionKey);
       return `<div class="cv-cell-entry"><dt class="cv-cell-dt">${escHtml(row.key)}</dt><dd class="cv-cell-dd">${val}</dd></div>`;
     }).join('');
-    return `<div class="cv-section-cell" style="${border}">${drugLabel}<dl class="cv-cell-dl">${entries}</dl></div>`;
+    return `<div class="${escHtml(withAccentClass('cv-section-cell', drug.accent))}">${drugLabel}<dl class="cv-cell-dl">${entries}</dl></div>`;
   };
 
   const renderCompareTable = async () => {
@@ -3655,24 +3687,21 @@ if (typeof document !== 'undefined') (() => {
 
       const cells = drugs.map((d, i) => {
         const s = (d.stats || []).find(x => x.label === lbl);
-        const border = `border-left:3px solid ${d.accent}55`;
-        if (!s) return `<div class="cv-stat-value" data-drug="${escHtml(d.name)}" style="${border};color:var(--muted)">—</div>`;
+        if (!s) return `<div class="${escHtml(withAccentClass('cv-stat-value cv-stat-missing', d.accent))}" data-drug="${escHtml(d.name)}">—</div>`;
         let cls = s.cls === 'hi' ? ' hi' : s.cls === 'warn' ? ' warn' : s.cls === 'good' ? ' good' : '';
         // Apply numeric best/worst only when no manual cls override
         if (!cls && hasNumeric && nums[i] !== null && minNum !== maxNum) {
           if (nums[i] === minNum) cls = ' num-best';
           else if (nums[i] === maxNum) cls = ' num-worst';
         }
-        return `<div class="cv-stat-value${cls}" data-drug="${escHtml(d.name)}" style="${border}">${escHtml(s.value)}</div>`;
+        return `<div class="${escHtml(withAccentClass(`cv-stat-value${cls}`, d.accent))}" data-drug="${escHtml(d.name)}">${escHtml(s.value)}</div>`;
       }).join('');
-      return `<div class="cv-stat-row${hasStatDiff ? ' has-diff' : ' is-same'}" style="${colsStats}"><div class="cv-stat-label">${escHtml(lbl)}</div>${cells}</div>`;
+      return `<div class="cv-stat-row${hasStatDiff ? ' has-diff' : ' is-same'} cv-cols-stats-${n}"><div class="cv-stat-label">${escHtml(lbl)}</div>${cells}</div>`;
     }).join('');
 
     // ── Clinical section cells with DL layout + diff highlighting ───────────
     const sectionRows = CV_SECTIONS.map(({ key, label }) => {
       if (!drugs.some(d => (d.sections || []).some(s => s.type === key))) return '';
-      const headerBg = CV_SECTION_COLOURS[key] || '#1e293b';
-
       // Compute diff: full content fingerprint (key + trimmed value) catches presence
       // divergence, row-key shape differences, AND value-level divergences (including
       // cases where keys match but one drug has a blank/absent value).
@@ -3686,8 +3715,8 @@ if (typeof document !== 'undefined') (() => {
         label,
         hasDiff,
         html: `<div class="cv-section-row${hasDiff ? ' has-diff' : ' is-same'}" data-section-type="${key}">
-        <div class="cv-section-title-row"><div class="cv-section-title-cell" style="background:${headerBg}">${escHtml(label)}${diffBadge}</div></div>
-        <div class="cv-section-cells" style="${colsDrug}">${cells}</div>
+        <div class="cv-section-title-row"><div class="cv-section-title-cell cv-section-title-${escHtml(key)}">${escHtml(label)}${diffBadge}</div></div>
+        <div class="cv-section-cells cv-cols-drug-${n}">${cells}</div>
       </div>`,
       };
     }).filter(Boolean);
@@ -3744,7 +3773,7 @@ if (typeof document !== 'undefined') (() => {
       ${tabsHtml}
       <div class="cv-mode-bar" role="group" aria-label="Comparison focus">${modeButtons}</div>
       ${summaryHtml}
-      <div class="cv-drug-headers cv-sticky-headers" style="${colsDrug}">${headersHtml}</div>
+      <div class="cv-drug-headers cv-sticky-headers cv-cols-drug-${n}">${headersHtml}</div>
       <div class="cv-section-heading">Key Stats</div>
       <div class="cv-stats-grid">${statsHtml}</div>
       <div class="cv-section-heading">Clinical Sections · ${escHtml(activeMode.label)}</div>
@@ -4074,6 +4103,7 @@ if (typeof document !== 'undefined') (() => {
     }, { root: DOM.main, threshold: 0, rootMargin: '0px' });
     DOM.main?.addEventListener('scroll', scheduleStickyHeaderSync, { passive: true });
     window.addEventListener('resize', scheduleStickyHeaderSync, { passive: true });
+    window.addEventListener('resize', syncClinicalBriefJumpTargets, { passive: true });
 
     sidebarCache = [];
     const categories = categoriesData.map(g => g.category);

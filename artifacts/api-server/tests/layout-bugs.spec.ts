@@ -279,7 +279,7 @@ async function expectPatientAlertGeometry(page: Page, context: string): Promise<
     };
     const banner = rect(el);
     const region = rect(document.getElementById('patientAlertRegion'));
-    const previousSurface = rect(document.querySelector(window.innerWidth <= 768 ? '.quick-prescribing-launch' : '.drug-stats-strip'));
+    const previousSurface = rect(document.querySelector(window.innerWidth <= 768 ? '.drug-support-stack-bottom' : '.drug-stats-strip'));
     const nextSurface = rect(document.querySelector('.sections'));
     const action = rect(el.querySelector('.pa-section-link'));
     const main = rect(el.querySelector('.pa-main'));
@@ -378,7 +378,7 @@ test('hidden and visible surfaces do not reserve stale space', async ({ page }, 
   const hiddenState = await page.evaluate(() => {
     const region = document.getElementById('patientAlertRegion')?.getBoundingClientRect();
     const banner = document.getElementById('patientAlertBanner')?.getBoundingClientRect();
-    const previousSurface = document.querySelector(window.innerWidth <= 768 ? '.quick-prescribing-launch' : '.drug-stats-strip')?.getBoundingClientRect();
+    const previousSurface = document.querySelector(window.innerWidth <= 768 ? '.drug-support-stack-bottom' : '.drug-stats-strip')?.getBoundingClientRect();
     const nextSurface = document.querySelector('.sections')?.getBoundingClientRect();
     return {
       bannerHeight: banner?.height ?? 0,
@@ -482,13 +482,50 @@ test('section navigator keeps the selected chip visible during smooth jumps', as
 test('clinical section jumps stay open from available navigation surfaces', async ({ page }, testInfo) => {
   testInfo.setTimeout(45_000);
   const context = testInfo.project.name;
+  const viewportWidth = page.viewportSize()?.width ?? 1280;
 
   await loadDrug(page, 'acamprosate');
-  const briefItem = page.locator('.clinical-brief-item[data-sec-type="dose"], .clinical-brief-item[data-sec-type="risk"], .clinical-brief-item[data-sec-type="mon"]').first();
-  const briefTarget = `sec-${await briefItem.getAttribute('data-sec-type')}-${await briefItem.getAttribute('data-sec-idx')}`;
-  await expectStableSectionNavigation(page, `${context}: clinical brief item`, briefTarget, async () => {
-    await briefItem.click();
+  const briefTarget = await page.evaluate(() => {
+    const candidates = Array.from(
+      document.querySelectorAll(
+        '.clinical-brief-item[data-sec-type="dose"], .clinical-brief-item[data-sec-type="risk"], .clinical-brief-item[data-sec-type="mon"]',
+      ),
+    );
+    const visibleItem = candidates.find((item) => {
+      const style = window.getComputedStyle(item);
+      const rect = item.getBoundingClientRect();
+      return (
+        style.display !== 'none' &&
+        style.visibility !== 'hidden' &&
+        parseFloat(style.opacity || '1') > 0 &&
+        rect.width > 0 &&
+        rect.height > 0
+      );
+    });
+    if (!visibleItem) return null;
+    return {
+      secType: visibleItem.getAttribute('data-sec-type'),
+      secIdx: visibleItem.getAttribute('data-sec-idx'),
+    };
   });
+
+  if (briefTarget?.secType && briefTarget.secIdx !== null) {
+    const briefItem = page.locator(`.clinical-brief-item[data-sec-type="${briefTarget.secType}"][data-sec-idx="${briefTarget.secIdx}"]`);
+    const briefTargetId = `sec-${briefTarget.secType}-${briefTarget.secIdx}`;
+    await expectStableSectionNavigation(page, `${context}: clinical brief item`, briefTargetId, async () => {
+      await briefItem.click();
+    });
+  } else if (viewportWidth <= 768) {
+    const dockItem = page.locator('#mobileClinicalDock [data-dock-key="dosing"]');
+    await expect(dockItem).toBeVisible();
+    const targetId = await dockItem.getAttribute('data-sec-id');
+    expect(targetId, `${context}: dose dock fallback target exists`).toBeTruthy();
+    await expectStableSectionNavigation(page, `${context}: mobile dock fallback`, targetId as string, async () => {
+      await dockItem.click();
+    });
+  } else {
+    test.fail(true, 'No visible clinical brief items found for desktop viewport');
+  }
 
   await loadDrug(page, 'acamprosate');
   await applyPatientScr(page, '121');
