@@ -1,0 +1,37 @@
+:root {
+  /* Standardised shadow tokens referencing existing finish tokens */
+  --shadow-soft: var(--finish-shadow-sm);
+  --shadow-chrome: var(--finish-shadow-md);
+  --shadow-deep: var(--finish-shadow-lg);
+
+  /* Standardised border radius tokens referencing existing finish radius tokens */
+  --radius-sm: var(--finish-radius-sm, var(--finish-radius));
+  --radius-md: var(--finish-radius-md, var(--finish-radius));
+  --radius-lg: var(--finish-radius-lg, var(--finish-radius));
+
+  /* Consolidated colour tokens */
+  --ink: var(--ink);
+  --surface: var(--surface);
+  --muted: var(--muted);
+  --rule: var(--rule);
+  /* accent uses existing finish-accent or rule color; fallback to current accent if defined */
+  --accent: var(--finish-accent, var(--rule));
+
+  /* Legacy premium and product tokens mapped to canonical equivalents */
+  --premium-bg: var(--surface);
+  --premium-bg-secondary: var(--muted);
+  --premium-ink: var(--ink);
+  --premium-surface: var(--surface);
+  --premium-muted: var(--muted);
+  --premium-rule: var(--rule);
+
+  --product-bg: var(--surface);
+  --product-bg-secondary: var(--muted);
+  --product-ink: var(--ink);
+  --product-surface: var(--surface);
+  --product-muted: var(--muted);
+  --product-rule: var(--rule);
+}
+
+/* A note: This file defines canonical design tokens for the Clinical Drug Guide.
+   New styles should reference these variables rather than legacy aliases. */
