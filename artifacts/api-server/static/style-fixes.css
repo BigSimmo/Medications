@@ -6,7 +6,7 @@
 #quickPrescribingContent,
 #userGuideContent {
   box-sizing: border-box;
-  width: 100%;
+  width: min(100%, 430px);
   max-width: 100%;
   margin: 0 auto;
   overflow-y: auto;
@@ -20,26 +20,32 @@
 
 @media (min-width: 768px) {
   .sec-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
   }
 }
 
 .hero-right {
   display: flex;
   flex-wrap: nowrap;
-  gap: 0.5rem;
+  gap: 0.25rem;
   overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.hero-right::-webkit-scrollbar {
+  display: none;
 }
 
 .sec-nav-strip {
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
+  scroll-snap-type: x mandatory;
 }
 
 .sec-cell {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: center;
 }
 
@@ -48,4 +54,13 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Ensure long severity pills are contained */
+.risk-pill {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: break-word;
 }
