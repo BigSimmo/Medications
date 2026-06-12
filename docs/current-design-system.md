@@ -6,6 +6,9 @@ Pre-cleanup baseline HEAD: `96cc50417226ee827637b317655fd0d2781ef712`
 
 Status: current rendered UI is the design source of truth. This document is a consolidation reference for the implemented V1 decision-workspace layout. CSS that is unclear, cascade-sensitive, dynamically driven, or only partly understood should be marked `investigate`, not deleted.
 
+> **Note**: Historical extraction notes and design comments are archived in `docs/archive/extraction-report.md`. This document supersedes those notes and should be used as the definitive reference for the current design.
+
+
 ## Scope
 
 This design-system reference covers the implemented Clinical Drug Guide SPA and the secondary converter quick reference page. It is intended to guide later CSS consolidation passes without changing visible design, clinical content, routes, storage keys, clipboard payloads, or interaction behaviour.
@@ -327,7 +330,7 @@ Historical notes and old prompt outputs are not authoritative if they disagree w
 
 Treat as stale or historical context:
 
-- `docs/extraction-report.md` references removed placeholder roots for the old drug-guide placeholder and mockup sandbox.
+- `docs/archive/extraction-report.md` preserves the historical extraction report and notes; it is not a current design reference.
 - Old CSS comments labelled "final", "premium", "polish", or "override" are historical unless the current rendered UI confirms them.
 - Generated `artifacts/api-server/dist/static/drug-guide.css` is build output, not the consolidation source.
 
