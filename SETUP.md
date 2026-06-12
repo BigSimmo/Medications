@@ -1,122 +1,61 @@
-# Local Setup
+# Setup Guide
 
-This project is a local Clinical Drug Guide workspace. Local fixture development does not require paid services, deployment, cloud accounts, external authentication, storage, or a provisioned database.
+This document provides concise steps to get your local Medications development environment up and running.
 
 ## Requirements
 
-- Node.js 24 or newer. `.nvmrc` pins the local major version to `24`.
-- pnpm 11.1.1 for local workspace development.
-- npm 11+ for `npm ci`/CI-compatible installs.
-- PowerShell on Windows for the guarded local dev scripts.
+- **Node.js 24 or newer** – the project is developed and tested against Node 24.
+- **pnpm 11.1.1** – declared in `package.json` and used by Docker builds. You can install it globally with `npm install -g pnpm` if needed.
+- **Git** for version control.
 
-## Install
+## Installation
 
-Run commands from `C:\Dev\Apps\Medications`.
+1. **Clone the repository** and ensure you are working from the clean `medications` root.
+2. **Install dependencies** using `npm ci` for a clean, deterministic install, then run `pnpm install` for the workspace:
 
-```powershell
-npm ci
-pnpm install
-```
+   ```powershell
+   npm ci
+   pnpm install
+   ```
 
-`pnpm-lock.yaml` is the local workspace lockfile. `package-lock.json` is intentionally kept for CI compatibility.
+3. **Configure environment variables** by copying `.env.example` to `.env` and replacing the placeholder values only on your machine. *Never commit `.env` files or real secrets to the repository.*
 
-## Environment Variables
+4. **Verify your local environment** before starting new work:
 
-Copy `.env.example` to `.env` only when running the live API, Docker Compose, database backup/restore helpers, or self-hosted flows.
+   ```powershell
+   npm run check:env
+   ```
 
-```powershell
-Copy-Item .env.example .env
-```
+## Running the app locally
 
-Do not commit `.env` or real secrets.
-
-Fixture development with `npm run dev` does not require `DATABASE_URL` or `ADMIN_API_KEY`.
-
-Live API runs require local values for:
-
-- `DATABASE_URL`
-- `PORT`
-- `ADMIN_API_KEY`
-
-Docker Compose/self-hosting also uses:
-
-- `DOMAIN`
-- `POSTGRES_PASSWORD`
-- `ALLOWED_ORIGINS` when browser origins need to be allowed explicitly
-
-Cloud, hosted database, auth, storage, DNS, monitoring, analytics, and billing-linked setup must be done manually after review.
-
-## Development
-
-Use the guarded fixture app:
+To review the Clinical Drug Guide in a browser, use the guarded fixture server:
 
 ```powershell
 npm run dev
 ```
 
-Open `http://127.0.0.1:8081/`.
+This binds to `127.0.0.1:8081`. Use `npm run app:link` or `npm run app:run` to confirm the app identity before trusting a browser tab. See the README for additional app links and parameters.
 
-The fixture server verifies the project identity and uses repository snapshot data, so it is the safest default for local browser work. This repository's dedicated local app address is `http://127.0.0.1:8081/`.
+## Running the API server
 
-To start or verify the guarded fixture app and print a verified link in one command:
-
-```powershell
-npm run app:run -- -Slug acamprosate
-```
-
-Use `npm run app:link -- -Slug acamprosate` when the server should already be running and you only want to verify the active preview. Codex should not trust an already-open browser tab until `npm run app:link` or `npm run app:run` confirms the repository boundary, port ownership, app identity, health endpoint, drug index count, and local address.
-
-If port `8081` is occupied by the wrong project, the guarded scripts refuse to use it. Stop a wrong local dev server only after manual approval.
-
-## Validation
-
-Run the local environment check first:
+The live API server requires a PostgreSQL database and an admin API key. Set these variables in your shell and start the server:
 
 ```powershell
-npm run check:env
-```
-
-Common validation commands:
-
-```powershell
-npm run check:quick
-npm run check:branch:fast
-npm run final:preflight
-npm run lint
-npm run test
-pnpm run build
-```
-
-Use `npm run check:branch:fast` when working on follow-up branches like `codex/backup`, `codex/local-backup`, `codex/spark`, or `codex/temporary` when you want deterministic, non-Playwright validation.
-If this fails because of the `C:\\Dev\\Apps\\Medications-main-check` sibling port overlap, use `node ./scripts/run-local-checks.mjs branch-fast` to run just the deterministic branch-policy checks.
-
-Use `npm run check:quick` for normal local work. Use `npm run final:preflight` before a major handoff or pull request.
-
-## Live API
-
-Use only with an intentional local or hosted PostgreSQL target.
-
-```powershell
-$env:DATABASE_URL = "postgresql://postgres:replace-with-local-password@localhost:5432/clinical_drug_guide"
-$env:ADMIN_API_KEY = "replace-with-local-admin-key"
-$env:PORT = "8080"
+$env:DATABASE_URL = "postgresql://postgres:postgres@localhost:5432/clinical_drug_guide"
+$env:ADMIN_API_KEY = "replace-with-a-local-secret"
 pnpm --filter @workspace/api-server run dev
 ```
 
-Do not paste real secrets into documentation, chat, commits, or screenshots.
-
-## Build
-
-```powershell
-pnpm run build
-```
-
-Generated `dist` output is local build output and should remain untracked.
+Once running, the API is available at `http://localhost:8080/api/`.
 
 ## Troubleshooting
 
-- If the dev port is occupied, run `npm run audit:ports` and verify the listener belongs to this project before stopping anything.
-- If a wrong local server is on the project port, use `npm run dev:safe:stop-wrong` only after confirming it is a local dev process.
-- If identity or boundary checks fail, stop and confirm the active root is `C:\Dev\Apps\Medications`.
-- If Playwright browsers cannot download in a restricted environment, set `PLAYWRIGHT_ALLOW_DOWNLOAD_FAILURE=1` only for that constrained validation and document that browser checks were skipped.
-- If live database checks are needed, set `DATABASE_URL` deliberately and verify it points to the intended local or approved database before running them.
+- If `npm run dev` reports that the port is occupied, use:
+  ```powershell
+  npm run dev:safe:stop-wrong
+  ```
+  to terminate only clearly local dev servers.
+- If Playwright browser dependencies cannot be installed in a restricted environment, set `PLAYWRIGHT_ALLOW_DOWNLOAD_FAILURE=1` for that run. Browser coverage will be skipped.
+- If identity or boundary checks fail, verify you are in the correct project root and that `.project-boundary.json` and `.project-identity.json` match your environment.
+
+Refer back to the main README for detailed commands on testing, auditing, and content workflows.
