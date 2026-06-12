@@ -126,7 +126,7 @@ export function ${fnName}(drug: DrugRecord, checkedAt = "${checkedAt}"): TrialEv
     // quickEdit(drug, "Avoid / Cautions", "TODO", "TODO source-backed reason.", [ids.pi], "tga-pi"),
     // rowEdit(drug, "summary", "Clinical Focus", "TODO", "TODO source-backed reason.", [ids.pi], "clinical", "tga-pi"),
     // upsertRowEdit(drug, "contra", "Renal", "TODO", undefined, "TODO source-backed reason.", [ids.pi], "clinical", "tga-pi"),
-    // sourceReviewEdit(drug, \`Source Check — TODO sources checked \${checkedAt} for this entry.\`, "Adds source-review trail.", [ids.pi]),
+    // sourceReviewEdit(drug, \`Source Check — TODO sources checked ${checkedAt} for this entry.\`, "Adds source-review trail.", [ids.pi]),
   ].filter(Boolean);
 
   return { sources, proposedEdits: edits };
@@ -156,15 +156,25 @@ function runCli(): void {
     .map((source) => source.sourceId);
   const template = renderTemplate(drug, coverage.batch, checkedAt, sourceIds, coverage.requiredSourceTypes, coverage.nextRequiredSources);
 
-  if (!hasFlag("--write")) {
+  // On --write, block placeholder scaffolds (requires editing before writing)
+  if (hasFlag("--write")) {
+    if (
+      template.includes("TODO") ||
+      template.includes("example.invalid") ||
+      template.includes("replace-with-public-source")
+    ) {
+      throw new Error(
+        "Appraiser scaffold contains placeholder markers. Replace all TODO fields and example.invalid URLs with exact public Australian sources before writing."
+      );
+    }
+    mkdirSync(SCAFFOLD_DIR, { recursive: true });
+    const outPath = path.resolve(SCAFFOLD_DIR, `${slug}.appraiser.ts`);
+    writeFileSync(outPath, template, "utf8");
+    console.log(`Appraiser scaffold written: ${path.relative(ROOT, outPath).replace(/\\/g, "/")}`);
+  } else {
     console.log(template);
     return;
   }
-
-  mkdirSync(SCAFFOLD_DIR, { recursive: true });
-  const outPath = path.resolve(SCAFFOLD_DIR, `${slug}.appraiser.ts`);
-  writeFileSync(outPath, template, "utf8");
-  console.log(`Appraiser scaffold written: ${path.relative(ROOT, outPath).replace(/\\/g, "/")}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
