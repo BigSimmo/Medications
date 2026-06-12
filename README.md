@@ -8,6 +8,23 @@ This repository is the clean standalone source tree at:
 
 This is the only active working copy. Do not run Git, app servers, tests, or Codex work from copied, cloud-synced, archive, or sibling folders.
 
+## Table of Contents
+
+- [Setup Guide](SETUP.md)
+- [Install](#install)
+- [Run The App](#run-the-app)
+- [Core Checks](#core-checks)
+- [Contribution Workflow](#contribution-workflow)
+- [Content Workflow](#content-workflow)
+- [Repository And Runtime Guardrails](#repository-and-runtime-guardrails)
+- [Load Local Database From Snapshot](#load-local-database-from-snapshot)
+- [Review Export](#review-export)
+- [GitHub Preparation](#github-preparation)
+- [What This Contains](#what-this-contains)
+- [Root Structure](#root-structure)
+- [Current Design Source Of Truth](#current-design-source-of-truth)
+- [What Was Excluded](#what-was-excluded)
+
 ## What This Contains
 
 - Express API server and static Clinical Drug Guide SPA in `artifacts/api-server`.
@@ -277,7 +294,7 @@ Troubleshooting:
 
 - If `npm run dev` reports the port is occupied, use `npm run dev:safe:stop-wrong` only after confirming the process is a local dev server for this project.
 - If browser checks cannot install Playwright browsers in a restricted environment, set `PLAYWRIGHT_ALLOW_DOWNLOAD_FAILURE=1` only for that constrained run and note that browser coverage was skipped.
-- If identity or boundary checks fail, stop and verify this is the active root at `C:\Dev\Apps\Medications` before running tests or starting servers.
+- If identity or boundary checks fail, stop and verify this is the active root at `C:\\Dev\\Apps\\Medications` before running tests or starting servers.
 
 ## Contribution Workflow
 
