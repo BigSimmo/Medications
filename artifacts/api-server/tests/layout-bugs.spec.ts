@@ -279,8 +279,19 @@ async function expectPatientAlertGeometry(page: Page, context: string): Promise<
     };
     const banner = rect(el);
     const region = rect(document.getElementById('patientAlertRegion'));
-    const previousSurface = rect(document.querySelector(window.innerWidth <= 768 ? '.drug-support-stack-bottom' : '.drug-stats-strip'));
-    const nextSurface = rect(document.querySelector('.sections'));
+    const surfaces = Array.from(
+      document.querySelectorAll(
+        '.drug-stats-strip, .stats-bar, .quick-prescribing-launch, .sections, .clinical-brief, .section, .drug-support-stack-bottom',
+      ),
+    )
+      .map((surface) => rect(surface))
+      .filter((surface): surface is RectInfo => Boolean(surface) && surface.height > 0);
+    const previousSurface = banner
+      ? surfaces.filter((surface) => surface.bottom <= banner.top + 1).sort((a, b) => b.bottom - a.bottom)[0] ?? null
+      : null;
+    const nextSurface = banner
+      ? surfaces.filter((surface) => surface.top >= banner.bottom - 1).sort((a, b) => a.top - b.top)[0] ?? null
+      : null;
     const action = rect(el.querySelector('.pa-section-link'));
     const main = rect(el.querySelector('.pa-main'));
     const styles = getComputedStyle(el);
@@ -378,11 +389,16 @@ test('hidden and visible surfaces do not reserve stale space', async ({ page }, 
   const hiddenState = await page.evaluate(() => {
     const region = document.getElementById('patientAlertRegion')?.getBoundingClientRect();
     const banner = document.getElementById('patientAlertBanner')?.getBoundingClientRect();
-    const previousSurface = document.querySelector(window.innerWidth <= 768 ? '.drug-support-stack-bottom' : '.drug-stats-strip')?.getBoundingClientRect();
-    const nextSurface = document.querySelector('.sections')?.getBoundingClientRect();
+    const sections = document.querySelector('.sections')?.getBoundingClientRect();
+    const previousSurface = Array.from(
+      document.querySelectorAll('.drug-stats-strip, .stats-bar, .quick-prescribing-launch, .clinical-brief, .drug-support-stack-bottom'),
+    )
+      .map((surface) => surface.getBoundingClientRect())
+      .filter((surface) => sections && surface.height > 0 && surface.bottom <= sections.top + 1)
+      .sort((a, b) => b.bottom - a.bottom)[0];
     return {
       bannerHeight: banner?.height ?? 0,
-      gapControlToSections: previousSurface && nextSurface ? Math.round(nextSurface.top - previousSurface.bottom) : null,
+      gapControlToSections: previousSurface && sections ? Math.round(sections.top - previousSurface.bottom) : null,
       regionHeight: region?.height ?? 0,
     };
   });
