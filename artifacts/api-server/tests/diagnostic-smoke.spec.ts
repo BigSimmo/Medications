@@ -233,7 +233,10 @@ async function collectDiagnostics(page: Page, label: string): Promise<Diagnostic
       }
     }
     if (mainScrollTop <= 2 && alertInDecisionPanel && alertRegion && alertRegion.display !== 'none' && alertBanner && alertBanner.height > 0) {
-      const followingSurface = box('.stats-bar');
+      const followingSurface = [box('.stats-bar'), box('.sections'), box('.clinical-brief'), box('.section')]
+        .filter((surface): surface is NonNullable<typeof surface> => Boolean(surface))
+        .filter((surface) => surface.top >= alertRegion.bottom - 1)
+        .sort((a, b) => a.top - b.top)[0];
       if (followingSurface && alertRegion.bottom > followingSurface.top + 1) {
         add({
           code: 'ALERT_DECISION_PANEL_ORDER',
