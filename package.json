@@ -80,6 +80,7 @@
     "playwright:install": "node ./scripts/ensure-playwright-browsers.mjs --force",
     "design:css-baseline": "pnpm --filter @workspace/api-server run test:computed-style-baseline",
     "verify:local": "node ./scripts/run-local-checks.mjs verify",
+    "verify:lockfiles": "node ./scripts/verify-lockfiles.mjs",
     "lint": "npm run audit && npm run typecheck",
     "format:check": "prettier --check package.json pnpm-workspace.yaml README.md AGENTS.md SETUP.md ENVIRONMENT_REPORT.md NEXT_STEPS.md \".github/**/*.md\" \".github/**/*.yml\"",
     "format": "prettier --write package.json pnpm-workspace.yaml README.md AGENTS.md SETUP.md ENVIRONMENT_REPORT.md NEXT_STEPS.md \".github/**/*.md\" \".github/**/*.yml\"",

@@ -31,6 +31,12 @@
   --finish-shadow-lg: 0 22px 56px rgba(15, 23, 42, 0.12);
   --finish-radius: 16px;
   --finish-radius-sm: 12px;
+  --shadow-soft: var(--finish-shadow-sm);
+  --shadow-chrome: var(--finish-shadow-md);
+  --shadow-deep: var(--finish-shadow-lg);
+  --radius-sm: var(--finish-radius-sm);
+  --radius-md: var(--finish-radius);
+  --radius-lg: 18px;
 
   /* Legacy token aliases centralised here so later style layers no longer
      redefine competing design systems. New CSS should use the base/finish

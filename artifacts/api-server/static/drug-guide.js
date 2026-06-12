@@ -4011,8 +4011,8 @@ if (typeof document !== 'undefined') (() => {
         renderAppStateInto(contentEl, {
           tone: "error",
           title: "Medication data unavailable",
-          message: "Refresh the page or check that the local API is running.",
-          actionLabel: "Refresh",
+          message: "The medication database could not be loaded. Check your connection and try again.",
+          actionLabel: "Reload",
           actionId: "reloadMedicationData",
         });
         contentEl.querySelector("#reloadMedicationData")?.addEventListener("click", () => {

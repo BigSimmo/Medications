@@ -125,13 +125,21 @@ app.get("/__app-identity.json", (_req, res) => {
   });
 });
 
-// Rate limit: 120 requests per minute per IP — scoped to /api only.
-// Rate limiting is a production safeguard and is disabled in development so that
-// the Playwright test suite (which runs 59+ sequential page loads) is never
-// throttled when running locally.
+function parsePositiveIntegerEnv(name: string, fallback: number): number {
+  const value = process.env[name]?.trim();
+  if (!value) return fallback;
+  const parsed = Number(value);
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
+}
+
+// Rate limiting is a production safeguard scoped to /api and disabled in
+// development so local/browser checks are not throttled. Hosted deployments can
+// tune these values without changing code.
+const rateLimitWindowMs = parsePositiveIntegerEnv("RATE_LIMIT_WINDOW_MS", 60 * 1000);
+const rateLimitMax = parsePositiveIntegerEnv("RATE_LIMIT_MAX", 120);
 const apiRateLimiter = rateLimit({
-  windowMs: 60 * 1000,
-  max: 120,
+  windowMs: rateLimitWindowMs,
+  max: rateLimitMax,
   standardHeaders: true,
   legacyHeaders: false,
   skip: () => !isProduction,
