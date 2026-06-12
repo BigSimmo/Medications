@@ -20,6 +20,26 @@ test.describe('Critical smoke', () => {
     await expect(page.locator('.hero-name')).toContainText(/acamprosate/i);
   });
 
+  test('medication data load failure shows production-safe reload state', async ({ page }) => {
+    await page.route('**/api/drugs/categories', async (route) => {
+      await route.fulfill({
+        status: 503,
+        contentType: 'application/json',
+        body: JSON.stringify({ error: 'Fixture medication index unavailable' }),
+      });
+    });
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+    await expect(page.locator('.app-state--error')).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('.app-state-title')).toHaveText('Medication data unavailable');
+    await expect(page.locator('.app-state-message')).toHaveText(
+      'The medication database could not be loaded. Check your connection and try again.',
+    );
+    await expect(page.locator('#reloadMedicationData')).toHaveText('Reload');
+    await expect(page.locator('html')).toHaveAttribute('data-drug-guide-ready', 'false');
+  });
+
   test('malformed hash fragments do not crash initial rendering', async ({ page }) => {
     const pageErrors: string[] = [];
     page.on('pageerror', (error) => pageErrors.push(error.message));
@@ -36,6 +56,8 @@ test.describe('Critical smoke', () => {
     await loadDrug(page, 0);
 
     await page.locator('#patientBtn').click();
+    await expect(page.locator('#ppClear')).toHaveAttribute('type', 'button');
+    await expect(page.locator('#ppApply')).toHaveAttribute('type', 'button');
     await page.locator('#ppScr').fill('121');
     await page.locator('#ppApply').click();
 
