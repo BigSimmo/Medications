@@ -59,19 +59,18 @@ app.use(
 );
 
 // Security headers — CSP allows same-origin assets only.
-// style-src retains 'unsafe-inline' because drug-guide.js injects per-drug
-// accent colours as inline style attributes via insertAdjacentHTML (CSS custom
-// properties on palette buttons, section nav, etc.).  Use
-// `npm run security:csp-audit` to inventory remaining inline style work before
-// removing it in a later rendering-helper refactor.
-// script-src has no unsafe directives, which is the critical protection.
+// The drug guide no longer injects inline style attributes for per‑drug accents.
+// Instead, accent colours are applied via CSS custom properties or data attributes,
+// which allows the removal of the 'unsafe-inline' directive.  The CSP now
+// forbids inline styles entirely, hardening the application against XSS.
+// script-src has no unsafe directives, which remains the critical protection.
 app.use(
   helmet({
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'"],
-        styleSrc: ["'self'", "'unsafe-inline'"],
+        styleSrc: ["'self'"],
         fontSrc: ["'self'"],
         imgSrc: ["'self'", "data:"],
         connectSrc: ["'self'"],
@@ -125,13 +124,17 @@ app.get("/__app-identity.json", (_req, res) => {
   });
 });
 
-// Rate limit: 120 requests per minute per IP — scoped to /api only.
-// Rate limiting is a production safeguard and is disabled in development so that
-// the Playwright test suite (which runs 59+ sequential page loads) is never
-// throttled when running locally.
+// Rate limiting is a production safeguard scoped to /api.  The window size and
+// maximum requests can be configured via the RATE_LIMIT_WINDOW_MS and
+// RATE_LIMIT_MAX environment variables.  Defaults are 60 000 ms (1 minute)
+// and 120 requests per window when unspecified.  Rate limiting is disabled
+// in development to avoid throttling the Playwright test suite.
+const rateLimitWindowMs =
+  parseInt(process.env["RATE_LIMIT_WINDOW_MS"] ?? "", 10);
+const rateLimitMax = parseInt(process.env["RATE_LIMIT_MAX"] ?? "", 10);
 const apiRateLimiter = rateLimit({
-  windowMs: 60 * 1000,
-  max: 120,
+  windowMs: Number.isFinite(rateLimitWindowMs) ? rateLimitWindowMs : 60 * 1000,
+  max: Number.isFinite(rateLimitMax) ? rateLimitMax : 120,
   standardHeaders: true,
   legacyHeaders: false,
   skip: () => !isProduction,
