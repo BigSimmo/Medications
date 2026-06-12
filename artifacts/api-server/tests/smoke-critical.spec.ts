@@ -72,7 +72,7 @@ test.describe('Critical smoke', () => {
     await loadDrugBySearch(page, 'bupropion');
     await loadDrugBySearch(page, 'acamprosate');
 
-    await expect(page.locator('.source-status-card')).toContainText('Source-reviewed entry');
+    await expect(page.locator('.source-status-card')).toHaveCount(0);
 
     await ensurePaletteOpen(page);
     await expect(page.locator('#recentGroup .recent-items')).toContainText(/bupropion/i);

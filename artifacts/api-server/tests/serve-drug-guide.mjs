@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
+import { createHash } from 'crypto';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -271,15 +272,34 @@ function proxyApiRequest(req, res) {
   req.pipe(proxyReq, { end: true });
 }
 
+function staticAssetVersion(assetName) {
+  const assetPath = path.join(STATIC_DIR, assetName);
+  return createHash('sha256').update(fs.readFileSync(assetPath)).digest('hex').slice(0, 12);
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function renderHtmlShell(rawHtml) {
+  let html = rawHtml;
+  for (const assetName of ['drug-guide.css', 'drug-guide.js']) {
+    const assetUrl = `/api/static/${assetName}`;
+    const versionedAssetUrl = `${assetUrl}?v=${staticAssetVersion(assetName)}`;
+    html = html.replace(new RegExp(`${escapeRegExp(assetUrl)}(?:\\?v=[^"]*)?`, 'g'), versionedAssetUrl);
+  }
+  return html;
+}
+
 function serveHtml(res) {
-  fs.readFile(HTML_PATH, (err, data) => {
+  fs.readFile(HTML_PATH, 'utf8', (err, data) => {
     if (err) {
       if (!res.destroyed) { res.writeHead(500, { 'Content-Type': 'text/plain' }); res.end('Error loading Clinical Drug Guide'); }
       return;
     }
     if (!res.destroyed) {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
-      res.end(data);
+      res.end(renderHtmlShell(data));
     }
   });
 }

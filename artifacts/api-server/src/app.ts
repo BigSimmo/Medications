@@ -9,7 +9,8 @@ import { logger } from "./lib/logger";
 import { getAllowedOrigins, isCorsOriginAllowed } from "./cors-config";
 import path from "path";
 import { fileURLToPath } from "url";
-import { existsSync } from "fs";
+import { createHash } from "crypto";
+import { existsSync, readFileSync } from "fs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -94,6 +95,34 @@ function resolveStaticDir(): string {
   return path.join(__dirname, "..", "static");
 }
 
+function resolveSpaShellPath(): string {
+  return path.join(__dirname, "..", "clinical-drug-guide.html");
+}
+
+function staticAssetVersion(assetName: string): string {
+  const assetPath = path.join(resolveStaticDir(), assetName);
+  return createHash("sha256").update(readFileSync(assetPath)).digest("hex").slice(0, 12);
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function renderSpaShell(): string {
+  let html = readFileSync(resolveSpaShellPath(), "utf8");
+  for (const assetName of ["drug-guide.css", "drug-guide.js"]) {
+    const assetUrl = `/api/static/${assetName}`;
+    const versionedAssetUrl = `${assetUrl}?v=${staticAssetVersion(assetName)}`;
+    html = html.replace(new RegExp(`${escapeRegExp(assetUrl)}(?:\\?v=[^"]*)?`, "g"), versionedAssetUrl);
+  }
+  return html;
+}
+
+function sendSpaShell(_req: express.Request, res: express.Response): void {
+  res.set("Cache-Control", "no-cache");
+  res.type("html").send(renderSpaShell());
+}
+
 // CORS settings are a startup-time app configuration. Snapshotting the set here
 // avoids cross-test/process.env races while still allowing tests to reload the
 // module with different environment values.
@@ -174,9 +203,7 @@ app.use(
 // (see artifact.toml `paths = ["/api"]`).  Any GET to `/api` or `/api/` should
 // serve the Clinical Drug Guide SPA shell so the user lands on the app rather
 // than a JSON 404.  This MUST come before the JSON 404 fallback below.
-app.get(["/api", "/api/"], (_req, res) => {
-  res.sendFile(path.join(__dirname, "..", "clinical-drug-guide.html"));
-});
+app.get(["/api", "/api/"], sendSpaShell);
 
 // Return a proper JSON 404 for any other /api path not matched above,
 // rather than falling through and serving the SPA HTML to API consumers.
@@ -187,8 +214,6 @@ app.use("/api", (_req, res) => {
 // Serve the Clinical Drug Guide SPA — catch-all for any non-API path.
 // (Reachable in dev via direct localhost; production traffic always arrives
 // through the `/api` base path handled above.)
-app.use((_req, res) => {
-  res.sendFile(path.join(__dirname, "..", "clinical-drug-guide.html"));
-});
+app.use(sendSpaShell);
 
 export default app;

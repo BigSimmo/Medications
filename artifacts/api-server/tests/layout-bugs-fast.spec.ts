@@ -136,11 +136,13 @@ test('fast daily layout guard covers core page, overlays, navigation, and copy g
 
   const viewportWidth = page.viewportSize()?.width ?? 1280;
   if (viewportWidth <= 768) {
-    const doseDockItem = page.locator('#mobileClinicalDock [data-dock-key="dosing"]');
     await expect(page.locator('.section-nav-wrap')).toBeHidden();
+    await page.locator('#mobileFabButton').click();
+    await expect(page.locator('#mobileFabMenu')).toHaveAttribute('aria-hidden', 'false');
+    const doseDockItem = page.locator('#mobileFabMenu [data-dock-key="dosing"]');
     await expect(doseDockItem).toBeVisible();
     await doseDockItem.click();
-    await expect(doseDockItem).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('#mobileClinicalDock [data-dock-key="dosing"]').first()).toHaveAttribute('aria-current', 'page');
   } else {
     const doseChip = page.locator('.sec-nav-chip[data-sec-type="dose"]').first();
     const doseId = await doseChip.getAttribute('data-sec-id');

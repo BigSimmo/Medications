@@ -952,7 +952,13 @@ if (typeof document !== 'undefined') (() => {
           : 'Source reviewed';
     const title = `${provenance.label || provenance.status || strongLabel} · ${checkedAtText} · ${sourceConfidenceLabel(provenance)}`;
     const className = extraClass ? `source-status-chip ${extraClass}` : 'source-status-chip';
+    const iconPath = provenance.state === 'reviewed'
+      ? '<path d="M13.4 4.4 6.7 11.1 3 7.4"/>'
+      : provenance.state === 'caution'
+        ? '<path d="M8 3.2v5.2"/><path d="M8 12.6h.01"/>'
+        : '<path d="M6.2 6a2 2 0 1 1 3.2 1.6c-.86.56-1.4 1.06-1.4 2"/><path d="M8 12.6h.01"/>';
     return `<span class="${escHtml(className)} source-status-chip-${escHtml(provenance.state)}" title="${escHtml(title)}" aria-label="${escHtml(title)}">
+      <span class="source-status-chip-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${iconPath}</svg></span>
       <span class="source-status-chip-label">${escHtml(strongLabel)}</span>
       <span class="source-status-chip-meta">${escHtml(shortDate)} · ${escHtml(sourceConfidenceLabel(provenance))}</span>
     </span>`;
@@ -1058,7 +1064,122 @@ if (typeof document !== 'undefined') (() => {
     </section>`;
   };
 
-  const renderTopStats = (drug) => (drug.stats || []).slice(0, 4).map(stat => {
+  const findSectionRow = (drug, matcher) => {
+    for (const section of drug.sections || []) {
+      for (const row of section.rows || []) {
+        const key = plainClinicalText(row?.key || row?.rowKey || '');
+        const value = plainClinicalText(row?.val || row?.rowVal || '');
+        if (matcher(key, value, section)) return { key, value, section };
+      }
+    }
+    return null;
+  };
+
+  const statLabelKey = (label = '') => plainClinicalText(label).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+  const findStatByLabels = (drug, labels) => {
+    const wanted = labels.map(statLabelKey);
+    return (drug.stats || []).find(stat => wanted.includes(statLabelKey(stat.label))) || null;
+  };
+
+  const compactClinicalStatValue = (value, { stopBefore = [] } = {}) => {
+    let text = plainClinicalText(value)
+      .replace(/\s*—\s*/g, ' - ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    for (const marker of stopBefore) {
+      const index = text.search(marker);
+      if (index > 0) text = text.slice(0, index).trim();
+    }
+    text = text.replace(/\s*\.$/, '');
+    return text.length > 82 ? `${text.slice(0, 79).trim()}...` : text;
+  };
+
+  const compactUsualDoseValue = (value) => {
+    const text = compactClinicalStatValue(value, { stopBefore: [/\bMax\b/i, /\bAlcohol Abstinence\s*\(/i, /\bRenal Impairment\b/i] })
+      .replace(/\s*\(Total\s+[^)]+\)/i, '')
+      .replace(/\btablets\b/gi, 'tabs')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const dosePattern = /\b\d+(?:\.\d+)?(?:\s*(?:-|–|to)\s*\d+(?:\.\d+)?)?\s*(?:micrograms?|microg|mcg|mg|g|units?|iu|mmol|mL|ml|tabs?|tablets?|caps?|capsules?|puffs?|sprays?|drops?)(?:\s*\/\s*(?:kg|day|dose|week|month|24h|h))?(?:\s*\/\s*day)?/gi;
+    const matches = Array.from(text.matchAll(dosePattern), match => match[0]
+      .replace(/\s*(?:–|to)\s*/i, '-')
+      .replace(/\s*\/\s*/g, '/')
+      .replace(/\bmicrograms?\b/i, 'mcg')
+      .replace(/\btablets?\b/i, 'tabs')
+      .replace(/\bcapsules?\b/i, 'caps')
+      .replace(/(\d)(mcg|microg|mg|g|units?|iu|mmol|mL|ml|tabs?|caps?|puffs?|sprays?|drops?)/i, '$1 $2')
+      .replace(/\s+/g, ' ')
+      .trim());
+    const medicationUnit = matches.find(match => /\b(?:mcg|microg|mg|g|units?|iu|mmol)\b/i.test(match));
+    const dose = medicationUnit || matches[0] || text;
+    return dose.length > 32 ? `${dose.slice(0, 29).trim()}...` : dose;
+  };
+
+  const deriveUsualDoseStat = (drug) => {
+    const quickRow = getQuickRows(drug).find(row => /usual\s+dose|dose\s*&\s*max|key\s+indication\s+doses/i.test(row.label || ''));
+    if (quickRow?.value) {
+      const value = compactUsualDoseValue(quickRow.value);
+      if (value) return { label: 'Usual Dose', value, cls: '', flag: '' };
+    }
+    const doseRow = findSectionRow(drug, (key, value, section) =>
+      /usual|standard|adult|maintenance|dose/i.test(key) &&
+      /mg|microg|mcg|tablet|cap|po|bd|tds|daily|weekly|dose/i.test(value) &&
+      section?.type !== 'src'
+    );
+    return doseRow?.value ? { label: 'Usual Dose', value: compactUsualDoseValue(doseRow.value), cls: '', flag: '' } : null;
+  };
+
+  const deriveSectionStat = (drug, label, rowKeyPattern, valueOptions = {}) => {
+    const existing = findStatByLabels(drug, [label]);
+    if (existing) return existing;
+    const row = findSectionRow(drug, (key, value, section) =>
+      rowKeyPattern.test(key) && value && section?.type !== 'src'
+    );
+    return row?.value ? { label, value: compactClinicalStatValue(row.value, valueOptions), cls: '', flag: '' } : null;
+  };
+
+  const prescribingStatPriority = [
+    ['Max Dose'],
+    ['Usual Dose'],
+    ['Half-life', 'Half Life'],
+    ['Onset'],
+    ['Renal Adj.', 'Renal Adjustment', 'Renal Risk', 'Renal Safe'],
+    ['Route'],
+    ['Freq', 'Frequency', 'Timing'],
+    ['QTc Risk', 'Bleeding Risk', 'Sedation', 'Hepatic'],
+  ];
+
+  const getPrescribingTopStats = (drug) => {
+    const selected = [
+      findStatByLabels(drug, ['Max Dose', 'Maximum Dose']) ||
+        deriveSectionStat(drug, 'Max Dose', /^max(imum)?\s+dose$/i, { stopBefore: [/\(/] }),
+      deriveUsualDoseStat(drug),
+      findStatByLabels(drug, ['Half-life', 'Half Life']) ||
+        deriveSectionStat(drug, 'Half-life', /^half[-\s]?life$/i, { stopBefore: [/\bHepatic\b/i] }),
+      findStatByLabels(drug, ['Onset']) ||
+        deriveSectionStat(drug, 'Onset', /^onset$/i, { stopBefore: [/\bto achieve\b/i, /\bfor clinical\b/i] }),
+    ].filter(Boolean);
+
+    const selectedLabels = new Set(selected.map(stat => statLabelKey(stat.label)));
+    for (const labelGroup of prescribingStatPriority.slice(4)) {
+      const stat = findStatByLabels(drug, labelGroup);
+      if (!stat || selectedLabels.has(statLabelKey(stat.label))) continue;
+      selected.push(stat);
+      selectedLabels.add(statLabelKey(stat.label));
+      if (selected.length >= 4) break;
+    }
+    for (const stat of drug.stats || []) {
+      if (selected.length >= 4) break;
+      const key = statLabelKey(stat.label);
+      if (selectedLabels.has(key)) continue;
+      selected.push(stat);
+      selectedLabels.add(key);
+    }
+    return selected.slice(0, 4);
+  };
+
+  const renderTopStats = (drug) => getPrescribingTopStats(drug).map(stat => {
     const isFlagged = ['hi', 'warn', 'flagged'].includes(stat.cls) || ['hi', 'warn'].includes(stat.flag);
     const flagClass = isFlagged ? ' flagged' : '';
     const valueClass = stat.cls && !['flagged'].includes(stat.cls) ? ` ${stat.cls}` : '';
@@ -1116,91 +1237,11 @@ if (typeof document !== 'undefined') (() => {
         <span class="quick-launch-main">
           <span class="quick-launch-kicker">Prescribing</span>
           <span class="quick-launch-title">Quick prescribing</span>
-          <span class="quick-launch-subtitle">Open the rapid prescribing popup. Existing rows only.</span>
         </span>
-        ${renderSourceStatusChip(drug, 'quick-launch-source-chip')}
+        ${renderSourceStatusChip(drug, 'quick-launch-source-chip source-status-chip-compact')}
         <span class="quick-launch-meta" aria-hidden="true">${highlights}</span>
       </button>
     </section>`;
-  };
-
-  const renderSourceStatusCard = (drug) => {
-    const provenance = getDrugProvenance(drug);
-    const label = provenance.label || provenance.status || 'Source status requires review';
-    const checkedAtText = provenance.checkedAtText || provenance.reviewDateText || 'Review date not provided';
-    const confidence = provenance.confidence || (provenance.state === 'reviewed' ? 'high' : provenance.state === 'caution' ? 'caution' : 'unknown');
-    const confidenceLabel = confidence === 'high' ? 'Confidence: high' : confidence === 'caution' ? 'Confidence: caution' : 'Confidence: unknown';
-    const srcIndex = getFirstSectionIndex(drug, ['src']);
-    const sourceJump = srcIndex >= 0
-      ? `<button type="button" class="source-status-jump pa-section-link" data-sec-type="src" data-sec-idx="${srcIndex}">Sources<span aria-hidden="true">↓</span></button>`
-      : '';
-    return `<section class="source-status-card drug-provenance-${escHtml(provenance.state)}" role="note" aria-label="Source review status">
-      <div class="source-status-main">
-        <span class="source-status-label">${escHtml(label)}</span>
-        <span class="source-status-meta">${escHtml(checkedAtText)} · ${escHtml(confidenceLabel)}</span>
-      </div>
-      ${sourceJump}
-    </section>`;
-  };
-
-  const getPatientContextChips = () => {
-    const ctx = normalizePatientContext(patientCtx);
-    const chips = [];
-    if (ctx.age != null) chips.push(`${Math.round(ctx.age)} years`);
-    if (ctx.weight != null) chips.push(`${ctx.weight} kg`);
-    if (ctx.sex) chips.push(ctx.sex === 'm' ? 'Male' : 'Female');
-    if (ctx.manualEgfr != null) chips.push(`eGFR ${Math.round(ctx.manualEgfr)}`);
-    else if (ctx.crcl != null) chips.push(`CrCl ${Math.round(ctx.crcl)}`);
-    else if (ctx.scr != null) chips.push(`SCr ${Math.round(ctx.scr)}`);
-    if (ctx.pregnancy !== 'none') chips.push(ctx.pregnancy === 'pregnant' ? 'Pregnant' : 'Lactating');
-    if (ctx.hepatic !== 'normal') chips.push({ mild: 'Child-Pugh A', moderate: 'Child-Pugh B', severe: 'Child-Pugh C' }[ctx.hepatic]);
-    if (ctx.qtc != null) chips.push(`QTc ${Math.round(ctx.qtc)}`);
-    ctx.allergies.forEach(a => chips.push({ pcn: 'PCN allergy', sulfa: 'Sulfa', nsaid: 'NSAID', ceph: 'Ceph', macro: 'Macrolide', fluoro: 'Fluoro' }[a] || a));
-    return chips.filter(Boolean);
-  };
-
-  const renderPatientContextSummary = (alerts = []) => {
-    const active = isPatientCtxActive();
-    if (!active) {
-      return `<div class="patient-context-summary-inner is-empty">
-        <div>
-          <div class="decision-card-kicker">Patient context</div>
-          <div class="decision-card-title">No context applied</div>
-          <div class="decision-card-subtitle">Use temporary parameters to highlight relevant rows on this medicine only.</div>
-        </div>
-        <button type="button" class="decision-link-btn" data-action="open-patient-context">Set patient context</button>
-      </div>`;
-    }
-    const chips = getPatientContextChips();
-    const matches = alerts.slice(0, 3).map(alert => {
-      const secIdx = typeof alert.secIndex === 'number' ? alert.secIndex : null;
-      const jump = secIdx == null ? '' : ` data-sec-type="${escHtml(alert.sectionType)}" data-sec-idx="${secIdx}"`;
-      return `<button type="button" class="patient-context-match pa-item-${escHtml(alert.severity || 'info')}"${jump}>
-        <span>${escHtml(alert.label || alert.factor || 'Relevant')}</span>
-        <strong>${escHtml(alert.text.replace(/^.*?—\s*/, ''))}</strong>
-      </button>`;
-    }).join('');
-    return `<div class="patient-context-summary-inner has-context">
-      <div class="decision-card-head">
-        <div>
-          <div class="decision-card-kicker">Patient context</div>
-          <div class="decision-card-title">${alerts.length ? `${alerts.length} matching row${alerts.length === 1 ? '' : 's'}` : 'No matching rows'}</div>
-        </div>
-        <button type="button" class="decision-link-btn" data-action="open-patient-context">Edit</button>
-      </div>
-      <div class="patient-context-chip-row">${chips.map(chip => `<span class="patient-context-chip">${escHtml(chip)}</span>`).join('')}</div>
-      ${matches ? `<div class="patient-context-match-list">${matches}</div>` : '<div class="patient-context-empty-note">No patient-specific rows matched this medicine.</div>'}
-    </div>`;
-  };
-
-  const updatePatientContextSummary = (alerts = getCurrentPatientAlerts()) => {
-    const summary = document.getElementById('patientContextSummary');
-    if (summary) {
-      const active = isPatientCtxActive();
-      summary.classList.toggle('has-patient-context', active);
-      summary.classList.toggle('is-empty', !active);
-      summary.innerHTML = renderPatientContextSummary(alerts);
-    }
   };
 
   const renderStatsStrip = (drug, statsHTML) => {
@@ -1214,16 +1255,9 @@ if (typeof document !== 'undefined') (() => {
     </div>`;
 
   const renderDecisionPanel = (drug, siblings = []) => {
-    const compareLabel = isInCompare(drug.id) ? 'Remove from comparison' : 'Add to comparison';
-    const contextActive = isPatientCtxActive();
     return `<aside class="${escHtml(withAccentClass('decision-panel', drug.accent))}" aria-label="Clinical decision summary">
       <div class="decision-important-column" aria-label="Important support actions">
         ${renderQuickPrescribingLauncher(drug)}
-        ${renderSourceStatusCard(drug)}
-        <section id="patientContextSummary" class="patient-context-summary ${contextActive ? 'has-patient-context' : 'is-empty'}" aria-label="Patient context summary">${renderPatientContextSummary(getCurrentPatientAlerts())}</section>
-        <div class="decision-actions">
-          <button type="button" class="decision-compare-btn${isInCompare(drug.id) ? ' active' : ''}" data-action="toggle-compare" data-id="${escHtml(drug.id)}">${escHtml(compareLabel)}</button>
-        </div>
       </div>
       ${renderDrugSupportStack(drug, siblings, 'sidebar')}
     </aside>`;
@@ -1641,6 +1675,7 @@ if (typeof document !== 'undefined') (() => {
 
   const openFavouritesPanel = () => {
     if (!DOM.favouritesPanel) return;
+    closeMobileFabAll({ restoreFocus: false });
     favouritesPrevFocused = document.activeElement;
     if (DOM.palette?.classList.contains('open')) closePalette();
     if (DOM.userGuidePanel?.classList.contains('open')) closeUserGuidePanel({ restoreFocus: false });
@@ -1704,6 +1739,7 @@ if (typeof document !== 'undefined') (() => {
   const openQuickPrescribingPanel = () => {
     if (!DOM.quickPrescribingPanel || !currentDrug) return;
     if (!renderQuickPrescribingPanel(currentDrug)) return;
+    closeMobileFabAll({ restoreFocus: false });
     quickPrescribingPrevFocused = document.activeElement;
     if (DOM.palette?.classList.contains('open')) closePalette();
     if (DOM.favouritesPanel?.classList.contains('open')) closeFavouritesPanel({ restoreFocus: false });
@@ -1782,8 +1818,8 @@ if (typeof document !== 'undefined') (() => {
     const targets = Array.from(document.querySelectorAll(selector));
     const target = targets.find((el) => {
       const box = el.getBoundingClientRect();
-      const style = getComputedStyle(el);
-      return box.width > 0 && box.height > 0 && style.display !== 'none' && style.visibility !== 'hidden';
+      const computedStyle = getComputedStyle(el);
+      return box.width > 0 && box.height > 0 && computedStyle.display !== 'none' && computedStyle.visibility !== 'hidden';
     }) || targets[0];
     if (target && DOM.main) {
       target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
@@ -1832,6 +1868,7 @@ if (typeof document !== 'undefined') (() => {
   const openUserGuidePanel = () => {
     if (!DOM.userGuidePanel) return;
     if (!renderUserGuidePanel()) return;
+    closeMobileFabAll({ restoreFocus: false });
     userGuidePrevFocused = document.activeElement;
     if (DOM.palette?.classList.contains('open')) closePalette();
     if (DOM.favouritesPanel?.classList.contains('open')) closeFavouritesPanel({ restoreFocus: false });
@@ -1869,6 +1906,7 @@ if (typeof document !== 'undefined') (() => {
   };
 
   const openPalette = () => {
+    closeMobileFabAll({ restoreFocus: false });
     if (paletteFocusTimer) clearTimeout(paletteFocusTimer);
     if (paletteSeedTimer) clearTimeout(paletteSeedTimer);
     _prevFocused = document.activeElement;
@@ -1972,37 +2010,217 @@ if (typeof document !== 'undefined') (() => {
 
   const renderMobileClinicalDock = (sections, accent) => {
     if (!sections || sections.length <= 3) return '';
-    const findTarget = (types) => {
-      const index = sections.findIndex(sec => types.includes(sec.type));
-      if (index < 0) return null;
-      const sec = sections[index];
-      return { id: `sec-${sec.type}-${index}`, type: sec.type };
+    const pageOrderKey = (type, index) => {
+      if (type === 'summary') return 'summary';
+      if (type === 'dose') return 'dosing';
+      if (type === 'mon') return 'monitor';
+      if (['risk', 'contra', 'safe'].includes(type)) return 'safety';
+      return `${type}-${index}`;
     };
-    const items = [
-      { key: 'summary', label: 'Summary', icon: SEC_ICONS.summary, types: ['summary'], target: findTarget(['summary']) },
-      { key: 'safety', label: 'Safety', icon: SEC_ICONS.risk, types: ['risk', 'contra', 'safe'], target: findTarget(['risk', 'contra', 'safe']) },
-      { key: 'dosing', label: 'Dosing', icon: SEC_ICONS.dose, types: ['dose'], target: findTarget(['dose']) },
-      { key: 'monitor', label: 'Monitor', icon: SEC_ICONS.mon, types: ['mon'], target: findTarget(['mon']) },
-      {
-        key: 'search',
-        label: 'Search',
-        icon: `<svg class="sec-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><circle cx="7" cy="7" r="4.8"/><line x1="10.7" y1="10.7" x2="14" y2="14"/></svg>`,
-        search: true,
-      },
-    ];
-    const buttons = items.map(item => {
-      if (item.search) {
-        return `<button type="button" class="mobile-dock-item mobile-dock-search" data-dock-key="${item.key}" data-dock-search="true" aria-label="Search medications">${item.icon}<span>${item.label}</span></button>`;
-      }
-      const disabled = !item.target;
-      const targetAttrs = disabled
-        ? ' aria-disabled="true" disabled'
-        : ` data-sec-id="${escHtml(item.target.id)}" data-dock-types="${escHtml(item.types.join(','))}" aria-label="Jump to ${escHtml(item.label)}"`;
-      return `<button type="button" class="mobile-dock-item"${targetAttrs} data-dock-key="${escHtml(item.key)}">${item.icon}<span>${escHtml(item.label)}</span></button>`;
+    const allSectionButtons = sections.map((sec, i) => {
+      const label = SEC_NAV_LABELS[sec.type] || sec.title;
+      const short = SEC_NAV_SHORT_LABELS[sec.type] || label;
+      const icon = SEC_ICONS[sec.type] || '';
+      const id = `sec-${sec.type}-${i}`;
+      const number = String(i + 1).padStart(2, '0');
+      return `<button type="button" class="mobile-dock-item mobile-fab-section" data-dock-key="${escHtml(pageOrderKey(sec.type, i))}" data-sec-id="${escHtml(id)}" data-dock-types="${escHtml(sec.type)}" aria-label="Jump to ${escHtml(label)}"><span class="mobile-fab-order-num" aria-hidden="true">${number}</span>${icon}<span class="mobile-fab-item-label">${escHtml(short)}</span></button>`;
     }).join('');
+    const actionItems = [
+      { action: 'patient', label: 'Patient context', hint: 'Apply relevant rows', icon: '<svg class="sec-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8.2a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M3.2 14c.55-2.3 2.35-3.55 4.8-3.55S12.25 11.7 12.8 14"/></svg>' },
+      { action: 'search', label: 'Search medications', hint: 'Find another drug', icon: '<svg class="sec-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><circle cx="7" cy="7" r="4.8"/><line x1="10.7" y1="10.7" x2="14" y2="14"/></svg>' },
+      { action: 'compare', label: 'Compare', hint: 'Open comparison', icon: '<svg class="sec-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h4v10H3z"/><path d="M9 3h4v10H9z"/></svg>' },
+      { action: 'favourites', label: 'Favourites', hint: 'Saved medicines', icon: '<svg class="sec-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m8 1.7 1.85 3.75 4.15.6-3 2.93.7 4.13L8 11.16 4.3 13.1 5 8.98 2 6.05l4.15-.6L8 1.7Z"/></svg>' },
+      { action: 'guide', label: 'User guide', hint: 'How to use this tool', icon: '<svg class="sec-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 2.4h6.4a2 2 0 0 1 2 2V14H5.2a2 2 0 0 1-2-2V2.4Z"/><path d="M5.2 5.2h4.4M5.2 7.6h4.4"/></svg>' },
+      { action: 'top', label: 'Back to top', hint: 'Return to drug header', icon: '<svg class="sec-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><path d="M8 13V3"/><path d="M4.5 6.5 8 3l3.5 3.5"/></svg>' },
+    ];
+    const actionButtons = actionItems.map(item =>
+      `<button type="button" class="mobile-fab-action" data-fab-action="${escHtml(item.action)}" aria-label="${escHtml(item.label)}">${item.icon}<span class="mobile-fab-action-copy"><span class="mobile-fab-action-label">${escHtml(item.label)}</span><span class="mobile-fab-action-hint">${escHtml(item.hint)}</span></span></button>`
+    ).join('');
+    const menuContent = `
+      <div class="mobile-fab-menu-section mobile-fab-all-sections">
+        <div class="mobile-fab-section-label">Page order</div>
+        <div class="mobile-fab-section-list">${allSectionButtons}</div>
+      </div>
+      <div class="mobile-fab-menu-section">
+        <div class="mobile-fab-section-label">Workflows</div>
+        <div class="mobile-fab-action-grid">${actionButtons}</div>
+      </div>`;
     const accentStyle = accent ? `--accent:${escHtml(accent)};--accent-wash:${escHtml(accent)}12` : '';
     const accentAttr = accentStyle ? ` data-css-vars="${accentStyle}"` : '';
-    return `<nav id="mobileClinicalDock" class="mobile-clinical-dock" aria-label="Primary medication shortcuts"${accentAttr}><div class="mobile-dock-inner">${buttons}</div></nav>`;
+    return `<nav id="mobileClinicalDock" class="mobile-clinical-dock mobile-fab-root" aria-label="Medication shortcuts"${accentAttr}>
+      <div id="mobileFabBackdrop" class="mobile-fab-backdrop" hidden></div>
+      <div id="mobileFabMenu" class="mobile-dock-inner mobile-fab-panel" role="region" aria-label="Medication shortcut menu" aria-hidden="true" inert>
+        ${menuContent}
+      </div>
+      <div id="mobileFabSheetBackdrop" class="mobile-fab-sheet-backdrop" hidden></div>
+      <section id="mobileFabSheet" class="mobile-fab-sheet" role="dialog" aria-modal="true" aria-label="Medication shortcuts" aria-hidden="true" inert>
+        <button type="button" id="mobileFabSheetHandle" class="mobile-fab-sheet-handle" aria-label="Close medication shortcuts"><span aria-hidden="true"></span></button>
+        <div class="mobile-fab-sheet-scroll">${menuContent}</div>
+      </section>
+      <button type="button" id="mobileFabButton" class="mobile-fab-button" aria-label="Open medication shortcuts" aria-expanded="false" aria-controls="mobileFabMenu mobileFabSheet">
+        <span class="mobile-fab-ring" aria-hidden="true"></span>
+        <span class="mobile-fab-icon" aria-hidden="true">${SEC_ICONS.summary || ''}</span>
+        <span class="mobile-fab-active-label">Summary</span>
+      </button>
+    </nav>`;
+  };
+
+  let mobileFabSuppressClickUntil = 0;
+
+  const getMobileFabParts = () => {
+    const root = document.getElementById('mobileClinicalDock');
+    return {
+      root,
+      button: document.getElementById('mobileFabButton'),
+      menu: document.getElementById('mobileFabMenu'),
+      backdrop: document.getElementById('mobileFabBackdrop'),
+      sheet: document.getElementById('mobileFabSheet'),
+      sheetBackdrop: document.getElementById('mobileFabSheetBackdrop'),
+      sheetHandle: document.getElementById('mobileFabSheetHandle'),
+    };
+  };
+
+  const setFabSurfaceState = (surface, isOpen) => {
+    if (!surface) return;
+    surface.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    if (isOpen) surface.removeAttribute('inert');
+    else surface.setAttribute('inert', '');
+  };
+
+  const mobileFabIsOpen = () => {
+    const { root } = getMobileFabParts();
+    return !!(root && (root.classList.contains('menu-open') || root.classList.contains('sheet-open')));
+  };
+
+  const closeMobileFabMenu = ({ restoreFocus = false } = {}) => {
+    const { root, button, menu, backdrop } = getMobileFabParts();
+    if (!root) return;
+    root.classList.remove('menu-open');
+    setFabSurfaceState(menu, false);
+    if (backdrop) backdrop.hidden = true;
+    if (button) button.setAttribute('aria-expanded', root.classList.contains('sheet-open') ? 'true' : 'false');
+    if (restoreFocus) button?.focus();
+  };
+
+  const closeMobileFabSheet = ({ restoreFocus = false } = {}) => {
+    const { root, button, sheet, sheetBackdrop } = getMobileFabParts();
+    if (!root) return;
+    root.classList.remove('sheet-open');
+    setFabSurfaceState(sheet, false);
+    if (sheetBackdrop) sheetBackdrop.hidden = true;
+    if (button) button.setAttribute('aria-expanded', root.classList.contains('menu-open') ? 'true' : 'false');
+    if (restoreFocus) button?.focus();
+  };
+
+  const closeMobileFabAll = ({ restoreFocus = false } = {}) => {
+    closeMobileFabMenu({ restoreFocus: false });
+    closeMobileFabSheet({ restoreFocus });
+  };
+
+  const openMobileFabMenu = ({ focusFirst = false } = {}) => {
+    const { root, button, menu, backdrop } = getMobileFabParts();
+    if (!root || !button || !menu) return;
+    closeMobileFabSheet({ restoreFocus: false });
+    root.classList.add('menu-open');
+    setFabSurfaceState(menu, true);
+    if (backdrop) backdrop.hidden = false;
+    button.setAttribute('aria-expanded', 'true');
+    if (focusFirst) menu.querySelector('button:not([disabled])')?.focus();
+  };
+
+  const openMobileFabSheet = ({ focusFirst = false } = {}) => {
+    const { root, button, sheet, sheetBackdrop } = getMobileFabParts();
+    if (!root || !button || !sheet) return;
+    closeMobileFabMenu({ restoreFocus: false });
+    root.classList.add('sheet-open');
+    setFabSurfaceState(sheet, true);
+    if (sheetBackdrop) sheetBackdrop.hidden = false;
+    button.setAttribute('aria-expanded', 'true');
+    if (focusFirst) sheet.querySelector('button:not([disabled])')?.focus();
+  };
+
+  const toggleMobileFabMenu = () => {
+    if (getMobileFabParts().root?.classList.contains('menu-open')) closeMobileFabMenu({ restoreFocus: true });
+    else openMobileFabMenu();
+  };
+
+  const syncMobileFabActiveState = (activeType = '', activeLabel = '') => {
+    const { root, button } = getMobileFabParts();
+    if (!root || !button) return;
+    const label = button.querySelector('.mobile-fab-active-label');
+    const icon = button.querySelector('.mobile-fab-icon');
+    if (label && activeLabel) label.textContent = activeLabel;
+    if (icon && activeType && SEC_ICONS[activeType]) icon.innerHTML = SEC_ICONS[activeType];
+    root.dataset.activeSection = activeType || '';
+  };
+
+  const handleMobileFabAction = (action) => {
+    if (!action) return;
+    const opensPanel = ['search', 'patient', 'favourites', 'guide'].includes(action);
+    closeMobileFabAll({ restoreFocus: !opensPanel });
+    if (action === 'search') {
+      openPalette();
+    } else if (action === 'patient') {
+      document.getElementById('patientBtn')?.click();
+    } else if (action === 'favourites') {
+      DOM.favouritesBtn?.click();
+    } else if (action === 'compare') {
+      document.getElementById('compareToggleBtn')?.click();
+    } else if (action === 'guide') {
+      openUserGuidePanel();
+    } else if (action === 'top' && DOM.main) {
+      DOM.main.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  };
+
+  const setupMobileFabGestures = (mobileDock) => {
+    const { button, sheetHandle, backdrop, sheetBackdrop } = getMobileFabParts();
+    if (!mobileDock || !button) return;
+
+    backdrop?.addEventListener('click', () => closeMobileFabMenu({ restoreFocus: true }));
+    sheetBackdrop?.addEventListener('click', () => closeMobileFabSheet({ restoreFocus: true }));
+
+    let fabPointer = null;
+    button.addEventListener('pointerdown', (e) => {
+      fabPointer = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), opened: false };
+      button.setPointerCapture?.(e.pointerId);
+    }, { passive: true });
+    button.addEventListener('pointermove', (e) => {
+      if (!fabPointer || fabPointer.id !== e.pointerId || fabPointer.opened) return;
+      const dy = e.clientY - fabPointer.y;
+      const dt = Math.max(1, performance.now() - fabPointer.t);
+      const velocity = dy / dt;
+      if (dy <= -32 || velocity <= -0.55) {
+        e.preventDefault();
+        fabPointer.opened = true;
+        mobileFabSuppressClickUntil = Date.now() + 450;
+        openMobileFabSheet();
+      }
+    }, { passive: false });
+    const clearFabPointer = () => { fabPointer = null; };
+    button.addEventListener('pointerup', clearFabPointer, { passive: true });
+    button.addEventListener('pointercancel', clearFabPointer, { passive: true });
+
+    let sheetPointer = null;
+    sheetHandle?.addEventListener('pointerdown', (e) => {
+      sheetPointer = { id: e.pointerId, y: e.clientY, t: performance.now(), closed: false };
+      sheetHandle.setPointerCapture?.(e.pointerId);
+    }, { passive: true });
+    sheetHandle?.addEventListener('pointermove', (e) => {
+      if (!sheetPointer || sheetPointer.id !== e.pointerId || sheetPointer.closed) return;
+      const dy = e.clientY - sheetPointer.y;
+      const dt = Math.max(1, performance.now() - sheetPointer.t);
+      const velocity = dy / dt;
+      if (dy >= 36 || velocity >= 0.55) {
+        e.preventDefault();
+        sheetPointer.closed = true;
+        mobileFabSuppressClickUntil = Date.now() + 450;
+        closeMobileFabSheet({ restoreFocus: true });
+      }
+    }, { passive: false });
+    const clearSheetPointer = () => { sheetPointer = null; };
+    sheetHandle?.addEventListener('pointerup', clearSheetPointer, { passive: true });
+    sheetHandle?.addEventListener('pointercancel', clearSheetPointer, { passive: true });
   };
 
   const setupSectionNav = () => {
@@ -2022,6 +2240,7 @@ if (typeof document !== 'undefined') (() => {
     if (!chips.length) return;
     const mobileDock = document.getElementById('mobileClinicalDock');
     const dockItems = mobileDock ? Array.from(mobileDock.querySelectorAll('.mobile-dock-item[data-sec-id]')) : [];
+    setupMobileFabGestures(mobileDock);
 
     const pairs = chips.map(chip => ({ chip, el: document.getElementById(chip.dataset.secId) })).filter(p => p.el);
 
@@ -2071,6 +2290,11 @@ if (typeof document !== 'undefined') (() => {
         if (matches) item.setAttribute('aria-current', 'page');
         else item.removeAttribute('aria-current');
       });
+      const activeLabel = chip.querySelector('.chip-label-short')?.textContent?.trim() ||
+        chip.querySelector('.chip-label-full')?.textContent?.trim() ||
+        chip.textContent?.trim() ||
+        '';
+      syncMobileFabActiveState(activeType, activeLabel);
       keepChipInView(chip);
     };
     const lockActiveChip = (chip, ms = 900) => {
@@ -2259,15 +2483,41 @@ if (typeof document !== 'undefined') (() => {
     }, { passive: false });
 
     mobileDock?.addEventListener('click', (e) => {
+      const allowedDuringGestureGuard = e.target.closest('#mobileFabSheetHandle, #mobileFabBackdrop, #mobileFabSheetBackdrop');
+      if (Date.now() < mobileFabSuppressClickUntil && !allowedDuringGestureGuard) {
+        e.preventDefault();
+        return;
+      }
+      const fabButton = e.target.closest('#mobileFabButton');
+      if (fabButton) {
+        e.preventDefault();
+        toggleMobileFabMenu();
+        return;
+      }
+      const action = e.target.closest('[data-fab-action]');
+      if (action) {
+        e.preventDefault();
+        handleMobileFabAction(action.getAttribute('data-fab-action'));
+        return;
+      }
+      if (e.target.closest('#mobileFabSheetHandle')) {
+        e.preventDefault();
+        closeMobileFabSheet({ restoreFocus: true });
+        return;
+      }
       const item = e.target.closest('.mobile-dock-item');
       if (!item) return;
       if (item.dataset.dockSearch === 'true') {
+        closeMobileFabAll({ restoreFocus: false });
         openPalette();
         return;
       }
       const targetId = item.dataset.secId;
-      if (targetId && sectionNavNavigate) sectionNavNavigate(targetId);
-    }, { passive: true });
+      if (targetId && sectionNavNavigate) {
+        closeMobileFabAll({ restoreFocus: true });
+        sectionNavNavigate(targetId);
+      }
+    }, { passive: false });
   };
 
   const syncClinicalBriefJumpTargets = () => {
@@ -2285,6 +2535,24 @@ if (typeof document !== 'undefined') (() => {
         item.removeAttribute('data-sec-idx');
       }
     });
+  };
+
+  const syncPatientAlertPlacement = () => {
+    const region = document.getElementById('patientAlertRegion');
+    if (!region) return;
+    const desktop = window.matchMedia('(min-width: 1024px)').matches;
+    const mainColumn = document.querySelector('.clinical-main-column');
+    const sections = document.querySelector('.clinical-main-column .sections');
+    const decisionColumn = document.querySelector('.decision-important-column');
+    if (desktop && mainColumn && sections && region.parentElement !== mainColumn) {
+      region.classList.add('clinical-patient-alert-region');
+      region.classList.remove('decision-patient-alert-region');
+      mainColumn.insertBefore(region, sections);
+    } else if (!desktop && decisionColumn && region.parentElement !== decisionColumn) {
+      region.classList.add('decision-patient-alert-region');
+      region.classList.remove('clinical-patient-alert-region');
+      decisionColumn.appendChild(region);
+    }
   };
 
   const jumpToClinicalSection = (secType, secIdx) => {
@@ -2506,17 +2774,18 @@ if (typeof document !== 'undefined') (() => {
         ${renderMobileClinicalDock(drug.sections, drug.accent)}
         <div class="${escHtml(withAccentClass('clinical-workspace', drug.accent))}">
           ${renderDecisionPanel(drug, siblings)}
-          ${renderDrugSupportStack(drug, siblings, 'bottom')}
           <div class="clinical-main-column">
             ${renderPatientAlertRegion()}
             <div class="${escHtml(withAccentClass('sections', drug.accent))}">
               ${sectionsHTML}
             </div>
           </div>
+          ${renderDrugSupportStack(drug, siblings, 'bottom')}
         </div>
       </div>`;
     applyDataStyleText(DOM.content);
     syncClinicalBriefJumpTargets();
+    syncPatientAlertPlacement();
 
     const footer = document.querySelector('.clinical-footer');
     footer?.querySelector('.user-guide-launch-panel')?.remove();
@@ -3131,7 +3400,6 @@ if (typeof document !== 'undefined') (() => {
   const applyPatientContext = () => {
     clearPatientDecorations();
     const alerts = getCurrentPatientAlerts();
-    updatePatientContextSummary(alerts);
     renderPatientAlertBanner(alerts);
     if (!isPatientCtxActive()) {
       updateMatchCountPill();
@@ -3279,6 +3547,7 @@ if (typeof document !== 'undefined') (() => {
     };
 
     const openPanel = () => {
+      closeMobileFabAll({ restoreFocus: false });
       syncStoredPatientNotice();
       syncFields();
       panel.classList.add('open');
@@ -3362,7 +3631,6 @@ if (typeof document !== 'undefined') (() => {
       renderActiveChips();
       clearPatientDecorations();
       renderPatientAlertBanner([]);
-      updatePatientContextSummary([]);
       syncMatchCount();
     });
 
@@ -3475,13 +3743,10 @@ if (typeof document !== 'undefined') (() => {
   const updateCompareToggleBtn = () => {
     if (!currentDrug) return;
     const active = isInCompare(currentDrug.id);
-    document.querySelectorAll('#compareToggleBtn, .decision-compare-btn').forEach((btn) => {
+    document.querySelectorAll('#compareToggleBtn').forEach((btn) => {
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-label', active ? 'Remove from comparison' : 'Add to comparison');
       btn.title = active ? 'Remove from comparison (C)' : 'Compare with another drug (C)';
-      if (btn.classList.contains('decision-compare-btn')) {
-        btn.textContent = active ? 'Remove from comparison' : 'Add to comparison';
-      }
     });
   };
 
@@ -3521,6 +3786,7 @@ if (typeof document !== 'undefined') (() => {
     if (compareList.length < 2) return;
     const view = document.getElementById('compareView');
     if (!view) return;
+    closeMobileFabAll({ restoreFocus: false });
     compareViewOpen = true;
     view.classList.add('open');
     view.setAttribute('aria-hidden', 'false');
@@ -4104,6 +4370,7 @@ if (typeof document !== 'undefined') (() => {
     DOM.main?.addEventListener('scroll', scheduleStickyHeaderSync, { passive: true });
     window.addEventListener('resize', scheduleStickyHeaderSync, { passive: true });
     window.addEventListener('resize', syncClinicalBriefJumpTargets, { passive: true });
+    window.addEventListener('resize', syncPatientAlertPlacement, { passive: true });
 
     sidebarCache = [];
     const categories = categoriesData.map(g => g.category);
@@ -4272,6 +4539,7 @@ if (typeof document !== 'undefined') (() => {
         const isFavouritesOpen = DOM.favouritesPanel?.classList.contains('open');
         const isQuickPrescribingOpen = DOM.quickPrescribingPanel?.classList.contains('open');
         const isUserGuideOpen = DOM.userGuidePanel?.classList.contains('open');
+        const isMobileFabOpen = mobileFabIsOpen();
 
         if ((e.key === 'k' && (e.metaKey || e.ctrlKey))) {
           e.preventDefault();
@@ -4314,6 +4582,11 @@ if (typeof document !== 'undefined') (() => {
         if (e.key === 'Escape' && isPaletteOpen) {
           e.preventDefault();
           closePalette();
+        }
+
+        if (e.key === 'Escape' && isMobileFabOpen) {
+          e.preventDefault();
+          closeMobileFabAll({ restoreFocus: true });
         }
 
         if (e.key === 'Escape' && isFavouritesOpen) {
@@ -4470,34 +4743,10 @@ if (typeof document !== 'undefined') (() => {
         return;
       }
 
-      const patientContextBtn = e.target.closest('[data-action="open-patient-context"]');
-      if (patientContextBtn) {
-        e.preventDefault();
-        e.stopPropagation();
-        document.getElementById('patientBtn')?.click();
-        return;
-      }
-
-      const decisionCompareBtn = e.target.closest('[data-action="toggle-compare"]');
-      if (decisionCompareBtn) {
-        e.preventDefault();
-        const id = decisionCompareBtn.getAttribute('data-id');
-        if (id) toggleCompare(id);
-        return;
-      }
-
       const taskJump = e.target.closest('.clinical-brief-item');
       if (taskJump) {
         const secType = taskJump.getAttribute('data-sec-type');
         const secIdx = taskJump.getAttribute('data-sec-idx');
-        if (secType != null && secIdx != null) jumpToClinicalSection(secType, secIdx);
-        return;
-      }
-
-      const patientContextMatch = e.target.closest('.patient-context-match');
-      if (patientContextMatch) {
-        const secType = patientContextMatch.getAttribute('data-sec-type');
-        const secIdx = patientContextMatch.getAttribute('data-sec-idx');
         if (secType != null && secIdx != null) jumpToClinicalSection(secType, secIdx);
         return;
       }
