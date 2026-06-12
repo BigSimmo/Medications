@@ -12,6 +12,7 @@
     "lib/api-client-react",
     "lib/api-zod",
     "lib/db",
+    "lib/ui",
     "scripts"
   ],
   "scripts": {
