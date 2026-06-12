@@ -233,20 +233,11 @@ async function collectDiagnostics(page: Page, label: string): Promise<Diagnostic
       }
     }
     if (mainScrollTop <= 2 && alertInDecisionPanel && alertRegion && alertRegion.display !== 'none' && alertBanner && alertBanner.height > 0) {
-      const patientSummary = box('#patientContextSummary');
-      const sourceStatus = box('.source-status-card') ?? box('.stats-bar');
-      if (patientSummary && alertRegion.top < patientSummary.bottom - 1) {
+      const followingSurface = box('.stats-bar');
+      if (followingSurface && alertRegion.bottom > followingSurface.top + 1) {
         add({
           code: 'ALERT_DECISION_PANEL_ORDER',
-          detail: 'patient alert starts before the patient context summary ends',
-          likelyCause: 'Decision-panel alert markup was inserted into the wrong order.',
-          selector: '#patientAlertRegion',
-        });
-      }
-      if (sourceStatus && alertRegion.bottom > sourceStatus.top + 1) {
-        add({
-          code: 'ALERT_DECISION_PANEL_ORDER',
-          detail: 'patient alert overlaps the following decision-panel surface',
+          detail: 'patient alert overlaps the following clinical surface',
           likelyCause: 'Decision-panel alert spacing or order is not reserving vertical space.',
           selector: '#patientAlertRegion',
         });

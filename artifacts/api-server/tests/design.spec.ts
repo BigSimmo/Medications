@@ -12,6 +12,17 @@ async function loadDrug(page: Page, slug = 'acamprosate'): Promise<void> {
   await expect(page.locator('.stat-item').first()).toBeVisible({ timeout: 10_000 });
 }
 
+async function openMobileFabMenu(page: Page) {
+  const fab = page.locator('#mobileFabButton');
+  await expect(fab).toBeVisible({ timeout: 10_000 });
+  await expect(fab).toBeEnabled();
+  await fab.click();
+  const menu = page.locator('#mobileFabMenu');
+  await expect(menu).toHaveAttribute('aria-hidden', 'false');
+  await expect(fab).toHaveAttribute('aria-expanded', 'true');
+  return menu;
+}
+
 async function openPalette(page: Page): Promise<void> {
   await page.goto('/');
   await expect(page.locator('.hero-name')).toBeVisible({ timeout: 15_000 });
@@ -237,7 +248,7 @@ test.beforeEach(async ({ page }) => {
 test('drug provenance status is visible and derived from the Sources row', async ({ page }) => {
   await loadDrug(page);
 
-  await expect(page.locator('.source-status-card')).toContainText('Source-reviewed entry');
+  await expect(page.locator('.source-status-card')).toHaveCount(0);
   await expect(page.locator('.source-status-chip').first()).toContainText('Source reviewed');
   const sourcesSection = page.locator('.section.src');
   await expect(sourcesSection).toContainText('Source Check');
@@ -584,7 +595,7 @@ test('bottom page polish keeps related medicines, guide, and footer compact', as
       viewportWidth: window.innerWidth,
       gapSiblingsToFooter: siblings && footer ? footer.top - siblings.bottom : null,
       gapSupportToFooter: supportStack && footer ? footer.top - supportStack.bottom : null,
-      gapSupportToSections: supportStack && sections ? sections.top - supportStack.bottom : null,
+      gapSectionsToSupport: supportStack && sections ? supportStack.top - sections.bottom : null,
       gapFooterTextToGuide: footerText && guide ? guide.top - footerText.bottom : null,
       guideHeight: guide?.height ?? null,
       guideButtonShadow: guideButtonStyle?.boxShadow ?? null,
@@ -595,6 +606,8 @@ test('bottom page polish keeps related medicines, guide, and footer compact', as
       guideButtonWidth: guideButton?.getBoundingClientRect().width ?? null,
       guideButtonHeight: guideButton?.getBoundingClientRect().height ?? null,
       footerWidth: footer?.width ?? null,
+      sectionsWidth: sections?.width ?? null,
+      supportWidth: supportStack?.width ?? null,
       siblingsWidth: siblings?.width ?? null,
       sidebarSupportVisible: !!sidebarSupport,
       bottomSupportVisible: !!bottomSupport,
@@ -613,12 +626,14 @@ test('bottom page polish keeps related medicines, guide, and footer compact', as
     expect(layout.bottomSupportVisible, 'desktop should move related medicines out of the sticky decision rail').toBe(true);
   } else {
     expect(layout.bottomSupportVisible, 'smaller viewports should keep support content near the bottom').toBe(true);
-    expect(layout.gapSupportToSections ?? 999, 'mobile support stack should lead into clinical sections').toBeGreaterThanOrEqual(
+    expect(layout.gapSectionsToSupport ?? -999, 'mobile support stack should follow clinical sections').toBeGreaterThanOrEqual(
       -8,
     );
-    expect(layout.gapSupportToSections ?? 999, 'mobile support stack should stay connected to clinical sections').toBeLessThanOrEqual(
+    expect(layout.gapSectionsToSupport ?? 999, 'mobile support stack should stay connected to clinical sections').toBeLessThanOrEqual(
       44,
     );
+    expect(Math.abs((layout.supportWidth ?? 0) - (layout.sectionsWidth ?? 0)), 'mobile support stack should match section width').toBeLessThanOrEqual(2);
+    expect(Math.abs((layout.siblingsWidth ?? 0) - (layout.sectionsWidth ?? 0)), 'mobile related medicines card should match section width').toBeLessThanOrEqual(2);
     expect(layout.siblingsWidth ?? 0, 'mobile related medicines should stay inside the viewport').toBeLessThanOrEqual(
       layout.viewportWidth + 1,
     );
@@ -1100,11 +1115,7 @@ test('patient context validates inputs, applies chips, and highlights from struc
   await expect(alertBanner.locator('.pa-marker')).toBeVisible();
   await expect(alertBanner.locator('.pa-summary-item').first()).toBeVisible();
   await expect(alertBanner.locator('.pa-section-link').first()).toBeVisible();
-  await expect(page.locator('#patientContextSummary')).toBeVisible();
-  await expect(page.locator('#patientContextSummary')).toHaveClass(/has-patient-context/);
-  await expect(page.locator('#patientContextSummary')).toContainText(/matching row|No matching rows/);
-  await expect(page.locator('#patientContextSummary .patient-context-chip-row')).toContainText('72 years');
-  await expect(page.locator('#patientContextSummary .patient-context-chip-row')).toContainText('SCr 121');
+  await expect(page.locator('#patientContextSummary')).toHaveCount(0);
   const alertFit = await alertBanner.evaluate((el) => {
     const banner = el.getBoundingClientRect();
     const mainColumn = document.querySelector('.clinical-main-column')?.getBoundingClientRect();
@@ -1159,8 +1170,7 @@ test('patient context validates inputs, applies chips, and highlights from struc
   await expect(page.locator('#ppLivePreview')).toContainText(/matching row|No matching rows/);
   await page.locator('#ppClear').click();
   await expect(page.locator('#patientBtn')).not.toHaveClass(/has-context/);
-  await expect(page.locator('#patientContextSummary')).toHaveClass(/is-empty/);
-  await expect(page.locator('#patientContextSummary')).toContainText('No context applied');
+  await expect(page.locator('#patientContextSummary')).toHaveCount(0);
   await expect
     .poll(async () => page.evaluate(() => window.localStorage.getItem('cg_patient_ctx')))
     .toBeNull();
@@ -1200,10 +1210,10 @@ test('drug detail layout keeps hero, stats, sections, and section nav usable', a
   await expectVisibleSurfaceIntegrity(page);
   await expectStickyTopStackUsable(page, 'initial sticky top stack');
   await expect(page.locator('.sections > .clinical-task-wrap')).toHaveCount(0);
-  await expect(page.locator('.decision-panel .patient-context-summary')).toHaveCount(1);
-  await expect(page.locator('.decision-panel .source-status-card')).toHaveCount(1);
-  await expect(page.locator('.decision-panel .decision-compare-btn')).toHaveCount(1);
-  await expect(page.locator('.decision-important-column > :visible')).toHaveCount(4);
+  await expect(page.locator('.decision-panel .patient-context-summary')).toHaveCount(0);
+  await expect(page.locator('.decision-panel .source-status-card')).toHaveCount(0);
+  await expect(page.locator('.decision-panel .decision-compare-btn')).toHaveCount(0);
+  await expect(page.locator('.decision-important-column > :visible')).toHaveCount(1);
   await expect(page.locator('.drug-stats-strip .stat-item')).toHaveCount(4);
   const decisionLayout = await page.evaluate(() => {
     const isVisible = (el: HTMLElement | null) => {
@@ -1238,11 +1248,9 @@ test('drug detail layout keeps hero, stats, sections, and section nav usable', a
     const dock = rect('#mobileClinicalDock');
     const nav = rect('.section-nav-wrap');
     const quickLaunch = rect('.quick-prescribing-launch');
-    const sourceCard = rect('.source-status-card');
-    const patientSummary = rect('#patientContextSummary');
-    const compareAction = rect('.decision-actions');
     const panel = rect('.decision-panel');
     const mainColumn = rect('.clinical-main-column');
+    const bottomSiblings = rect('.drug-priority-strip .siblings-panel');
     const sidebarSupport = document.querySelector<HTMLElement>('.drug-support-stack-sidebar');
     const bottomSupport = document.querySelector<HTMLElement>('.drug-support-stack-bottom');
     const quickChipWidths = Array.from(document.querySelectorAll<HTMLElement>('.quick-prescribing-launch .quick-launch-chip'))
@@ -1264,12 +1272,10 @@ test('drug detail layout keeps hero, stats, sections, and section nav usable', a
       nav,
       panel,
       priorityStrip,
-      compareAction,
       quickChipWidths,
       quickLaunch,
-      patientSummary,
+      bottomSiblings,
       sections,
-      sourceCard,
       sidebarBrief,
       sidebarSupportVisible: isVisible(sidebarSupport),
       statsColumns,
@@ -1282,9 +1288,6 @@ test('drug detail layout keeps hero, stats, sections, and section nav usable', a
   expect(decisionLayout.statsStrip, 'stats strip exists under the section navigation').not.toBeNull();
   expect(decisionLayout.brief, 'What matters now exists in the active support area').not.toBeNull();
   expect(decisionLayout.quickLaunch, 'quick prescribing launcher exists in important column').not.toBeNull();
-  expect(decisionLayout.sourceCard, 'source status is visible in the decision column').not.toBeNull();
-  expect(decisionLayout.patientSummary, 'patient context status is visible in the decision column').not.toBeNull();
-  expect(decisionLayout.compareAction, 'compare action is visible in the decision column').not.toBeNull();
   expect(
     decisionLayout.quickLaunch!.height,
     'quick prescribing launcher should stay compact after polish',
@@ -1301,15 +1304,20 @@ test('drug detail layout keeps hero, stats, sections, and section nav usable', a
   ).toContain('decision-important-column');
   if (decisionLayout.viewportWidth <= 768) {
     expect(decisionLayout.nav!.display, 'mobile hides the top section rail').toBe('none');
-    expect(decisionLayout.dock!.display, 'mobile bottom dock is the primary shortcut layer').not.toBe('none');
+    expect(decisionLayout.dock!.display, 'mobile FAB is the primary shortcut layer').not.toBe('none');
     expect(decisionLayout.statsStrip!.top, 'mobile stats strip sits under the header area').toBeGreaterThanOrEqual(
       decisionLayout.hero!.bottom - 1,
     );
     expect(decisionLayout.bottomSupportVisible, 'mobile uses the bottom support stack').toBe(true);
     expect(decisionLayout.sidebarSupportVisible, 'mobile hides the sidebar support stack').toBe(false);
-    expect(decisionLayout.brief!.bottom, 'mobile What matters now sits before the clinical sections').toBeLessThanOrEqual(
-      decisionLayout.sections!.top + 1,
+    expect(decisionLayout.brief!.top, 'mobile What matters now sits after the clinical sections').toBeGreaterThanOrEqual(
+      decisionLayout.sections!.bottom - 1,
     );
+    expect(decisionLayout.bottomSiblings!.top, 'mobile Also in this class sits after What matters now').toBeGreaterThanOrEqual(
+      decisionLayout.brief!.bottom - 1,
+    );
+    expect(Math.abs(decisionLayout.brief!.width - decisionLayout.sections!.width), 'mobile What matters now matches section card width').toBeLessThanOrEqual(2);
+    expect(Math.abs(decisionLayout.bottomSiblings!.width - decisionLayout.sections!.width), 'mobile Also in this class matches section card width').toBeLessThanOrEqual(2);
     expect(decisionLayout.panel!.left, 'mobile decision summary stays inside the viewport').toBeGreaterThanOrEqual(-1);
     expect(decisionLayout.panel!.right, 'mobile decision summary stays inside the viewport').toBeLessThanOrEqual(
       decisionLayout.viewportWidth + 1,
@@ -1333,15 +1341,20 @@ test('drug detail layout keeps hero, stats, sections, and section nav usable', a
       expect(decisionLayout.bottomSupportVisible, 'desktop keeps related-class discovery below the primary workspace').toBe(true);
       expect(decisionLayout.sidebarBrief, 'desktop What matters now is in the sidebar').not.toBeNull();
       expect(decisionLayout.bottomBrief!.display, 'desktop avoids duplicating What matters now in the bottom stack').toBe('none');
-      expect(decisionLayout.sidebarBrief!.top, 'desktop sidebar brief sits below the decision controls').toBeGreaterThan(
-        decisionLayout.compareAction!.bottom - 1,
+      expect(decisionLayout.sidebarBrief!.top, 'desktop sidebar brief sits below the prescribing control').toBeGreaterThan(
+        decisionLayout.quickLaunch!.bottom - 1,
       );
     } else {
       expect(decisionLayout.bottomSupportVisible, 'tablet uses the bottom support stack').toBe(true);
       expect(decisionLayout.sidebarSupportVisible, 'tablet hides the sidebar support stack').toBe(false);
-      expect(decisionLayout.brief!.bottom, 'tablet What matters now sits before the clinical sections').toBeLessThanOrEqual(
-        decisionLayout.sections!.top + 1,
+      expect(decisionLayout.brief!.top, 'tablet What matters now sits after the clinical sections').toBeGreaterThanOrEqual(
+        decisionLayout.sections!.bottom - 1,
       );
+      expect(decisionLayout.bottomSiblings!.top, 'tablet Also in this class sits after What matters now').toBeGreaterThanOrEqual(
+        decisionLayout.brief!.bottom - 1,
+      );
+      expect(Math.abs(decisionLayout.brief!.width - decisionLayout.sections!.width), 'tablet What matters now matches section card width').toBeLessThanOrEqual(2);
+      expect(Math.abs(decisionLayout.bottomSiblings!.width - decisionLayout.sections!.width), 'tablet Also in this class matches section card width').toBeLessThanOrEqual(2);
     }
   }
   const visibleBriefSelector = (page.viewportSize()?.width ?? 1280) >= 1024
@@ -1430,10 +1443,14 @@ test('drug detail layout keeps hero, stats, sections, and section nav usable', a
   await expect(page.locator('.stat-card')).toHaveCount(0);
   await expect(page.locator('.stat-item')).toHaveCount(4);
   await expect(page.locator('.stats-inner')).toContainText('Max Dose');
+  await expect(page.locator('.stats-inner')).toContainText('Usual Dose');
   await expect(page.locator('.stats-inner')).toContainText('Half-life');
-  await expect(page.locator('.stats-inner')).toContainText('Renal Adj.');
-  await expect(page.locator('.stats-inner')).toContainText('Efficacy');
-  await expect(page.locator('.stats-inner')).not.toContainText('Dose range');
+  await expect(page.locator('.stats-inner')).toContainText('Onset');
+  const usualDoseValue = await page.locator('.stat-item').filter({ hasText: 'Usual Dose' }).locator('.stat-value').innerText();
+  expect(usualDoseValue, 'usual dose should be a compact numeric dose only').toBe('666 mg');
+  expect(usualDoseValue, 'usual dose should not include route or timing instructions').not.toMatch(/\b(PO|BD|TDS|daily|with meals)\b/i);
+  await expect(page.locator('.stats-inner')).not.toContainText('Renal Adj.');
+  await expect(page.locator('.stats-inner')).not.toContainText('Efficacy');
   await expect(page.locator('.stats-inner')).not.toContainText('Safety check');
   await expect(page.locator('.stats-inner')).not.toContainText('Kinetics');
   const statsLayout = await page.locator('.stats-inner').evaluate((el) => {
@@ -1583,8 +1600,10 @@ test('drug detail layout keeps hero, stats, sections, and section nav usable', a
     await expect(page.locator('.section-nav-wrap')).toBeHidden();
     const dock = page.locator('#mobileClinicalDock');
     await expect(dock).toBeVisible();
-    await dock.locator('[data-dock-key="dosing"]').click();
-    await expect(dock.locator('[data-dock-key="dosing"]')).toHaveAttribute('aria-current', 'page');
+    const fabMenu = await openMobileFabMenu(page);
+    const dosingDockItem = fabMenu.locator('[data-dock-key="dosing"]');
+    await dosingDockItem.click();
+    await expect(dock.locator('[data-dock-key="dosing"]').first()).toHaveAttribute('aria-current', 'page');
     await page.evaluate(() => {
       const main = document.getElementById('main');
       if (main) main.scrollTop = 520;
@@ -1746,36 +1765,42 @@ test('mobile sticky hero enters compact state and shrinks action icons on scroll
   expect(restored.scrolled, 'header restores expanded state at the top').toBe(false);
 });
 
-test('premium mobile dock provides primary shortcuts without obscuring overlays', async ({ page }) => {
+test('premium mobile FAB menu provides shortcuts, swipe sheet, and clean overlay handoff', async ({ page }) => {
   await loadDrug(page, 'naltrexone');
   const viewportWidth = page.viewportSize()?.width ?? 1280;
   const dock = page.locator('#mobileClinicalDock');
+  const fab = page.locator('#mobileFabButton');
+  const menu = page.locator('#mobileFabMenu');
+  const sheet = page.locator('#mobileFabSheet');
 
   if (viewportWidth > 768) {
     await expect(dock).toBeHidden();
+    await expect(fab).toBeHidden();
     return;
   }
 
   await expect(dock).toBeVisible();
+  await expect(fab).toBeVisible();
+  await expect(fab).toHaveAccessibleName('Open medication shortcuts');
+  await expect(fab).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('.section-nav-wrap')).toBeHidden();
-  await expect(dock.locator('.mobile-dock-item')).toHaveCount(5);
-  await expect(dock).toContainText('Summary');
-  await expect(dock).toContainText('Safety');
-  await expect(dock).toContainText('Dosing');
-  await expect(dock).toContainText('Monitor');
-  await expect(dock).toContainText('Search');
-  await expectMobileTouchTargets(page, 'premium mobile dock', ['#mobileClinicalDock .mobile-dock-item']);
+  await expect(menu).toHaveAttribute('aria-hidden', 'true');
+  await expect(sheet).toHaveAttribute('aria-hidden', 'true');
+  await expectMobileTouchTargets(page, 'premium mobile FAB', ['#mobileFabButton']);
 
   const initialDockFit = await dock.evaluate((el) => {
     const rect = el.getBoundingClientRect();
-    const inner = el.querySelector<HTMLElement>('.mobile-dock-inner')?.getBoundingClientRect();
+    const button = el.querySelector<HTMLElement>('#mobileFabButton')?.getBoundingClientRect();
     return {
       left: Math.round(rect.left),
       right: Math.round(rect.right),
       bottom: Math.round(rect.bottom),
+      width: Math.round(rect.width),
+      height: Math.round(rect.height),
+      buttonWidth: button ? Math.round(button.width) : 0,
+      buttonHeight: button ? Math.round(button.height) : 0,
       viewportWidth: window.innerWidth,
       viewportHeight: window.innerHeight,
-      innerHeight: inner ? Math.round(inner.height) : 0,
     };
   });
   expect(initialDockFit.left, 'dock should stay inside the left viewport edge').toBeGreaterThanOrEqual(0);
@@ -1785,7 +1810,10 @@ test('premium mobile dock provides primary shortcuts without obscuring overlays'
   expect(initialDockFit.bottom, 'dock should stay inside the bottom viewport edge').toBeLessThanOrEqual(
     initialDockFit.viewportHeight,
   );
-  expect(initialDockFit.innerHeight, 'dock should remain compact').toBeLessThanOrEqual(76);
+  expect(initialDockFit.width, 'collapsed FAB should not occupy full-width bottom chrome').toBeLessThanOrEqual(120);
+  expect(initialDockFit.height, 'collapsed FAB should stay compact').toBeLessThanOrEqual(86);
+  expect(initialDockFit.buttonWidth, 'FAB touch width').toBeGreaterThanOrEqual(44);
+  expect(initialDockFit.buttonHeight, 'FAB touch height').toBeGreaterThanOrEqual(44);
   const floatingControlFit = await page.evaluate(() => {
     const dockRect = document.getElementById('mobileClinicalDock')?.getBoundingClientRect();
     const decisionRect = document.querySelector('.drug-priority-strip .clinical-brief')?.getBoundingClientRect();
@@ -1813,15 +1841,129 @@ test('premium mobile dock provides primary shortcuts without obscuring overlays'
     'active scroll-to-top should not cover decision cards',
   ).toBe(false);
 
-  const summaryDockItem = dock.locator('[data-dock-key="summary"]');
+  await fab.click();
+  await expect(menu).toHaveAttribute('aria-hidden', 'false');
+  await expect(fab).toHaveAttribute('aria-expanded', 'true');
+  await expect(menu.locator('.mobile-fab-menu-section')).toHaveCount(2);
+  await expect(menu.locator('.mobile-fab-section-label')).toHaveText(['Page order', 'Workflows']);
+  await expect(menu.locator('.mobile-fab-all-sections')).toContainText('Page order');
+  await expect(menu.locator('[data-fab-action="patient"]')).toBeVisible();
+  await expect(menu.locator('[data-fab-action="search"]')).toBeVisible();
+  await expect(menu.locator('[data-fab-action="compare"]')).toBeVisible();
+  await expect(menu.locator('[data-fab-action="favourites"]')).toBeVisible();
+  await expect(menu.locator('[data-fab-action="guide"]')).toBeVisible();
+  await expect(menu.locator('[data-fab-action="top"]')).toBeVisible();
+  await expectMobileTouchTargets(page, 'premium mobile FAB menu', [
+    '#mobileFabMenu .mobile-dock-item',
+    '#mobileFabMenu .mobile-fab-action',
+  ]);
+  const menuPolish = await page.evaluate(() => {
+    const panel = document.getElementById('mobileFabMenu');
+    const pageOrder = document.querySelector<HTMLElement>('#mobileFabMenu .mobile-fab-section-list');
+    const backdrop = document.getElementById('mobileFabBackdrop');
+    const actionTexts = Array.from(document.querySelectorAll<HTMLElement>('#mobileFabMenu .mobile-fab-action-label')).map((el) =>
+      el.textContent?.replace(/\s+/g, ' ').trim(),
+    );
+    return {
+      actionTexts,
+      backdropBackground: backdrop ? getComputedStyle(backdrop).backgroundColor : '',
+      panelOverflow: panel ? panel.scrollHeight - panel.clientHeight : 0,
+      panelScrollbarWidth: panel ? getComputedStyle(panel).scrollbarWidth : '',
+      pageOrderColumns: pageOrder ? getComputedStyle(pageOrder).gridTemplateColumns.split(' ').length : 0,
+      pageOrderOverflow: pageOrder ? pageOrder.scrollHeight - pageOrder.clientHeight : 0,
+      pageOrderScrollbarWidth: pageOrder ? getComputedStyle(pageOrder).scrollbarWidth : '',
+    };
+  });
+  expect(menuPolish.actionTexts, 'FAB workflow order should follow clinical utility').toEqual([
+    'Patient context',
+    'Search medications',
+    'Compare',
+    'Favourites',
+    'User guide',
+    'Back to top',
+  ]);
+  expect(menuPolish.backdropBackground, 'menu backdrop should visibly dull page content').not.toBe('rgba(0, 0, 0, 0)');
+  expect(menuPolish.panelOverflow, 'expanded FAB menu should not need internal scrolling').toBeLessThanOrEqual(2);
+  expect(menuPolish.pageOrderOverflow, 'page-order section list should not need internal scrolling').toBeLessThanOrEqual(2);
+  expect(menuPolish.pageOrderColumns, 'page-order section list should stay readable and compact').toBeGreaterThanOrEqual(2);
+  expect(menuPolish.panelScrollbarWidth, 'expanded FAB menu should hide scrollbars').toBe('none');
+  expect(menuPolish.pageOrderScrollbarWidth, 'page-order section list should hide scrollbars').toBe('none');
+
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveAttribute('aria-hidden', 'true');
+  await expect(fab).toBeFocused();
+  await expect(fab).toHaveAttribute('aria-expanded', 'false');
+
+  const buttonBox = await fab.boundingBox();
+  expect(buttonBox, 'FAB has pointer geometry').not.toBeNull();
+  if (buttonBox) {
+    const x = buttonBox.x + buttonBox.width / 2;
+    const y = buttonBox.y + buttonBox.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y - 46, { steps: 6 });
+    await page.mouse.up();
+  }
+  await expect(sheet).toHaveAttribute('aria-hidden', 'false');
+  await expect(fab).toHaveAttribute('aria-expanded', 'true');
+  await expectMobileTouchTargets(page, 'premium mobile FAB sheet', [
+    '#mobileFabSheet .mobile-dock-item',
+    '#mobileFabSheet .mobile-fab-action',
+    '#mobileFabSheetHandle',
+  ]);
+  await expect(page.locator('#mobileFabSheet .mobile-fab-section-list')).toContainText('Start');
+  await expect(page.locator('#mobileFabSheetHandle')).toHaveCSS('min-height', '44px');
+  await expect(page.locator('#mobileFabSheet .mobile-fab-sheet-scroll')).toHaveCSS('scrollbar-width', 'none');
+  await page.locator('#mobileFabSheetBackdrop').click({ position: { x: 6, y: 6 } });
+  await expect(sheet).toHaveAttribute('aria-hidden', 'true');
+
+  if (buttonBox) {
+    const x = buttonBox.x + buttonBox.width / 2;
+    const y = buttonBox.y + buttonBox.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y - 46, { steps: 6 });
+    await page.mouse.up();
+  }
+  await expect(sheet).toHaveAttribute('aria-hidden', 'false');
+  await page.locator('#mobileFabSheetHandle').click();
+  await expect(sheet).toHaveAttribute('aria-hidden', 'true');
+  await page.waitForTimeout(480);
+
+  if (buttonBox) {
+    const x = buttonBox.x + buttonBox.width / 2;
+    const y = buttonBox.y + buttonBox.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y - 46, { steps: 6 });
+    await page.mouse.up();
+  }
+  await expect(sheet).toHaveAttribute('aria-hidden', 'false');
+  const handleBox = await page.locator('#mobileFabSheetHandle').boundingBox();
+  expect(handleBox, 'FAB sheet handle has pointer geometry').not.toBeNull();
+  if (handleBox) {
+    const x = handleBox.x + handleBox.width / 2;
+    const y = handleBox.y + handleBox.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y + 52, { steps: 6 });
+    await page.mouse.up();
+  }
+  await expect(sheet).toHaveAttribute('aria-hidden', 'true');
+  await page.waitForTimeout(480);
+
+  const fabMenu = await openMobileFabMenu(page);
+  const summaryDockItem = fabMenu.locator('[data-dock-key="summary"]');
   await expect(summaryDockItem).toHaveAttribute('aria-current', 'page');
 
-  const dosingDockItem = dock.locator('[data-dock-key="dosing"]');
+  const dosingDockItem = fabMenu.locator('[data-dock-key="dosing"]');
   await dosingDockItem.click();
-  await expect(dosingDockItem).toHaveAttribute('aria-current', 'page');
+  await expect(menu).toHaveAttribute('aria-hidden', 'true');
+  await expect(dock.locator('[data-dock-key="dosing"]').first()).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('.sec-nav-chip[data-sec-type="dose"]')).toHaveAttribute('aria-current', 'true');
 
-  await dock.locator('[data-dock-key="search"]').click();
+  const searchMenu = await openMobileFabMenu(page);
+  await searchMenu.locator('[data-fab-action="search"]').click();
   await expect(page.locator('#palette')).toHaveAttribute('aria-hidden', 'false');
   await expect(dock, 'dock should visually yield while palette is open').toHaveCSS('opacity', '0');
   await page.keyboard.press('Escape');
@@ -1830,6 +1972,7 @@ test('premium mobile dock provides primary shortcuts without obscuring overlays'
   await page.locator('#compareToggleBtn').click();
   await expect(page.locator('#compareBar')).toHaveClass(/visible/);
   await expect(dock).toHaveClass(/compare-visible/);
+  await expect(dock, 'FAB should hide while compare bar is visible to avoid overlap').toHaveCSS('opacity', '0');
 });
 
 test('restrained polish keeps sticky layers, hero actions, palette, and floating controls readable', async ({ page }) => {

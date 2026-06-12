@@ -1,5 +1,9 @@
 import { describe, it, expect, beforeAll, vi } from "vitest";
 import request from "supertest";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 vi.mock("@workspace/db", () => ({ db: { select: vi.fn(), transaction: vi.fn() } }));
 vi.mock("@workspace/db/schema", () => ({
@@ -12,6 +16,12 @@ vi.mock("@workspace/db/schema", () => ({
 let app: Awaited<typeof import("../app.js")>["default"];
 const APP_IMPORT_TIMEOUT_MS = Number(process.env["API_TEST_APP_IMPORT_TIMEOUT_MS"] ?? 60_000);
 const SPA_SHELL_TIMEOUT_MS = 15_000;
+const API_SERVER_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+
+function expectedStaticAssetVersion(assetName: string): string {
+  const assetPath = path.join(API_SERVER_ROOT, "static", assetName);
+  return createHash("sha256").update(readFileSync(assetPath)).digest("hex").slice(0, 12);
+}
 
 beforeAll(async () => {
   process.env["ADMIN_API_KEY"] = "test-secret";
@@ -71,6 +81,28 @@ describe("SPA shell routing under the /api base path", () => {
         expect(Buffer.isBuffer(res.body), assetUrl).toBe(true);
         expect(res.body.length, assetUrl).toBeGreaterThan(0);
       }
+    }
+  });
+
+  it("cache-busts mutable SPA CSS and JS with content hashes while keeping immutable asset caching", async () => {
+    const html = await request(app).get("/api/");
+    expect(html.status).toBe(200);
+    expect(html.headers["cache-control"]).toContain("no-cache");
+
+    const assetUrls = [...html.text.matchAll(/\b(?:href|src)="([^"]*\/api\/static\/(?:drug-guide\.css|drug-guide\.js)[^"]*)"/g)].map(
+      ([, url]) => url,
+    );
+
+    expect(assetUrls).toEqual([
+      `/api/static/drug-guide.css?v=${expectedStaticAssetVersion("drug-guide.css")}`,
+      `/api/static/drug-guide.js?v=${expectedStaticAssetVersion("drug-guide.js")}`,
+    ]);
+
+    for (const assetUrl of assetUrls) {
+      const res = await request(app).get(assetUrl);
+      expect(res.status, assetUrl).toBe(200);
+      expect(res.headers["cache-control"], assetUrl).toContain("max-age=31536000");
+      expect(res.headers["cache-control"], assetUrl).toContain("immutable");
     }
   });
 

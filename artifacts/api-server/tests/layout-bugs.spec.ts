@@ -459,7 +459,9 @@ test('section navigator keeps the selected chip visible during smooth jumps', as
   const viewportWidth = page.viewportSize()?.width ?? 1280;
   if (viewportWidth <= 768) {
     await expect(page.locator('.section-nav-wrap')).toBeHidden();
-    const dockItem = page.locator('#mobileClinicalDock [data-dock-key="dosing"]');
+    await page.locator('#mobileFabButton').click();
+    await expect(page.locator('#mobileFabMenu')).toHaveAttribute('aria-hidden', 'false');
+    const dockItem = page.locator('#mobileFabMenu [data-dock-key="dosing"]');
     await expect(dockItem).toBeVisible();
     const targetId = await dockItem.getAttribute('data-sec-id');
     expect(targetId, `${testInfo.project.name}: dose dock target exists`).toBeTruthy();
@@ -516,7 +518,9 @@ test('clinical section jumps stay open from available navigation surfaces', asyn
       await briefItem.click();
     });
   } else if (viewportWidth <= 768) {
-    const dockItem = page.locator('#mobileClinicalDock [data-dock-key="dosing"]');
+    await page.locator('#mobileFabButton').click();
+    await expect(page.locator('#mobileFabMenu')).toHaveAttribute('aria-hidden', 'false');
+    const dockItem = page.locator('#mobileFabMenu [data-dock-key="dosing"]');
     await expect(dockItem).toBeVisible();
     const targetId = await dockItem.getAttribute('data-sec-id');
     expect(targetId, `${context}: dose dock fallback target exists`).toBeTruthy();

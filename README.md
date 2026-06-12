@@ -8,6 +8,19 @@ This repository is the clean standalone source tree at:
 
 This is the only active working copy. Do not run Git, app servers, tests, or Codex work from copied, cloud-synced, archive, or sibling folders.
 
+## Table Of Contents
+
+- [Setup Guide](SETUP.md)
+- [Install](#install)
+- [Run The App](#run-the-app)
+- [Repository And Runtime Guardrails](#repository-and-runtime-guardrails)
+- [Core Checks](#core-checks)
+- [Contribution Workflow](#contribution-workflow)
+- [Content Workflow](#content-workflow)
+- [Current Design Source Of Truth](#current-design-source-of-truth)
+- [Review Export](#review-export)
+- [GitHub Preparation](#github-preparation)
+
 ## What This Contains
 
 - Express API server and static Clinical Drug Guide SPA in `artifacts/api-server`.
