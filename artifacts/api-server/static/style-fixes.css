@@ -1,0 +1,51 @@
+/* Responsive overrides for overlay panels and grids */
+#palettePanel,
+#patientPanelContent,
+#compareView,
+#favouritesPanelContent,
+#quickPrescribingContent,
+#userGuideContent {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow-y: auto;
+}
+
+.sec-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .sec-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.hero-right {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  overflow-x: auto;
+}
+
+.sec-nav-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.sec-cell {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sec-cell-value {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
