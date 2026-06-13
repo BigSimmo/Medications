@@ -14113,6 +14113,12 @@ button:active,
   content: none !important;
 }
 
+@media (min-width: 901px) {
+  .section-nav-wrap {
+    margin-bottom: clamp(2rem, 3vw, 2.5rem) !important;
+  }
+}
+
 #userGuideContent {
   display: grid !important;
   grid-template-rows: auto minmax(0, 1fr) !important;
