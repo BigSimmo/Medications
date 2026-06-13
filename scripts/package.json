@@ -41,7 +41,7 @@
     "identity:audit": "tsx ./src/identity-audit.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.100.1",
+    "@anthropic-ai/sdk": "^0.104.1",
     "@workspace/db": "file:../lib/db",
     "drizzle-orm": "^0.45.2",
     "zod": "4.4.3"
