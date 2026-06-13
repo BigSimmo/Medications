@@ -14177,6 +14177,15 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
     --accent-wash: color-mix(in srgb, var(--accent, var(--p-primary-2)) 16%, transparent);
   }
 
+  /* The base html,body rule pins color-scheme: light, which forced native
+     button/input/select/checkbox chrome (and scrollbars) to render white in
+     dark mode regardless of the authored background. Opt the document into the
+     dark scheme so native controls render dark across every overlay at once. */
+  html,
+  body {
+    color-scheme: dark;
+  }
+
   /* Hardcoded-light content surfaces → dark. */
   .clinical-brief,
   .clinical-brief-head,
@@ -14261,6 +14270,61 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
     background: var(--p-danger-bg) !important;
     color: var(--p-danger) !important;
     border-color: color-mix(in srgb, var(--p-danger) 30%, transparent) !important;
+  }
+
+  /* Patient-context + favourites panel controls carry literal-light surfaces.
+     These are native form controls (appearance: auto), so neutralise native
+     theming and id-scope the overrides so authored dark backgrounds always win
+     and paint regardless of the host color-scheme. */
+  #patientPanel .pp-close,
+  #patientPanel .pp-sex-btn,
+  #patientPanel .pp-btn-secondary,
+  #patientPanel .pp-btn-primary,
+  #patientPanel .pp-checkbox-row,
+  #patientPanel input,
+  #patientPanel select,
+  #patientPanel textarea,
+  #favouritesPanel .favourites-close,
+  #favouritesPanel #favouritesSearch {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+  }
+  #patientPanel .pp-close,
+  #favouritesPanel .favourites-close {
+    background: transparent !important;
+    color: var(--p-muted) !important;
+    border-color: transparent !important;
+  }
+  #patientPanel .pp-close:hover,
+  #favouritesPanel .favourites-close:hover {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-text) !important;
+  }
+  #favouritesPanel .favourites-toolbar {
+    background: transparent !important;
+  }
+  #patientPanel input,
+  #patientPanel select,
+  #patientPanel textarea {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-text) !important;
+    border-color: var(--p-border-strong) !important;
+  }
+  #patientPanel .pp-sex-btn,
+  #patientPanel .pp-btn-secondary,
+  #patientPanel .pp-checkbox-row {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-text-2) !important;
+    border-color: var(--p-border) !important;
+  }
+  #patientPanel .pp-sex-btn.active {
+    background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 20%, var(--p-surface)) !important;
+    color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 72%, var(--p-text)) !important;
+    border-color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 40%, var(--p-border-strong)) !important;
+  }
+  #favouritesPanel .favourites-empty-icon {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-muted) !important;
   }
 
   /* The preflight-compat block forces these to opaque white to satisfy
