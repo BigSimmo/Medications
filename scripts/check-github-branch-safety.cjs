@@ -146,7 +146,16 @@ fetch(url, {
   );
   if (result.status !== 0) {
     if (options.allow404 && result.status === 404) return null;
-    if (options.allow403 && result.status === 403) return null;
+    if (
+      options.allow403 &&
+      (result.status === 403 ||
+        result.stderr.includes('"status":"403"') ||
+        result.stdout.includes('"status":"403"') ||
+        result.stderr.includes("Resource not accessible by integration") ||
+        result.stdout.includes("Resource not accessible by integration"))
+    ) {
+      return null;
+    }
     throw new Error(result.stderr.trim() || result.stdout.trim() || `GitHub API exited with ${result.status}`);
   }
   return JSON.parse(result.stdout);
