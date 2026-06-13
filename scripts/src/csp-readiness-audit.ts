@@ -7,6 +7,7 @@ const JSON_REPORT = path.resolve(REPORT_DIR, "csp-readiness-audit.json");
 const MD_REPORT = path.resolve(REPORT_DIR, "csp-readiness-audit.md");
 
 const TARGET_CANDIDATES = [
+  "artifacts/api-server/src/app.ts",
   "artifacts/api-server/clinical-drug-guide.html",
   "artifacts/api-server/static/drug-guide.js",
   "artifacts/api-server/static/drug-guide-core.js",
@@ -61,14 +62,15 @@ for (const file of targets) {
   }
 }
 
+const initialCounts = Object.fromEntries(patterns.map(({ bucket }) => [bucket, 0])) as Record<Bucket, number>;
 const counts = findings.reduce<Record<Bucket, number>>((acc, finding) => {
   acc[finding.bucket] = (acc[finding.bucket] ?? 0) + 1;
   return acc;
-}, {} as Record<Bucket, number>);
+}, initialCounts);
 
 const report = {
   generatedAt: new Date().toISOString(),
-  policy: "Report-only CSP readiness inventory. Do not remove style-src 'unsafe-inline' until dynamic accent/style rendering is migrated to classes or CSS variables.",
+  policy: "Report-only CSP readiness inventory. style-src should remain CSP-safe without 'unsafe-inline'; dynamic styling must use classes or stylesheet-defined CSS variables.",
   targets,
   counts,
   findings,
@@ -82,7 +84,7 @@ const lines = [
   "",
   `Generated: ${report.generatedAt}`,
   "",
-  "Report-only inventory. `style-src 'unsafe-inline'` remains required until dynamic styling is migrated.",
+  "Report-only inventory. `style-src` should remain CSP-safe without `'unsafe-inline'`.",
   "",
   "## Counts",
   "",
