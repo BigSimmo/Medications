@@ -14209,6 +14209,60 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
     color: var(--p-text) !important;
   }
 
+  /* Command palette + favourites/patient inputs and badges: several later
+     layers set literal whites and light semantic fills here. */
+  #palettePanel #paletteInput,
+  #paletteInput,
+  #favouritesSearch {
+    background: transparent !important;
+    color: var(--p-text) !important;
+  }
+  .palette-search-wrap,
+  .favourites-search-wrap {
+    background: var(--p-surface-inset) !important;
+    border-color: var(--p-border-strong) !important;
+  }
+  .chip-count,
+  .palette-task-chip .chip-count,
+  .palette-class-chip .chip-count {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-muted) !important;
+  }
+  #paletteList .nav-item .nav-name,
+  #paletteList .nav-name {
+    color: var(--p-text) !important;
+  }
+  #paletteList .nav-item .nav-sub,
+  #paletteList .nav-sub,
+  #paletteList .nav-variant {
+    color: var(--p-muted) !important;
+  }
+  #paletteList .nav-tag {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-muted) !important;
+    border-color: var(--p-border) !important;
+  }
+  #paletteList .nav-source-badge {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-text-2) !important;
+    border-color: var(--p-border-strong) !important;
+  }
+  #paletteList .nav-source-badge.nav-source-reviewed {
+    background: var(--p-success-bg) !important;
+    color: var(--p-success) !important;
+    border-color: color-mix(in srgb, var(--p-success) 30%, transparent) !important;
+  }
+  #paletteList .nav-source-badge.nav-source-caution {
+    background: var(--p-warning-bg) !important;
+    color: var(--p-warning) !important;
+    border-color: color-mix(in srgb, var(--p-warning) 30%, transparent) !important;
+  }
+  #paletteList .nav-source-badge.nav-source-missing {
+    background: var(--p-danger-bg) !important;
+    color: var(--p-danger) !important;
+    border-color: color-mix(in srgb, var(--p-danger) 30%, transparent) !important;
+  }
+
   /* The preflight-compat block forces these to opaque white to satisfy
      expectStickyReadable; keep them opaque, but as a dark surface. */
   .sticky-header.scrolled .hero,
