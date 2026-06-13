@@ -14011,6 +14011,29 @@ button:active,
   letter-spacing: 0 !important;
 }
 
+.palette-task-chip .chip-count,
+.palette-class-chip .chip-count,
+.chip-count {
+  color: #334155 !important;
+}
+
+#paletteList .cat-label,
+#palettePanel .cat-label,
+.cat-label,
+#ppMatchCount,
+.pp-match-count,
+.cv-stat-label {
+  color: #475569 !important;
+}
+
+#paletteList .nav-sub,
+#paletteList .nav-source-date,
+#paletteFooter,
+#paletteFooterCount,
+#paletteFooter span {
+  color: #475569 !important;
+}
+
 #palettePanel .palette-search-wrap {
   min-height: 52px !important;
   height: 52px !important;
@@ -14025,12 +14048,40 @@ button:active,
 .sticky-header.scrolled .hero {
   background: rgb(255, 255, 255) !important;
   background-image: none !important;
+  transition: none !important;
 }
 
 #stickyHeader.sticky-header.scrolled .hero {
   background: rgb(255, 255, 255) !important;
   background-color: rgb(255, 255, 255) !important;
   background-image: none !important;
+  transition: none !important;
+}
+
+#userGuidePanel #userGuideContent {
+  background-color: rgb(255, 255, 255) !important;
+  background-image: none !important;
+  opacity: 1 !important;
+}
+
+#palettePanel {
+  background-color: rgb(255, 255, 255) !important;
+  background-image: none !important;
+  opacity: 1 !important;
+}
+
+#userGuidePanel.open #userGuideContent {
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  top: 50% !important;
+  bottom: auto !important;
+  width: min(940px, calc(100dvw - 2rem)) !important;
+  max-width: min(940px, calc(100dvw - 2rem)) !important;
+  max-height: min(82dvh, calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom))) !important;
+  transform: translate(-50%, -50%) !important;
+  transition: none !important;
+  z-index: 221 !important;
 }
 
 .hero-right {
@@ -14083,8 +14134,18 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
 
 @media (max-width: 768px) {
   #userGuideContent {
-    height: min(88dvh, 760px) !important;
-    max-height: min(88dvh, 760px) !important;
+    height: min(86dvh, calc(100dvh - 1.5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 760px) !important;
+    max-height: min(86dvh, calc(100dvh - 1.5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 760px) !important;
+  }
+
+  #userGuidePanel.open #userGuideContent {
+    left: max(0.5rem, env(safe-area-inset-left)) !important;
+    right: max(0.5rem, env(safe-area-inset-right)) !important;
+    top: auto !important;
+    bottom: max(0.5rem, env(safe-area-inset-bottom)) !important;
+    width: auto !important;
+    max-width: none !important;
+    transform: translate(0, 0) !important;
   }
 }
 
