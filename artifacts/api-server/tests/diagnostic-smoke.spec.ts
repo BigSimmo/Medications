@@ -64,6 +64,12 @@ async function expectPatientAlertJumpTargetActive(page: Page, testInfo: TestInfo
     if (body.getBoundingClientRect().height <= 0) return false;
     if (section.getBoundingClientRect().height <= 0) return false;
     if (document.querySelectorAll('.sec-nav-chip[aria-current="true"]').length !== 1) return false;
+    const nav = window.innerWidth > 900 ? document.querySelector<HTMLElement>('.section-nav-wrap') : null;
+    if (nav) {
+      const navRect = nav.getBoundingClientRect();
+      const sectionRect = section.getBoundingClientRect();
+      if (sectionRect.top < navRect.bottom - 1) return false;
+    }
     return true;
   }, targetSectionId, { timeout: 3_000 });
   const activeChipCount = await page.locator('.sec-nav-chip[aria-current="true"]').count();
