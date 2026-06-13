@@ -54,6 +54,16 @@ describe("SPA shell routing under the /api base path", () => {
     expect(res.headers["content-type"]).toMatch(/html/);
   }, SPA_SHELL_TIMEOUT_MS);
 
+  it("serves the SPA shell with a CSP that does not allow inline styles", async () => {
+    const res = await request(app).get("/api/");
+    const csp = res.headers["content-security-policy"];
+
+    expect(csp).toContain("default-src 'self'");
+    expect(csp).toContain("script-src 'self'");
+    expect(csp).toContain("style-src 'self'");
+    expect(csp).not.toContain("'unsafe-inline'");
+  }, SPA_SHELL_TIMEOUT_MS);
+
   it("GET /api/does-not-exist still returns a JSON 404 for unknown API routes", async () => {
     const res = await request(app).get("/api/does-not-exist");
     expect(res.status).toBe(404);

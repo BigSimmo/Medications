@@ -193,6 +193,94 @@ function buildHtml(): string {
     .qr-topbar .qr-print { padding-inline: 0.62rem; }
   }
 
+  /* Phase 3 premium documentation layer: aligns the quick reference with the
+     Clinical Drug Guide product system while preserving the markdown output. */
+  :root {
+    color-scheme: light dark;
+    --ink: #081426; --ink-soft: #34445c; --muted: #667891;
+    --rule: rgba(15, 23, 42, 0.08); --rule-soft: #f3f7fb; --bg: #f6f8fb;
+    --surface: #ffffff; --accent: #2563eb; --code-bg: #f3f7fb; --code-ink: #0f172a;
+    --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.045);
+    --shadow-chrome: 0 1px 2px rgba(15, 23, 42, 0.05), 0 14px 34px rgba(15, 23, 42, 0.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #f6f8fb; --ink-soft: #c8d3e2; --muted: #8fa2ba;
+      --rule: rgba(226, 232, 240, 0.1); --rule-soft: #0a101a; --bg: #070b12;
+      --surface: #0d1420; --accent: #7db0ff; --code-bg: #0a101a; --code-ink: #e8eef8;
+      --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.04);
+      --shadow-chrome: 0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 42px rgba(0, 0, 0, 0.38);
+    }
+  }
+  html, body {
+    background:
+      radial-gradient(circle at 16% -10%, color-mix(in srgb, var(--accent) 12%, transparent) 0, transparent 31rem),
+      linear-gradient(180deg, var(--surface) 0%, var(--bg) 58%, var(--rule-soft) 100%) !important;
+  }
+  body { font-size: 16px; }
+  .qr-topbar {
+    background: color-mix(in srgb, var(--surface) 90%, transparent) !important;
+    border-bottom-color: var(--rule) !important;
+    box-shadow: var(--shadow-soft) !important;
+  }
+  .qr-topbar a,
+  .qr-topbar .qr-print,
+  .qr-toc-list a,
+  .qr-copy {
+    min-height: 38px;
+    border-radius: 999px !important;
+    font-weight: 760 !important;
+  }
+  .qr-topbar a,
+  .qr-toc-list a,
+  .qr-copy {
+    background: color-mix(in srgb, var(--surface) 86%, transparent) !important;
+    border-color: var(--rule) !important;
+    color: var(--ink-soft) !important;
+  }
+  .qr-topbar .qr-print {
+    background: linear-gradient(180deg, #2563eb 0%, #174ea6 100%) !important;
+    border-color: #2563eb !important;
+    color: #fff !important;
+  }
+  main.qr {
+    background: color-mix(in srgb, var(--surface) 96%, transparent) !important;
+    border-color: var(--rule) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--shadow-soft) !important;
+  }
+  main.qr h1 {
+    font-size: clamp(1.7rem, 4vw, 2.6rem) !important;
+    font-weight: 820 !important;
+    line-height: 1.02 !important;
+  }
+  main.qr h2 {
+    font-size: 1.2rem !important;
+    font-weight: 780 !important;
+    border-bottom-color: var(--rule) !important;
+  }
+  main.qr code,
+  main.qr pre {
+    background: var(--code-bg) !important;
+    color: var(--code-ink) !important;
+    border-color: var(--rule) !important;
+  }
+  main.qr pre {
+    border-radius: 12px !important;
+    padding: 0.8rem 0.9rem !important;
+  }
+  .qr-toc {
+    border-radius: 16px !important;
+    background: color-mix(in srgb, var(--surface) 86%, transparent) !important;
+    border-color: var(--rule) !important;
+    box-shadow: var(--shadow-chrome) !important;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 24%, transparent);
+  }
+
   /* Print: fit on one page where possible, hide topbar, tighten spacing */
   @media print {
     @page { size: A4; margin: 12mm; }
