@@ -14370,6 +14370,32 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
     color: var(--p-text) !important;
   }
 
+  /* Compare view surfaces: summary cards, stat grids, section cells, tags and
+     diff badges carried literal light fills. */
+  #compareView .cv-summary-item,
+  #compareView .cv-stats-grid,
+  #compareView .cv-section-cells,
+  #compareView .cv-table-wrap,
+  #compareView .cv-section-row {
+    background: var(--p-surface) !important;
+    color: var(--p-text) !important;
+    border-color: var(--p-border) !important;
+  }
+  #compareView .cv-drug-tag,
+  #compareView .cv-diff-badge {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-text-2) !important;
+    border-color: var(--p-border-strong) !important;
+  }
+  #compareView .cv-stat-value.num-worst {
+    color: #fda4af !important;
+    background: rgba(244, 63, 94, 0.18) !important;
+  }
+  #compareView .cv-stat-value.num-best {
+    color: #6ee7b7 !important;
+    background: rgba(16, 185, 129, 0.16) !important;
+  }
+
   /* The preflight-compat block forces these to opaque white to satisfy
      expectStickyReadable; keep them opaque, but as a dark surface. */
   .sticky-header.scrolled .hero,

@@ -61,3 +61,10 @@ This log records Tier 2 decisions for the Phase 3 redesign. Routes, API contract
 - Why: these carried literal light-theme accent colours and surfaces that were illegible on dark. The inline badges in particular appear across section rows, the decision panel, quick prescribing and compare, so fixing them lifts many surfaces at once.
 - Considered and rejected: converting the badge literals to tokens in place now (deferred to the consolidation pass).
 - Verification: light baseline hash unchanged (`7e7ced46…e938ec`); `design:audit` 0/0. Dark preview confirms all seven badges render light accent text on dark tints, and the user-guide strip/index compute dark with legible text (strip fg lum 210 on bg 15; index fg 144 on bg 25).
+
+### Extended dark parity to the compare view (dark parity complete across all overlays)
+
+- Changed: dark overrides for compare-view surfaces — `.cv-summary-item`, `.cv-stats-grid`, `.cv-section-cells`, `.cv-table-wrap`, `.cv-section-row` onto `--p-*` surfaces; `.cv-drug-tag` and `.cv-diff-badge` onto the inset surface; and the `.cv-stat-value.num-worst`/`.num-best` highlights mapped to light danger/success text on dark tints.
+- Why: the compare table carried literal light fills (summary cards, stat grids, section cells, tags, diff badges) that were light-on-light on dark.
+- Verification: built compare with Acamprosate + Naltrexone and re-scanned the open view in dark — real light-background/low-contrast offenders dropped to zero (only an alpha-ignoring false positive in the scan helper). Light baseline hash unchanged (`7e7ced46…e938ec`); `design:audit` 0/0.
+- Status: dark-theme legibility is now addressed across every overlay (drug detail, command palette, patient context, favourites, user guide, quick prescribing, compare view, mobile dock). Outstanding real-browser items: native `<button>` paint in the patient panel and dock (cascade verified correct; emulated-dark preview cannot confirm paint).
