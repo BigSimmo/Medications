@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
 
 env:
@@ -20,8 +21,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  branch-safety:
+    name: Branch safety guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Verify GitHub branch safety rules
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/check-github-branch-safety.cjs
+
   preflight:
     name: Final preflight
+    needs: branch-safety
     runs-on: ubuntu-latest
     timeout-minutes: 60
 
