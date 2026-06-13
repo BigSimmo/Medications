@@ -14327,6 +14327,49 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
     color: var(--p-muted) !important;
   }
 
+  /* Inline clinical badges (dose/route/lab/etc.) use literal light-theme accent
+     text; lighten the text and lift the tint for legibility on dark. Used across
+     section rows, quick prescribing and compare. */
+  .dose-amt   { color: #93c5fd !important; background-color: rgba(37, 99, 235, 0.2) !important;  border-color: rgba(96, 165, 250, 0.34) !important; }
+  .dose-max   { color: #fda4af !important; background-color: rgba(244, 63, 94, 0.22) !important; border-color: rgba(251, 113, 133, 0.4) !important; }
+  .time-badge { color: #6ee7b7 !important; background-color: rgba(16, 185, 129, 0.18) !important; border-color: rgba(52, 211, 153, 0.34) !important; }
+  .route-badge{ color: #d8b4fe !important; background-color: rgba(168, 85, 247, 0.2) !important;  border-color: rgba(192, 132, 252, 0.34) !important; }
+  .lab-badge  { color: #67e8f9 !important; background-color: rgba(34, 211, 238, 0.16) !important; border-color: rgba(103, 232, 249, 0.32) !important; }
+  .mech-badge { color: #fcd34d !important; background-color: rgba(217, 119, 6, 0.2) !important;  border-color: rgba(251, 191, 36, 0.34) !important; }
+  .pop-badge  { color: #f9a8d4 !important; background-color: rgba(217, 38, 169, 0.2) !important;  border-color: rgba(244, 114, 182, 0.34) !important; }
+
+  /* Source-status chip (decision panel + quick prescribing). */
+  .source-status-chip {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-text-2) !important;
+    border-color: var(--p-border-strong) !important;
+  }
+
+  /* User guide status strip + numbered index badges. */
+  #userGuidePanel .user-guide-status-strip {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-text-2) !important;
+    border-color: var(--p-border) !important;
+  }
+  #userGuidePanel .user-guide-item-index {
+    background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 18%, var(--p-surface-inset)) !important;
+    color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 58%, var(--p-text)) !important;
+  }
+
+  /* Mobile clinical dock menu/sheet items + order numbers. */
+  .mobile-dock-item,
+  .mobile-fab-section {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    background: var(--p-surface-inset) !important;
+    color: var(--p-text-2) !important;
+    border-color: var(--p-border) !important;
+  }
+  .mobile-fab-order-num {
+    background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 16%, var(--p-surface)) !important;
+    color: var(--p-text) !important;
+  }
+
   /* The preflight-compat block forces these to opaque white to satisfy
      expectStickyReadable; keep them opaque, but as a dark surface. */
   .sticky-header.scrolled .hero,
