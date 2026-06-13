@@ -103,6 +103,7 @@ function api(pathname, options = {}) {
     });
     if (result.status !== 0) {
       if (options.allow404 && (result.stderr.includes("404") || result.stdout.includes("404"))) return null;
+      if (options.allow403 && (result.stderr.includes("403") || result.stdout.includes("403"))) return null;
       throw new Error(result.stderr.trim() || result.stdout.trim() || `gh api exited with ${result.status}`);
     }
     return JSON.parse(result.stdout);
@@ -145,6 +146,7 @@ fetch(url, {
   );
   if (result.status !== 0) {
     if (options.allow404 && result.status === 404) return null;
+    if (options.allow403 && result.status === 403) return null;
     throw new Error(result.stderr.trim() || result.stdout.trim() || `GitHub API exited with ${result.status}`);
   }
   return JSON.parse(result.stdout);
@@ -192,7 +194,7 @@ function main() {
   const detailedRulesets = rulesets.map((ruleset) => api(`repos/{repo}/rulesets/${ruleset.id}`));
   let branchProtection = null;
 
-  branchProtection = api(`repos/{repo}/branches/${defaultBranch}/protection`, { allow404: true });
+  branchProtection = api(`repos/{repo}/branches/${defaultBranch}/protection`, { allow403: true, allow404: true });
 
   const staleContexts = new Set();
   const allBranchGateRules = [];
@@ -228,6 +230,9 @@ function main() {
       require_code_owner_review: branchProtection.required_pull_request_reviews.require_code_owner_reviews,
       required_reviewers: [],
     });
+  }
+  if (!branchProtection) {
+    console.log("[branch-safety] classic branch protection is absent or not readable by this token.");
   }
 
   for (const context of collectBranchProtectionContexts(branchProtection)) {
