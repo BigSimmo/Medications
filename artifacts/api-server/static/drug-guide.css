@@ -13010,35 +13010,37 @@ body {
   --finish-radius-sm: var(--p-radius-md);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --p-bg: #070b12;
-    --p-bg-raised: #0a101a;
-    --p-surface: #0d1420;
-    --p-surface-raised: #121b2a;
-    --p-surface-inset: #0a101a;
-    --p-text: #f6f8fb;
-    --p-text-2: #c8d3e2;
-    --p-muted: #8fa2ba;
-    --p-muted-2: #667891;
-    --p-border: rgba(226, 232, 240, 0.1);
-    --p-border-strong: rgba(226, 232, 240, 0.18);
-    --p-primary: #7db0ff;
-    --p-primary-2: #4f8df7;
-    --p-primary-soft: rgba(79, 141, 247, 0.16);
-    --p-success: #6ee7b7;
-    --p-success-bg: rgba(4, 120, 87, 0.18);
-    --p-warning: #fbbf24;
-    --p-warning-bg: rgba(180, 83, 9, 0.18);
-    --p-danger: #fb7185;
-    --p-danger-bg: rgba(190, 18, 60, 0.18);
-    --p-info: #7dd3fc;
-    --p-info-bg: rgba(3, 105, 161, 0.18);
-    --p-shadow-1: 0 1px 0 rgba(255, 255, 255, 0.04);
-    --p-shadow-2: 0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 42px rgba(0, 0, 0, 0.38);
-    --p-shadow-3: 0 24px 80px rgba(0, 0, 0, 0.58);
-    --p-focus: rgba(125, 176, 255, 0.24);
-  }
+/* Dark theme tokens. Applied via [data-theme="dark"] on <html>, which the
+   pre-paint script in the shell sets from the saved choice (cg_theme) or, for
+   "system", from prefers-color-scheme. This makes the manual toggle and the OS
+   preference share one code path. */
+:root[data-theme="dark"] {
+  --p-bg: #070b12;
+  --p-bg-raised: #0a101a;
+  --p-surface: #0d1420;
+  --p-surface-raised: #121b2a;
+  --p-surface-inset: #0a101a;
+  --p-text: #f6f8fb;
+  --p-text-2: #c8d3e2;
+  --p-muted: #8fa2ba;
+  --p-muted-2: #667891;
+  --p-border: rgba(226, 232, 240, 0.1);
+  --p-border-strong: rgba(226, 232, 240, 0.18);
+  --p-primary: #7db0ff;
+  --p-primary-2: #4f8df7;
+  --p-primary-soft: rgba(79, 141, 247, 0.16);
+  --p-success: #6ee7b7;
+  --p-success-bg: rgba(4, 120, 87, 0.18);
+  --p-warning: #fbbf24;
+  --p-warning-bg: rgba(180, 83, 9, 0.18);
+  --p-danger: #fb7185;
+  --p-danger-bg: rgba(190, 18, 60, 0.18);
+  --p-info: #7dd3fc;
+  --p-info-bg: rgba(3, 105, 161, 0.18);
+  --p-shadow-1: 0 1px 0 rgba(255, 255, 255, 0.04);
+  --p-shadow-2: 0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 42px rgba(0, 0, 0, 0.38);
+  --p-shadow-3: 0 24px 80px rgba(0, 0, 0, 0.58);
+  --p-focus: rgba(125, 176, 255, 0.24);
 }
 
 html,
@@ -13128,6 +13130,7 @@ button:active,
 #favouritesBtn,
 #patientBtn,
 #paletteBtn,
+#themeToggleBtn,
 .hero-right > .hero-badge,
 .hero-right > .hero-schedule,
 .hero-right > .hero-compare-btn,
@@ -13149,6 +13152,7 @@ button:active,
 #favouritesBtn:hover,
 #patientBtn:hover,
 #paletteBtn:hover,
+#themeToggleBtn:hover,
 .hero-right > .hero-compare-btn:hover,
 .hero-right > .fav-btn:hover,
 .palette-chip:hover,
@@ -13180,6 +13184,30 @@ button:active,
   color: var(--p-warning) !important;
   border-color: color-mix(in srgb, var(--p-warning) 24%, transparent) !important;
   font-variant-numeric: tabular-nums;
+}
+
+/* Theme toggle: icon-only app-bar chip; the active icon is chosen by the
+   data-theme-choice attribute the controller sets on <html>. */
+#themeToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 44px;
+  padding: 0 !important;
+  color: var(--p-text-2) !important;
+}
+#themeToggleBtn:hover {
+  color: var(--p-text) !important;
+}
+#themeToggleBtn .theme-ic {
+  display: none;
+}
+:root[data-theme-choice="light"] #themeToggleBtn .theme-ic-light,
+:root[data-theme-choice="dark"] #themeToggleBtn .theme-ic-dark,
+:root[data-theme-choice="system"] #themeToggleBtn .theme-ic-system,
+:root:not([data-theme-choice]) #themeToggleBtn .theme-ic-system {
+  display: block;
 }
 
 #main {
@@ -14106,167 +14134,164 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
    DARK THEME PARITY — completion of the 2026 canonical layer
    Earlier layers carried only light values for the legacy token families, the 13
    section accents, the risk-level badges, and several hardcoded-white content
-   surfaces, so dark mode failed legibility. This block finishes dark coverage and
-   is scoped entirely to prefers-color-scheme: dark, so the light rendering (and
-   the computed-style baseline) is unchanged.
+   surfaces. This block finishes dark coverage. It is scoped to
+   :root[data-theme="dark"] (set by the shell's pre-paint script from the saved
+   theme or the system preference), so the light rendering — and the
+   computed-style baseline — is unchanged. Component overrides use CSS nesting
+   (&) so the whole block stays one source of truth.
 ══════════════════════════════════════════════════════════════════════════════ */
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Fold the legacy token families onto the canonical --p-* scale in dark, the
-       same way base/--finish-* are aliased in the light :root, so every component
-       still referencing a legacy token becomes dark-aware from one place. */
-    --cc-bg: var(--p-bg-raised);
-    --cc-surface: var(--p-surface);
-    --cc-surface-soft: var(--p-surface-raised);
-    --cc-elevated: var(--p-surface-raised);
-    --cc-text: var(--p-text);
-    --cc-text-subtle: var(--p-text-2);
-    --cc-muted: var(--p-muted);
-    --cc-border: var(--p-border);
-    --cc-border-strong: var(--p-border-strong);
-    --cc-primary: var(--p-primary-2);
-    --cc-success: var(--p-success);
-    --cc-danger: var(--p-danger);
-    --cc-focus: var(--p-primary-2);
-    --ui-surface-solid: var(--p-surface);
-    --ui-border-soft: var(--p-border);
-    --ui-border-subtle: var(--p-border);
-    --premium-bg: var(--p-bg);
-    --premium-bg-2: var(--p-surface-raised);
-    --premium-ink: var(--p-text);
-    --premium-muted: var(--p-muted);
-    --premium-rule: var(--p-border);
-    --product-bg: var(--p-bg);
-    --product-bg-deep: var(--p-bg-raised);
-    --product-ink: var(--p-text);
-    --product-ink-soft: var(--p-text-2);
-    --product-muted: var(--p-muted);
-    --product-muted-2: var(--p-muted-2);
-    --product-surface: var(--p-surface);
-    --product-rule: var(--p-border);
-    --product-rule-soft: var(--p-border);
+:root[data-theme="dark"] {
+  /* Fold the legacy token families onto the canonical --p-* scale in dark, the
+     same way base/--finish-* are aliased in the light :root, so every component
+     still referencing a legacy token becomes dark-aware from one place. */
+  --cc-bg: var(--p-bg-raised);
+  --cc-surface: var(--p-surface);
+  --cc-surface-soft: var(--p-surface-raised);
+  --cc-elevated: var(--p-surface-raised);
+  --cc-text: var(--p-text);
+  --cc-text-subtle: var(--p-text-2);
+  --cc-muted: var(--p-muted);
+  --cc-border: var(--p-border);
+  --cc-border-strong: var(--p-border-strong);
+  --cc-primary: var(--p-primary-2);
+  --cc-success: var(--p-success);
+  --cc-danger: var(--p-danger);
+  --cc-focus: var(--p-primary-2);
+  --ui-surface-solid: var(--p-surface);
+  --ui-border-soft: var(--p-border);
+  --ui-border-subtle: var(--p-border);
+  --premium-bg: var(--p-bg);
+  --premium-bg-2: var(--p-surface-raised);
+  --premium-ink: var(--p-text);
+  --premium-muted: var(--p-muted);
+  --premium-rule: var(--p-border);
+  --product-bg: var(--p-bg);
+  --product-bg-deep: var(--p-bg-raised);
+  --product-ink: var(--p-text);
+  --product-ink-soft: var(--p-text-2);
+  --product-muted: var(--p-muted);
+  --product-muted-2: var(--p-muted-2);
+  --product-surface: var(--p-surface);
+  --product-rule: var(--p-border);
+  --product-rule-soft: var(--p-border);
 
-    /* Section accents: lift the foreground to a readable pastel on dark and keep
-       the rule/border as a low-alpha version of it. */
-    --summary-acc: #a5b4fc; --summary-rule: color-mix(in srgb, #a5b4fc 26%, transparent);
-    --form-acc: #5eead4;    --form-rule: color-mix(in srgb, #5eead4 26%, transparent);
-    --ind-acc: #d8b4fe;     --ind-rule: color-mix(in srgb, #d8b4fe 26%, transparent);
-    --evid-acc: #67e8f9;    --evid-rule: color-mix(in srgb, #67e8f9 24%, transparent);
-    --risk-acc: #fdba74;    --risk-rule: color-mix(in srgb, #fdba74 28%, transparent);
-    --contra-acc: #fda4af;  --contra-rule: color-mix(in srgb, #fda4af 28%, transparent);
-    --inter-acc: #fde047;   --inter-rule: color-mix(in srgb, #fde047 26%, transparent);
-    --mon-acc: #86efac;     --mon-rule: color-mix(in srgb, #86efac 26%, transparent);
-    --pearl-acc: #f0abfc;   --pearl-rule: color-mix(in srgb, #f0abfc 26%, transparent);
-    --spec-acc: #7dd3fc;    --spec-rule: color-mix(in srgb, #7dd3fc 26%, transparent);
-    --sel-acc: #bef264;     --sel-rule: color-mix(in srgb, #bef264 26%, transparent);
-    --comp-acc: #f9a8d4;    --comp-rule: color-mix(in srgb, #f9a8d4 26%, transparent);
-    --safe-acc: #fca5a5;    --safe-rule: color-mix(in srgb, #fca5a5 26%, transparent);
-    --dose-acc: #93c5fd;    --dose-rule: color-mix(in srgb, #93c5fd 26%, transparent);
-    --src-acc: #cbd5e1;     --src-rule: color-mix(in srgb, #cbd5e1 22%, transparent);
+  /* Section accents: lift the foreground to a readable pastel on dark and keep
+     the rule/border as a low-alpha version of it. */
+  --summary-acc: #a5b4fc; --summary-rule: color-mix(in srgb, #a5b4fc 26%, transparent);
+  --form-acc: #5eead4;    --form-rule: color-mix(in srgb, #5eead4 26%, transparent);
+  --ind-acc: #d8b4fe;     --ind-rule: color-mix(in srgb, #d8b4fe 26%, transparent);
+  --evid-acc: #67e8f9;    --evid-rule: color-mix(in srgb, #67e8f9 24%, transparent);
+  --risk-acc: #fdba74;    --risk-rule: color-mix(in srgb, #fdba74 28%, transparent);
+  --contra-acc: #fda4af;  --contra-rule: color-mix(in srgb, #fda4af 28%, transparent);
+  --inter-acc: #fde047;   --inter-rule: color-mix(in srgb, #fde047 26%, transparent);
+  --mon-acc: #86efac;     --mon-rule: color-mix(in srgb, #86efac 26%, transparent);
+  --pearl-acc: #f0abfc;   --pearl-rule: color-mix(in srgb, #f0abfc 26%, transparent);
+  --spec-acc: #7dd3fc;    --spec-rule: color-mix(in srgb, #7dd3fc 26%, transparent);
+  --sel-acc: #bef264;     --sel-rule: color-mix(in srgb, #bef264 26%, transparent);
+  --comp-acc: #f9a8d4;    --comp-rule: color-mix(in srgb, #f9a8d4 26%, transparent);
+  --safe-acc: #fca5a5;    --safe-rule: color-mix(in srgb, #fca5a5 26%, transparent);
+  --dose-acc: #93c5fd;    --dose-rule: color-mix(in srgb, #93c5fd 26%, transparent);
+  --src-acc: #cbd5e1;     --src-rule: color-mix(in srgb, #cbd5e1 22%, transparent);
 
-    /* Risk-level badges: translucent dark fills with light, legible text. */
-    --rc-bg: rgba(244, 63, 94, 0.18);   --rc-fg: #fda4af; --rc-b: rgba(251, 113, 133, 0.42);
-    --rp-bg: rgba(217, 38, 169, 0.18);  --rp-fg: #f9a8d4; --rp-b: rgba(244, 114, 182, 0.4);
-    --rh-bg: rgba(180, 83, 9, 0.2);     --rh-fg: #fdba74; --rh-b: rgba(251, 146, 60, 0.4);
-    --rm-bg: rgba(161, 98, 7, 0.2);     --rm-fg: #fde047; --rm-b: rgba(250, 204, 21, 0.38);
-    --rl-bg: rgba(22, 101, 52, 0.2);    --rl-fg: #86efac; --rl-b: rgba(74, 222, 128, 0.38);
-    --rn-bg: rgba(37, 99, 235, 0.2);    --rn-fg: #93c5fd; --rn-b: rgba(96, 165, 250, 0.4);
-    --rd-bg: rgba(100, 116, 139, 0.18); --rd-fg: #cbd5e1; --rd-b: rgba(148, 163, 184, 0.36);
+  /* Risk-level badges: translucent dark fills with light, legible text. */
+  --rc-bg: rgba(244, 63, 94, 0.18);   --rc-fg: #fda4af; --rc-b: rgba(251, 113, 133, 0.42);
+  --rp-bg: rgba(217, 38, 169, 0.18);  --rp-fg: #f9a8d4; --rp-b: rgba(244, 114, 182, 0.4);
+  --rh-bg: rgba(180, 83, 9, 0.2);     --rh-fg: #fdba74; --rh-b: rgba(251, 146, 60, 0.4);
+  --rm-bg: rgba(161, 98, 7, 0.2);     --rm-fg: #fde047; --rm-b: rgba(250, 204, 21, 0.38);
+  --rl-bg: rgba(22, 101, 52, 0.2);    --rl-fg: #86efac; --rl-b: rgba(74, 222, 128, 0.38);
+  --rn-bg: rgba(37, 99, 235, 0.2);    --rn-fg: #93c5fd; --rn-b: rgba(96, 165, 250, 0.4);
+  --rd-bg: rgba(100, 116, 139, 0.18); --rd-fg: #cbd5e1; --rd-b: rgba(148, 163, 184, 0.36);
 
-    /* Selection highlight tuned for dark. */
-    --accent-wash: color-mix(in srgb, var(--accent, var(--p-primary-2)) 16%, transparent);
-  }
+  /* Selection highlight tuned for dark. */
+  --accent-wash: color-mix(in srgb, var(--accent, var(--p-primary-2)) 16%, transparent);
 
   /* The base html,body rule pins color-scheme: light, which forced native
-     button/input/select/checkbox chrome (and scrollbars) to render white in
-     dark mode regardless of the authored background. Opt the document into the
-     dark scheme so native controls render dark across every overlay at once. */
-  html,
-  body {
-    color-scheme: dark;
-  }
+     button/input/select/checkbox chrome (and scrollbars) to render white on
+     dark regardless of the authored background. Opt into the dark scheme so
+     native controls render dark across every overlay at once. */
+  color-scheme: dark;
 
   /* Hardcoded-light content surfaces → dark. */
-  .clinical-brief,
-  .clinical-brief-head,
-  .clinical-brief-item {
+  & .clinical-brief,
+  & .clinical-brief-head,
+  & .clinical-brief-item {
     background: var(--p-surface) !important;
     color: var(--p-text) !important;
     border-color: var(--p-border) !important;
   }
-  .clinical-brief-item {
+  & .clinical-brief-item {
     background: var(--p-surface-raised) !important;
   }
-  .clinical-brief-item:hover {
+  & .clinical-brief-item:hover {
     background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 12%, var(--p-surface-raised)) !important;
   }
-  .clinical-brief .clinical-brief-label,
-  .clinical-brief-label {
+  & .clinical-brief .clinical-brief-label,
+  & .clinical-brief-label {
     background-color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 16%, transparent) !important;
     background-image: none !important;
     border-color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 30%, var(--p-border-strong)) !important;
     color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 50%, var(--p-text)) !important;
   }
-  .sec-cell-value {
+  & .sec-cell-value {
     background: transparent !important;
     color: var(--p-text) !important;
   }
-  .sec-cell {
+  & .sec-cell {
     box-shadow: none !important;
   }
-  .sibling-card {
+  & .sibling-card {
     color: var(--p-text) !important;
   }
 
   /* Command palette + favourites/patient inputs and badges: several later
      layers set literal whites and light semantic fills here. */
-  #palettePanel #paletteInput,
-  #paletteInput,
-  #favouritesSearch {
+  & #palettePanel #paletteInput,
+  & #paletteInput,
+  & #favouritesSearch {
     background: transparent !important;
     color: var(--p-text) !important;
   }
-  .palette-search-wrap,
-  .favourites-search-wrap {
+  & .palette-search-wrap,
+  & .favourites-search-wrap {
     background: var(--p-surface-inset) !important;
     border-color: var(--p-border-strong) !important;
   }
-  .chip-count,
-  .palette-task-chip .chip-count,
-  .palette-class-chip .chip-count {
+  & .chip-count,
+  & .palette-task-chip .chip-count,
+  & .palette-class-chip .chip-count {
     background: var(--p-surface-inset) !important;
     color: var(--p-muted) !important;
   }
-  #paletteList .nav-item .nav-name,
-  #paletteList .nav-name {
+  & #paletteList .nav-item .nav-name,
+  & #paletteList .nav-name {
     color: var(--p-text) !important;
   }
-  #paletteList .nav-item .nav-sub,
-  #paletteList .nav-sub,
-  #paletteList .nav-variant {
+  & #paletteList .nav-item .nav-sub,
+  & #paletteList .nav-sub,
+  & #paletteList .nav-variant {
     color: var(--p-muted) !important;
   }
-  #paletteList .nav-tag {
+  & #paletteList .nav-tag {
     background: var(--p-surface-inset) !important;
     color: var(--p-muted) !important;
     border-color: var(--p-border) !important;
   }
-  #paletteList .nav-source-badge {
+  & #paletteList .nav-source-badge {
     background: var(--p-surface-inset) !important;
     color: var(--p-text-2) !important;
     border-color: var(--p-border-strong) !important;
   }
-  #paletteList .nav-source-badge.nav-source-reviewed {
+  & #paletteList .nav-source-badge.nav-source-reviewed {
     background: var(--p-success-bg) !important;
     color: var(--p-success) !important;
     border-color: color-mix(in srgb, var(--p-success) 30%, transparent) !important;
   }
-  #paletteList .nav-source-badge.nav-source-caution {
+  & #paletteList .nav-source-badge.nav-source-caution {
     background: var(--p-warning-bg) !important;
     color: var(--p-warning) !important;
     border-color: color-mix(in srgb, var(--p-warning) 30%, transparent) !important;
   }
-  #paletteList .nav-source-badge.nav-source-missing {
+  & #paletteList .nav-source-badge.nav-source-missing {
     background: var(--p-danger-bg) !important;
     color: var(--p-danger) !important;
     border-color: color-mix(in srgb, var(--p-danger) 30%, transparent) !important;
@@ -14276,53 +14301,53 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
      These are native form controls (appearance: auto), so neutralise native
      theming and id-scope the overrides so authored dark backgrounds always win
      and paint regardless of the host color-scheme. */
-  #patientPanel .pp-close,
-  #patientPanel .pp-sex-btn,
-  #patientPanel .pp-btn-secondary,
-  #patientPanel .pp-btn-primary,
-  #patientPanel .pp-checkbox-row,
-  #patientPanel input,
-  #patientPanel select,
-  #patientPanel textarea,
-  #favouritesPanel .favourites-close,
-  #favouritesPanel #favouritesSearch {
+  & #patientPanel .pp-close,
+  & #patientPanel .pp-sex-btn,
+  & #patientPanel .pp-btn-secondary,
+  & #patientPanel .pp-btn-primary,
+  & #patientPanel .pp-checkbox-row,
+  & #patientPanel input,
+  & #patientPanel select,
+  & #patientPanel textarea,
+  & #favouritesPanel .favourites-close,
+  & #favouritesPanel #favouritesSearch {
     -webkit-appearance: none !important;
     appearance: none !important;
   }
-  #patientPanel .pp-close,
-  #favouritesPanel .favourites-close {
+  & #patientPanel .pp-close,
+  & #favouritesPanel .favourites-close {
     background: transparent !important;
     color: var(--p-muted) !important;
     border-color: transparent !important;
   }
-  #patientPanel .pp-close:hover,
-  #favouritesPanel .favourites-close:hover {
+  & #patientPanel .pp-close:hover,
+  & #favouritesPanel .favourites-close:hover {
     background: var(--p-surface-inset) !important;
     color: var(--p-text) !important;
   }
-  #favouritesPanel .favourites-toolbar {
+  & #favouritesPanel .favourites-toolbar {
     background: transparent !important;
   }
-  #patientPanel input,
-  #patientPanel select,
-  #patientPanel textarea {
+  & #patientPanel input,
+  & #patientPanel select,
+  & #patientPanel textarea {
     background: var(--p-surface-inset) !important;
     color: var(--p-text) !important;
     border-color: var(--p-border-strong) !important;
   }
-  #patientPanel .pp-sex-btn,
-  #patientPanel .pp-btn-secondary,
-  #patientPanel .pp-checkbox-row {
+  & #patientPanel .pp-sex-btn,
+  & #patientPanel .pp-btn-secondary,
+  & #patientPanel .pp-checkbox-row {
     background: var(--p-surface-inset) !important;
     color: var(--p-text-2) !important;
     border-color: var(--p-border) !important;
   }
-  #patientPanel .pp-sex-btn.active {
+  & #patientPanel .pp-sex-btn.active {
     background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 20%, var(--p-surface)) !important;
     color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 72%, var(--p-text)) !important;
     border-color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 40%, var(--p-border-strong)) !important;
   }
-  #favouritesPanel .favourites-empty-icon {
+  & #favouritesPanel .favourites-empty-icon {
     background: var(--p-surface-inset) !important;
     color: var(--p-muted) !important;
   }
@@ -14330,78 +14355,78 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
   /* Inline clinical badges (dose/route/lab/etc.) use literal light-theme accent
      text; lighten the text and lift the tint for legibility on dark. Used across
      section rows, quick prescribing and compare. */
-  .dose-amt   { color: #93c5fd !important; background-color: rgba(37, 99, 235, 0.2) !important;  border-color: rgba(96, 165, 250, 0.34) !important; }
-  .dose-max   { color: #fda4af !important; background-color: rgba(244, 63, 94, 0.22) !important; border-color: rgba(251, 113, 133, 0.4) !important; }
-  .time-badge { color: #6ee7b7 !important; background-color: rgba(16, 185, 129, 0.18) !important; border-color: rgba(52, 211, 153, 0.34) !important; }
-  .route-badge{ color: #d8b4fe !important; background-color: rgba(168, 85, 247, 0.2) !important;  border-color: rgba(192, 132, 252, 0.34) !important; }
-  .lab-badge  { color: #67e8f9 !important; background-color: rgba(34, 211, 238, 0.16) !important; border-color: rgba(103, 232, 249, 0.32) !important; }
-  .mech-badge { color: #fcd34d !important; background-color: rgba(217, 119, 6, 0.2) !important;  border-color: rgba(251, 191, 36, 0.34) !important; }
-  .pop-badge  { color: #f9a8d4 !important; background-color: rgba(217, 38, 169, 0.2) !important;  border-color: rgba(244, 114, 182, 0.34) !important; }
+  & .dose-amt   { color: #93c5fd !important; background-color: rgba(37, 99, 235, 0.2) !important;  border-color: rgba(96, 165, 250, 0.34) !important; }
+  & .dose-max   { color: #fda4af !important; background-color: rgba(244, 63, 94, 0.22) !important; border-color: rgba(251, 113, 133, 0.4) !important; }
+  & .time-badge { color: #6ee7b7 !important; background-color: rgba(16, 185, 129, 0.18) !important; border-color: rgba(52, 211, 153, 0.34) !important; }
+  & .route-badge{ color: #d8b4fe !important; background-color: rgba(168, 85, 247, 0.2) !important;  border-color: rgba(192, 132, 252, 0.34) !important; }
+  & .lab-badge  { color: #67e8f9 !important; background-color: rgba(34, 211, 238, 0.16) !important; border-color: rgba(103, 232, 249, 0.32) !important; }
+  & .mech-badge { color: #fcd34d !important; background-color: rgba(217, 119, 6, 0.2) !important;  border-color: rgba(251, 191, 36, 0.34) !important; }
+  & .pop-badge  { color: #f9a8d4 !important; background-color: rgba(217, 38, 169, 0.2) !important;  border-color: rgba(244, 114, 182, 0.34) !important; }
 
   /* Source-status chip (decision panel + quick prescribing). */
-  .source-status-chip {
+  & .source-status-chip {
     background: var(--p-surface-inset) !important;
     color: var(--p-text-2) !important;
     border-color: var(--p-border-strong) !important;
   }
 
   /* User guide status strip + numbered index badges. */
-  #userGuidePanel .user-guide-status-strip {
+  & #userGuidePanel .user-guide-status-strip {
     background: var(--p-surface-inset) !important;
     color: var(--p-text-2) !important;
     border-color: var(--p-border) !important;
   }
-  #userGuidePanel .user-guide-item-index {
+  & #userGuidePanel .user-guide-item-index {
     background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 18%, var(--p-surface-inset)) !important;
     color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 58%, var(--p-text)) !important;
   }
 
   /* Mobile clinical dock menu/sheet items + order numbers. */
-  .mobile-dock-item,
-  .mobile-fab-section {
+  & .mobile-dock-item,
+  & .mobile-fab-section {
     -webkit-appearance: none !important;
     appearance: none !important;
     background: var(--p-surface-inset) !important;
     color: var(--p-text-2) !important;
     border-color: var(--p-border) !important;
   }
-  .mobile-fab-order-num {
+  & .mobile-fab-order-num {
     background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 16%, var(--p-surface)) !important;
     color: var(--p-text) !important;
   }
 
   /* Compare view surfaces: summary cards, stat grids, section cells, tags and
      diff badges carried literal light fills. */
-  #compareView .cv-summary-item,
-  #compareView .cv-stats-grid,
-  #compareView .cv-section-cells,
-  #compareView .cv-table-wrap,
-  #compareView .cv-section-row {
+  & #compareView .cv-summary-item,
+  & #compareView .cv-stats-grid,
+  & #compareView .cv-section-cells,
+  & #compareView .cv-table-wrap,
+  & #compareView .cv-section-row {
     background: var(--p-surface) !important;
     color: var(--p-text) !important;
     border-color: var(--p-border) !important;
   }
-  #compareView .cv-drug-tag,
-  #compareView .cv-diff-badge {
+  & #compareView .cv-drug-tag,
+  & #compareView .cv-diff-badge {
     background: var(--p-surface-inset) !important;
     color: var(--p-text-2) !important;
     border-color: var(--p-border-strong) !important;
   }
-  #compareView .cv-stat-value.num-worst {
+  & #compareView .cv-stat-value.num-worst {
     color: #fda4af !important;
     background: rgba(244, 63, 94, 0.18) !important;
   }
-  #compareView .cv-stat-value.num-best {
+  & #compareView .cv-stat-value.num-best {
     color: #6ee7b7 !important;
     background: rgba(16, 185, 129, 0.16) !important;
   }
 
   /* The preflight-compat block forces these to opaque white to satisfy
      expectStickyReadable; keep them opaque, but as a dark surface. */
-  .sticky-header.scrolled .hero,
-  .section-nav-wrap,
-  .section-nav-wrap.scrolled,
-  #stickyHeader.sticky-header.scrolled .hero {
+  & .sticky-header.scrolled .hero,
+  & .section-nav-wrap,
+  & .section-nav-wrap.scrolled,
+  & #stickyHeader.sticky-header.scrolled .hero {
     background: var(--p-surface) !important;
     background-color: var(--p-surface) !important;
     background-image: none !important;
