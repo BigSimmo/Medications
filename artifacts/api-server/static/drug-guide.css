@@ -14101,3 +14101,122 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
     height: 14px !important;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   DARK THEME PARITY — completion of the 2026 canonical layer
+   Earlier layers carried only light values for the legacy token families, the 13
+   section accents, the risk-level badges, and several hardcoded-white content
+   surfaces, so dark mode failed legibility. This block finishes dark coverage and
+   is scoped entirely to prefers-color-scheme: dark, so the light rendering (and
+   the computed-style baseline) is unchanged.
+══════════════════════════════════════════════════════════════════════════════ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Fold the legacy token families onto the canonical --p-* scale in dark, the
+       same way base/--finish-* are aliased in the light :root, so every component
+       still referencing a legacy token becomes dark-aware from one place. */
+    --cc-bg: var(--p-bg-raised);
+    --cc-surface: var(--p-surface);
+    --cc-surface-soft: var(--p-surface-raised);
+    --cc-elevated: var(--p-surface-raised);
+    --cc-text: var(--p-text);
+    --cc-text-subtle: var(--p-text-2);
+    --cc-muted: var(--p-muted);
+    --cc-border: var(--p-border);
+    --cc-border-strong: var(--p-border-strong);
+    --cc-primary: var(--p-primary-2);
+    --cc-success: var(--p-success);
+    --cc-danger: var(--p-danger);
+    --cc-focus: var(--p-primary-2);
+    --ui-surface-solid: var(--p-surface);
+    --ui-border-soft: var(--p-border);
+    --ui-border-subtle: var(--p-border);
+    --premium-bg: var(--p-bg);
+    --premium-bg-2: var(--p-surface-raised);
+    --premium-ink: var(--p-text);
+    --premium-muted: var(--p-muted);
+    --premium-rule: var(--p-border);
+    --product-bg: var(--p-bg);
+    --product-bg-deep: var(--p-bg-raised);
+    --product-ink: var(--p-text);
+    --product-ink-soft: var(--p-text-2);
+    --product-muted: var(--p-muted);
+    --product-muted-2: var(--p-muted-2);
+    --product-surface: var(--p-surface);
+    --product-rule: var(--p-border);
+    --product-rule-soft: var(--p-border);
+
+    /* Section accents: lift the foreground to a readable pastel on dark and keep
+       the rule/border as a low-alpha version of it. */
+    --summary-acc: #a5b4fc; --summary-rule: color-mix(in srgb, #a5b4fc 26%, transparent);
+    --form-acc: #5eead4;    --form-rule: color-mix(in srgb, #5eead4 26%, transparent);
+    --ind-acc: #d8b4fe;     --ind-rule: color-mix(in srgb, #d8b4fe 26%, transparent);
+    --evid-acc: #67e8f9;    --evid-rule: color-mix(in srgb, #67e8f9 24%, transparent);
+    --risk-acc: #fdba74;    --risk-rule: color-mix(in srgb, #fdba74 28%, transparent);
+    --contra-acc: #fda4af;  --contra-rule: color-mix(in srgb, #fda4af 28%, transparent);
+    --inter-acc: #fde047;   --inter-rule: color-mix(in srgb, #fde047 26%, transparent);
+    --mon-acc: #86efac;     --mon-rule: color-mix(in srgb, #86efac 26%, transparent);
+    --pearl-acc: #f0abfc;   --pearl-rule: color-mix(in srgb, #f0abfc 26%, transparent);
+    --spec-acc: #7dd3fc;    --spec-rule: color-mix(in srgb, #7dd3fc 26%, transparent);
+    --sel-acc: #bef264;     --sel-rule: color-mix(in srgb, #bef264 26%, transparent);
+    --comp-acc: #f9a8d4;    --comp-rule: color-mix(in srgb, #f9a8d4 26%, transparent);
+    --safe-acc: #fca5a5;    --safe-rule: color-mix(in srgb, #fca5a5 26%, transparent);
+    --dose-acc: #93c5fd;    --dose-rule: color-mix(in srgb, #93c5fd 26%, transparent);
+    --src-acc: #cbd5e1;     --src-rule: color-mix(in srgb, #cbd5e1 22%, transparent);
+
+    /* Risk-level badges: translucent dark fills with light, legible text. */
+    --rc-bg: rgba(244, 63, 94, 0.18);   --rc-fg: #fda4af; --rc-b: rgba(251, 113, 133, 0.42);
+    --rp-bg: rgba(217, 38, 169, 0.18);  --rp-fg: #f9a8d4; --rp-b: rgba(244, 114, 182, 0.4);
+    --rh-bg: rgba(180, 83, 9, 0.2);     --rh-fg: #fdba74; --rh-b: rgba(251, 146, 60, 0.4);
+    --rm-bg: rgba(161, 98, 7, 0.2);     --rm-fg: #fde047; --rm-b: rgba(250, 204, 21, 0.38);
+    --rl-bg: rgba(22, 101, 52, 0.2);    --rl-fg: #86efac; --rl-b: rgba(74, 222, 128, 0.38);
+    --rn-bg: rgba(37, 99, 235, 0.2);    --rn-fg: #93c5fd; --rn-b: rgba(96, 165, 250, 0.4);
+    --rd-bg: rgba(100, 116, 139, 0.18); --rd-fg: #cbd5e1; --rd-b: rgba(148, 163, 184, 0.36);
+
+    /* Selection highlight tuned for dark. */
+    --accent-wash: color-mix(in srgb, var(--accent, var(--p-primary-2)) 16%, transparent);
+  }
+
+  /* Hardcoded-light content surfaces → dark. */
+  .clinical-brief,
+  .clinical-brief-head,
+  .clinical-brief-item {
+    background: var(--p-surface) !important;
+    color: var(--p-text) !important;
+    border-color: var(--p-border) !important;
+  }
+  .clinical-brief-item {
+    background: var(--p-surface-raised) !important;
+  }
+  .clinical-brief-item:hover {
+    background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 12%, var(--p-surface-raised)) !important;
+  }
+  .clinical-brief .clinical-brief-label,
+  .clinical-brief-label {
+    background-color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 16%, transparent) !important;
+    background-image: none !important;
+    border-color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 30%, var(--p-border-strong)) !important;
+    color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 50%, var(--p-text)) !important;
+  }
+  .sec-cell-value {
+    background: transparent !important;
+    color: var(--p-text) !important;
+  }
+  .sec-cell {
+    box-shadow: none !important;
+  }
+  .sibling-card {
+    color: var(--p-text) !important;
+  }
+
+  /* The preflight-compat block forces these to opaque white to satisfy
+     expectStickyReadable; keep them opaque, but as a dark surface. */
+  .sticky-header.scrolled .hero,
+  .section-nav-wrap,
+  .section-nav-wrap.scrolled,
+  #stickyHeader.sticky-header.scrolled .hero {
+    background: var(--p-surface) !important;
+    background-color: var(--p-surface) !important;
+    background-image: none !important;
+  }
+}
