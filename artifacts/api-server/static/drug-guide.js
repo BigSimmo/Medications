@@ -2165,7 +2165,11 @@ if (typeof document !== 'undefined') (() => {
     } else if (action === 'favourites') {
       DOM.favouritesBtn?.click();
     } else if (action === 'compare') {
-      document.getElementById('compareToggleBtn')?.click();
+      if (compareList.length >= 2) {
+        openCompareView();
+      } else {
+        document.getElementById('compareToggleBtn')?.click();
+      }
     } else if (action === 'guide') {
       openUserGuidePanel();
     } else if (action === 'top' && DOM.main) {
@@ -3216,10 +3220,8 @@ if (typeof document !== 'undefined') (() => {
     return errors;
   };
 
-  const renderActiveChips = () => {
-    const el = document.getElementById('ppActiveChips');
-    if (!el) return;
-    const ctx = normalizePatientContext(patientCtx);
+  const getPatientContextChipLabels = (sourceCtx) => {
+    const ctx = normalizePatientContext(sourceCtx);
     const chips = [];
     if (ctx.age != null) chips.push(`${Math.round(ctx.age)} years`);
     if (ctx.weight != null) chips.push(`${ctx.weight} kg`);
@@ -3231,9 +3233,24 @@ if (typeof document !== 'undefined') (() => {
     if (ctx.hepatic !== 'normal') chips.push({ mild: 'Child-Pugh A', moderate: 'Child-Pugh B', severe: 'Child-Pugh C' }[ctx.hepatic]);
     if (ctx.qtc != null) chips.push(`QTc ${Math.round(ctx.qtc)}`);
     ctx.allergies.forEach(a => chips.push({ pcn: 'PCN allergy', sulfa: 'Sulfa', nsaid: 'NSAID', ceph: 'Ceph', macro: 'Macrolide', fluoro: 'Fluoro' }[a] || a));
+    return chips;
+  };
+
+  const renderPatientChips = (sourceCtx, emptyText = 'No active patient parameters') => {
+    const el = document.getElementById('ppActiveChips');
+    if (!el) return;
+    const chips = getPatientContextChipLabels(sourceCtx);
     el.innerHTML = chips.length
       ? chips.map(chip => `<span class="pp-active-chip">${escHtml(chip)}</span>`).join('')
-      : '<span class="pp-active-empty">No active patient parameters</span>';
+      : `<span class="pp-active-empty">${escHtml(emptyText)}</span>`;
+  };
+
+  const renderActiveChips = () => {
+    renderPatientChips(patientCtx);
+  };
+
+  const renderDraftChips = (draft) => {
+    renderPatientChips(draft);
   };
 
   const renderPatientDraftPreview = (draft) => {
@@ -3491,6 +3508,7 @@ if (typeof document !== 'undefined') (() => {
       }
       if (ppApply) ppApply.disabled = errors.length > 0;
       renderPatientDraftPreview(draft);
+      renderDraftChips(draft);
       return errors;
     };
 

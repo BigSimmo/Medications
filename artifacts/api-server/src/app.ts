@@ -60,19 +60,15 @@ app.use(
 );
 
 // Security headers — CSP allows same-origin assets only.
-// style-src retains 'unsafe-inline' because drug-guide.js injects per-drug
-// accent colours as inline style attributes via insertAdjacentHTML (CSS custom
-// properties on palette buttons, section nav, etc.).  Use
-// `npm run security:csp-audit` to inventory remaining inline style work before
-// removing it in a later rendering-helper refactor.
-// script-src has no unsafe directives, which is the critical protection.
+// The CSP readiness audit covers the static shell, frontend bundles, and this
+// policy so inline style regressions are caught before loosening is needed.
 app.use(
   helmet({
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'"],
-        styleSrc: ["'self'", "'unsafe-inline'"],
+        styleSrc: ["'self'"],
         fontSrc: ["'self'"],
         imgSrc: ["'self'", "data:"],
         connectSrc: ["'self'"],
