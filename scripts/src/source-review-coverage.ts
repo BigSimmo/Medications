@@ -155,9 +155,9 @@ function requiredSourceTypesForDrug(batch: string, drug: SnapshotDrug): PublicSo
   return ["tga-artg", "tga-pi", "pbs"];
 }
 
-function nextRequiredSources(missing: PublicSourceType[], sources: SourceEvidence[]): string[] {
+export function nextRequiredSources(missing: PublicSourceType[], sources: SourceEvidence[]): string[] {
   if (sources.length > 0 && sources.every(sourceIsSearchOnly)) {
-    return ["Replace search-only discovery records with exact public TGA ARTG, Australian PI/CMI, PBS, or guideline source records."];
+    throw new Error("Only search-only discovery records recorded; replace them with exact public Australian sources before proceeding.");
   }
   return missing.map((sourceType) => {
     if (sourceType === "tga-artg") return "Record an exact TGA ARTG entry for Australian product identity.";

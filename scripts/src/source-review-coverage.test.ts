@@ -4,11 +4,13 @@ import { describe, expect, it } from "vitest";
 import {
   APPRAISER_COVERAGE_STATUSES,
   appraiserCoverageOutputPaths,
+  nextRequiredSources,
   buildAppraiserCoverageReport,
   renderAppraiserCoverageMarkdown,
 } from "./source-review-coverage.js";
 import { SOURCE_REVIEW_APPRAISERS } from "./source-review-appraiser-registry.js";
 import { SOURCE_GAP_SCAFFOLDS } from "./source-review-source-gap-scaffolds.js";
+import type { PublicSourceType, SourceEvidence } from "./source-review-policy.js";
 
 interface SnapshotDrug {
   slug: string;
@@ -108,4 +110,37 @@ describe("source review appraiser coverage", () => {
       expect(record.nextRequiredSources.length).toBeGreaterThan(0);
     }
   }, COVERAGE_REPORT_TIMEOUT_MS);
+
+  it("throws when required sources are represented by search-only records only", () => {
+    const searchOnlySource: SourceEvidence = {
+      sourceId: "search-only-template-source",
+      sourceType: "tga-pi" as PublicSourceType,
+      title: "Source placeholder",
+      url: "https://example.com/placeholder",
+      checkedAt: "2026-01-01",
+      lookupTerm: "placeholder source",
+      limitations: ["Search URL only. Exact source details required before edits."],
+      supports: [],
+    };
+
+    expect(() => nextRequiredSources(["tga-pi"], [searchOnlySource])).toThrowError(
+      "Only search-only discovery records recorded; replace them with exact public Australian sources before proceeding.",
+    );
+  });
+
+  it("does not throw when exact sources are present", () => {
+    const exactSource: SourceEvidence = {
+      sourceId: "exact-template-source",
+      sourceType: "tga-pi" as PublicSourceType,
+      title: "TGA PI",
+      url: "https://www.tga.gov.au/medicines",
+      checkedAt: "2026-01-01",
+      lookupTerm: "medicine",
+      limitations: ["Australian PI source with full evidence"],
+      supports: ["slug:example-drug", "reviewed-source claim"],
+    };
+
+    expect(nextRequiredSources([], [exactSource])).toEqual([]);
+    expect(nextRequiredSources(["tga-pi"], [exactSource])).toEqual(["Record an exact Australian PI or CMI source with claim-reviewed supports."]);
+  });
 });

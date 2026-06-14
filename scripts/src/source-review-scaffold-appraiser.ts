@@ -59,6 +59,10 @@ function renderReviewAnchors(drug: SnapshotDrug): string {
   return commentLines(lines);
 }
 
+export function templateContainsPlaceholderMarkers(template: string): boolean {
+  return template.includes("TODO") || template.includes("example.invalid") || template.includes("replace-with-public-source");
+}
+
 function renderTemplate(drug: SnapshotDrug, batch: string, checkedAt: string, sourceIds: string[], requiredSourceTypes: string[], nextRequiredSources: string[]): string {
   const fnName = functionNameForSlug(drug.slug);
   const sourceComments = sourceIds.length > 0 ? sourceIds.map((sourceId) => `// - ${sourceId}`).join("\n") : "// - none recorded yet";
@@ -159,6 +163,12 @@ function runCli(): void {
   if (!hasFlag("--write")) {
     console.log(template);
     return;
+  }
+
+  if (templateContainsPlaceholderMarkers(template)) {
+    throw new Error(
+      "Appraiser scaffold contains placeholder markers. Replace all TODO fields and example.invalid URLs with exact public Australian sources before writing.",
+    );
   }
 
   mkdirSync(SCAFFOLD_DIR, { recursive: true });
