@@ -127,3 +127,16 @@ This log records Tier 2 decisions for the Phase 3 redesign. Routes, API contract
 ### Also corrected in this sweep (test coupling, logged earlier as in-progress)
 
 - `design.spec.ts` `tokenNames` assertion updated `['--cc-bg', '--cc-surface', '--cc-text', '--cc-primary', '--cc-danger', '--cc-focus'] → ['--p-bg', '--p-surface', '--p-text', '--p-primary', '--p-danger', '--p-focus']`. The test hard-coded the now-removed `--cc-*` family; the assertion's intent (the canonical tokens are defined on `:root`) is preserved against the surviving `--p-*` namespace. This is the test-side completion of the token-consolidation work above.
+
+## Task 4 — cross-screen premium polish & state coverage
+
+### Completed state coverage for the loading / error / empty screens and the palette empty state
+
+- Found (Phase 4 state audit, both themes): two state surfaces still carried single-theme colours that the earlier parity pass missed because the elements are hidden at scan time (axe never sees them):
+  - **App loading/error/empty screens** (`.app-state*`, rendered by `drug-guide-core.js` on fetch failure / zero data). The canonical layer already themed the container + spinner, but the variant icon badges kept light-only accents — crimson `#be123c` and blue `#0284c7`. On the dark surface (`#0d1420`) the error glyph measured ~2.2:1, below even the 3:1 non-text floor. (The retry button was already fine — it uses the `--p-primary` gradient; an earlier read mistook the gradient's transparent `background-color` longhand for "no background".)
+  - **Command palette empty state** (`.empty-state-add-link`, the "How to add a drug" link inside `#paletteList`). It used dark-surface colours — `rgba(148,163,184,0.7)` text and a `rgba(255,255,255,0.1)` border — but the redesign turned the palette panel white in light theme, leaving the link at ~1.9:1 with an invisible border.
+- Changed:
+  - Added dark-theme overrides (in the canonical `:root[data-theme="dark"]` block) for `.app-state-icon` (neutral → `--p-surface-raised`/`--p-muted`), `.app-state--error .app-state-icon` (glyph → `#fda4af` on a translucent rose fill) and `.app-state--empty .app-state-icon` (glyph → `#7dd3fc` on a translucent blue fill), matching the dark-parity badge vocabulary.
+  - Retokenised `.empty-state-add-link` to theme-aware tokens: text `var(--p-muted)`, border `var(--p-border)`, hover `var(--p-text)` / `var(--p-border-strong)` / a 6% text wash, focus ring `var(--p-focus)`. One change fixes both themes.
+- Why: state coverage in both themes is an explicit deliverable, and these were genuine contrast failures (just on rarely-rendered surfaces). Using the existing token vocabulary keeps them consistent and self-maintaining.
+- Verification: live preview both themes — light add-link now `#5b6981` text (~5:1 on white) with a visible `rgba(15,23,42,0.08)` border; dark add-link `#8fa2ba` on `#0d1420` with a subtle border; dark error icon `#fda4af`, empty icon `#7dd3fc` (both well clear of 3:1). Light computed-style baseline hash unchanged (`bc882f00…`) — neither selector is sampled, so this is rendering-neutral for the oracle. `design:audit` 0/0.
