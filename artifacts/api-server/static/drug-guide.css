@@ -3631,6 +3631,18 @@ textarea:focus-visible {
   box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.14);
 }
 
+/* Semantic focus: destructive controls (remove a medicine from compare or
+   favourites, drop stored patient context) earn a danger-coloured ring so the
+   focus state itself signals intent. Geometry inherits from the base rule;
+   only the colour + glow change, and both adapt to the theme via --p-danger. */
+.cv-drug-remove-btn:focus-visible,
+.compare-bar-chip-remove:focus-visible,
+.favourite-remove:focus-visible,
+.pp-storage-remove:focus-visible {
+  outline-color: var(--p-danger) !important;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--p-danger) 18%, transparent) !important;
+}
+
 #appBar {
   min-height: 56px;
   padding: 0 max(1rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left));
