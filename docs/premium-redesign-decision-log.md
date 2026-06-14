@@ -148,3 +148,10 @@ This log records Tier 2 decisions for the Phase 3 redesign. Routes, API contract
 - Why: the focus state now carries intent — keyboard users get an unmistakable "this removes something" cue before they activate it. Reusing the base geometry keeps it consistent with every other ring.
 - Considered and rejected: a fully separate danger ring style (different width/offset) — needless inconsistency; only the semantic colour should differ.
 - Verification: confirmed the rule resolves in the CSSOM with all four selectors and `--p-danger` → `#be123c` (light) / `#fb7185` (dark). `:focus-visible`-only, so no resting/baseline impact — light computed-style baseline hash unchanged (`bc882f00…`). `accessibility.spec.ts` 8/8 (axe + 200% zoom, 390 + 1280); `design:audit` 0/0. (Live programmatic focus can't reliably trigger the keyboard `:focus-visible` heuristic, so this was verified by rule/token inspection plus the a11y gate rather than a screenshot.)
+
+### Tap-target audit — widened the user-guide action buttons to 44px
+
+- Audit: swept every visible interactive element at 390px across the drug page and all overlays for a hit area below 44px. Triaged the hits — the patient-panel allergy checkboxes (13px inputs) sit inside 340×61 `<label>` rows (full row tappable), and the mobile-dock menu items are `pointer-events: none` until the FAB expands (then 165×55). The one real finding: at `<=680px` the `.user-guide-item-action` icon buttons were forced to `width/min-width: 34px` (icon-only, label visually hidden), giving a 34×44 target.
+- Changed: bumped that mobile override to `width/min-width: 44px` (height was already 44).
+- Why: the project's own touch-target standard is 44px at `<=600px`; 34px-wide buttons were the only sub-standard targets in the app.
+- Verification: live — all five guide action buttons now 44×44 with zero horizontal overflow in the guide body (content right 382 ≤ 390). `design.spec.ts` touch-target + user-guide-containment tests pass 4/4 (390 + 1280). Light computed-style baseline hash unchanged (`bc882f00…`) — `.user-guide-item-action` is not a sampled selector. `design:audit` 0/0.
