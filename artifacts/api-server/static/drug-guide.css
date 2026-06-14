@@ -702,7 +702,11 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 4vw, 3rem);
   background: var(--surface); border-bottom: 1px solid var(--rule-soft);
   position: relative; overflow: hidden;
-  transition: padding 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
+  /* Padding eases for the compact-on-scroll resize; background is NOT transitioned
+     so the sticky header snaps to a solid surface the instant it sticks (no
+     translucent window where scrolling content bleeds through — keeps the scrolled
+     header opaque per expectStickyReadable). */
+  transition: padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .sticky-header.scrolled .hero {
   padding: 0.85rem clamp(1.5rem, 4vw, 3rem);
