@@ -18,24 +18,12 @@
   --rule:        #dbe5ef;
   --rule-soft:   rgba(15, 23, 42, 0.08);
 
-  /* Canonical current-state finish tokens. These values were moved here
-     from the final finish layer so future cleanup has one primary token home. */
-  --finish-bg: #eef5fb;
-  --finish-surface: #ffffff;
-  --finish-surface-soft: #fbfdff;
-  --finish-text: #081426;
-  --finish-muted: #60738c;
-  --finish-border: rgba(188, 202, 219, 0.7);
-  --finish-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.035);
-  --finish-shadow-md: 0 12px 30px rgba(15, 23, 42, 0.06);
-  --finish-shadow-lg: 0 22px 56px rgba(15, 23, 42, 0.12);
-  --finish-radius: 16px;
-  --finish-radius-sm: 12px;
-  --shadow-soft: var(--finish-shadow-sm);
-  --shadow-chrome: var(--finish-shadow-md);
-  --shadow-deep: var(--finish-shadow-lg);
-  --radius-sm: var(--finish-radius-sm);
-  --radius-md: var(--finish-radius);
+  /* Elevation/radius aliases retained for older selectors; resolve to --p-*. */
+  --shadow-soft: var(--p-shadow-1);
+  --shadow-chrome: var(--p-shadow-2);
+  --shadow-deep: var(--p-shadow-3);
+  --radius-sm: var(--p-radius-md);
+  --radius-md: var(--p-radius-lg);
   --radius-lg: 18px;
 
   /* Legacy token aliases centralised here so later style layers no longer
@@ -10102,7 +10090,7 @@ body,
 body {
   background:
     radial-gradient(circle at 12% 8%, rgba(244, 63, 94, 0.06) 0, transparent 20rem),
-    linear-gradient(180deg, #f8fbff 0%, var(--finish-bg) 100%);
+    linear-gradient(180deg, #f8fbff 0%, var(--p-bg) 100%);
 }
 
 #appBar,
@@ -10114,13 +10102,13 @@ body {
     linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 251, 255, 0.86) 100%),
     #ffffff !important;
   border-color: rgba(190, 203, 220, 0.66) !important;
-  box-shadow: var(--finish-shadow-sm), 0 12px 30px rgba(15, 23, 42, 0.045) !important;
+  box-shadow: var(--p-shadow-1), 0 12px 30px rgba(15, 23, 42, 0.045) !important;
   backdrop-filter: blur(18px) saturate(1.12);
   -webkit-backdrop-filter: blur(18px) saturate(1.12);
 }
 
 #appBar {
-  color: var(--finish-text);
+  color: var(--p-text);
 }
 
 .appbar-wordmark,
@@ -10129,7 +10117,7 @@ body {
 .quick-prescribing-title,
 .favourites-panel-title,
 .user-guide-title {
-  color: var(--finish-text) !important;
+  color: var(--p-text) !important;
   letter-spacing: -0.035em;
 }
 
@@ -10149,18 +10137,18 @@ body {
 .fav-btn,
 .clinical-brief,
 .section {
-  border-color: var(--finish-border) !important;
+  border-color: var(--p-border) !important;
   background:
-    linear-gradient(180deg, var(--finish-surface) 0%, var(--finish-surface-soft) 100%) !important;
-  box-shadow: var(--finish-shadow-sm), var(--finish-shadow-md) !important;
+    linear-gradient(180deg, var(--p-surface) 0%, var(--p-surface-raised) 100%) !important;
+  box-shadow: var(--p-shadow-1), var(--p-shadow-2) !important;
 }
 
 .hero-schedule,
 .hero-compare-btn,
 .fav-btn {
   min-height: 44px;
-  border-radius: var(--finish-radius-sm) !important;
-  box-shadow: var(--finish-shadow-sm), 0 8px 18px rgba(15, 23, 42, 0.045) !important;
+  border-radius: var(--p-radius-md) !important;
+  box-shadow: var(--p-shadow-1), 0 8px 18px rgba(15, 23, 42, 0.045) !important;
 }
 
 .stats-inner,
@@ -10187,7 +10175,7 @@ body {
 
 .section {
   overflow: hidden;
-  border-radius: var(--finish-radius) !important;
+  border-radius: var(--p-radius-lg) !important;
 }
 
 .section-head {
@@ -10245,7 +10233,7 @@ body {
   border-radius: 18px !important;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.985) 0%, rgba(248, 251, 255, 0.97) 100%) !important;
-  box-shadow: var(--finish-shadow-lg) !important;
+  box-shadow: var(--p-shadow-3) !important;
 }
 
 #quickPrescribingContent,
@@ -10308,7 +10296,7 @@ body {
 .favourites-privacy {
   border-top-color: rgba(203, 213, 225, 0.62) !important;
   background: linear-gradient(180deg, rgba(248, 251, 255, 0.92) 0%, rgba(241, 247, 253, 0.92) 100%) !important;
-  color: var(--finish-muted) !important;
+  color: var(--p-muted) !important;
 }
 
 .favourites-panel-title {
@@ -10407,7 +10395,7 @@ body {
 #paletteList .nav-sub,
 #paletteFooter,
 .favourites-summary {
-  color: var(--finish-muted) !important;
+  color: var(--p-muted) !important;
 }
 
 /* Related medicines: canonical current surface. Earlier sibling-card layers are
@@ -10423,7 +10411,7 @@ body {
   border-color: rgba(190, 203, 220, 0.66);
   border-radius: 16px;
   background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
-  box-shadow: var(--finish-shadow-sm), var(--finish-shadow-md);
+  box-shadow: var(--p-shadow-1), var(--p-shadow-2);
   animation: none;
 }
 
@@ -10456,7 +10444,7 @@ body {
 }
 
 .siblings-panel-title {
-  color: var(--finish-text);
+  color: var(--p-text);
   font-family: var(--font-sans);
   font-size: clamp(0.96rem, 1.35vw, 1.08rem);
   font-weight: 860;
@@ -10630,7 +10618,7 @@ body {
 .clinical-footer .user-guide-open {
   background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%) !important;
   border-color: rgba(190, 203, 220, 0.76) !important;
-  box-shadow: var(--finish-shadow-sm), 0 10px 24px rgba(15, 23, 42, 0.06) !important;
+  box-shadow: var(--p-shadow-1), 0 10px 24px rgba(15, 23, 42, 0.06) !important;
 }
 
 .mobile-dock-item {
@@ -10877,7 +10865,7 @@ body {
 .clinical-footer .user-guide-open {
   height: 44px !important;
   min-height: 44px !important;
-  box-shadow: var(--finish-shadow-sm), 0 10px 20px rgba(15, 23, 42, 0.055) !important;
+  box-shadow: var(--p-shadow-1), 0 10px 20px rgba(15, 23, 42, 0.055) !important;
 }
 
 @media (min-width: 700px) and (max-width: 900px) {
@@ -12997,17 +12985,6 @@ body {
   --muted: var(--p-muted);
   --rule: var(--p-border);
   --rule-soft: var(--p-border);
-  --finish-bg: var(--p-bg);
-  --finish-surface: var(--p-surface);
-  --finish-surface-soft: var(--p-surface-raised);
-  --finish-text: var(--p-text);
-  --finish-muted: var(--p-muted);
-  --finish-border: var(--p-border);
-  --finish-shadow-sm: var(--p-shadow-1);
-  --finish-shadow-md: var(--p-shadow-2);
-  --finish-shadow-lg: var(--p-shadow-3);
-  --finish-radius: var(--p-radius-lg);
-  --finish-radius-sm: var(--p-radius-md);
 }
 
 /* Dark theme tokens. Applied via [data-theme="dark"] on <html>, which the
@@ -14142,7 +14119,7 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
 ══════════════════════════════════════════════════════════════════════════════ */
 :root[data-theme="dark"] {
   /* Fold the legacy token families onto the canonical --p-* scale in dark, the
-     same way base/--finish-* are aliased in the light :root, so every component
+     same way the base tokens are aliased in the light :root, so every component
      still referencing a legacy token becomes dark-aware from one place. */
   --cc-bg: var(--p-bg-raised);
   --cc-surface: var(--p-surface);
