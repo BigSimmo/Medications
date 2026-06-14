@@ -108,3 +108,10 @@ This log records Tier 2 decisions for the Phase 3 redesign. Routes, API contract
 - Changed: dropped `background-color` from the `.hero` `transition` (kept the `padding` ease for the compact-on-scroll resize). The sticky header now snaps to a solid surface the instant it sticks.
 - Why: the 0.4s translucent window let scrolling content bleed through the sticky header — a genuine readability problem. Snapping opaque is the correct premium behaviour and also removes the timing sensitivity from the gate.
 - Verification: `layout-bugs-fast` now passes 2/2 (390 + 1280, 47s). Light computed-style baseline hash unchanged (`f6a218a56c…`) — `transition` is not one of the baseline's measured properties, so this is rendering-neutral for static styles.
+
+### Fixed WCAG AA colour-contrast failures (accessibility sweep)
+
+- Found via `accessibility.spec.ts` (axe wcag2a/2aa/21a/21aa): 6 failures, all `color-contrast` (serious), on muted text — palette `.chip-count` + `.cat-label`, patient-panel `#ppMatchCount`, compare `.cv-stat-label`. The muted slate measured ~3.7–4.0:1 on its light surfaces, below the 4.5:1 AA minimum.
+- Changed: (1) darkened the **light** `--p-muted` token `#667891 → #5b6981` (~5:1 on white / `--p-surface-inset`), which fixes every `var(--muted)`/`var(--ink3)` text site (`#ppMatchCount`, `.cv-stat-label`, `.sec-cell-label`, footer, etc.); (2) retokenised two hardcoded slates that bypassed the token — `.palette-task-chip .chip-count` `#64748b → var(--p-muted)`, and the `!important` `.cat-label` `#7587a0 → var(--p-muted)`. The dark `--p-muted` (`#8fa2ba`, light-on-dark) was left unchanged — it already passes on dark.
+- Why: WCAG 2.2 AA is a non-negotiable requirement; muted secondary text must still clear 4.5:1.
+- Verification: the accessibility suite now passes **8/8** (axe + 200% zoom at 390 and 1280). `design:audit` 0/0. Baseline diff = 8 intended properties (`.sec-cell-label` muted text darkened `#7587a0 → #5b6981`); new light baseline `bc882f00…` adopted as the oracle. Note: axe ran in light (headless default); dark-theme contrast was checked manually during the dark-parity work (muted is light-on-dark there).

@@ -605,7 +605,7 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   padding: 0.08rem 0.3rem;
   border-radius: 999px;
   background: rgba(241, 245, 249, 0.94);
-  color: #64748b;
+  color: var(--p-muted);
   font-family: var(--font-mono);
   font-size: 0.58rem;
   font-weight: 820;
@@ -10116,7 +10116,7 @@ body {
 .quick-prescribing-row-label,
 .clinical-brief-label,
 .cat-label {
-  color: #7587a0 !important;
+  color: var(--p-muted) !important;
   letter-spacing: 0.13em;
 }
 
@@ -12900,7 +12900,10 @@ body {
   --p-surface-inset: #f3f7fb;
   --p-text: #081426;
   --p-text-2: #34445c;
-  --p-muted: #667891;
+  /* Muted text darkened to clear WCAG AA 4.5:1 on the light surfaces it sits on
+     (white / --p-surface-inset). Previous #667891 measured ~4.0:1 and failed axe
+     color-contrast on .cat-label, .chip-count, #ppMatchCount, .cv-stat-label. */
+  --p-muted: #5b6981;
   --p-muted-2: #8da0b7;
   --p-border: rgba(15, 23, 42, 0.08);
   --p-border-strong: rgba(15, 23, 42, 0.16);
