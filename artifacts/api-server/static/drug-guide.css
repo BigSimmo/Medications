@@ -26,30 +26,6 @@
   --radius-md: var(--p-radius-lg);
   --radius-lg: 18px;
 
-  /* Legacy token aliases centralised here so later style layers no longer
-     redefine competing design systems. New CSS should use the base/finish
-     tokens above unless an existing selector already depends on an alias. */
-  --cc-bg: #eef3f8;
-  --cc-surface: #ffffff;
-  --cc-surface-soft: #f8fafc;
-  --cc-elevated: rgba(255, 255, 255, 0.96);
-  --cc-text: #0f172a;
-  --cc-text-subtle: #334155;
-  --cc-muted: #63758c;
-  --cc-border: #dbe5ef;
-  --cc-border-strong: #c8d5e4;
-  --cc-primary: #3155d4;
-  --cc-success: #047857;
-  --cc-danger: #be123c;
-  --cc-focus: #2563eb;
-  --cc-radius-md: 10px;
-  --cc-radius-lg: 14px;
-  --cc-radius-xl: 18px;
-  --cc-control-h: 44px;
-  --cc-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.75);
-  --cc-shadow-md: 0 12px 34px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.82);
-  --cc-shadow-lg: 0 24px 70px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-
   --accent:      #4338ca;
   --accent-wash: rgba(67,56,202,0.045);
 
@@ -3623,19 +3599,19 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
 html,
 body {
   background:
-    linear-gradient(180deg, #f6f9fc 0%, var(--cc-bg) 34%, #e7eef6 100%);
-  color: var(--cc-text);
+    linear-gradient(180deg, #f6f9fc 0%, var(--p-bg-raised) 34%, #e7eef6 100%);
+  color: var(--p-text);
 }
 
 #main {
   background:
     radial-gradient(circle at 14% -10%, color-mix(in srgb, var(--accent, #4338ca) 9%, transparent) 0%, transparent 28rem),
-    linear-gradient(180deg, #f8fbfe 0%, var(--cc-bg) 32%, #e6eef7 100%);
+    linear-gradient(180deg, #f8fbfe 0%, var(--p-bg-raised) 32%, #e6eef7 100%);
 }
 
 #main::-webkit-scrollbar-thumb {
   background: rgba(71, 85, 105, 0.28);
-  border-color: var(--cc-bg);
+  border-color: var(--p-bg-raised);
 }
 
 :focus-visible,
@@ -3646,7 +3622,7 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--cc-focus);
+  outline: 2px solid var(--p-primary-2);
   outline-offset: 3px;
   box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.14);
 }
@@ -3685,7 +3661,7 @@ textarea:focus-visible {
 #patientBtn,
 #paletteBtn {
   min-height: 34px;
-  border-radius: var(--cc-radius-md);
+  border-radius: var(--p-radius-md);
   border: 1px solid rgba(203, 213, 225, 0.18);
   background: rgba(255, 255, 255, 0.075);
   color: #dbe7f5;
@@ -3745,12 +3721,12 @@ textarea:focus-visible {
 .hero {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 252, 255, 0.94) 100%);
-  border-bottom: 1px solid var(--cc-border);
+  border-bottom: 1px solid var(--p-border);
 }
 
 .sticky-header.scrolled .hero {
   background: rgba(255, 255, 255, 0.94);
-  border-bottom-color: var(--cc-border);
+  border-bottom-color: var(--p-border);
 }
 
 .hero::before {
@@ -3777,16 +3753,16 @@ textarea:focus-visible {
 }
 
 .hero-eyebrow {
-  color: var(--accent, var(--cc-primary));
+  color: var(--accent, var(--p-primary-2));
   letter-spacing: 0.17em;
 }
 
 .hero-class {
-  color: var(--cc-muted);
+  color: var(--p-muted);
 }
 
 .hero-class b {
-  color: var(--accent, var(--cc-primary));
+  color: var(--accent, var(--p-primary-2));
 }
 
 .hero-right {
@@ -3804,13 +3780,13 @@ textarea:focus-visible {
 .fav-btn {
   min-height: 34px;
   border-radius: 10px;
-  border-color: var(--cc-border);
+  border-color: var(--p-border);
   background: rgba(255, 255, 255, 0.92);
-  box-shadow: var(--cc-shadow-sm);
+  box-shadow: var(--p-shadow-1);
 }
 
 .hero-badge {
-  color: var(--accent, var(--cc-primary));
+  color: var(--accent, var(--p-primary-2));
   border-color: color-mix(in srgb, var(--accent, #4338ca) 28%, #dbe5ef);
   background: color-mix(in srgb, var(--accent, #4338ca) 5%, #ffffff);
 }
@@ -3831,7 +3807,7 @@ textarea:focus-visible {
 .section-nav-wrap {
   background: rgba(248, 250, 252, 0.92);
   border-top: 1px solid rgba(255, 255, 255, 0.76);
-  border-bottom: 1px solid var(--cc-border);
+  border-bottom: 1px solid var(--p-border);
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
 }
 
@@ -3859,29 +3835,29 @@ textarea:focus-visible {
 
 .sec-nav-chip:hover {
   background: #ffffff;
-  border-color: var(--cc-border);
-  box-shadow: var(--cc-shadow-sm);
+  border-color: var(--p-border);
+  box-shadow: var(--p-shadow-1);
 }
 
 .sec-nav-chip[aria-current="true"] {
-  background: linear-gradient(180deg, var(--sec-acc, var(--cc-primary)) 0%, color-mix(in srgb, var(--sec-acc, var(--cc-primary)) 82%, #0f172a) 100%);
+  background: linear-gradient(180deg, var(--sec-acc, var(--p-primary-2)) 0%, color-mix(in srgb, var(--sec-acc, var(--p-primary-2)) 82%, #0f172a) 100%);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 8px 18px color-mix(in srgb, var(--sec-acc, var(--cc-primary)) 28%, transparent);
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--sec-acc, var(--p-primary-2)) 28%, transparent);
 }
 
 .sec-collapse-all-btn {
   min-height: 36px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.88);
-  border: 1px solid var(--cc-border);
-  box-shadow: var(--cc-shadow-sm);
+  border: 1px solid var(--p-border);
+  box-shadow: var(--p-shadow-1);
 }
 
 .stats-bar {
   background: rgba(248, 250, 252, 0.92);
   border-top: 0;
-  border-bottom: 1px solid var(--cc-border);
+  border-bottom: 1px solid var(--p-border);
 }
 
 .stats-inner {
@@ -3891,15 +3867,15 @@ textarea:focus-visible {
 
 .stat-item {
   min-height: 56px;
-  border: 1px solid var(--cc-border);
+  border: 1px solid var(--p-border);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.82);
-  box-shadow: var(--cc-shadow-sm);
+  box-shadow: var(--p-shadow-1);
   overflow: hidden;
 }
 
 .stat-item:last-child {
-  border-right: 1px solid var(--cc-border);
+  border-right: 1px solid var(--p-border);
 }
 
 .stat-item.flagged {
@@ -3918,7 +3894,7 @@ textarea:focus-visible {
 }
 
 .stat-item.flagged .stat-value {
-  color: var(--cc-danger);
+  color: var(--p-danger);
 }
 
 .sections {
@@ -3930,10 +3906,10 @@ textarea:focus-visible {
 .siblings-panel,
 .user-guide-open,
 .clinical-footer {
-  background: var(--cc-elevated);
-  border: 1px solid var(--cc-border);
-  border-radius: var(--cc-radius-lg);
-  box-shadow: var(--cc-shadow-md);
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-lg);
+  box-shadow: var(--p-shadow-2);
 }
 
 
@@ -3962,12 +3938,12 @@ textarea:focus-visible {
 
 .clinical-brief {
   overflow: hidden;
-  border-left: 4px solid var(--accent, var(--cc-primary));
+  border-left: 4px solid var(--accent, var(--p-primary-2));
 }
 
 .clinical-brief-head {
   padding: 1.05rem 1.25rem;
-  border-bottom: 1px solid var(--cc-border);
+  border-bottom: 1px solid var(--p-border);
   background: linear-gradient(180deg, color-mix(in srgb, var(--accent, #4338ca) 5%, #ffffff), #ffffff);
 }
 
@@ -3984,22 +3960,22 @@ textarea:focus-visible {
 
 
 .clinical-footer-text {
-  color: var(--cc-muted);
+  color: var(--p-muted);
 }
 
 .clinical-brief-item {
   background: #ffffff;
-  border-bottom-color: var(--cc-border);
+  border-bottom-color: var(--p-border);
 }
 
 .clinical-brief-item:hover {
-  background: color-mix(in srgb, var(--accent, var(--cc-primary)) 4%, #ffffff);
+  background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 4%, #ffffff);
 }
 
 .section {
   overflow: hidden;
   border-left-width: 4px;
-  border-left-color: var(--sec-acc, var(--accent, var(--cc-primary)));
+  border-left-color: var(--sec-acc, var(--accent, var(--p-primary-2)));
 }
 
 .section:hover,
@@ -4011,7 +3987,7 @@ textarea:focus-visible {
   min-height: 56px;
   padding: clamp(0.68rem, calc(0.58rem + 0.38vw), 0.92rem) clamp(1rem, calc(0.86rem + 0.55vw), 1.35rem);
   background: linear-gradient(180deg, color-mix(in srgb, var(--sec-acc, var(--accent)) 6%, #ffffff) 0%, #ffffff 100%);
-  border-bottom: 1px solid var(--cc-border);
+  border-bottom: 1px solid var(--p-border);
 }
 
 .section[data-collapsed] .section-head {
@@ -4029,7 +4005,7 @@ textarea:focus-visible {
 
 .sec-cell {
   background: #ffffff !important;
-  border-color: var(--cc-border);
+  border-color: var(--p-border);
   box-shadow: none;
 }
 
@@ -4061,11 +4037,11 @@ textarea:focus-visible {
 .quick-prescribing-copy-card,
 .pp-btn-secondary,
 .compare-bar-btn-secondary {
-  border-radius: var(--cc-radius-md);
-  border: 1px solid var(--cc-border);
+  border-radius: var(--p-radius-md);
+  border: 1px solid var(--p-border);
   background: #ffffff;
   color: #44566d;
-  box-shadow: var(--cc-shadow-sm);
+  box-shadow: var(--p-shadow-1);
 }
 
 .copy-action:hover,
@@ -4073,8 +4049,8 @@ textarea:focus-visible {
 .quick-prescribing-copy-card:hover,
 .pp-btn-secondary:hover,
 .compare-bar-btn-secondary:hover {
-  background: var(--cc-surface-soft);
-  border-color: var(--cc-border-strong);
+  background: var(--p-surface-inset);
+  border-color: var(--p-border-strong);
   color: #0f172a;
 }
 
@@ -4082,7 +4058,7 @@ textarea:focus-visible {
 .cell-copy.copied {
   background: rgba(4, 120, 87, 0.1);
   border-color: rgba(4, 120, 87, 0.28);
-  color: var(--cc-success);
+  color: var(--p-success);
 }
 
 .user-guide-launch-panel {
@@ -4093,7 +4069,7 @@ textarea:focus-visible {
   background:
     linear-gradient(135deg, #ffffff 0%, #f8fafc 100%),
     radial-gradient(circle at 6% 0%, color-mix(in srgb, var(--accent, #4338ca) 10%, transparent), transparent 30%);
-  border-left: 4px solid var(--accent, var(--cc-primary));
+  border-left: 4px solid var(--accent, var(--p-primary-2));
 }
 
 .clinical-footer {
@@ -4106,8 +4082,8 @@ textarea:focus-visible {
 }
 
 .patient-alert-banner {
-  border-radius: var(--cc-radius-lg);
-  box-shadow: var(--cc-shadow-sm);
+  border-radius: var(--p-radius-lg);
+  box-shadow: var(--p-shadow-1);
 }
 
 #palettePanel,
@@ -4117,23 +4093,23 @@ textarea:focus-visible {
 #userGuideContent,
 #compareView {
   background: rgba(255, 255, 255, 0.98);
-  border: 1px solid var(--cc-border);
-  box-shadow: var(--cc-shadow-lg);
+  border: 1px solid var(--p-border);
+  box-shadow: var(--p-shadow-3);
 }
 
 #palettePanel,
 #quickPrescribingContent,
 #userGuideContent,
 #compareView {
-  border-radius: var(--cc-radius-xl);
+  border-radius: var(--p-radius-lg);
 }
 
 #patientPanelContent {
-  border-radius: var(--cc-radius-xl) 0 0 var(--cc-radius-xl);
+  border-radius: var(--p-radius-lg) 0 0 var(--p-radius-lg);
 }
 
 #favouritesPanelContent {
-  border-radius: 0 0 var(--cc-radius-xl) var(--cc-radius-xl);
+  border-radius: 0 0 var(--p-radius-lg) var(--p-radius-lg);
 }
 
 #quickPrescribingHeader,
@@ -4142,49 +4118,49 @@ textarea:focus-visible {
 .cv-header,
 .favourites-panel-head {
   background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  border-bottom: 1px solid var(--cc-border);
+  border-bottom: 1px solid var(--p-border);
 }
 
 #quickPrescribingHeader {
-  color: var(--cc-text);
+  color: var(--p-text);
 }
 
 .quick-prescribing-kicker {
-  color: var(--accent, var(--cc-primary));
+  color: var(--accent, var(--p-primary-2));
 }
 
 .quick-prescribing-title {
-  color: var(--cc-text);
+  color: var(--p-text);
 }
 
 .quick-prescribing-subtitle {
-  color: var(--cc-muted);
+  color: var(--p-muted);
 }
 
 .quick-prescribing-badge {
-  color: var(--accent, var(--cc-primary));
+  color: var(--accent, var(--p-primary-2));
   background: color-mix(in srgb, var(--accent, #4338ca) 8%, #ffffff);
-  border-color: color-mix(in srgb, var(--accent, #4338ca) 24%, var(--cc-border));
+  border-color: color-mix(in srgb, var(--accent, #4338ca) 24%, var(--p-border));
 }
 
 .quick-prescribing-copy-card,
 .quick-prescribing-close {
   color: #44566d;
   background: #ffffff;
-  border-color: var(--cc-border);
+  border-color: var(--p-border);
 }
 
 .quick-prescribing-copy-card:hover,
 .quick-prescribing-close:hover {
   color: #0f172a;
-  background: var(--cc-surface-soft);
+  background: var(--p-surface-inset);
 }
 
 .pp-field input,
 .pp-field select,
 #paletteInput {
-  border-color: var(--cc-border);
-  border-radius: var(--cc-radius-md);
+  border-color: var(--p-border);
+  border-radius: var(--p-radius-md);
   background: #ffffff;
 }
 
@@ -4192,7 +4168,7 @@ textarea:focus-visible {
 .pp-field select:focus,
 #paletteInput:focus,
 #favouritesSearch:focus {
-  border-color: var(--cc-focus);
+  border-color: var(--p-primary-2);
   box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
 }
 
@@ -4206,28 +4182,28 @@ textarea:focus-visible {
 
 
 .quick-prescribing-row {
-  border-radius: var(--cc-radius-md);
+  border-radius: var(--p-radius-md);
 }
 
 .nav-item:hover,
 .quick-prescribing-row:hover {
-  background: var(--cc-surface-soft);
+  background: var(--p-surface-inset);
 }
 
 .quick-prescribing-row {
-  border-color: var(--cc-border);
+  border-color: var(--p-border);
 }
 
 .compare-bar-inner {
-  border-radius: var(--cc-radius-xl);
+  border-radius: var(--p-radius-lg);
   border: 1px solid rgba(226, 232, 240, 0.16);
   box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
 }
 
 .compare-bar-btn-primary,
 .pp-btn-primary {
-  border-radius: var(--cc-radius-md);
-  background: var(--cc-primary);
+  border-radius: var(--p-radius-md);
+  background: var(--p-primary-2);
   box-shadow: 0 8px 18px rgba(49, 85, 212, 0.18);
 }
 
@@ -4307,12 +4283,12 @@ textarea:focus-visible {
   font-size: 0.96rem;
   letter-spacing: -0.02em;
   text-transform: none;
-  color: var(--cc-text);
+  color: var(--p-text);
 }
 
 .siblings-panel-class {
-  background: color-mix(in srgb, var(--accent, var(--cc-primary)) 7%, #fff);
-  border-color: color-mix(in srgb, var(--accent, var(--cc-primary)) 22%, var(--cc-border));
+  background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 7%, #fff);
+  border-color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 22%, var(--p-border));
 }
 
 .siblings-cards {
@@ -4325,7 +4301,7 @@ textarea:focus-visible {
   min-width: 190px;
   max-width: 230px;
   min-height: 116px;
-  border-radius: var(--cc-radius-lg);
+  border-radius: var(--p-radius-lg);
   background: linear-gradient(180deg, #fff, #f8fafc);
 }
 
@@ -4353,7 +4329,7 @@ textarea:focus-visible {
   grid-template-columns: auto minmax(0, 1fr) auto;
   padding: 0.72rem 0.9rem;
   border-left-width: 3px;
-  box-shadow: var(--cc-shadow-sm);
+  box-shadow: var(--p-shadow-1);
 }
 
 .user-guide-launch-title {
@@ -4387,9 +4363,9 @@ textarea:focus-visible {
 
 .user-guide-note {
   margin-top: 0.9rem;
-  border-radius: var(--cc-radius-lg);
+  border-radius: var(--p-radius-lg);
   background: #f8fafc;
-  border: 1px solid var(--cc-border);
+  border: 1px solid var(--p-border);
 }
 
 .is-drag-ready {
@@ -4498,11 +4474,11 @@ textarea:focus-visible {
   #favouritesBtn,
   #patientBtn,
   #paletteBtn {
-    width: var(--cc-control-h);
-    min-width: var(--cc-control-h);
-    max-width: var(--cc-control-h);
-    height: var(--cc-control-h);
-    min-height: var(--cc-control-h);
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    height: 44px;
+    min-height: 44px;
     border-radius: 12px;
   }
 
@@ -4715,7 +4691,7 @@ textarea:focus-visible {
     content: '';
     position: absolute;
     inset: 5px;
-    border: 1px solid var(--cc-border);
+    border: 1px solid var(--p-border);
     border-radius: 9px;
     background: rgba(255, 255, 255, 0.9);
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
@@ -4777,9 +4753,9 @@ textarea:focus-visible {
 .cell-copy:hover,
 .quick-prescribing-copy-card:hover,
 .cv-copy:hover {
-  color: var(--accent, var(--cc-primary));
+  color: var(--accent, var(--p-primary-2));
   background: #ffffff;
-  border-color: color-mix(in srgb, var(--accent, var(--cc-primary)) 30%, var(--cc-border));
+  border-color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 30%, var(--p-border));
 }
 
 .copy-action.copied,
@@ -4848,7 +4824,7 @@ textarea:focus-visible {
   padding: 0.9rem;
   border-radius: 16px;
   background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  border: 1px solid color-mix(in srgb, var(--accent, var(--cc-primary)) 14%, var(--cc-border));
+  border: 1px solid color-mix(in srgb, var(--accent, var(--p-primary-2)) 14%, var(--p-border));
   box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255,255,255,0.9);
 }
 
@@ -4865,9 +4841,9 @@ textarea:focus-visible {
   height: 1.55rem;
   padding: 0.28rem;
   border-radius: 999px;
-  color: var(--accent, var(--cc-primary));
-  background: color-mix(in srgb, var(--accent, var(--cc-primary)) 8%, #ffffff);
-  border: 1px solid color-mix(in srgb, var(--accent, var(--cc-primary)) 18%, var(--cc-border));
+  color: var(--accent, var(--p-primary-2));
+  background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 8%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--accent, var(--p-primary-2)) 18%, var(--p-border));
   opacity: 1;
 }
 
@@ -4885,7 +4861,7 @@ textarea:focus-visible {
   text-overflow: ellipsis;
   padding: 0.32rem 0.72rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--accent, var(--cc-primary)) 6%, #ffffff);
+  background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 6%, #ffffff);
 }
 
 .siblings-cards {
@@ -4893,7 +4869,7 @@ textarea:focus-visible {
   margin: 0 -0.35rem;
   padding: 0.05rem 0.35rem 0.35rem;
   scroll-padding-inline: 0.35rem 1rem;
-  scrollbar-color: color-mix(in srgb, var(--accent, var(--cc-primary)) 22%, #d5dde8) transparent;
+  scrollbar-color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 22%, #d5dde8) transparent;
 }
 
 .siblings-cards::-webkit-scrollbar {
@@ -4901,7 +4877,7 @@ textarea:focus-visible {
 }
 
 .siblings-cards::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--accent, var(--cc-primary)) 22%, #d5dde8);
+  background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 22%, #d5dde8);
 }
 
 .sibling-card {
@@ -4916,7 +4892,7 @@ textarea:focus-visible {
 
 .sibling-card-bar {
   width: 3px;
-  background: var(--sib-accent, var(--accent, var(--cc-primary))) !important;
+  background: var(--sib-accent, var(--accent, var(--p-primary-2))) !important;
   opacity: 0.82;
 }
 
@@ -4949,7 +4925,7 @@ textarea:focus-visible {
   min-height: 3.9rem;
   padding: 0.72rem 0.88rem;
   border-radius: 16px;
-  border-left: 3px solid var(--accent, var(--cc-primary));
+  border-left: 3px solid var(--accent, var(--p-primary-2));
   background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
   box-shadow: 0 7px 20px rgba(15, 23, 42, 0.065);
 }
@@ -4963,7 +4939,7 @@ textarea:focus-visible {
   margin-bottom: 0.8rem;
   padding: 1.15rem 1.25rem 1.35rem;
   border-radius: 16px;
-  border: 1px solid var(--cc-border);
+  border: 1px solid var(--p-border);
   background: #ffffff;
   box-shadow: 0 7px 20px rgba(15, 23, 42, 0.055);
 }
@@ -5145,7 +5121,7 @@ textarea:focus-visible {
   width: 2.5rem;
   height: 5.6rem;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(239, 246, 252, 0), var(--cc-bg, #eef5fb));
+  background: linear-gradient(90deg, rgba(239, 246, 252, 0), var(--p-bg-raised));
 }
 
 .siblings-panel-header {
@@ -5158,8 +5134,8 @@ textarea:focus-visible {
   width: 1.35rem;
   height: 1.35rem;
   padding: 0.22rem;
-  color: color-mix(in srgb, var(--accent, var(--cc-primary)) 72%, var(--cc-muted));
-  background: color-mix(in srgb, var(--accent, var(--cc-primary)) 5%, #ffffff);
+  color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 72%, var(--p-muted));
+  background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 5%, #ffffff);
   border-color: rgba(203, 213, 225, 0.86);
 }
 
@@ -5168,7 +5144,7 @@ textarea:focus-visible {
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.025em;
-  color: var(--cc-text);
+  color: var(--p-text);
 }
 
 .siblings-panel-class {
@@ -5177,7 +5153,7 @@ textarea:focus-visible {
   padding: 0.28rem 0.66rem;
   border-color: rgba(203, 213, 225, 0.9);
   background: rgba(248, 250, 252, 0.92);
-  color: color-mix(in srgb, var(--accent, var(--cc-primary)) 78%, var(--cc-text));
+  color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 78%, var(--p-text));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
@@ -5209,7 +5185,7 @@ textarea:focus-visible {
 }
 
 .sibling-card:hover {
-  border-color: color-mix(in srgb, var(--sib-accent, var(--accent, var(--cc-primary))) 26%, rgba(203, 213, 225, 0.9));
+  border-color: color-mix(in srgb, var(--sib-accent, var(--accent, var(--p-primary-2))) 26%, rgba(203, 213, 225, 0.9));
   background: #ffffff;
   box-shadow: 0 9px 22px rgba(15, 23, 42, 0.082);
 }
@@ -5230,19 +5206,19 @@ textarea:focus-visible {
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.018em;
-  color: var(--cc-text);
+  color: var(--p-text);
 }
 
 .sibling-card-tag {
   font-size: 0.53rem;
   letter-spacing: 0.09em;
-  color: color-mix(in srgb, var(--sib-accent, var(--accent, var(--cc-primary))) 82%, var(--cc-text));
+  color: color-mix(in srgb, var(--sib-accent, var(--accent, var(--p-primary-2))) 82%, var(--p-text));
 }
 
 .sibling-card-sub {
   font-size: 0.7rem;
   line-height: 1.25;
-  color: var(--cc-muted);
+  color: var(--p-muted);
 }
 
 .user-guide-launch-panel {
@@ -5261,7 +5237,7 @@ textarea:focus-visible {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  color: var(--cc-muted);
+  color: var(--p-muted);
 }
 
 .user-guide-open:hover {
@@ -5272,7 +5248,7 @@ textarea:focus-visible {
 
 .user-guide-open:focus-visible {
   border-radius: 12px;
-  outline: 2px solid var(--cc-focus);
+  outline: 2px solid var(--p-primary-2);
   outline-offset: 3px;
 }
 
@@ -5280,7 +5256,7 @@ textarea:focus-visible {
   font-size: 0.87rem;
   font-weight: 800;
   line-height: 1.15;
-  color: var(--cc-text);
+  color: var(--p-text);
 }
 
 .clinical-footer {
@@ -5491,13 +5467,13 @@ textarea:focus-visible {
   bottom: 28%;
   width: 2px;
   border-radius: 999px;
-  background: var(--accent, var(--cc-primary));
+  background: var(--accent, var(--p-primary-2));
   opacity: 0.2;
 }
 
 .stats-inner .stat-item.flagged::before,
 .stat-item.flagged::before {
-  background: var(--cc-danger);
+  background: var(--p-danger);
   opacity: 0.46;
 }
 
@@ -5524,18 +5500,18 @@ textarea:focus-visible {
   font-size: clamp(0.92rem, 1vw, 1.06rem);
   font-weight: 820;
   line-height: 1.14;
-  color: var(--cc-text);
+  color: var(--p-text);
   overflow-wrap: anywhere;
 }
 
 .stat-item.flagged .stat-value,
 .stat-value.hi,
 .stat-value.warn {
-  color: var(--cc-danger);
+  color: var(--p-danger);
 }
 
 .stat-value.good {
-  color: var(--cc-success);
+  color: var(--p-success);
 }
 
 .siblings-panel {
@@ -5554,7 +5530,7 @@ textarea:focus-visible {
   bottom: 0.42rem;
   width: 2.25rem;
   height: 5.2rem;
-  background: linear-gradient(90deg, rgba(239, 246, 252, 0), var(--cc-bg, #eef5fb));
+  background: linear-gradient(90deg, rgba(239, 246, 252, 0), var(--p-bg-raised));
 }
 
 .siblings-panel-header {
@@ -5567,8 +5543,8 @@ textarea:focus-visible {
   width: 1.25rem;
   height: 1.25rem;
   padding: 0.2rem;
-  color: color-mix(in srgb, var(--accent, var(--cc-primary)) 70%, var(--cc-muted));
-  background: color-mix(in srgb, var(--accent, var(--cc-primary)) 4%, #fff);
+  color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 70%, var(--p-muted));
+  background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 4%, #fff);
   border: 1px solid rgba(203, 213, 225, 0.78);
 }
 
@@ -5602,12 +5578,12 @@ textarea:focus-visible {
   border: 1px solid rgba(203, 213, 225, 0.78);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(248, 250, 252, 0.9)),
-    color-mix(in srgb, var(--sib-accent, var(--accent, var(--cc-primary))) 2%, #fff);
+    color-mix(in srgb, var(--sib-accent, var(--accent, var(--p-primary-2))) 2%, #fff);
   box-shadow: 0 5px 16px rgba(15, 23, 42, 0.06);
 }
 
 .sibling-card:hover {
-  border-color: color-mix(in srgb, var(--sib-accent, var(--accent, var(--cc-primary))) 24%, rgba(203, 213, 225, 0.9));
+  border-color: color-mix(in srgb, var(--sib-accent, var(--accent, var(--p-primary-2))) 24%, rgba(203, 213, 225, 0.9));
   box-shadow: 0 10px 22px rgba(15, 23, 42, 0.09);
 }
 
@@ -5852,7 +5828,7 @@ textarea:focus-visible {
 .cell-copy:hover::before,
 .quick-prescribing-copy-card:hover::before,
 .cv-copy:hover::before {
-  border-color: color-mix(in srgb, var(--accent, var(--cc-primary)) 24%, rgba(203, 213, 225, 0.92));
+  border-color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 24%, rgba(203, 213, 225, 0.92));
   background: #ffffff;
 }
 
@@ -6118,7 +6094,7 @@ textarea:focus-visible {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  color: var(--cc-text);
+  color: var(--p-text);
 }
 
 .user-guide-open::before {
@@ -6138,7 +6114,7 @@ textarea:focus-visible {
 
 .user-guide-open:focus-visible {
   border-radius: 12px;
-  outline: 2px solid var(--cc-focus);
+  outline: 2px solid var(--p-primary-2);
   outline-offset: 3px;
 }
 
@@ -6147,7 +6123,7 @@ textarea:focus-visible {
   line-height: 1.15;
   font-weight: 820;
   letter-spacing: -0.012em;
-  color: var(--cc-text);
+  color: var(--p-text);
 }
 
 #userGuideContent {
@@ -6305,7 +6281,7 @@ textarea:focus-visible {
 
 .user-guide-open:focus-visible {
   border-radius: 999px;
-  outline: 2px solid var(--cc-focus);
+  outline: 2px solid var(--p-primary-2);
   outline-offset: 3px;
 }
 
@@ -6512,7 +6488,7 @@ textarea:focus-visible {
 
 .palette-chip:focus-visible,
 .palette-class-chip:focus-visible {
-  outline: 2px solid var(--cc-focus);
+  outline: 2px solid var(--p-primary-2);
   outline-offset: 2px;
 }
 
@@ -7284,8 +7260,8 @@ textarea:focus-visible {
 .cell-copy:focus-visible::before,
 .quick-prescribing-copy-card:focus-visible::before,
 .cv-copy:focus-visible::before {
-  border-color: color-mix(in srgb, var(--accent, var(--cc-primary)) 24%, rgba(148, 163, 184, 0.36));
-  background: color-mix(in srgb, var(--accent, var(--cc-primary)) 9%, rgba(241, 245, 249, 0.1));
+  border-color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 24%, rgba(148, 163, 184, 0.36));
+  background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 9%, rgba(241, 245, 249, 0.1));
 }
 
 .copy-action.copied::before,
@@ -7616,7 +7592,7 @@ textarea:focus-visible {
 .cell-copy:focus-visible,
 .quick-prescribing-copy-card:focus-visible,
 .cv-copy:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--accent, var(--cc-primary)) 42%, #ffffff);
+  outline: 2px solid color-mix(in srgb, var(--accent, var(--p-primary-2)) 42%, #ffffff);
   outline-offset: 2px;
 }
 
@@ -11846,7 +11822,7 @@ body {
 }
 
 .quick-prescribing-open:focus-visible {
-  outline: 2px solid var(--cc-focus);
+  outline: 2px solid var(--p-primary-2);
   outline-offset: 2px;
 }
 
@@ -14091,23 +14067,6 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
    (&) so the whole block stays one source of truth.
 ══════════════════════════════════════════════════════════════════════════════ */
 :root[data-theme="dark"] {
-  /* Fold the legacy token families onto the canonical --p-* scale in dark, the
-     same way the base tokens are aliased in the light :root, so every component
-     still referencing a legacy token becomes dark-aware from one place. */
-  --cc-bg: var(--p-bg-raised);
-  --cc-surface: var(--p-surface);
-  --cc-surface-soft: var(--p-surface-raised);
-  --cc-elevated: var(--p-surface-raised);
-  --cc-text: var(--p-text);
-  --cc-text-subtle: var(--p-text-2);
-  --cc-muted: var(--p-muted);
-  --cc-border: var(--p-border);
-  --cc-border-strong: var(--p-border-strong);
-  --cc-primary: var(--p-primary-2);
-  --cc-success: var(--p-success);
-  --cc-danger: var(--p-danger);
-  --cc-focus: var(--p-primary-2);
-
   /* Section accents: lift the foreground to a readable pastel on dark and keep
      the rule/border as a low-alpha version of it. */
   --summary-acc: #a5b4fc; --summary-rule: color-mix(in srgb, #a5b4fc 26%, transparent);
