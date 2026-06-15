@@ -14150,6 +14150,141 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
   & .sec-cell {
     box-shadow: none !important;
   }
+
+  /* Drug-detail CONTENT surfaces. Later light "FINAL" layers hardcoded
+     white/near-white gradient fills for the stats card, section cards, section
+     heads, sub-label bands, warn rows, the clinical-brief grid, indication
+     tags, the related-medicines class badge, the quick-prescribing launcher
+     and the footer guide button — overriding the original token-based
+     (var(--surface)) backgrounds. The dark block never re-covered them, so the
+     scrollable content rendered light-on-dark. Restore theme-aware dark
+     surfaces; heads and sub-labels keep a faint section-accent tint. */
+  & .stats-inner {
+    background: var(--p-surface-raised) !important;
+    border-color: var(--p-border) !important;
+  }
+  & .section-body-inner {
+    background: var(--p-surface) !important;
+  }
+  & .clinical-brief-grid {
+    background: transparent !important;
+  }
+  & .section-head,
+  & .section[data-collapsed] .section-head {
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--sec-acc, var(--accent, var(--p-primary-2))) 18%, var(--p-surface-raised)) 0%,
+      var(--p-surface-raised) 100%) !important;
+    border-bottom-color: var(--p-border) !important;
+  }
+  & .section[data-collapsed] .section-head {
+    border-bottom-color: transparent !important;
+  }
+  & .sec-cell-label {
+    background: color-mix(in srgb, var(--sec-acc, var(--accent, var(--p-primary-2))) 18%, transparent) !important;
+    border-bottom-color: color-mix(in srgb, var(--sec-acc, var(--accent, var(--p-primary-2))) 28%, transparent) !important;
+  }
+  & .sec-cell.warn-row {
+    background: linear-gradient(90deg, rgba(244, 63, 94, 0.16) 0%, rgba(244, 63, 94, 0.05) 100%) !important;
+  }
+  & .sec-cell.warn-row .sec-cell-label {
+    background: transparent !important;
+    color: #fda4af !important;
+    border-bottom-color: rgba(251, 113, 133, 0.3) !important;
+  }
+  & .ind-tag {
+    background: color-mix(in srgb, var(--p-primary-2) 18%, transparent) !important;
+    border-color: color-mix(in srgb, var(--p-primary-2) 32%, transparent) !important;
+    color: #bfd4fe !important;
+  }
+  & .siblings-panel-class {
+    background: var(--p-surface-inset) !important;
+    color: #fda4af !important;
+  }
+  & .quick-prescribing-open {
+    background: linear-gradient(180deg, var(--p-surface-raised) 0%, var(--p-surface) 100%) !important;
+    border-color: var(--p-border) !important;
+    color: var(--p-text) !important;
+  }
+  & .clinical-footer .user-guide-open {
+    background: var(--p-surface-raised) !important;
+    border-color: var(--p-border) !important;
+    color: var(--p-text) !important;
+  }
+  & .clinical-footer-title {
+    color: var(--p-text) !important;
+  }
+  & .mobile-fab-action-label,
+  & .mobile-fab-section-label,
+  & .mobile-dock-item-label {
+    color: var(--p-text) !important;
+  }
+
+  /* Overlay child surfaces the earlier dark pass missed: the favourites drawer
+     head/list/tags/remove/privacy, the patient-panel header, the palette
+     footer, the quick-prescribing row labels + safety note, and the user-guide
+     items + note all kept hardcoded light fills, so those overlays rendered
+     light-on-dark below their (already-dark) chrome. */
+  & .favourites-panel-head,
+  & .pp-header {
+    background: linear-gradient(180deg, var(--p-surface-raised) 0%, var(--p-surface) 100%) !important;
+    border-bottom-color: var(--p-border) !important;
+  }
+  & .favourites-list {
+    background: transparent !important;
+  }
+  & .favourite-tag {
+    background: var(--p-surface-inset) !important;
+    border-color: var(--p-border) !important;
+    color: #fda4af !important;
+  }
+  & .favourite-remove {
+    background: color-mix(in srgb, var(--p-warning) 16%, transparent) !important;
+    border-color: color-mix(in srgb, var(--p-warning) 30%, transparent) !important;
+    color: var(--p-warning) !important;
+  }
+  & .favourites-privacy,
+  & .quick-prescribing-safety,
+  & .user-guide-note {
+    background: linear-gradient(180deg, var(--p-surface-raised) 0%, var(--p-surface) 100%) !important;
+    border-top-color: var(--p-border) !important;
+  }
+  & #paletteFooter,
+  & .quick-prescribing-row-label {
+    background: var(--p-surface-inset) !important;
+    border-top-color: var(--p-border) !important;
+    border-bottom-color: var(--p-border) !important;
+  }
+  & .user-guide-item {
+    background: var(--p-surface-raised) !important;
+    border-color: var(--p-border) !important;
+  }
+  & #quickPrescribingHeader {
+    background: linear-gradient(180deg, var(--p-surface-raised) 0%, var(--p-surface) 100%) !important;
+    border-bottom-color: var(--p-border) !important;
+  }
+  /* Text on the surfaces just darkened above must flip from the light-theme
+     dark inks to the dark-theme light inks. */
+  & .quick-prescribing-row-value,
+  & .user-guide-item-title,
+  & .user-guide-status-title,
+  & .user-guide-note strong {
+    color: var(--p-text) !important;
+  }
+  & .quick-prescribing-row-label span,
+  & .user-guide-item-text,
+  & .user-guide-note span,
+  & .source-status-chip-meta,
+  & .cv-drug-sub {
+    color: var(--p-muted) !important;
+  }
+  /* Compare view: semantic hi/warn stat inks were too dark for the dark
+     surface — lift to the dark-parity rose/amber. */
+  & .cv-stat-value.hi {
+    color: #fb7185 !important;
+  }
+  & .cv-stat-value.warn {
+    color: #fbbf24 !important;
+  }
   & .sibling-card {
     -webkit-appearance: none !important;
     appearance: none !important;
