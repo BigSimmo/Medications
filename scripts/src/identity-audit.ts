@@ -19,7 +19,10 @@ function walk(dir: string, acc: string[] = []): string[] {
   for (const entry of readdirSync(dir)) {
     const file = join(dir, entry);
     const r = rel(file);
-    if (["node_modules", "dist", ".git", "playwright-report", "test-results", "reports"].includes(entry)) continue;
+    // `.local` / `.claude` are gitignored harness scratch (e.g. orphaned
+    // verification worktrees from other branches) — not part of the tracked
+    // Medications export this audit guards, so skip them like the build dirs.
+    if (["node_modules", "dist", ".git", "playwright-report", "test-results", "reports", ".local", ".claude"].includes(entry)) continue;
     if (r === "docs/extraction-report.md" || r === "scripts/src/identity-audit.ts") continue;
     const stat = statSync(file);
     if (stat.isDirectory()) walk(file, acc);
