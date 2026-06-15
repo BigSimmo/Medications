@@ -52,10 +52,19 @@ describe("GET /api/converter-quickref — converter quick reference page", () =>
     expect(res.text).toMatch(/href="\/api\/"/);
   });
 
-  it("includes a print stylesheet so the page fits on one page", async () => {
+  it("links an external CSP-safe stylesheet (no inline <style>) that carries the print rules", async () => {
     const res = await request(app).get("/api/converter-quickref");
-    expect(res.text).toMatch(/@media print/);
-    expect(res.text).toMatch(/@page/);
+    // The styles must be external: the global Helmet CSP is `style-src 'self'`
+    // (no 'unsafe-inline'), so an inline <style> block is blocked by the browser
+    // and the page renders unstyled. Guard against regressing to inline styles.
+    expect(res.text).toMatch(/<link rel="stylesheet" href="\/api\/static\/converter-quickref\.css/);
+    expect(res.text).not.toMatch(/<style[\s>]/i);
+    // The print stylesheet now lives in the served CSS file.
+    const css = await request(app).get("/api/static/converter-quickref.css");
+    expect(css.status).toBe(200);
+    expect(css.headers["content-type"]).toMatch(/css/);
+    expect(css.text).toMatch(/@media print/);
+    expect(css.text).toMatch(/@page/);
   });
 
   it("uses the main app mobile viewport pattern and no remote font calls", async () => {
