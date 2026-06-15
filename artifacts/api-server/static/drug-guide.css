@@ -13131,6 +13131,14 @@ button:active,
   font-variant-numeric: tabular-nums;
 }
 
+/* A "0" count chip is visual noise on the default (no-favourites) state — the
+   button keeps its text/aria-label, but the badge only appears once there is at
+   least one favourite (the JS toggles .has-favourites). */
+#favouritesBtn:not(.has-favourites) #favouritesBtnCount,
+#favouritesBtn:not(.has-favourites) .favourites-count {
+  display: none !important;
+}
+
 /* Theme toggle: icon-only app-bar chip; the active icon is chosen by the
    data-theme-choice attribute the controller sets on <html>. */
 #themeToggleBtn {
