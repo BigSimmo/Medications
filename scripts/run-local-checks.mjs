@@ -67,8 +67,8 @@ const tools = {
 const PROJECT_ID = LOCAL_DEV_CONFIG.projectId;
 const DISPLAY_NAME = LOCAL_DEV_CONFIG.displayName;
 const CSS_BASELINE_EXPECTED_HASHES = {
-  linux: "23f7754e9bdfff7d9b3ae6cd9a36c4cf6e85e7ebecf504fac3a363ddb1c18d8c",
-  win32: "67308a143330ce44c46679870c6c7b98e07a48ce707c3be611636a0491539ddc",
+  linux: "a1df7112bd67eded58d818d7b9e36ecfc24fee387377c8096d1efa99ccc47835",
+  win32: "045fbd64cae75a7e4f07b555ee4d3e84d58f2c57e1d292e826cd3a21a0b3ca44",
 };
 const CSS_BASELINE_RELEVANT_PATHS = [
   ".github/workflows/ci.yml",
