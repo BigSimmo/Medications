@@ -14127,8 +14127,14 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
   /* The base html,body rule pins color-scheme: light, which forced native
      button/input/select/checkbox chrome (and scrollbars) to render white on
      dark regardless of the authored background. Opt into the dark scheme so
-     native controls render dark across every overlay at once. */
+     native controls render dark across every overlay at once. `color-scheme`
+     is set on the root AND re-applied to body, because the base rule pins it
+     explicitly on body — and body's value (inherited by the controls and
+     scrollbars under it) would otherwise keep them in the light scheme. */
   color-scheme: dark;
+  & body {
+    color-scheme: dark;
+  }
 
   /* Hardcoded-light content surfaces → dark. */
   & .clinical-brief,

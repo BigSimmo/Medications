@@ -14,16 +14,32 @@
   "use strict";
   var KEY = "cg_theme";
   var root = document.documentElement;
+  // In-memory fallback for contexts where localStorage is blocked/throws (e.g.
+  // private mode, sandboxed iframes). Without it, readChoice() would always
+  // report "system" after a write fails, so the toggle could never leave system.
+  var memChoice = null;
 
   function systemDark() {
     return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
   }
+  function valid(v) {
+    return v === "light" || v === "dark" || v === "system";
+  }
   function readChoice() {
     try {
       var v = localStorage.getItem(KEY);
-      return v === "light" || v === "dark" || v === "system" ? v : "system";
+      if (valid(v)) return v;
     } catch (e) {
-      return "system";
+      /* storage unavailable; fall back to the in-memory choice. */
+    }
+    return memChoice || "system";
+  }
+  function writeChoice(next) {
+    memChoice = next;
+    try {
+      localStorage.setItem(KEY, next);
+    } catch (e) {
+      /* storage unavailable; the in-memory choice carries this session. */
     }
   }
   function resolve(choice) {
@@ -68,11 +84,7 @@
     sync();
     btn.addEventListener("click", function () {
       var next = ORDER[(ORDER.indexOf(readChoice()) + 1) % ORDER.length];
-      try {
-        localStorage.setItem(KEY, next);
-      } catch (e) {
-        /* storage unavailable; theme still applies for this session. */
-      }
+      writeChoice(next);
       apply(next);
       sync();
     });
