@@ -13977,11 +13977,17 @@ button:active,
 }
 
 @media print {
-  :root {
+  :root,
+  :root[data-theme="dark"] {
     --p-bg: #ffffff;
     --p-surface: #ffffff;
+    --p-surface-raised: #ffffff;
+    --p-surface-inset: #ffffff;
     --p-text: #000000;
+    --p-text-2: #000000;
+    --p-muted: #333333;
     --p-border: #cccccc;
+    color-scheme: light;
   }
 }
 
@@ -14091,8 +14097,12 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
    :root[data-theme="dark"] (set by the shell's pre-paint script from the saved
    theme or the system preference), so the light rendering — and the
    computed-style baseline — is unchanged. Component overrides use CSS nesting
-   (&) so the whole block stays one source of truth.
+   (&) so the whole block stays one source of truth. Scoped to @media screen so
+   the dark surfaces/inks never bleed into print — printing falls back to the
+   light cascade plus the print resets below (the token reset neutralises the
+   dark token block for print as well).
 ══════════════════════════════════════════════════════════════════════════════ */
+@media screen {
 :root[data-theme="dark"] {
   /* Section accents: lift the foreground to a readable pastel on dark and keep
      the rule/border as a low-alpha version of it. */
@@ -14389,7 +14399,7 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
   & #patientPanel .pp-btn-secondary,
   & #patientPanel .pp-btn-primary,
   & #patientPanel .pp-checkbox-row,
-  & #patientPanel input,
+  & #patientPanel input:not([type="checkbox"]):not([type="radio"]),
   & #patientPanel select,
   & #patientPanel textarea,
   & #favouritesPanel .favourites-close,
@@ -14514,4 +14524,5 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
     background-color: var(--p-surface) !important;
     background-image: none !important;
   }
+}
 }
