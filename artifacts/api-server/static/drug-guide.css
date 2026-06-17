@@ -14349,6 +14349,29 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
     background: var(--p-surface-raised) !important;
     border-color: var(--p-border) !important;
   }
+  /* main added light-theme `#palettePanel`/`#userGuideContent { background:#fff }`
+     and dark-slate `.cat-label`/footer inks with id-scoped `!important`; re-assert
+     the dark surfaces/inks at matching-or-higher specificity so dark survives. */
+  & #palettePanel {
+    background: var(--p-surface) !important;
+    background-image: none !important;
+  }
+  & #userGuidePanel #userGuideContent {
+    background: var(--p-surface) !important;
+    background-image: none !important;
+  }
+  & #paletteList .cat-label,
+  & #palettePanel .cat-label,
+  & .cat-label,
+  & #ppMatchCount,
+  & .pp-match-count,
+  & .cv-stat-label,
+  & #paletteList .nav-source-date,
+  & #paletteFooter,
+  & #paletteFooterCount,
+  & #paletteFooter span {
+    color: var(--p-muted) !important;
+  }
   & #quickPrescribingHeader {
     background: linear-gradient(180deg, var(--p-surface-raised) 0%, var(--p-surface) 100%) !important;
     border-bottom-color: var(--p-border) !important;
