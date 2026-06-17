@@ -18,76 +18,13 @@
   --rule:        #dbe5ef;
   --rule-soft:   rgba(15, 23, 42, 0.08);
 
-  /* Canonical current-state finish tokens. These values were moved here
-     from the final finish layer so future cleanup has one primary token home. */
-  --finish-bg: #eef5fb;
-  --finish-surface: #ffffff;
-  --finish-surface-soft: #fbfdff;
-  --finish-text: #081426;
-  --finish-muted: #60738c;
-  --finish-border: rgba(188, 202, 219, 0.7);
-  --finish-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.035);
-  --finish-shadow-md: 0 12px 30px rgba(15, 23, 42, 0.06);
-  --finish-shadow-lg: 0 22px 56px rgba(15, 23, 42, 0.12);
-  --finish-radius: 16px;
-  --finish-radius-sm: 12px;
-  --shadow-soft: var(--finish-shadow-sm);
-  --shadow-chrome: var(--finish-shadow-md);
-  --shadow-deep: var(--finish-shadow-lg);
-  --radius-sm: var(--finish-radius-sm);
-  --radius-md: var(--finish-radius);
+  /* Elevation/radius aliases retained for older selectors; resolve to --p-*. */
+  --shadow-soft: var(--p-shadow-1);
+  --shadow-chrome: var(--p-shadow-2);
+  --shadow-deep: var(--p-shadow-3);
+  --radius-sm: var(--p-radius-md);
+  --radius-md: var(--p-radius-lg);
   --radius-lg: 18px;
-
-  /* Legacy token aliases centralised here so later style layers no longer
-     redefine competing design systems. New CSS should use the base/finish
-     tokens above unless an existing selector already depends on an alias. */
-  --cc-bg: #eef3f8;
-  --cc-surface: #ffffff;
-  --cc-surface-soft: #f8fafc;
-  --cc-elevated: rgba(255, 255, 255, 0.96);
-  --cc-text: #0f172a;
-  --cc-text-subtle: #334155;
-  --cc-muted: #63758c;
-  --cc-border: #dbe5ef;
-  --cc-border-strong: #c8d5e4;
-  --cc-primary: #3155d4;
-  --cc-success: #047857;
-  --cc-danger: #be123c;
-  --cc-focus: #2563eb;
-  --cc-radius-md: 10px;
-  --cc-radius-lg: 14px;
-  --cc-radius-xl: 18px;
-  --cc-control-h: 44px;
-  --cc-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.75);
-  --cc-shadow-md: 0 12px 34px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.82);
-  --cc-shadow-lg: 0 24px 70px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --ui-surface-solid: #ffffff;
-  --ui-border-soft: rgba(203, 213, 225, 0.78);
-  --ui-border-subtle: rgba(226, 232, 240, 0.86);
-  --ui-shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 26px rgba(15, 23, 42, 0.055);
-  --ui-shadow-sticky: 0 8px 22px rgba(15, 23, 42, 0.075), 0 1px 0 rgba(203, 213, 225, 0.78);
-  --ui-radius-card: 14px;
-  --premium-bg: #eef5fc;
-  --premium-bg-2: #f8fbff;
-  --premium-ink: #07111f;
-  --premium-muted: #5a6e88;
-  --premium-rule: rgba(186, 199, 216, 0.58);
-  --premium-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.032), 0 14px 34px rgba(15, 23, 42, 0.058);
-  --premium-shadow-chrome: 0 14px 42px rgba(15, 23, 42, 0.17), inset 0 1px 0 rgba(255, 255, 255, 0.82);
-  --premium-radius: 14px;
-  --product-bg: #f4f8fd;
-  --product-bg-deep: #eaf2fb;
-  --product-ink: #07111f;
-  --product-ink-soft: #24344d;
-  --product-muted: #60748e;
-  --product-muted-2: #788aa2;
-  --product-surface: #ffffff;
-  --product-rule: rgba(190, 203, 220, 0.62);
-  --product-rule-soft: rgba(226, 232, 240, 0.88);
-  --product-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.035), 0 18px 42px rgba(15, 23, 42, 0.062);
-  --product-focus: color-mix(in srgb, var(--accent, #2563eb) 42%, #ffffff);
-  --product-radius: 14px;
-  --product-radius-lg: 18px;
 
   --accent:      #4338ca;
   --accent-wash: rgba(67,56,202,0.045);
@@ -236,13 +173,13 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   display: inline-flex; align-items: center; gap: 0.35rem;
   margin-top: 0.25rem;
   font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500;
-  color: rgba(148,163,184,0.7); text-decoration: none;
-  border: 1px solid rgba(255,255,255,0.1); border-radius: 20px;
+  color: var(--p-muted); text-decoration: none;
+  border: 1px solid var(--p-border); border-radius: 20px;
   padding: 0.3rem 0.75rem;
   transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
-.empty-state-add-link:hover { color: #cbd5e1; border-color: rgba(255,255,255,0.22); background: rgba(255,255,255,0.06); }
-.empty-state-add-link:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+.empty-state-add-link:hover { color: var(--p-text); border-color: var(--p-border-strong); background: color-mix(in srgb, var(--p-text) 6%, transparent); }
+.empty-state-add-link:focus-visible { outline: 2px solid var(--p-focus); outline-offset: 2px; }
 .empty-state-add-link svg { flex-shrink: 0; opacity: 0.7; }
 
 /* ══════════════════════════════════════════════════
@@ -668,7 +605,7 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   padding: 0.08rem 0.3rem;
   border-radius: 999px;
   background: rgba(241, 245, 249, 0.94);
-  color: #64748b;
+  color: var(--p-muted);
   font-family: var(--font-mono);
   font-size: 0.58rem;
   font-weight: 820;
@@ -765,7 +702,11 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 4vw, 3rem);
   background: var(--surface); border-bottom: 1px solid var(--rule-soft);
   position: relative; overflow: hidden;
-  transition: padding 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
+  /* Padding eases for the compact-on-scroll resize; background is NOT transitioned
+     so the sticky header snaps to a solid surface the instant it sticks (no
+     translucent window where scrolling content bleeds through — keeps the scrolled
+     header opaque per expectStickyReadable). */
+  transition: padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .sticky-header.scrolled .hero {
   padding: 0.85rem clamp(1.5rem, 4vw, 3rem);
@@ -3662,19 +3603,19 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
 html,
 body {
   background:
-    linear-gradient(180deg, #f6f9fc 0%, var(--cc-bg) 34%, #e7eef6 100%);
-  color: var(--cc-text);
+    linear-gradient(180deg, #f6f9fc 0%, var(--p-bg-raised) 34%, #e7eef6 100%);
+  color: var(--p-text);
 }
 
 #main {
   background:
     radial-gradient(circle at 14% -10%, color-mix(in srgb, var(--accent, #4338ca) 9%, transparent) 0%, transparent 28rem),
-    linear-gradient(180deg, #f8fbfe 0%, var(--cc-bg) 32%, #e6eef7 100%);
+    linear-gradient(180deg, #f8fbfe 0%, var(--p-bg-raised) 32%, #e6eef7 100%);
 }
 
 #main::-webkit-scrollbar-thumb {
   background: rgba(71, 85, 105, 0.28);
-  border-color: var(--cc-bg);
+  border-color: var(--p-bg-raised);
 }
 
 :focus-visible,
@@ -3685,9 +3626,21 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--cc-focus);
+  outline: 2px solid var(--p-primary-2);
   outline-offset: 3px;
   box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.14);
+}
+
+/* Semantic focus: destructive controls (remove a medicine from compare or
+   favourites, drop stored patient context) earn a danger-coloured ring so the
+   focus state itself signals intent. Geometry inherits from the base rule;
+   only the colour + glow change, and both adapt to the theme via --p-danger. */
+.cv-drug-remove-btn:focus-visible,
+.compare-bar-chip-remove:focus-visible,
+.favourite-remove:focus-visible,
+.pp-storage-remove:focus-visible {
+  outline-color: var(--p-danger) !important;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--p-danger) 18%, transparent) !important;
 }
 
 #appBar {
@@ -3724,7 +3677,7 @@ textarea:focus-visible {
 #patientBtn,
 #paletteBtn {
   min-height: 34px;
-  border-radius: var(--cc-radius-md);
+  border-radius: var(--p-radius-md);
   border: 1px solid rgba(203, 213, 225, 0.18);
   background: rgba(255, 255, 255, 0.075);
   color: #dbe7f5;
@@ -3784,12 +3737,12 @@ textarea:focus-visible {
 .hero {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 252, 255, 0.94) 100%);
-  border-bottom: 1px solid var(--cc-border);
+  border-bottom: 1px solid var(--p-border);
 }
 
 .sticky-header.scrolled .hero {
   background: rgba(255, 255, 255, 0.94);
-  border-bottom-color: var(--cc-border);
+  border-bottom-color: var(--p-border);
 }
 
 .hero::before {
@@ -3816,16 +3769,16 @@ textarea:focus-visible {
 }
 
 .hero-eyebrow {
-  color: var(--accent, var(--cc-primary));
+  color: var(--accent, var(--p-primary-2));
   letter-spacing: 0.17em;
 }
 
 .hero-class {
-  color: var(--cc-muted);
+  color: var(--p-muted);
 }
 
 .hero-class b {
-  color: var(--accent, var(--cc-primary));
+  color: var(--accent, var(--p-primary-2));
 }
 
 .hero-right {
@@ -3843,13 +3796,13 @@ textarea:focus-visible {
 .fav-btn {
   min-height: 34px;
   border-radius: 10px;
-  border-color: var(--cc-border);
+  border-color: var(--p-border);
   background: rgba(255, 255, 255, 0.92);
-  box-shadow: var(--cc-shadow-sm);
+  box-shadow: var(--p-shadow-1);
 }
 
 .hero-badge {
-  color: var(--accent, var(--cc-primary));
+  color: var(--accent, var(--p-primary-2));
   border-color: color-mix(in srgb, var(--accent, #4338ca) 28%, #dbe5ef);
   background: color-mix(in srgb, var(--accent, #4338ca) 5%, #ffffff);
 }
@@ -3870,7 +3823,7 @@ textarea:focus-visible {
 .section-nav-wrap {
   background: rgba(248, 250, 252, 0.92);
   border-top: 1px solid rgba(255, 255, 255, 0.76);
-  border-bottom: 1px solid var(--cc-border);
+  border-bottom: 1px solid var(--p-border);
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
 }
 
@@ -3898,29 +3851,29 @@ textarea:focus-visible {
 
 .sec-nav-chip:hover {
   background: #ffffff;
-  border-color: var(--cc-border);
-  box-shadow: var(--cc-shadow-sm);
+  border-color: var(--p-border);
+  box-shadow: var(--p-shadow-1);
 }
 
 .sec-nav-chip[aria-current="true"] {
-  background: linear-gradient(180deg, var(--sec-acc, var(--cc-primary)) 0%, color-mix(in srgb, var(--sec-acc, var(--cc-primary)) 82%, #0f172a) 100%);
+  background: linear-gradient(180deg, var(--sec-acc, var(--p-primary-2)) 0%, color-mix(in srgb, var(--sec-acc, var(--p-primary-2)) 82%, #0f172a) 100%);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 8px 18px color-mix(in srgb, var(--sec-acc, var(--cc-primary)) 28%, transparent);
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--sec-acc, var(--p-primary-2)) 28%, transparent);
 }
 
 .sec-collapse-all-btn {
   min-height: 36px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.88);
-  border: 1px solid var(--cc-border);
-  box-shadow: var(--cc-shadow-sm);
+  border: 1px solid var(--p-border);
+  box-shadow: var(--p-shadow-1);
 }
 
 .stats-bar {
   background: rgba(248, 250, 252, 0.92);
   border-top: 0;
-  border-bottom: 1px solid var(--cc-border);
+  border-bottom: 1px solid var(--p-border);
 }
 
 .stats-inner {
@@ -3930,15 +3883,15 @@ textarea:focus-visible {
 
 .stat-item {
   min-height: 56px;
-  border: 1px solid var(--cc-border);
+  border: 1px solid var(--p-border);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.82);
-  box-shadow: var(--cc-shadow-sm);
+  box-shadow: var(--p-shadow-1);
   overflow: hidden;
 }
 
 .stat-item:last-child {
-  border-right: 1px solid var(--cc-border);
+  border-right: 1px solid var(--p-border);
 }
 
 .stat-item.flagged {
@@ -3957,7 +3910,7 @@ textarea:focus-visible {
 }
 
 .stat-item.flagged .stat-value {
-  color: var(--cc-danger);
+  color: var(--p-danger);
 }
 
 .sections {
@@ -3969,10 +3922,10 @@ textarea:focus-visible {
 .siblings-panel,
 .user-guide-open,
 .clinical-footer {
-  background: var(--cc-elevated);
-  border: 1px solid var(--cc-border);
-  border-radius: var(--cc-radius-lg);
-  box-shadow: var(--cc-shadow-md);
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-lg);
+  box-shadow: var(--p-shadow-2);
 }
 
 
@@ -4001,12 +3954,12 @@ textarea:focus-visible {
 
 .clinical-brief {
   overflow: hidden;
-  border-left: 4px solid var(--accent, var(--cc-primary));
+  border-left: 4px solid var(--accent, var(--p-primary-2));
 }
 
 .clinical-brief-head {
   padding: 1.05rem 1.25rem;
-  border-bottom: 1px solid var(--cc-border);
+  border-bottom: 1px solid var(--p-border);
   background: linear-gradient(180deg, color-mix(in srgb, var(--accent, #4338ca) 5%, #ffffff), #ffffff);
 }
 
@@ -4023,22 +3976,22 @@ textarea:focus-visible {
 
 
 .clinical-footer-text {
-  color: var(--cc-muted);
+  color: var(--p-muted);
 }
 
 .clinical-brief-item {
   background: #ffffff;
-  border-bottom-color: var(--cc-border);
+  border-bottom-color: var(--p-border);
 }
 
 .clinical-brief-item:hover {
-  background: color-mix(in srgb, var(--accent, var(--cc-primary)) 4%, #ffffff);
+  background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 4%, #ffffff);
 }
 
 .section {
   overflow: hidden;
   border-left-width: 4px;
-  border-left-color: var(--sec-acc, var(--accent, var(--cc-primary)));
+  border-left-color: var(--sec-acc, var(--accent, var(--p-primary-2)));
 }
 
 .section:hover,
@@ -4050,7 +4003,7 @@ textarea:focus-visible {
   min-height: 56px;
   padding: clamp(0.68rem, calc(0.58rem + 0.38vw), 0.92rem) clamp(1rem, calc(0.86rem + 0.55vw), 1.35rem);
   background: linear-gradient(180deg, color-mix(in srgb, var(--sec-acc, var(--accent)) 6%, #ffffff) 0%, #ffffff 100%);
-  border-bottom: 1px solid var(--cc-border);
+  border-bottom: 1px solid var(--p-border);
 }
 
 .section[data-collapsed] .section-head {
@@ -4068,7 +4021,7 @@ textarea:focus-visible {
 
 .sec-cell {
   background: #ffffff !important;
-  border-color: var(--cc-border);
+  border-color: var(--p-border);
   box-shadow: none;
 }
 
@@ -4100,11 +4053,11 @@ textarea:focus-visible {
 .quick-prescribing-copy-card,
 .pp-btn-secondary,
 .compare-bar-btn-secondary {
-  border-radius: var(--cc-radius-md);
-  border: 1px solid var(--cc-border);
+  border-radius: var(--p-radius-md);
+  border: 1px solid var(--p-border);
   background: #ffffff;
   color: #44566d;
-  box-shadow: var(--cc-shadow-sm);
+  box-shadow: var(--p-shadow-1);
 }
 
 .copy-action:hover,
@@ -4112,8 +4065,8 @@ textarea:focus-visible {
 .quick-prescribing-copy-card:hover,
 .pp-btn-secondary:hover,
 .compare-bar-btn-secondary:hover {
-  background: var(--cc-surface-soft);
-  border-color: var(--cc-border-strong);
+  background: var(--p-surface-inset);
+  border-color: var(--p-border-strong);
   color: #0f172a;
 }
 
@@ -4121,7 +4074,7 @@ textarea:focus-visible {
 .cell-copy.copied {
   background: rgba(4, 120, 87, 0.1);
   border-color: rgba(4, 120, 87, 0.28);
-  color: var(--cc-success);
+  color: var(--p-success);
 }
 
 .user-guide-launch-panel {
@@ -4132,7 +4085,7 @@ textarea:focus-visible {
   background:
     linear-gradient(135deg, #ffffff 0%, #f8fafc 100%),
     radial-gradient(circle at 6% 0%, color-mix(in srgb, var(--accent, #4338ca) 10%, transparent), transparent 30%);
-  border-left: 4px solid var(--accent, var(--cc-primary));
+  border-left: 4px solid var(--accent, var(--p-primary-2));
 }
 
 .clinical-footer {
@@ -4145,8 +4098,8 @@ textarea:focus-visible {
 }
 
 .patient-alert-banner {
-  border-radius: var(--cc-radius-lg);
-  box-shadow: var(--cc-shadow-sm);
+  border-radius: var(--p-radius-lg);
+  box-shadow: var(--p-shadow-1);
 }
 
 #palettePanel,
@@ -4156,23 +4109,23 @@ textarea:focus-visible {
 #userGuideContent,
 #compareView {
   background: rgba(255, 255, 255, 0.98);
-  border: 1px solid var(--cc-border);
-  box-shadow: var(--cc-shadow-lg);
+  border: 1px solid var(--p-border);
+  box-shadow: var(--p-shadow-3);
 }
 
 #palettePanel,
 #quickPrescribingContent,
 #userGuideContent,
 #compareView {
-  border-radius: var(--cc-radius-xl);
+  border-radius: var(--p-radius-lg);
 }
 
 #patientPanelContent {
-  border-radius: var(--cc-radius-xl) 0 0 var(--cc-radius-xl);
+  border-radius: var(--p-radius-lg) 0 0 var(--p-radius-lg);
 }
 
 #favouritesPanelContent {
-  border-radius: 0 0 var(--cc-radius-xl) var(--cc-radius-xl);
+  border-radius: 0 0 var(--p-radius-lg) var(--p-radius-lg);
 }
 
 #quickPrescribingHeader,
@@ -4181,49 +4134,49 @@ textarea:focus-visible {
 .cv-header,
 .favourites-panel-head {
   background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  border-bottom: 1px solid var(--cc-border);
+  border-bottom: 1px solid var(--p-border);
 }
 
 #quickPrescribingHeader {
-  color: var(--cc-text);
+  color: var(--p-text);
 }
 
 .quick-prescribing-kicker {
-  color: var(--accent, var(--cc-primary));
+  color: var(--accent, var(--p-primary-2));
 }
 
 .quick-prescribing-title {
-  color: var(--cc-text);
+  color: var(--p-text);
 }
 
 .quick-prescribing-subtitle {
-  color: var(--cc-muted);
+  color: var(--p-muted);
 }
 
 .quick-prescribing-badge {
-  color: var(--accent, var(--cc-primary));
+  color: var(--accent, var(--p-primary-2));
   background: color-mix(in srgb, var(--accent, #4338ca) 8%, #ffffff);
-  border-color: color-mix(in srgb, var(--accent, #4338ca) 24%, var(--cc-border));
+  border-color: color-mix(in srgb, var(--accent, #4338ca) 24%, var(--p-border));
 }
 
 .quick-prescribing-copy-card,
 .quick-prescribing-close {
   color: #44566d;
   background: #ffffff;
-  border-color: var(--cc-border);
+  border-color: var(--p-border);
 }
 
 .quick-prescribing-copy-card:hover,
 .quick-prescribing-close:hover {
   color: #0f172a;
-  background: var(--cc-surface-soft);
+  background: var(--p-surface-inset);
 }
 
 .pp-field input,
 .pp-field select,
 #paletteInput {
-  border-color: var(--cc-border);
-  border-radius: var(--cc-radius-md);
+  border-color: var(--p-border);
+  border-radius: var(--p-radius-md);
   background: #ffffff;
 }
 
@@ -4231,7 +4184,7 @@ textarea:focus-visible {
 .pp-field select:focus,
 #paletteInput:focus,
 #favouritesSearch:focus {
-  border-color: var(--cc-focus);
+  border-color: var(--p-primary-2);
   box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
 }
 
@@ -4245,28 +4198,28 @@ textarea:focus-visible {
 
 
 .quick-prescribing-row {
-  border-radius: var(--cc-radius-md);
+  border-radius: var(--p-radius-md);
 }
 
 .nav-item:hover,
 .quick-prescribing-row:hover {
-  background: var(--cc-surface-soft);
+  background: var(--p-surface-inset);
 }
 
 .quick-prescribing-row {
-  border-color: var(--cc-border);
+  border-color: var(--p-border);
 }
 
 .compare-bar-inner {
-  border-radius: var(--cc-radius-xl);
+  border-radius: var(--p-radius-lg);
   border: 1px solid rgba(226, 232, 240, 0.16);
   box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
 }
 
 .compare-bar-btn-primary,
 .pp-btn-primary {
-  border-radius: var(--cc-radius-md);
-  background: var(--cc-primary);
+  border-radius: var(--p-radius-md);
+  background: var(--p-primary-2);
   box-shadow: 0 8px 18px rgba(49, 85, 212, 0.18);
 }
 
@@ -4346,12 +4299,12 @@ textarea:focus-visible {
   font-size: 0.96rem;
   letter-spacing: -0.02em;
   text-transform: none;
-  color: var(--cc-text);
+  color: var(--p-text);
 }
 
 .siblings-panel-class {
-  background: color-mix(in srgb, var(--accent, var(--cc-primary)) 7%, #fff);
-  border-color: color-mix(in srgb, var(--accent, var(--cc-primary)) 22%, var(--cc-border));
+  background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 7%, #fff);
+  border-color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 22%, var(--p-border));
 }
 
 .siblings-cards {
@@ -4364,7 +4317,7 @@ textarea:focus-visible {
   min-width: 190px;
   max-width: 230px;
   min-height: 116px;
-  border-radius: var(--cc-radius-lg);
+  border-radius: var(--p-radius-lg);
   background: linear-gradient(180deg, #fff, #f8fafc);
 }
 
@@ -4392,7 +4345,7 @@ textarea:focus-visible {
   grid-template-columns: auto minmax(0, 1fr) auto;
   padding: 0.72rem 0.9rem;
   border-left-width: 3px;
-  box-shadow: var(--cc-shadow-sm);
+  box-shadow: var(--p-shadow-1);
 }
 
 .user-guide-launch-title {
@@ -4426,9 +4379,9 @@ textarea:focus-visible {
 
 .user-guide-note {
   margin-top: 0.9rem;
-  border-radius: var(--cc-radius-lg);
+  border-radius: var(--p-radius-lg);
   background: #f8fafc;
-  border: 1px solid var(--cc-border);
+  border: 1px solid var(--p-border);
 }
 
 .is-drag-ready {
@@ -4537,11 +4490,11 @@ textarea:focus-visible {
   #favouritesBtn,
   #patientBtn,
   #paletteBtn {
-    width: var(--cc-control-h);
-    min-width: var(--cc-control-h);
-    max-width: var(--cc-control-h);
-    height: var(--cc-control-h);
-    min-height: var(--cc-control-h);
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    height: 44px;
+    min-height: 44px;
     border-radius: 12px;
   }
 
@@ -4754,7 +4707,7 @@ textarea:focus-visible {
     content: '';
     position: absolute;
     inset: 5px;
-    border: 1px solid var(--cc-border);
+    border: 1px solid var(--p-border);
     border-radius: 9px;
     background: rgba(255, 255, 255, 0.9);
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
@@ -4816,9 +4769,9 @@ textarea:focus-visible {
 .cell-copy:hover,
 .quick-prescribing-copy-card:hover,
 .cv-copy:hover {
-  color: var(--accent, var(--cc-primary));
+  color: var(--accent, var(--p-primary-2));
   background: #ffffff;
-  border-color: color-mix(in srgb, var(--accent, var(--cc-primary)) 30%, var(--cc-border));
+  border-color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 30%, var(--p-border));
 }
 
 .copy-action.copied,
@@ -4887,7 +4840,7 @@ textarea:focus-visible {
   padding: 0.9rem;
   border-radius: 16px;
   background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  border: 1px solid color-mix(in srgb, var(--accent, var(--cc-primary)) 14%, var(--cc-border));
+  border: 1px solid color-mix(in srgb, var(--accent, var(--p-primary-2)) 14%, var(--p-border));
   box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255,255,255,0.9);
 }
 
@@ -4904,9 +4857,9 @@ textarea:focus-visible {
   height: 1.55rem;
   padding: 0.28rem;
   border-radius: 999px;
-  color: var(--accent, var(--cc-primary));
-  background: color-mix(in srgb, var(--accent, var(--cc-primary)) 8%, #ffffff);
-  border: 1px solid color-mix(in srgb, var(--accent, var(--cc-primary)) 18%, var(--cc-border));
+  color: var(--accent, var(--p-primary-2));
+  background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 8%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--accent, var(--p-primary-2)) 18%, var(--p-border));
   opacity: 1;
 }
 
@@ -4924,7 +4877,7 @@ textarea:focus-visible {
   text-overflow: ellipsis;
   padding: 0.32rem 0.72rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--accent, var(--cc-primary)) 6%, #ffffff);
+  background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 6%, #ffffff);
 }
 
 .siblings-cards {
@@ -4932,7 +4885,7 @@ textarea:focus-visible {
   margin: 0 -0.35rem;
   padding: 0.05rem 0.35rem 0.35rem;
   scroll-padding-inline: 0.35rem 1rem;
-  scrollbar-color: color-mix(in srgb, var(--accent, var(--cc-primary)) 22%, #d5dde8) transparent;
+  scrollbar-color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 22%, #d5dde8) transparent;
 }
 
 .siblings-cards::-webkit-scrollbar {
@@ -4940,7 +4893,7 @@ textarea:focus-visible {
 }
 
 .siblings-cards::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--accent, var(--cc-primary)) 22%, #d5dde8);
+  background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 22%, #d5dde8);
 }
 
 .sibling-card {
@@ -4955,7 +4908,7 @@ textarea:focus-visible {
 
 .sibling-card-bar {
   width: 3px;
-  background: var(--sib-accent, var(--accent, var(--cc-primary))) !important;
+  background: var(--sib-accent, var(--accent, var(--p-primary-2))) !important;
   opacity: 0.82;
 }
 
@@ -4988,7 +4941,7 @@ textarea:focus-visible {
   min-height: 3.9rem;
   padding: 0.72rem 0.88rem;
   border-radius: 16px;
-  border-left: 3px solid var(--accent, var(--cc-primary));
+  border-left: 3px solid var(--accent, var(--p-primary-2));
   background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
   box-shadow: 0 7px 20px rgba(15, 23, 42, 0.065);
 }
@@ -5002,7 +4955,7 @@ textarea:focus-visible {
   margin-bottom: 0.8rem;
   padding: 1.15rem 1.25rem 1.35rem;
   border-radius: 16px;
-  border: 1px solid var(--cc-border);
+  border: 1px solid var(--p-border);
   background: #ffffff;
   box-shadow: 0 7px 20px rgba(15, 23, 42, 0.055);
 }
@@ -5184,7 +5137,7 @@ textarea:focus-visible {
   width: 2.5rem;
   height: 5.6rem;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(239, 246, 252, 0), var(--cc-bg, #eef5fb));
+  background: linear-gradient(90deg, rgba(239, 246, 252, 0), var(--p-bg-raised));
 }
 
 .siblings-panel-header {
@@ -5197,8 +5150,8 @@ textarea:focus-visible {
   width: 1.35rem;
   height: 1.35rem;
   padding: 0.22rem;
-  color: color-mix(in srgb, var(--accent, var(--cc-primary)) 72%, var(--cc-muted));
-  background: color-mix(in srgb, var(--accent, var(--cc-primary)) 5%, #ffffff);
+  color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 72%, var(--p-muted));
+  background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 5%, #ffffff);
   border-color: rgba(203, 213, 225, 0.86);
 }
 
@@ -5207,7 +5160,7 @@ textarea:focus-visible {
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.025em;
-  color: var(--cc-text);
+  color: var(--p-text);
 }
 
 .siblings-panel-class {
@@ -5216,7 +5169,7 @@ textarea:focus-visible {
   padding: 0.28rem 0.66rem;
   border-color: rgba(203, 213, 225, 0.9);
   background: rgba(248, 250, 252, 0.92);
-  color: color-mix(in srgb, var(--accent, var(--cc-primary)) 78%, var(--cc-text));
+  color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 78%, var(--p-text));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
@@ -5248,7 +5201,7 @@ textarea:focus-visible {
 }
 
 .sibling-card:hover {
-  border-color: color-mix(in srgb, var(--sib-accent, var(--accent, var(--cc-primary))) 26%, rgba(203, 213, 225, 0.9));
+  border-color: color-mix(in srgb, var(--sib-accent, var(--accent, var(--p-primary-2))) 26%, rgba(203, 213, 225, 0.9));
   background: #ffffff;
   box-shadow: 0 9px 22px rgba(15, 23, 42, 0.082);
 }
@@ -5269,19 +5222,19 @@ textarea:focus-visible {
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.018em;
-  color: var(--cc-text);
+  color: var(--p-text);
 }
 
 .sibling-card-tag {
   font-size: 0.53rem;
   letter-spacing: 0.09em;
-  color: color-mix(in srgb, var(--sib-accent, var(--accent, var(--cc-primary))) 82%, var(--cc-text));
+  color: color-mix(in srgb, var(--sib-accent, var(--accent, var(--p-primary-2))) 82%, var(--p-text));
 }
 
 .sibling-card-sub {
   font-size: 0.7rem;
   line-height: 1.25;
-  color: var(--cc-muted);
+  color: var(--p-muted);
 }
 
 .user-guide-launch-panel {
@@ -5300,7 +5253,7 @@ textarea:focus-visible {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  color: var(--cc-muted);
+  color: var(--p-muted);
 }
 
 .user-guide-open:hover {
@@ -5311,7 +5264,7 @@ textarea:focus-visible {
 
 .user-guide-open:focus-visible {
   border-radius: 12px;
-  outline: 2px solid var(--cc-focus);
+  outline: 2px solid var(--p-primary-2);
   outline-offset: 3px;
 }
 
@@ -5319,7 +5272,7 @@ textarea:focus-visible {
   font-size: 0.87rem;
   font-weight: 800;
   line-height: 1.15;
-  color: var(--cc-text);
+  color: var(--p-text);
 }
 
 .clinical-footer {
@@ -5530,13 +5483,13 @@ textarea:focus-visible {
   bottom: 28%;
   width: 2px;
   border-radius: 999px;
-  background: var(--accent, var(--cc-primary));
+  background: var(--accent, var(--p-primary-2));
   opacity: 0.2;
 }
 
 .stats-inner .stat-item.flagged::before,
 .stat-item.flagged::before {
-  background: var(--cc-danger);
+  background: var(--p-danger);
   opacity: 0.46;
 }
 
@@ -5563,18 +5516,18 @@ textarea:focus-visible {
   font-size: clamp(0.92rem, 1vw, 1.06rem);
   font-weight: 820;
   line-height: 1.14;
-  color: var(--cc-text);
+  color: var(--p-text);
   overflow-wrap: anywhere;
 }
 
 .stat-item.flagged .stat-value,
 .stat-value.hi,
 .stat-value.warn {
-  color: var(--cc-danger);
+  color: var(--p-danger);
 }
 
 .stat-value.good {
-  color: var(--cc-success);
+  color: var(--p-success);
 }
 
 .siblings-panel {
@@ -5593,7 +5546,7 @@ textarea:focus-visible {
   bottom: 0.42rem;
   width: 2.25rem;
   height: 5.2rem;
-  background: linear-gradient(90deg, rgba(239, 246, 252, 0), var(--cc-bg, #eef5fb));
+  background: linear-gradient(90deg, rgba(239, 246, 252, 0), var(--p-bg-raised));
 }
 
 .siblings-panel-header {
@@ -5606,8 +5559,8 @@ textarea:focus-visible {
   width: 1.25rem;
   height: 1.25rem;
   padding: 0.2rem;
-  color: color-mix(in srgb, var(--accent, var(--cc-primary)) 70%, var(--cc-muted));
-  background: color-mix(in srgb, var(--accent, var(--cc-primary)) 4%, #fff);
+  color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 70%, var(--p-muted));
+  background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 4%, #fff);
   border: 1px solid rgba(203, 213, 225, 0.78);
 }
 
@@ -5641,12 +5594,12 @@ textarea:focus-visible {
   border: 1px solid rgba(203, 213, 225, 0.78);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(248, 250, 252, 0.9)),
-    color-mix(in srgb, var(--sib-accent, var(--accent, var(--cc-primary))) 2%, #fff);
+    color-mix(in srgb, var(--sib-accent, var(--accent, var(--p-primary-2))) 2%, #fff);
   box-shadow: 0 5px 16px rgba(15, 23, 42, 0.06);
 }
 
 .sibling-card:hover {
-  border-color: color-mix(in srgb, var(--sib-accent, var(--accent, var(--cc-primary))) 24%, rgba(203, 213, 225, 0.9));
+  border-color: color-mix(in srgb, var(--sib-accent, var(--accent, var(--p-primary-2))) 24%, rgba(203, 213, 225, 0.9));
   box-shadow: 0 10px 22px rgba(15, 23, 42, 0.09);
 }
 
@@ -5891,7 +5844,7 @@ textarea:focus-visible {
 .cell-copy:hover::before,
 .quick-prescribing-copy-card:hover::before,
 .cv-copy:hover::before {
-  border-color: color-mix(in srgb, var(--accent, var(--cc-primary)) 24%, rgba(203, 213, 225, 0.92));
+  border-color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 24%, rgba(203, 213, 225, 0.92));
   background: #ffffff;
 }
 
@@ -6157,7 +6110,7 @@ textarea:focus-visible {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  color: var(--cc-text);
+  color: var(--p-text);
 }
 
 .user-guide-open::before {
@@ -6177,7 +6130,7 @@ textarea:focus-visible {
 
 .user-guide-open:focus-visible {
   border-radius: 12px;
-  outline: 2px solid var(--cc-focus);
+  outline: 2px solid var(--p-primary-2);
   outline-offset: 3px;
 }
 
@@ -6186,7 +6139,7 @@ textarea:focus-visible {
   line-height: 1.15;
   font-weight: 820;
   letter-spacing: -0.012em;
-  color: var(--cc-text);
+  color: var(--p-text);
 }
 
 #userGuideContent {
@@ -6344,7 +6297,7 @@ textarea:focus-visible {
 
 .user-guide-open:focus-visible {
   border-radius: 999px;
-  outline: 2px solid var(--cc-focus);
+  outline: 2px solid var(--p-primary-2);
   outline-offset: 3px;
 }
 
@@ -6551,7 +6504,7 @@ textarea:focus-visible {
 
 .palette-chip:focus-visible,
 .palette-class-chip:focus-visible {
-  outline: 2px solid var(--cc-focus);
+  outline: 2px solid var(--p-primary-2);
   outline-offset: 2px;
 }
 
@@ -7323,8 +7276,8 @@ textarea:focus-visible {
 .cell-copy:focus-visible::before,
 .quick-prescribing-copy-card:focus-visible::before,
 .cv-copy:focus-visible::before {
-  border-color: color-mix(in srgb, var(--accent, var(--cc-primary)) 24%, rgba(148, 163, 184, 0.36));
-  background: color-mix(in srgb, var(--accent, var(--cc-primary)) 9%, rgba(241, 245, 249, 0.1));
+  border-color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 24%, rgba(148, 163, 184, 0.36));
+  background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 9%, rgba(241, 245, 249, 0.1));
 }
 
 .copy-action.copied::before,
@@ -7467,12 +7420,12 @@ textarea:focus-visible {
 }
 
 .sticky-header {
-  background: var(--ui-surface-solid);
+  background: var(--p-surface);
 }
 
 .sticky-header.scrolled {
   background: rgba(255, 255, 255, 0.992);
-  box-shadow: var(--ui-shadow-sticky);
+  box-shadow: var(--p-shadow-2);
 }
 
 .hero {
@@ -7513,7 +7466,7 @@ textarea:focus-visible {
 .section-nav-wrap {
   background-color: rgba(248, 250, 252, 0.992);
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.995) 0%, rgba(248, 250, 252, 0.992) 100%);
-  box-shadow: var(--ui-shadow-sticky);
+  box-shadow: var(--p-shadow-2);
 }
 
 .section-nav-wrap.scrolled {
@@ -7540,7 +7493,7 @@ textarea:focus-visible {
 
 .stats-bar {
   background: linear-gradient(180deg, rgba(248, 250, 252, 0.95) 0%, rgba(241, 245, 249, 0.82) 100%);
-  border-bottom-color: var(--ui-border-soft);
+  border-bottom-color: var(--p-border-strong);
 }
 
 .stats-inner {
@@ -7554,16 +7507,16 @@ textarea:focus-visible {
 }
 
 .stat-item + .stat-item {
-  border-left: 1px solid var(--ui-border-subtle);
+  border-left: 1px solid var(--p-border);
 }
 
 /* Clinical Cards And Section Rows */
 .clinical-brief,
 .section,
 .siblings-panel {
-  border-color: var(--ui-border-soft);
-  border-radius: var(--ui-radius-card);
-  box-shadow: var(--ui-shadow-soft);
+  border-color: var(--p-border-strong);
+  border-radius: var(--p-radius-lg);
+  box-shadow: var(--p-shadow-2);
 }
 
 .clinical-brief-title,
@@ -7609,7 +7562,7 @@ textarea:focus-visible {
 
 .clinical-brief-head {
   background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  border-bottom: 1px solid var(--ui-border-subtle);
+  border-bottom: 1px solid var(--p-border);
 }
 
 .clinical-brief-grid {
@@ -7655,7 +7608,7 @@ textarea:focus-visible {
 .cell-copy:focus-visible,
 .quick-prescribing-copy-card:focus-visible,
 .cv-copy:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--accent, var(--cc-primary)) 42%, #ffffff);
+  outline: 2px solid color-mix(in srgb, var(--accent, var(--p-primary-2)) 42%, #ffffff);
   outline-offset: 2px;
 }
 
@@ -7710,7 +7663,7 @@ textarea:focus-visible {
 #quickPrescribingContent,
 #userGuideContent,
 #compareView.open {
-  border-color: var(--ui-border-soft);
+  border-color: var(--p-border-strong);
 }
 
 /* Palette And Search */
@@ -8182,8 +8135,8 @@ body,
 #main {
   background:
     radial-gradient(circle at 50% -12%, rgba(255, 255, 255, 0.92) 0, rgba(255, 255, 255, 0) 36rem),
-    linear-gradient(180deg, var(--premium-bg-2) 0%, var(--premium-bg) 100%);
-  color: var(--premium-ink);
+    linear-gradient(180deg, var(--p-surface-raised) 0%, var(--p-bg-raised) 100%);
+  color: var(--p-text);
 }
 
 #content-wrapper {
@@ -8236,12 +8189,12 @@ body,
 }
 
 .hero-name {
-  color: var(--premium-ink);
+  color: var(--p-text);
   letter-spacing: -0.04em;
 }
 
 .hero-class {
-  color: var(--premium-muted);
+  color: var(--p-muted);
 }
 
 .hero-right > .hero-badge,
@@ -8282,7 +8235,7 @@ body,
 }
 
 .stat-value {
-  color: var(--premium-ink);
+  color: var(--p-text);
   letter-spacing: -0.025em;
 }
 
@@ -8292,10 +8245,10 @@ body,
 .clinical-brief,
 .section,
 .siblings-panel {
-  border-color: var(--premium-rule);
-  border-radius: var(--premium-radius);
+  border-color: var(--p-border);
+  border-radius: var(--p-radius-lg);
   background: rgba(255, 255, 255, 0.96);
-  box-shadow: var(--premium-shadow-card);
+  box-shadow: var(--p-shadow-2);
 }
 
 .sec-type-label {
@@ -8315,7 +8268,7 @@ body,
 
 .clinical-brief-title,
 .section-title {
-  color: var(--premium-ink);
+  color: var(--p-text);
   letter-spacing: -0.012em;
 }
 
@@ -8336,7 +8289,7 @@ body,
 
 .section:hover,
 .clinical-brief:hover {
-  border-color: color-mix(in srgb, var(--sec-acc, var(--accent, #4f46e5)) 24%, var(--premium-rule));
+  border-color: color-mix(in srgb, var(--sec-acc, var(--accent, #4f46e5)) 24%, var(--p-border));
 }
 
 .copy-action::before,
@@ -8403,7 +8356,7 @@ body,
   background:
     linear-gradient(180deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.92) 100%),
     rgba(15, 23, 42, 0.88);
-  box-shadow: var(--premium-shadow-chrome);
+  box-shadow: var(--p-shadow-3);
 }
 
 .mobile-clinical-dock {
@@ -8661,7 +8614,7 @@ body,
   background:
     radial-gradient(circle at 18% -10%, rgba(255, 255, 255, 0.96) 0, rgba(255, 255, 255, 0) 32rem),
     radial-gradient(circle at 88% 2%, rgba(224, 236, 251, 0.78) 0, rgba(224, 236, 251, 0) 26rem),
-    linear-gradient(180deg, #fbfdff 0%, var(--premium-bg) 76%, #e8f0f9 100%);
+    linear-gradient(180deg, #fbfdff 0%, var(--p-bg-raised) 76%, #e8f0f9 100%);
 }
 
 #appBar {
@@ -9351,12 +9304,12 @@ body,
 html,
 body,
 #main {
-  background-color: var(--product-bg);
+  background-color: var(--p-bg);
   background-image:
     radial-gradient(circle at 16% -10%, rgba(255, 255, 255, 0.98) 0, rgba(255, 255, 255, 0) 31rem),
     radial-gradient(circle at 88% 0%, rgba(219, 234, 254, 0.7) 0, rgba(219, 234, 254, 0) 28rem),
-    linear-gradient(180deg, #fbfdff 0%, var(--product-bg) 54%, var(--product-bg-deep) 100%);
-  color: var(--product-ink);
+    linear-gradient(180deg, #fbfdff 0%, var(--p-bg) 54%, var(--p-bg-raised) 100%);
+  color: var(--p-text);
 }
 
 #appBar {
@@ -9374,7 +9327,7 @@ body,
 
 #appBar .appbar-wordmark,
 .appbar-wordmark {
-  color: var(--product-ink);
+  color: var(--p-text);
   font-size: clamp(0.92rem, 1vw, 1rem);
   font-weight: 840;
   letter-spacing: -0.04em;
@@ -9382,7 +9335,7 @@ body,
 
 #currentDrugChip {
   max-width: clamp(7.5rem, 12vw, 10rem);
-  color: var(--product-muted);
+  color: var(--p-muted);
   letter-spacing: -0.018em;
 }
 
@@ -9398,8 +9351,8 @@ body,
 .palette-class-chip,
 .siblings-panel-class-btn,
 .clinical-footer .user-guide-open {
-  border-color: var(--product-rule);
-  background-color: var(--product-surface);
+  border-color: var(--p-border);
+  background-color: var(--p-surface);
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 251, 255, 0.86) 100%);
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   transition:
@@ -9421,7 +9374,7 @@ body,
 .clinical-footer .user-guide-open:hover,
 .siblings-panel-class-btn:hover {
   transform: translateY(-1px);
-  border-color: color-mix(in srgb, var(--accent, #2563eb) 30%, var(--product-rule));
+  border-color: color-mix(in srgb, var(--accent, #2563eb) 30%, var(--p-border));
   background-image: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--accent, #2563eb) 4%, #f8fbff) 100%);
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 25px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
@@ -9445,7 +9398,7 @@ body,
 .sec-nav-chip:focus-visible,
 .mobile-dock-item:focus-visible,
 .clinical-footer .user-guide-open:focus-visible {
-  outline: 3px solid var(--product-focus);
+  outline: 3px solid var(--p-focus);
   outline-offset: 2px;
 }
 
@@ -9482,13 +9435,13 @@ body,
 }
 
 .hero-name {
-  color: var(--product-ink);
+  color: var(--p-text);
   line-height: 0.98;
   letter-spacing: -0.052em;
 }
 
 .hero-class {
-  color: var(--product-muted);
+  color: var(--p-muted);
   font-weight: 630;
   line-height: 1.42;
 }
@@ -9510,7 +9463,7 @@ body,
 
 .sec-nav-chip {
   min-height: 40px;
-  color: var(--product-ink-soft);
+  color: var(--p-text-2);
   font-weight: 760;
 }
 
@@ -9532,14 +9485,14 @@ body,
 }
 
 .stat-value {
-  color: var(--product-ink);
+  color: var(--p-text);
   letter-spacing: -0.02em;
 }
 
 .stat-label,
 .clinical-brief-label,
 .sec-cell-label {
-  color: var(--product-muted-2);
+  color: var(--p-muted-2);
   font-weight: 840;
   letter-spacing: 0.095em;
 }
@@ -9552,10 +9505,10 @@ body,
 .clinical-brief,
 .section,
 .siblings-panel {
-  border-color: var(--product-rule);
-  border-radius: var(--product-radius);
-  background-color: var(--product-surface);
-  box-shadow: var(--product-shadow-card);
+  border-color: var(--p-border);
+  border-radius: var(--p-radius-lg);
+  background-color: var(--p-surface);
+  box-shadow: var(--p-shadow-2);
 }
 
 .clinical-brief-head,
@@ -9570,7 +9523,7 @@ body,
 .clinical-brief-title,
 .section-title,
 .siblings-panel-title {
-  color: var(--product-ink);
+  color: var(--p-text);
   letter-spacing: -0.024em;
 }
 
@@ -9581,7 +9534,7 @@ body,
 
 .clinical-brief-item,
 .sec-cell {
-  border-color: var(--product-rule-soft);
+  border-color: var(--p-border);
   background-color: #ffffff;
 }
 
@@ -9593,7 +9546,7 @@ body,
 
 .clinical-brief-text,
 .sec-cell-value {
-  color: var(--product-ink-soft);
+  color: var(--p-text-2);
   line-height: 1.64;
 }
 
@@ -9660,7 +9613,7 @@ body,
 #quickPrescribingContent,
 #userGuideContent {
   border-color: rgba(203, 213, 225, 0.7);
-  border-radius: var(--product-radius-lg);
+  border-radius: var(--p-radius-lg);
   background-color: rgba(255, 255, 255, 0.99);
   background-image:
     linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(249, 252, 255, 0.97) 100%),
@@ -9678,7 +9631,7 @@ body,
 #palettePanel .palette-search-wrap:focus-within,
 .favourites-search-wrap:focus-within {
   border-color: color-mix(in srgb, var(--accent, #2563eb) 42%, rgba(190, 203, 220, 0.72));
-  box-shadow: 0 0 0 3px var(--product-focus), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  box-shadow: 0 0 0 3px var(--p-focus), inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
 #palettePanel .nav-item,
@@ -9708,7 +9661,7 @@ body,
 }
 
 .clinical-footer-text {
-  color: var(--product-muted);
+  color: var(--p-muted);
 }
 
 .clinical-footer .user-guide-launch-panel {
@@ -10102,7 +10055,7 @@ body,
 body {
   background:
     radial-gradient(circle at 12% 8%, rgba(244, 63, 94, 0.06) 0, transparent 20rem),
-    linear-gradient(180deg, #f8fbff 0%, var(--finish-bg) 100%);
+    linear-gradient(180deg, #f8fbff 0%, var(--p-bg) 100%);
 }
 
 #appBar,
@@ -10114,13 +10067,13 @@ body {
     linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 251, 255, 0.86) 100%),
     #ffffff !important;
   border-color: rgba(190, 203, 220, 0.66) !important;
-  box-shadow: var(--finish-shadow-sm), 0 12px 30px rgba(15, 23, 42, 0.045) !important;
+  box-shadow: var(--p-shadow-1), 0 12px 30px rgba(15, 23, 42, 0.045) !important;
   backdrop-filter: blur(18px) saturate(1.12);
   -webkit-backdrop-filter: blur(18px) saturate(1.12);
 }
 
 #appBar {
-  color: var(--finish-text);
+  color: var(--p-text);
 }
 
 .appbar-wordmark,
@@ -10129,7 +10082,7 @@ body {
 .quick-prescribing-title,
 .favourites-panel-title,
 .user-guide-title {
-  color: var(--finish-text) !important;
+  color: var(--p-text) !important;
   letter-spacing: -0.035em;
 }
 
@@ -10149,18 +10102,18 @@ body {
 .fav-btn,
 .clinical-brief,
 .section {
-  border-color: var(--finish-border) !important;
+  border-color: var(--p-border) !important;
   background:
-    linear-gradient(180deg, var(--finish-surface) 0%, var(--finish-surface-soft) 100%) !important;
-  box-shadow: var(--finish-shadow-sm), var(--finish-shadow-md) !important;
+    linear-gradient(180deg, var(--p-surface) 0%, var(--p-surface-raised) 100%) !important;
+  box-shadow: var(--p-shadow-1), var(--p-shadow-2) !important;
 }
 
 .hero-schedule,
 .hero-compare-btn,
 .fav-btn {
   min-height: 44px;
-  border-radius: var(--finish-radius-sm) !important;
-  box-shadow: var(--finish-shadow-sm), 0 8px 18px rgba(15, 23, 42, 0.045) !important;
+  border-radius: var(--p-radius-md) !important;
+  box-shadow: var(--p-shadow-1), 0 8px 18px rgba(15, 23, 42, 0.045) !important;
 }
 
 .stats-inner,
@@ -10175,7 +10128,7 @@ body {
 .quick-prescribing-row-label,
 .clinical-brief-label,
 .cat-label {
-  color: #7587a0 !important;
+  color: var(--p-muted) !important;
   letter-spacing: 0.13em;
 }
 
@@ -10187,7 +10140,7 @@ body {
 
 .section {
   overflow: hidden;
-  border-radius: var(--finish-radius) !important;
+  border-radius: var(--p-radius-lg) !important;
 }
 
 .section-head {
@@ -10245,7 +10198,7 @@ body {
   border-radius: 18px !important;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.985) 0%, rgba(248, 251, 255, 0.97) 100%) !important;
-  box-shadow: var(--finish-shadow-lg) !important;
+  box-shadow: var(--p-shadow-3) !important;
 }
 
 #quickPrescribingContent,
@@ -10308,7 +10261,7 @@ body {
 .favourites-privacy {
   border-top-color: rgba(203, 213, 225, 0.62) !important;
   background: linear-gradient(180deg, rgba(248, 251, 255, 0.92) 0%, rgba(241, 247, 253, 0.92) 100%) !important;
-  color: var(--finish-muted) !important;
+  color: var(--p-muted) !important;
 }
 
 .favourites-panel-title {
@@ -10407,7 +10360,7 @@ body {
 #paletteList .nav-sub,
 #paletteFooter,
 .favourites-summary {
-  color: var(--finish-muted) !important;
+  color: var(--p-muted) !important;
 }
 
 /* Related medicines: canonical current surface. Earlier sibling-card layers are
@@ -10423,7 +10376,7 @@ body {
   border-color: rgba(190, 203, 220, 0.66);
   border-radius: 16px;
   background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
-  box-shadow: var(--finish-shadow-sm), var(--finish-shadow-md);
+  box-shadow: var(--p-shadow-1), var(--p-shadow-2);
   animation: none;
 }
 
@@ -10456,7 +10409,7 @@ body {
 }
 
 .siblings-panel-title {
-  color: var(--finish-text);
+  color: var(--p-text);
   font-family: var(--font-sans);
   font-size: clamp(0.96rem, 1.35vw, 1.08rem);
   font-weight: 860;
@@ -10582,7 +10535,7 @@ body {
 }
 
 .sibling-card-name {
-  color: var(--product-ink, #07111f);
+  color: var(--p-text);
   font-family: var(--font-sans);
   font-size: 0.96rem;
   font-weight: 820;
@@ -10609,7 +10562,7 @@ body {
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  color: var(--product-muted, #60748e);
+  color: var(--p-muted);
   font-family: var(--font-sans);
   font-size: 0.76rem;
   font-weight: 560;
@@ -10630,7 +10583,7 @@ body {
 .clinical-footer .user-guide-open {
   background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%) !important;
   border-color: rgba(190, 203, 220, 0.76) !important;
-  box-shadow: var(--finish-shadow-sm), 0 10px 24px rgba(15, 23, 42, 0.06) !important;
+  box-shadow: var(--p-shadow-1), 0 10px 24px rgba(15, 23, 42, 0.06) !important;
 }
 
 .mobile-dock-item {
@@ -10877,7 +10830,7 @@ body {
 .clinical-footer .user-guide-open {
   height: 44px !important;
   min-height: 44px !important;
-  box-shadow: var(--finish-shadow-sm), 0 10px 20px rgba(15, 23, 42, 0.055) !important;
+  box-shadow: var(--p-shadow-1), 0 10px 20px rgba(15, 23, 42, 0.055) !important;
 }
 
 @media (min-width: 700px) and (max-width: 900px) {
@@ -11521,8 +11474,8 @@ body {
   }
 
   .user-guide-item-action {
-    width: 34px;
-    min-width: 34px;
+    width: 44px;
+    min-width: 44px;
     min-height: 44px;
     padding: 0;
   }
@@ -11885,7 +11838,7 @@ body {
 }
 
 .quick-prescribing-open:focus-visible {
-  outline: 2px solid var(--cc-focus);
+  outline: 2px solid var(--p-primary-2);
   outline-offset: 2px;
 }
 
@@ -12959,7 +12912,10 @@ body {
   --p-surface-inset: #f3f7fb;
   --p-text: #081426;
   --p-text-2: #34445c;
-  --p-muted: #667891;
+  /* Muted text darkened to clear WCAG AA 4.5:1 on the light surfaces it sits on
+     (white / --p-surface-inset). Previous #667891 measured ~4.0:1 and failed axe
+     color-contrast on .cat-label, .chip-count, #ppMatchCount, .cv-stat-label. */
+  --p-muted: #5b6981;
   --p-muted-2: #8da0b7;
   --p-border: rgba(15, 23, 42, 0.08);
   --p-border-strong: rgba(15, 23, 42, 0.16);
@@ -12997,48 +12953,39 @@ body {
   --muted: var(--p-muted);
   --rule: var(--p-border);
   --rule-soft: var(--p-border);
-  --finish-bg: var(--p-bg);
-  --finish-surface: var(--p-surface);
-  --finish-surface-soft: var(--p-surface-raised);
-  --finish-text: var(--p-text);
-  --finish-muted: var(--p-muted);
-  --finish-border: var(--p-border);
-  --finish-shadow-sm: var(--p-shadow-1);
-  --finish-shadow-md: var(--p-shadow-2);
-  --finish-shadow-lg: var(--p-shadow-3);
-  --finish-radius: var(--p-radius-lg);
-  --finish-radius-sm: var(--p-radius-md);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --p-bg: #070b12;
-    --p-bg-raised: #0a101a;
-    --p-surface: #0d1420;
-    --p-surface-raised: #121b2a;
-    --p-surface-inset: #0a101a;
-    --p-text: #f6f8fb;
-    --p-text-2: #c8d3e2;
-    --p-muted: #8fa2ba;
-    --p-muted-2: #667891;
-    --p-border: rgba(226, 232, 240, 0.1);
-    --p-border-strong: rgba(226, 232, 240, 0.18);
-    --p-primary: #7db0ff;
-    --p-primary-2: #4f8df7;
-    --p-primary-soft: rgba(79, 141, 247, 0.16);
-    --p-success: #6ee7b7;
-    --p-success-bg: rgba(4, 120, 87, 0.18);
-    --p-warning: #fbbf24;
-    --p-warning-bg: rgba(180, 83, 9, 0.18);
-    --p-danger: #fb7185;
-    --p-danger-bg: rgba(190, 18, 60, 0.18);
-    --p-info: #7dd3fc;
-    --p-info-bg: rgba(3, 105, 161, 0.18);
-    --p-shadow-1: 0 1px 0 rgba(255, 255, 255, 0.04);
-    --p-shadow-2: 0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 42px rgba(0, 0, 0, 0.38);
-    --p-shadow-3: 0 24px 80px rgba(0, 0, 0, 0.58);
-    --p-focus: rgba(125, 176, 255, 0.24);
-  }
+/* Dark theme tokens. Applied via [data-theme="dark"] on <html>, which the
+   pre-paint script in the shell sets from the saved choice (cg_theme) or, for
+   "system", from prefers-color-scheme. This makes the manual toggle and the OS
+   preference share one code path. */
+:root[data-theme="dark"] {
+  --p-bg: #070b12;
+  --p-bg-raised: #0a101a;
+  --p-surface: #0d1420;
+  --p-surface-raised: #121b2a;
+  --p-surface-inset: #0a101a;
+  --p-text: #f6f8fb;
+  --p-text-2: #c8d3e2;
+  --p-muted: #8fa2ba;
+  --p-muted-2: #667891;
+  --p-border: rgba(226, 232, 240, 0.1);
+  --p-border-strong: rgba(226, 232, 240, 0.18);
+  --p-primary: #7db0ff;
+  --p-primary-2: #4f8df7;
+  --p-primary-soft: rgba(79, 141, 247, 0.16);
+  --p-success: #6ee7b7;
+  --p-success-bg: rgba(4, 120, 87, 0.18);
+  --p-warning: #fbbf24;
+  --p-warning-bg: rgba(180, 83, 9, 0.18);
+  --p-danger: #fb7185;
+  --p-danger-bg: rgba(190, 18, 60, 0.18);
+  --p-info: #7dd3fc;
+  --p-info-bg: rgba(3, 105, 161, 0.18);
+  --p-shadow-1: 0 1px 0 rgba(255, 255, 255, 0.04);
+  --p-shadow-2: 0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 42px rgba(0, 0, 0, 0.38);
+  --p-shadow-3: 0 24px 80px rgba(0, 0, 0, 0.58);
+  --p-focus: rgba(125, 176, 255, 0.24);
 }
 
 html,
@@ -13128,6 +13075,7 @@ button:active,
 #favouritesBtn,
 #patientBtn,
 #paletteBtn,
+#themeToggleBtn,
 .hero-right > .hero-badge,
 .hero-right > .hero-schedule,
 .hero-right > .hero-compare-btn,
@@ -13149,6 +13097,7 @@ button:active,
 #favouritesBtn:hover,
 #patientBtn:hover,
 #paletteBtn:hover,
+#themeToggleBtn:hover,
 .hero-right > .hero-compare-btn:hover,
 .hero-right > .fav-btn:hover,
 .palette-chip:hover,
@@ -13180,6 +13129,38 @@ button:active,
   color: var(--p-warning) !important;
   border-color: color-mix(in srgb, var(--p-warning) 24%, transparent) !important;
   font-variant-numeric: tabular-nums;
+}
+
+/* A "0" count chip is visual noise on the default (no-favourites) state — the
+   button keeps its text/aria-label, but the badge only appears once there is at
+   least one favourite (the JS toggles .has-favourites). */
+#favouritesBtn:not(.has-favourites) #favouritesBtnCount,
+#favouritesBtn:not(.has-favourites) .favourites-count {
+  display: none !important;
+}
+
+/* Theme toggle: icon-only app-bar chip; the active icon is chosen by the
+   data-theme-choice attribute the controller sets on <html>. */
+#themeToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 44px;
+  padding: 0 !important;
+  color: var(--p-text-2) !important;
+}
+#themeToggleBtn:hover {
+  color: var(--p-text) !important;
+}
+#themeToggleBtn .theme-ic {
+  display: none;
+}
+:root[data-theme-choice="light"] #themeToggleBtn .theme-ic-light,
+:root[data-theme-choice="dark"] #themeToggleBtn .theme-ic-dark,
+:root[data-theme-choice="system"] #themeToggleBtn .theme-ic-system,
+:root:not([data-theme-choice]) #themeToggleBtn .theme-ic-system {
+  display: block;
 }
 
 #main {
@@ -13996,11 +13977,17 @@ button:active,
 }
 
 @media print {
-  :root {
+  :root,
+  :root[data-theme="dark"] {
     --p-bg: #ffffff;
     --p-surface: #ffffff;
+    --p-surface-raised: #ffffff;
+    --p-surface-inset: #ffffff;
     --p-text: #000000;
+    --p-text-2: #000000;
+    --p-muted: #333333;
     --p-border: #cccccc;
+    color-scheme: light;
   }
 }
 
@@ -14167,4 +14154,465 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
     width: 14px !important;
     height: 14px !important;
   }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   DARK THEME PARITY — completion of the 2026 canonical layer
+   Earlier layers carried only light values for the legacy token families, the 13
+   section accents, the risk-level badges, and several hardcoded-white content
+   surfaces. This block finishes dark coverage. It is scoped to
+   :root[data-theme="dark"] (set by the shell's pre-paint script from the saved
+   theme or the system preference), so the light rendering — and the
+   computed-style baseline — is unchanged. Component overrides use CSS nesting
+   (&) so the whole block stays one source of truth. Scoped to @media screen so
+   the dark surfaces/inks never bleed into print — printing falls back to the
+   light cascade plus the print resets below (the token reset neutralises the
+   dark token block for print as well).
+══════════════════════════════════════════════════════════════════════════════ */
+@media screen {
+:root[data-theme="dark"] {
+  /* Section accents: lift the foreground to a readable pastel on dark and keep
+     the rule/border as a low-alpha version of it. */
+  --summary-acc: #a5b4fc; --summary-rule: color-mix(in srgb, #a5b4fc 26%, transparent);
+  --form-acc: #5eead4;    --form-rule: color-mix(in srgb, #5eead4 26%, transparent);
+  --ind-acc: #d8b4fe;     --ind-rule: color-mix(in srgb, #d8b4fe 26%, transparent);
+  --evid-acc: #67e8f9;    --evid-rule: color-mix(in srgb, #67e8f9 24%, transparent);
+  --risk-acc: #fdba74;    --risk-rule: color-mix(in srgb, #fdba74 28%, transparent);
+  --contra-acc: #fda4af;  --contra-rule: color-mix(in srgb, #fda4af 28%, transparent);
+  --inter-acc: #fde047;   --inter-rule: color-mix(in srgb, #fde047 26%, transparent);
+  --mon-acc: #86efac;     --mon-rule: color-mix(in srgb, #86efac 26%, transparent);
+  --pearl-acc: #f0abfc;   --pearl-rule: color-mix(in srgb, #f0abfc 26%, transparent);
+  --spec-acc: #7dd3fc;    --spec-rule: color-mix(in srgb, #7dd3fc 26%, transparent);
+  --sel-acc: #bef264;     --sel-rule: color-mix(in srgb, #bef264 26%, transparent);
+  --comp-acc: #f9a8d4;    --comp-rule: color-mix(in srgb, #f9a8d4 26%, transparent);
+  --safe-acc: #fca5a5;    --safe-rule: color-mix(in srgb, #fca5a5 26%, transparent);
+  --dose-acc: #93c5fd;    --dose-rule: color-mix(in srgb, #93c5fd 26%, transparent);
+  --src-acc: #cbd5e1;     --src-rule: color-mix(in srgb, #cbd5e1 22%, transparent);
+
+  /* Risk-level badges: translucent dark fills with light, legible text. */
+  --rc-bg: rgba(244, 63, 94, 0.18);   --rc-fg: #fda4af; --rc-b: rgba(251, 113, 133, 0.42);
+  --rp-bg: rgba(217, 38, 169, 0.18);  --rp-fg: #f9a8d4; --rp-b: rgba(244, 114, 182, 0.4);
+  --rh-bg: rgba(180, 83, 9, 0.2);     --rh-fg: #fdba74; --rh-b: rgba(251, 146, 60, 0.4);
+  --rm-bg: rgba(161, 98, 7, 0.2);     --rm-fg: #fde047; --rm-b: rgba(250, 204, 21, 0.38);
+  --rl-bg: rgba(22, 101, 52, 0.2);    --rl-fg: #86efac; --rl-b: rgba(74, 222, 128, 0.38);
+  --rn-bg: rgba(37, 99, 235, 0.2);    --rn-fg: #93c5fd; --rn-b: rgba(96, 165, 250, 0.4);
+  --rd-bg: rgba(100, 116, 139, 0.18); --rd-fg: #cbd5e1; --rd-b: rgba(148, 163, 184, 0.36);
+
+  /* Selection highlight tuned for dark. */
+  --accent-wash: color-mix(in srgb, var(--accent, var(--p-primary-2)) 16%, transparent);
+
+  /* The base html,body rule pins color-scheme: light, which forced native
+     button/input/select/checkbox chrome (and scrollbars) to render white on
+     dark regardless of the authored background. Opt into the dark scheme so
+     native controls render dark across every overlay at once. `color-scheme`
+     is set on the root AND re-applied to body, because the base rule pins it
+     explicitly on body — and body's value (inherited by the controls and
+     scrollbars under it) would otherwise keep them in the light scheme. */
+  color-scheme: dark;
+  & body {
+    color-scheme: dark;
+  }
+
+  /* Hardcoded-light content surfaces → dark. */
+  & .clinical-brief,
+  & .clinical-brief-head,
+  & .clinical-brief-item {
+    background: var(--p-surface) !important;
+    color: var(--p-text) !important;
+    border-color: var(--p-border) !important;
+  }
+  & .clinical-brief-item {
+    background: var(--p-surface-raised) !important;
+  }
+  & .clinical-brief-item:hover {
+    background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 12%, var(--p-surface-raised)) !important;
+  }
+  & .clinical-brief .clinical-brief-label,
+  & .clinical-brief-label {
+    background-color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 16%, transparent) !important;
+    background-image: none !important;
+    border-color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 30%, var(--p-border-strong)) !important;
+    color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 50%, var(--p-text)) !important;
+  }
+  & .sec-cell-value {
+    background: transparent !important;
+    color: var(--p-text) !important;
+  }
+  & .sec-cell {
+    box-shadow: none !important;
+  }
+
+  /* Drug-detail CONTENT surfaces. Later light "FINAL" layers hardcoded
+     white/near-white gradient fills for the stats card, section cards, section
+     heads, sub-label bands, warn rows, the clinical-brief grid, indication
+     tags, the related-medicines class badge, the quick-prescribing launcher
+     and the footer guide button — overriding the original token-based
+     (var(--surface)) backgrounds. The dark block never re-covered them, so the
+     scrollable content rendered light-on-dark. Restore theme-aware dark
+     surfaces; heads and sub-labels keep a faint section-accent tint. */
+  & .stats-inner {
+    background: var(--p-surface-raised) !important;
+    border-color: var(--p-border) !important;
+  }
+  & .section-body-inner {
+    background: var(--p-surface) !important;
+  }
+  & .clinical-brief-grid {
+    background: transparent !important;
+  }
+  & .section-head,
+  & .section[data-collapsed] .section-head {
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--sec-acc, var(--accent, var(--p-primary-2))) 18%, var(--p-surface-raised)) 0%,
+      var(--p-surface-raised) 100%) !important;
+    border-bottom-color: var(--p-border) !important;
+  }
+  & .section[data-collapsed] .section-head {
+    border-bottom-color: transparent !important;
+  }
+  & .sec-cell-label {
+    background: color-mix(in srgb, var(--sec-acc, var(--accent, var(--p-primary-2))) 18%, transparent) !important;
+    border-bottom-color: color-mix(in srgb, var(--sec-acc, var(--accent, var(--p-primary-2))) 28%, transparent) !important;
+  }
+  & .sec-cell.warn-row {
+    background: linear-gradient(90deg, rgba(244, 63, 94, 0.16) 0%, rgba(244, 63, 94, 0.05) 100%) !important;
+  }
+  & .sec-cell.warn-row .sec-cell-label {
+    background: transparent !important;
+    color: #fda4af !important;
+    border-bottom-color: rgba(251, 113, 133, 0.3) !important;
+  }
+  & .ind-tag {
+    background: color-mix(in srgb, var(--p-primary-2) 18%, transparent) !important;
+    border-color: color-mix(in srgb, var(--p-primary-2) 32%, transparent) !important;
+    color: #bfd4fe !important;
+  }
+  & .siblings-panel-class {
+    background: var(--p-surface-inset) !important;
+    color: #fda4af !important;
+  }
+  & .quick-prescribing-open {
+    background: linear-gradient(180deg, var(--p-surface-raised) 0%, var(--p-surface) 100%) !important;
+    border-color: var(--p-border) !important;
+    color: var(--p-text) !important;
+  }
+  & .clinical-footer .user-guide-open {
+    background: var(--p-surface-raised) !important;
+    border-color: var(--p-border) !important;
+    color: var(--p-text) !important;
+  }
+  & .clinical-footer-title {
+    color: var(--p-text) !important;
+  }
+  & .mobile-fab-action-label,
+  & .mobile-fab-section-label,
+  & .mobile-dock-item-label {
+    color: var(--p-text) !important;
+  }
+
+  /* Overlay child surfaces the earlier dark pass missed: the favourites drawer
+     head/list/tags/remove/privacy, the patient-panel header, the palette
+     footer, the quick-prescribing row labels + safety note, and the user-guide
+     items + note all kept hardcoded light fills, so those overlays rendered
+     light-on-dark below their (already-dark) chrome. */
+  & .favourites-panel-head,
+  & .pp-header {
+    background: linear-gradient(180deg, var(--p-surface-raised) 0%, var(--p-surface) 100%) !important;
+    border-bottom-color: var(--p-border) !important;
+  }
+  & .favourites-list {
+    background: transparent !important;
+  }
+  & .favourite-tag {
+    background: var(--p-surface-inset) !important;
+    border-color: var(--p-border) !important;
+    color: #fda4af !important;
+  }
+  & .favourite-remove {
+    background: color-mix(in srgb, var(--p-warning) 16%, transparent) !important;
+    border-color: color-mix(in srgb, var(--p-warning) 30%, transparent) !important;
+    color: var(--p-warning) !important;
+  }
+  & .favourites-privacy,
+  & .quick-prescribing-safety,
+  & .user-guide-note {
+    background: linear-gradient(180deg, var(--p-surface-raised) 0%, var(--p-surface) 100%) !important;
+    border-top-color: var(--p-border) !important;
+  }
+  & #paletteFooter,
+  & .quick-prescribing-row-label {
+    background: var(--p-surface-inset) !important;
+    border-top-color: var(--p-border) !important;
+    border-bottom-color: var(--p-border) !important;
+  }
+  & .user-guide-item {
+    background: var(--p-surface-raised) !important;
+    border-color: var(--p-border) !important;
+  }
+  /* main added light-theme `#palettePanel`/`#userGuideContent { background:#fff }`
+     and dark-slate `.cat-label`/footer inks with id-scoped `!important`; re-assert
+     the dark surfaces/inks at matching-or-higher specificity so dark survives. */
+  & #palettePanel {
+    background: var(--p-surface) !important;
+    background-image: none !important;
+  }
+  & #userGuidePanel #userGuideContent {
+    background: var(--p-surface) !important;
+    background-image: none !important;
+  }
+  & #paletteList .cat-label,
+  & #palettePanel .cat-label,
+  & .cat-label,
+  & #ppMatchCount,
+  & .pp-match-count,
+  & .cv-stat-label,
+  & #paletteList .nav-source-date,
+  & #paletteFooter,
+  & #paletteFooterCount,
+  & #paletteFooter span {
+    color: var(--p-muted) !important;
+  }
+  & #quickPrescribingHeader {
+    background: linear-gradient(180deg, var(--p-surface-raised) 0%, var(--p-surface) 100%) !important;
+    border-bottom-color: var(--p-border) !important;
+  }
+  /* Text on the surfaces just darkened above must flip from the light-theme
+     dark inks to the dark-theme light inks. */
+  & .quick-prescribing-row-value,
+  & .user-guide-item-title,
+  & .user-guide-status-title,
+  & .user-guide-note strong {
+    color: var(--p-text) !important;
+  }
+  & .quick-prescribing-row-label span,
+  & .user-guide-item-text,
+  & .user-guide-note span,
+  & .source-status-chip-meta,
+  & .cv-drug-sub {
+    color: var(--p-muted) !important;
+  }
+  /* Compare view: semantic hi/warn stat inks were too dark for the dark
+     surface — lift to the dark-parity rose/amber. */
+  & .cv-stat-value.hi {
+    color: #fb7185 !important;
+  }
+  & .cv-stat-value.warn {
+    color: #fbbf24 !important;
+  }
+  & .sibling-card {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    background: var(--p-surface) !important;
+    color: var(--p-text) !important;
+  }
+
+  /* App loading / error / empty screens: the variant icon badges carried only
+     light accents (crimson #be123c, blue #0284c7) whose glyph fell below the
+     3:1 non-text contrast floor on the dark surface. Lift to the dark-parity
+     pastels and give the neutral badge a dark fill. */
+  & .app-state-icon {
+    background: var(--p-surface-raised) !important;
+    border-color: var(--p-border) !important;
+    color: var(--p-muted) !important;
+  }
+  & .app-state--error .app-state-icon {
+    background: rgba(244, 63, 94, 0.18) !important;
+    border-color: rgba(251, 113, 133, 0.42) !important;
+    color: #fda4af !important;
+  }
+  & .app-state--empty .app-state-icon {
+    background: rgba(37, 99, 235, 0.2) !important;
+    border-color: rgba(96, 165, 250, 0.4) !important;
+    color: #7dd3fc !important;
+  }
+
+  /* Command palette + favourites/patient inputs and badges: several later
+     layers set literal whites and light semantic fills here. */
+  & #palettePanel #paletteInput,
+  & #paletteInput,
+  & #favouritesSearch {
+    background: transparent !important;
+    color: var(--p-text) !important;
+  }
+  & .palette-search-wrap,
+  & .favourites-search-wrap {
+    background: var(--p-surface-inset) !important;
+    border-color: var(--p-border-strong) !important;
+  }
+  & .chip-count,
+  & .palette-task-chip .chip-count,
+  & .palette-class-chip .chip-count {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-muted) !important;
+  }
+  & #paletteList .nav-item .nav-name,
+  & #paletteList .nav-name {
+    color: var(--p-text) !important;
+  }
+  & #paletteList .nav-item .nav-sub,
+  & #paletteList .nav-sub,
+  & #paletteList .nav-variant {
+    color: var(--p-muted) !important;
+  }
+  & #paletteList .nav-tag {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-muted) !important;
+    border-color: var(--p-border) !important;
+  }
+  & #paletteList .nav-source-badge {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-text-2) !important;
+    border-color: var(--p-border-strong) !important;
+  }
+  & #paletteList .nav-source-badge.nav-source-reviewed {
+    background: var(--p-success-bg) !important;
+    color: var(--p-success) !important;
+    border-color: color-mix(in srgb, var(--p-success) 30%, transparent) !important;
+  }
+  & #paletteList .nav-source-badge.nav-source-caution {
+    background: var(--p-warning-bg) !important;
+    color: var(--p-warning) !important;
+    border-color: color-mix(in srgb, var(--p-warning) 30%, transparent) !important;
+  }
+  & #paletteList .nav-source-badge.nav-source-missing {
+    background: var(--p-danger-bg) !important;
+    color: var(--p-danger) !important;
+    border-color: color-mix(in srgb, var(--p-danger) 30%, transparent) !important;
+  }
+
+  /* Patient-context + favourites panel controls carry literal-light surfaces.
+     These are native form controls (appearance: auto), so neutralise native
+     theming and id-scope the overrides so authored dark backgrounds always win
+     and paint regardless of the host color-scheme. */
+  & #patientPanel .pp-close,
+  & #patientPanel .pp-sex-btn,
+  & #patientPanel .pp-btn-secondary,
+  & #patientPanel .pp-btn-primary,
+  & #patientPanel .pp-checkbox-row,
+  & #patientPanel input:not([type="checkbox"]):not([type="radio"]),
+  & #patientPanel select,
+  & #patientPanel textarea,
+  & #favouritesPanel .favourites-close,
+  & #favouritesPanel #favouritesSearch {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+  }
+  & #patientPanel .pp-close,
+  & #favouritesPanel .favourites-close {
+    background: transparent !important;
+    color: var(--p-muted) !important;
+    border-color: transparent !important;
+  }
+  & #patientPanel .pp-close:hover,
+  & #favouritesPanel .favourites-close:hover {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-text) !important;
+  }
+  & #favouritesPanel .favourites-toolbar {
+    background: transparent !important;
+  }
+  & #patientPanel input,
+  & #patientPanel select,
+  & #patientPanel textarea {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-text) !important;
+    border-color: var(--p-border-strong) !important;
+  }
+  & #patientPanel .pp-sex-btn,
+  & #patientPanel .pp-btn-secondary,
+  & #patientPanel .pp-checkbox-row {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-text-2) !important;
+    border-color: var(--p-border) !important;
+  }
+  & #patientPanel .pp-sex-btn.active {
+    background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 20%, var(--p-surface)) !important;
+    color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 72%, var(--p-text)) !important;
+    border-color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 40%, var(--p-border-strong)) !important;
+  }
+  & #favouritesPanel .favourites-empty-icon {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-muted) !important;
+  }
+
+  /* Inline clinical badges (dose/route/lab/etc.) use literal light-theme accent
+     text; lighten the text and lift the tint for legibility on dark. Used across
+     section rows, quick prescribing and compare. */
+  & .dose-amt   { color: #93c5fd !important; background-color: rgba(37, 99, 235, 0.2) !important;  border-color: rgba(96, 165, 250, 0.34) !important; }
+  & .dose-max   { color: #fda4af !important; background-color: rgba(244, 63, 94, 0.22) !important; border-color: rgba(251, 113, 133, 0.4) !important; }
+  & .time-badge { color: #6ee7b7 !important; background-color: rgba(16, 185, 129, 0.18) !important; border-color: rgba(52, 211, 153, 0.34) !important; }
+  & .route-badge{ color: #d8b4fe !important; background-color: rgba(168, 85, 247, 0.2) !important;  border-color: rgba(192, 132, 252, 0.34) !important; }
+  & .lab-badge  { color: #67e8f9 !important; background-color: rgba(34, 211, 238, 0.16) !important; border-color: rgba(103, 232, 249, 0.32) !important; }
+  & .mech-badge { color: #fcd34d !important; background-color: rgba(217, 119, 6, 0.2) !important;  border-color: rgba(251, 191, 36, 0.34) !important; }
+  & .pop-badge  { color: #f9a8d4 !important; background-color: rgba(217, 38, 169, 0.2) !important;  border-color: rgba(244, 114, 182, 0.34) !important; }
+
+  /* Source-status chip (decision panel + quick prescribing). */
+  & .source-status-chip {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-text-2) !important;
+    border-color: var(--p-border-strong) !important;
+  }
+
+  /* User guide status strip + numbered index badges. */
+  & #userGuidePanel .user-guide-status-strip {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-text-2) !important;
+    border-color: var(--p-border) !important;
+  }
+  & #userGuidePanel .user-guide-item-index {
+    background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 18%, var(--p-surface-inset)) !important;
+    color: color-mix(in srgb, var(--accent, var(--p-primary-2)) 58%, var(--p-text)) !important;
+  }
+
+  /* Mobile clinical dock menu/sheet items + order numbers. */
+  & .mobile-dock-item,
+  & .mobile-fab-section {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    background: var(--p-surface-inset) !important;
+    color: var(--p-text-2) !important;
+    border-color: var(--p-border) !important;
+  }
+  & .mobile-fab-order-num {
+    background: color-mix(in srgb, var(--accent, var(--p-primary-2)) 16%, var(--p-surface)) !important;
+    color: var(--p-text) !important;
+  }
+
+  /* Compare view surfaces: summary cards, stat grids, section cells, tags and
+     diff badges carried literal light fills. */
+  & #compareView .cv-summary-item,
+  & #compareView .cv-stats-grid,
+  & #compareView .cv-section-cells,
+  & #compareView .cv-table-wrap,
+  & #compareView .cv-section-row {
+    background: var(--p-surface) !important;
+    color: var(--p-text) !important;
+    border-color: var(--p-border) !important;
+  }
+  & #compareView .cv-drug-tag,
+  & #compareView .cv-diff-badge {
+    background: var(--p-surface-inset) !important;
+    color: var(--p-text-2) !important;
+    border-color: var(--p-border-strong) !important;
+  }
+  & #compareView .cv-stat-value.num-worst {
+    color: #fda4af !important;
+    background: rgba(244, 63, 94, 0.18) !important;
+  }
+  & #compareView .cv-stat-value.num-best {
+    color: #6ee7b7 !important;
+    background: rgba(16, 185, 129, 0.16) !important;
+  }
+
+  /* The preflight-compat block forces these to opaque white to satisfy
+     expectStickyReadable; keep them opaque, but as a dark surface. */
+  & .sticky-header.scrolled .hero,
+  & .section-nav-wrap,
+  & .section-nav-wrap.scrolled,
+  & #stickyHeader.sticky-header.scrolled .hero {
+    background: var(--p-surface) !important;
+    background-color: var(--p-surface) !important;
+    background-image: none !important;
+  }
+}
 }

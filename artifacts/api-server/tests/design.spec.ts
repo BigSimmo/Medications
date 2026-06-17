@@ -741,6 +741,30 @@ test('user guide remains viewport-contained on mobile and desktop widths', async
     await loadDrug(page);
     await page.locator('[data-action="open-user-guide"]').click();
     await expect(page.locator('#userGuidePanel')).toHaveAttribute('aria-hidden', 'false');
+    // The guide enters with a transform transition — a scale-in when centred, and
+    // a slide-up from translateY(104%) when it renders as a bottom sheet (<=768px).
+    // Sample the resting layout, not a transition frame: wait until it stops moving.
+    await page.locator('#userGuideContent').evaluate(
+      (el) =>
+        new Promise<void>((resolve) => {
+          let last = Number.NaN;
+          let stableFrames = 0;
+          const tick = () => {
+            const top = el.getBoundingClientRect().top;
+            if (Math.abs(top - last) < 0.5) {
+              if (++stableFrames >= 3) {
+                resolve();
+                return;
+              }
+            } else {
+              stableFrames = 0;
+            }
+            last = top;
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }),
+    );
     const fit = await page.locator('#userGuideContent').evaluate((el) => {
       const rect = el.getBoundingClientRect();
       return {
@@ -2158,7 +2182,7 @@ test('premium clinical workspace tokens and component surfaces are applied', asy
 
   const audit = await page.evaluate(() => {
     const root = getComputedStyle(document.documentElement);
-    const tokenNames = ['--cc-bg', '--cc-surface', '--cc-text', '--cc-primary', '--cc-danger', '--cc-focus'];
+    const tokenNames = ['--p-bg', '--p-surface', '--p-text', '--p-primary', '--p-danger', '--p-focus'];
     const tokens = Object.fromEntries(tokenNames.map((name) => [name, root.getPropertyValue(name).trim()]));
     const surfaceSelectors = [
       '.quick-prescribing-open',

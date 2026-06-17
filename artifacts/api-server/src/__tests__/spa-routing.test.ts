@@ -99,11 +99,12 @@ describe("SPA shell routing under the /api base path", () => {
     expect(html.status).toBe(200);
     expect(html.headers["cache-control"]).toContain("no-cache");
 
-    const assetUrls = [...html.text.matchAll(/\b(?:href|src)="([^"]*\/api\/static\/(?:drug-guide\.css|drug-guide\.js)[^"]*)"/g)].map(
+    const assetUrls = [...html.text.matchAll(/\b(?:href|src)="([^"]*\/api\/static\/(?:theme-init\.js|drug-guide\.css|drug-guide\.js)[^"]*)"/g)].map(
       ([, url]) => url,
     );
 
     expect(assetUrls).toEqual([
+      `/api/static/theme-init.js?v=${expectedStaticAssetVersion("theme-init.js")}`,
       `/api/static/drug-guide.css?v=${expectedStaticAssetVersion("drug-guide.css")}`,
       `/api/static/drug-guide.js?v=${expectedStaticAssetVersion("drug-guide.js")}`,
     ]);

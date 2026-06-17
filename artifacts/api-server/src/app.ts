@@ -106,7 +106,7 @@ function escapeRegExp(value: string): string {
 
 function renderSpaShell(): string {
   let html = readFileSync(resolveSpaShellPath(), "utf8");
-  for (const assetName of ["drug-guide.css", "drug-guide.js"]) {
+  for (const assetName of ["theme-init.js", "drug-guide.css", "drug-guide.js"]) {
     const assetUrl = `/api/static/${assetName}`;
     const versionedAssetUrl = `${assetUrl}?v=${staticAssetVersion(assetName)}`;
     html = html.replace(new RegExp(`${escapeRegExp(assetUrl)}(?:\\?v=[^"]*)?`, "g"), versionedAssetUrl);

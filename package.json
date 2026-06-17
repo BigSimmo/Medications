@@ -115,6 +115,13 @@
     "check:verification-worktree": "node ./scripts/check-verification-worktree.cjs"
   },
   "private": true,
+  "overrides": {
+    "form-data": "^4.0.6",
+    "vite": "^8.0.16",
+    "orval": {
+      "js-yaml": "4.2.0"
+    }
+  },
   "devDependencies": {
     "prettier": "^3.8.4",
     "typescript": "~6.0.3"
