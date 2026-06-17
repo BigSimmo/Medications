@@ -12,6 +12,9 @@ const EXPECTED_CSS_HREF = "/api/static/drug-guide.css";
 const EXPECTED_CORE_JS_SRC = "/api/static/drug-guide-core.js";
 const EXPECTED_PROVENANCE_JS_SRC = "/api/static/drug-guide-provenance.js";
 const EXPECTED_JS_SRC = "/api/static/drug-guide.js";
+// Pre-paint theme controller loaded in <head> before the stylesheet (sets
+// data-theme to avoid a flash); a legitimate external bootstrap, not foreign.
+const EXPECTED_THEME_INIT_SRC = "/api/static/theme-init.js";
 
 let exitCode = 0;
 
@@ -183,7 +186,11 @@ const allScriptSrcs = [...html.matchAll(/<script[^>]+src=["']([^"']+)["'][^>]*>/
   (m) => m[1]
 );
 const foreignScriptSrcs = allScriptSrcs.filter(
-  (src) => !src.includes(EXPECTED_JS_SRC) && !src.includes(EXPECTED_CORE_JS_SRC) && !src.includes(EXPECTED_PROVENANCE_JS_SRC)
+  (src) =>
+    !src.includes(EXPECTED_JS_SRC) &&
+    !src.includes(EXPECTED_CORE_JS_SRC) &&
+    !src.includes(EXPECTED_PROVENANCE_JS_SRC) &&
+    !src.includes(EXPECTED_THEME_INIT_SRC)
 );
 if (foreignScriptSrcs.length > 0) {
   fail(

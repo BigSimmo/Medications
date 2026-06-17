@@ -15,9 +15,12 @@
   var KEY = "cg_theme";
   var root = document.documentElement;
   // In-memory fallback for contexts where localStorage is blocked/throws (e.g.
-  // private mode, sandboxed iframes). Without it, readChoice() would always
-  // report "system" after a write fails, so the toggle could never leave system.
+  // private mode, sandboxed iframes, quota). Without it, readChoice() would
+  // report the stale persisted value after a write fails, so the toggle could
+  // not leave the previous choice. Once a write fails, storage is treated as
+  // unreliable and the in-memory choice wins.
   var memChoice = null;
+  var storageBroken = false;
 
   function systemDark() {
     return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
@@ -26,11 +29,14 @@
     return v === "light" || v === "dark" || v === "system";
   }
   function readChoice() {
+    // After a failed write the persisted value is stale — prefer the in-memory
+    // choice the user actually selected this session.
+    if (storageBroken && memChoice) return memChoice;
     try {
       var v = localStorage.getItem(KEY);
       if (valid(v)) return v;
     } catch (e) {
-      /* storage unavailable; fall back to the in-memory choice. */
+      storageBroken = true;
     }
     return memChoice || "system";
   }
@@ -40,6 +46,7 @@
       localStorage.setItem(KEY, next);
     } catch (e) {
       /* storage unavailable; the in-memory choice carries this session. */
+      storageBroken = true;
     }
   }
   function resolve(choice) {
