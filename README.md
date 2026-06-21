@@ -105,16 +105,25 @@ Use this `app:run` flow for Codex requests such as “run”, “show me”, “
 
 `npm run dev` is the conventional alias for the guarded local fixture app. `npm run dev:safe` remains available and runs the same guard sequence explicitly.
 
+Runtime readiness endpoints:
+
+- `GET /api/healthz`
+- `GET /api/readyz`
+- `GET /api/livez`
+- `GET /api/metrics`
+
 If a stale wrong local dev server is occupying the project port, stop only a clearly local dev process and restart this project with:
 
 ```powershell
 npm run dev:safe:stop-wrong
 ```
 
-The live API server requires PostgreSQL via `DATABASE_URL` and an explicit `ADMIN_API_KEY`.
+The live API server requires PostgreSQL via `DATABASE_URL`. `ADMIN_API_KEY` controls write access:
+set it for mutable environments; omit it for read-only operation.
 
 ```powershell
 $env:DATABASE_URL = "postgresql://postgres:postgres@localhost:5432/clinical_drug_guide"
+# Optional for read-only mode
 $env:ADMIN_API_KEY = "replace-with-a-local-secret"
 pnpm --filter @workspace/api-server run dev
 ```
@@ -197,6 +206,7 @@ npm run db:restore -- -DumpPath "<path-to-backup.sql>" -ConfirmRestore
 
 ```powershell
 npm run assert:project
+npm run publish:readiness
 npm run setup:root-lock
 npm run verify:ci
 npm run check:env
@@ -224,6 +234,8 @@ node .\scripts\run-local-checks.mjs design-bugs
 node .\scripts\run-local-checks.mjs all-drugs
 pnpm --filter @workspace/api-server run test:unit
 ```
+
+See `docs/production-readiness.md` for the staged publish gate and operational rationale.
 
 ## Review Export
 
