@@ -42,6 +42,24 @@ function Require-DatabaseUrl {
   }
 }
 
+function Get-DatabaseHost {
+  try {
+    return ([System.Uri]$env:DATABASE_URL.Trim()).Host.ToLowerInvariant().Trim("[", "]")
+  } catch {
+    throw "DATABASE_URL must be a valid connection URL."
+  }
+}
+
+function Assert-DatabaseUrlAllowed {
+  $hostName = Get-DatabaseHost
+  $localHosts = @("localhost", "127.0.0.1", "::1", "host.docker.internal", "db")
+  if ($AllowRemote -or $localHosts -contains $hostName) {
+    return
+  }
+
+  throw "Refusing to touch non-local database `"$hostName`". Use a local DATABASE_URL, or pass -AllowRemote only after explicit approval."
+}
+
 $ProjectRoot = Get-ProjectRoot
 Set-Location $ProjectRoot
 
@@ -51,6 +69,7 @@ if (Test-Path -LiteralPath $AssertProject) {
 }
 
 Require-DatabaseUrl
+Assert-DatabaseUrlAllowed
 
 $Node = Resolve-Node
 $Tsx = Join-Path $ProjectRoot "scripts\node_modules\tsx\dist\cli.mjs"

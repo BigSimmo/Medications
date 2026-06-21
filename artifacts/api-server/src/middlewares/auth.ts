@@ -1,6 +1,14 @@
 import type { Request, Response, NextFunction } from "express";
 import { timingSafeEqual } from "node:crypto";
 
+export function getAdminApiKey(): string {
+  return process.env["ADMIN_API_KEY"]?.trim() ?? "";
+}
+
+export function isAdminApiKeyConfigured(): boolean {
+  return getAdminApiKey().length > 0;
+}
+
 function safeCompare(a: string, b: string): boolean {
   const aBuf = Buffer.from(a);
   const bBuf = Buffer.from(b);
@@ -16,7 +24,7 @@ export function requireApiKey(req: Request, res: Response, next: NextFunction): 
   }
 
   const token = authHeader.slice("Bearer ".length).trim();
-  const storedKey = process.env["ADMIN_API_KEY"]?.trim() ?? "";
+  const storedKey = getAdminApiKey();
   if (!storedKey || !token) {
     res.status(401).json({ error: "Unauthorized: invalid API key" });
     return;

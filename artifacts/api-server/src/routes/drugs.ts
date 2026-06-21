@@ -1,4 +1,11 @@
-import { Router, type IRouter, type RequestHandler, type Response } from "express";
+import {
+  Router,
+  type IRouter,
+  type NextFunction,
+  type Request,
+  type RequestHandler,
+  type Response,
+} from "express";
 
 import { requireApiKey } from "../middlewares/auth";
 import { sendValidatedError, sendValidatedJson, validateRequest } from "../middlewares/validation";
@@ -17,16 +24,33 @@ import {
   type DrugNumericIdParams,
   type DrugUpdateRequest,
 } from "../contracts/drugs.js";
-import {
-  createDrug,
-  deleteDrugById,
-  getDrugByIdentifier,
-  getDrugCategories,
-  getDrugList,
-  updateDrug,
-} from "../services/drugs.js";
 
 const router: IRouter = Router();
+type DrugService = typeof import("../services/drugs.js");
+
+let drugServicePromise: Promise<DrugService> | null = null;
+
+function serviceUnavailableError(error: unknown): Error & {
+  statusCode: number;
+  publicMessage: string;
+} {
+  const unavailable = new Error("Drug database service is unavailable.");
+  unavailable.cause = error;
+  return Object.assign(unavailable, {
+    statusCode: 503,
+    publicMessage: "Drug database service is unavailable",
+  });
+}
+
+async function getDrugService(): Promise<DrugService> {
+  try {
+    drugServicePromise ??= import("../services/drugs.js");
+    return await drugServicePromise;
+  } catch (error) {
+    drugServicePromise = null;
+    throw serviceUnavailableError(error);
+  }
+}
 
 function setListCacheHeaders(res: Response): void {
   res.set("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
@@ -51,76 +75,56 @@ const rejectMalformedNumericPrefixId: RequestHandler = (req, res, next) => {
   next();
 };
 
-router.get("/drugs", async (req, res) => {
-  try {
-    const index = await getDrugList();
-    setListCacheHeaders(res);
-    res.set("Deprecation", "true");
-    res.set("Link", '</api/drugs/categories>; rel="successor-version"');
-    sendValidatedJson(res, getDrugsResponseSchema, index);
-  } catch (err) {
-    req.log.error(err, "Failed to fetch drug index");
-    if (!res.headersSent) {
-      sendValidatedError(res, apiErrorResponseSchema, { error: "Failed to fetch drug index" }, 500);
-    }
-  }
-});
+function asyncRoute(handler: (req: Request, res: Response) => Promise<void>): RequestHandler {
+  return (req: Request, res: Response, next: NextFunction) => {
+    void Promise.resolve(handler(req, res)).catch(next);
+  };
+}
 
-router.get("/drugs/categories", async (req, res) => {
-  try {
-    const index = await getDrugCategories();
-    setListCacheHeaders(res);
-    sendValidatedJson(res, getDrugCategoriesResponseSchema, index);
-  } catch (err) {
-    req.log.error(err, "Failed to fetch drug categories");
-    if (!res.headersSent) {
-      sendValidatedError(res, apiErrorResponseSchema, { error: "Failed to fetch drug categories" }, 500);
-    }
-  }
-});
+router.get("/drugs", asyncRoute(async (_req, res) => {
+  const { getDrugList } = await getDrugService();
+  const index = await getDrugList();
+  setListCacheHeaders(res);
+  res.set("Deprecation", "true");
+  res.set("Link", '</api/drugs/categories>; rel="successor-version"');
+  sendValidatedJson(res, getDrugsResponseSchema, index);
+}));
+
+router.get("/drugs/categories", asyncRoute(async (_req, res) => {
+  const { getDrugCategories } = await getDrugService();
+  const index = await getDrugCategories();
+  setListCacheHeaders(res);
+  sendValidatedJson(res, getDrugCategoriesResponseSchema, index);
+}));
 
 router.get(
   "/drugs/:id",
   validateRequest("params", drugIdParamsSchema),
-  async (req, res) => {
+  asyncRoute(async (req, res) => {
     const { id } = req.params as DrugIdParams;
-
-    try {
-      const drug = await getDrugByIdentifier(id);
-      if (!drug) {
-        sendValidatedError(res, apiErrorResponseSchema, { error: "Drug not found" }, 404);
-        return;
-      }
-
-      setDrugCacheHeaders(res, drug.id);
-      sendValidatedJson(res, getDrugResponseSchema, drug);
-    } catch (err) {
-      req.log.error(err, "Failed to fetch drug by id");
-      if (!res.headersSent) {
-        sendValidatedError(res, apiErrorResponseSchema, { error: "Failed to fetch drug" }, 500);
-      }
+    const { getDrugByIdentifier } = await getDrugService();
+    const drug = await getDrugByIdentifier(id);
+    if (!drug) {
+      sendValidatedError(res, apiErrorResponseSchema, { error: "Drug not found" }, 404);
+      return;
     }
-  },
+
+    setDrugCacheHeaders(res, drug.id);
+    sendValidatedJson(res, getDrugResponseSchema, drug);
+  }),
 );
 
 router.post(
   "/drugs",
   requireApiKey,
   validateRequest("body", drugCreateSchema),
-  async (req, res) => {
+  asyncRoute(async (req, res) => {
     const body = req.body as DrugCreateRequest;
-
-    try {
-      const created = await createDrug(body);
-      res.set("Cache-Tag", `drug-${created.id}`);
-      sendValidatedJson(res, drugWriteResultSchema, created, 201);
-    } catch (err) {
-      req.log.error(err, "Failed to create drug");
-      if (!res.headersSent) {
-        sendValidatedError(res, apiErrorResponseSchema, { error: "Failed to create drug" }, 500);
-      }
-    }
-  },
+    const { createDrug } = await getDrugService();
+    const created = await createDrug(body);
+    res.set("Cache-Tag", `drug-${created.id}`);
+    sendValidatedJson(res, drugWriteResultSchema, created, 201);
+  }),
 );
 
 router.put(
@@ -130,27 +134,21 @@ router.put(
   rejectMalformedNumericPrefixId,
   validateRequest("params", numericDrugIdParamsSchema),
   validateRequest("body", drugUpdateSchema),
-  async (req, res) => {
+  asyncRoute(async (req, res) => {
     const { id } = req.params as DrugNumericIdParams;
     const drugId = Number.parseInt(id, 10);
     const body = req.body as DrugUpdateRequest;
 
-    try {
-      const updated = await updateDrug(drugId, body);
-      if (!updated) {
-        sendValidatedError(res, apiErrorResponseSchema, { error: "Drug not found" }, 404);
-        return;
-      }
-
-      setDrugCacheHeaders(res, drugId);
-      sendValidatedJson(res, drugWriteResultSchema, updated);
-    } catch (err) {
-      req.log.error(err, "Failed to update drug");
-      if (!res.headersSent) {
-        sendValidatedError(res, apiErrorResponseSchema, { error: "Failed to update drug" }, 500);
-      }
+    const { updateDrug } = await getDrugService();
+    const updated = await updateDrug(drugId, body);
+    if (!updated) {
+      sendValidatedError(res, apiErrorResponseSchema, { error: "Drug not found" }, 404);
+      return;
     }
-  },
+
+    setDrugCacheHeaders(res, drugId);
+    sendValidatedJson(res, drugWriteResultSchema, updated);
+  }),
 );
 
 router.delete(
@@ -159,26 +157,19 @@ router.delete(
   validateRequest("params", drugIdParamsSchema),
   rejectMalformedNumericPrefixId,
   validateRequest("params", numericDrugIdParamsSchema),
-  async (req, res) => {
+  asyncRoute(async (req, res) => {
     const { id } = req.params as DrugNumericIdParams;
     const drugId = Number.parseInt(id, 10);
-
-    try {
-      const deleted = await deleteDrugById(drugId);
-      if (!deleted) {
-        sendValidatedError(res, apiErrorResponseSchema, { error: "Drug not found" }, 404);
-        return;
-      }
-
-      setDrugCacheHeaders(res, drugId);
-      res.status(204).send();
-    } catch (err) {
-      req.log.error(err, "Failed to delete drug");
-      if (!res.headersSent) {
-        sendValidatedError(res, apiErrorResponseSchema, { error: "Failed to delete drug" }, 500);
-      }
+    const { deleteDrugById } = await getDrugService();
+    const deleted = await deleteDrugById(drugId);
+    if (!deleted) {
+      sendValidatedError(res, apiErrorResponseSchema, { error: "Drug not found" }, 404);
+      return;
     }
-  },
+
+    setDrugCacheHeaders(res, drugId);
+    res.status(204).send();
+  }),
 );
 
 export default router;

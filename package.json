@@ -106,6 +106,7 @@
     "verify:ci": "node ./scripts/verify-ci.mjs",
     "verify:ci:wait": "node ./scripts/verify-ci.mjs",
     "doctor": "node scripts/project-doctor.cjs",
+    "publish:readiness": "node ./scripts/publish-readiness.mjs",
     "predev": "node scripts/assert-project-identity.cjs && node scripts/check-dev-server-ownership.cjs && node scripts/check-cross-project-refs.cjs",
     "prebuild": "node scripts/assert-project-identity.cjs && node scripts/check-cross-project-refs.cjs",
     "pretest": "node scripts/assert-project-identity.cjs && node scripts/check-cross-project-refs.cjs",

@@ -8,8 +8,8 @@
     "./schema": "./src/schema/index.ts"
   },
   "scripts": {
-    "push": "pnpm dlx drizzle-kit@0.31.10 push --config ./drizzle.config.ts",
-    "push-force": "pnpm dlx drizzle-kit@0.31.10 push --force --config ./drizzle.config.ts"
+    "push": "pnpm exec drizzle-kit push --config ./drizzle.config.ts",
+    "push-force": "pnpm exec drizzle-kit push --force --config ./drizzle.config.ts"
   },
   "dependencies": {
     "drizzle-orm": "^0.45.2",
@@ -18,6 +18,7 @@
   },
   "devDependencies": {
     "@types/node": "^25.9.3",
-    "@types/pg": "^8.20.0"
+    "@types/pg": "^8.20.0",
+    "drizzle-kit": "0.31.10"
   }
 }
