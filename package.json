@@ -65,6 +65,7 @@
     "patient-context:audit": "pnpm --filter @workspace/scripts run patient-context:audit",
     "patient-context:apply": "pnpm --filter @workspace/scripts run patient-context:apply",
     "security:csp-audit": "pnpm --filter @workspace/scripts run security:csp-audit",
+    "db:ensure-schema": "pnpm --filter @workspace/scripts run ensure-db-schema",
     "db:sync-local": "pnpm --filter @workspace/scripts run sync-local-db",
     "design:audit": "pnpm --filter @workspace/scripts run design:audit",
     "design:bugs": "pnpm --filter @workspace/api-server run test:layout-bugs",
@@ -116,6 +117,9 @@
     "check:verification-worktree": "node ./scripts/check-verification-worktree.cjs"
   },
   "private": true,
+  "dependencies": {
+    "zod": "4.4.3"
+  },
   "overrides": {
     "form-data": "^4.0.6",
     "vite": "^8.0.16",
