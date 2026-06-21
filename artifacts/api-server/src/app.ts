@@ -1,4 +1,10 @@
-import express, { type Express } from "express";
+import express, {
+  type ErrorRequestHandler,
+  type Express,
+  type NextFunction,
+  type Request,
+  type Response,
+} from "express";
 import cors from "cors";
 import helmet from "helmet";
 import compression from "compression";
@@ -7,6 +13,7 @@ import pinoHttp from "pino-http";
 import router from "./routes";
 import { logger } from "./lib/logger";
 import { getAllowedOrigins, isCorsOriginAllowed } from "./cors-config";
+import { performance } from "node:perf_hooks";
 import path from "path";
 import { fileURLToPath } from "url";
 import { createHash } from "crypto";
@@ -18,6 +25,36 @@ const PROJECT_ID = "medications";
 const DISPLAY_NAME = "Clinical Drug Guide — WA Health";
 const PACKAGE_NAME = "medications";
 const isProduction = process.env["NODE_ENV"] === "production";
+const APP_ENV = process.env["NODE_ENV"] ?? "development";
+const requestMetrics = {
+  startedAt: new Date().toISOString(),
+  requests: {
+    total: 0,
+    active: 0,
+    byMethod: {} as Record<string, number>,
+  },
+  responses: {
+    total: 0,
+    byStatus: {} as Record<string, number>,
+    byPath: {} as Record<string, number>,
+    errors: {
+      total: 0,
+      lastAt: null as string | null,
+    },
+    totalDurationMs: 0,
+  },
+  lastRequestAt: null as string | null,
+  lastResponseAt: null as string | null,
+  adminApiKeyConfigured: Boolean(process.env["ADMIN_API_KEY"]?.trim()),
+};
+
+function incrementCounter(target: Record<string, number>, key: string): void {
+  target[key] = (target[key] ?? 0) + 1;
+}
+
+function registerPathHit(req: Request): void {
+  incrementCounter(requestMetrics.responses.byPath, `${req.method} ${req.path}`);
+}
 
 const app: Express = express();
 
@@ -140,6 +177,31 @@ app.use(
 app.use(express.json({ limit: "50kb" }));
 app.use(express.urlencoded({ extended: true, limit: "50kb" }));
 
+app.use((req: Request, _res: Response, next: NextFunction) => {
+  requestMetrics.requests.total += 1;
+  requestMetrics.requests.active += 1;
+  requestMetrics.requests.byMethod[req.method] = (requestMetrics.requests.byMethod[req.method] ?? 0) + 1;
+  requestMetrics.lastRequestAt = new Date().toISOString();
+  registerPathHit(req);
+
+  const start = performance.now();
+  let completed = false;
+  const finalize = () => {
+    if (completed) return;
+    completed = true;
+
+    requestMetrics.requests.active = Math.max(0, requestMetrics.requests.active - 1);
+    requestMetrics.responses.total += 1;
+    requestMetrics.responses.totalDurationMs += Math.round(performance.now() - start);
+    requestMetrics.lastResponseAt = new Date().toISOString();
+    incrementCounter(requestMetrics.responses.byStatus, String(_res.statusCode));
+  };
+
+  _res.on("finish", finalize);
+  _res.on("close", finalize);
+  next();
+});
+
 app.get("/__app-identity.json", (_req, res) => {
   res.json({
     projectId: PROJECT_ID,
@@ -184,6 +246,53 @@ const requestTimeout = (_req: express.Request, res: express.Response, next: expr
   next();
 };
 
+// Metrics are considered part of the API contract, so use the same API guard path.
+// Production still enforces rate limiting; this keeps monitoring predictable under load.
+app.get("/api/metrics", apiRateLimiter, requestTimeout, (_req, res) => {
+  const requestCountByMethod = Object.entries(requestMetrics.requests.byMethod).map(([method, count]) => ({
+    method,
+    count,
+  }));
+
+  const responsesByStatus = Object.entries(requestMetrics.responses.byStatus).map(([status, count]) => ({
+    status,
+    count,
+  }));
+
+  const responsesByPath = Object.entries(requestMetrics.responses.byPath).map(([path, count]) => ({
+    path,
+    count,
+  }));
+
+  res.set("Cache-Control", "no-store");
+  res.json({
+    startedAt: requestMetrics.startedAt,
+    uptimeMs: Date.now() - Date.parse(requestMetrics.startedAt),
+    requests: {
+      total: requestMetrics.requests.total,
+      active: requestMetrics.requests.active,
+      byMethod: requestCountByMethod,
+    },
+    responses: {
+      total: requestMetrics.responses.total,
+      byStatus: responsesByStatus,
+      byPath: responsesByPath,
+      averageDurationMs: requestMetrics.responses.total > 0
+        ? Math.round(requestMetrics.responses.totalDurationMs / requestMetrics.responses.total)
+        : 0,
+      errors: {
+        total: requestMetrics.responses.errors.total,
+        lastAt: requestMetrics.responses.errors.lastAt,
+      },
+    },
+    lastRequestAt: requestMetrics.lastRequestAt,
+    lastResponseAt: requestMetrics.lastResponseAt,
+    adminApiKeyConfigured: requestMetrics.adminApiKeyConfigured,
+    environment: APP_ENV,
+    nodeVersion: process.version,
+  });
+});
+
 app.use("/api", apiRateLimiter, requestTimeout, router);
 
 // Serve static assets with long-lived cache headers (ETags handle revalidation)
@@ -206,6 +315,42 @@ app.get(["/api", "/api/"], sendSpaShell);
 app.use("/api", (_req, res) => {
   res.status(404).json({ error: "Not found" });
 });
+
+const apiErrorHandler: ErrorRequestHandler = (err: unknown, req, res, next: NextFunction) => {
+  requestMetrics.responses.errors.total += 1;
+  requestMetrics.responses.errors.lastAt = new Date().toISOString();
+
+  if (res.headersSent) {
+    next(err);
+    return;
+  }
+
+  logger.error({ err, method: req.method, path: req.path }, "Unhandled API error");
+
+  const errorRecord = err as {
+    statusCode?: unknown;
+    status?: unknown;
+    publicMessage?: unknown;
+  };
+  const statusCandidate = Number(errorRecord.statusCode ?? errorRecord.status);
+  const statusCode = Number.isInteger(statusCandidate) && statusCandidate >= 400 && statusCandidate <= 599
+    ? statusCandidate
+    : 500;
+  const publicMessage = typeof errorRecord.publicMessage === "string" && errorRecord.publicMessage.trim()
+    ? errorRecord.publicMessage
+    : statusCode === 500
+      ? "Internal server error"
+      : "Request failed";
+
+  res.set("Cache-Control", "no-store");
+  if (req.headers["accept"]?.toString().includes("html")) {
+    res.status(statusCode).send(publicMessage);
+  } else {
+    res.status(statusCode).json({ error: publicMessage });
+  }
+};
+
+app.use(apiErrorHandler);
 
 // Serve the Clinical Drug Guide SPA — catch-all for any non-API path.
 // (Reachable in dev via direct localhost; production traffic always arrives

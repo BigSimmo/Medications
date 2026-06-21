@@ -1,6 +1,6 @@
 import app from "./app";
 import { logger } from "./lib/logger";
-import { pool } from "@workspace/db";
+import { isAdminApiKeyConfigured, getAdminApiKey } from "./middlewares/auth.js";
 
 const rawPort = process.env["PORT"];
 
@@ -16,11 +16,15 @@ if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
 }
 
-if (!process.env["ADMIN_API_KEY"]) {
+if (!isAdminApiKeyConfigured()) {
   logger.error(
-    "ADMIN_API_KEY environment variable is not set — write endpoints (PUT, DELETE) will reject all requests. Set the secret and restart.",
+    "ADMIN_API_KEY environment variable is not set; read-only mode is active. All write endpoints require ADMIN_API_KEY to enable writes.",
   );
-  process.exit(1);
+} else {
+  logger.info(
+    { adminApiKeyPreview: `...${getAdminApiKey().slice(-4)}` },
+    "ADMIN_API_KEY is set; write endpoints are enabled.",
+  );
 }
 
 const server = app.listen(port, (err) => {
@@ -45,15 +49,15 @@ function shutdown(signal: string): void {
   timer.unref();
 
   server.close(() => {
-    pool
-      .end()
+    import("@workspace/db")
+      .then(({ pool }) => pool.end())
       .then(() => {
         logger.info("Graceful shutdown complete");
         process.exit(0);
       })
       .catch((err: unknown) => {
-        logger.error({ err }, "Error draining database pool");
-        process.exit(1);
+        logger.warn({ err }, "Database pool was unavailable during shutdown");
+        process.exit(0);
       });
   });
 }

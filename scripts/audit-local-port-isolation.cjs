@@ -35,6 +35,7 @@ const sourceExtensions = new Set([".cjs", ".html", ".js", ".json", ".mjs", ".ps1
 const docExtensions = new Set([".md", ".markdown"]);
 const sensitiveRuntimeFilePattern =
   /(^|\/)(package\.json|vite\.config\.[cm]?[jt]s|next\.config\.[cm]?[jt]s|astro\.config\.[cm]?[jt]s|svelte\.config\.[cm]?[jt]s|playwright.*\.config\.ts|cypress\.config\.[cm]?[jt]s|docker-compose.*\.ya?ml|Dockerfile|scripts\/.*|artifacts\/api-server\/src\/.*|artifacts\/api-server\/tests\/.*)$/i;
+const inactiveSiblingPattern = /(?:^|[-_.])(backup|archive|quarantine)(?:[-_.]|$)|[-_.]worktree[-_.]backup$/i;
 
 function normalizePath(value) {
   const resolved = path.resolve(String(value || ""));
@@ -107,7 +108,7 @@ function siblingConfigSignatures() {
   ];
   const signatures = [];
   for (const entry of fs.readdirSync(parent, { withFileTypes: true })) {
-    if (!entry.isDirectory() || entry.name === path.basename(root)) continue;
+    if (!entry.isDirectory() || entry.name === path.basename(root) || inactiveSiblingPattern.test(entry.name)) continue;
     const candidate = path.join(parent, entry.name);
     const packagePath = path.join(candidate, "package.json");
     const identityPath = path.join(candidate, ".project-identity.json");
@@ -511,7 +512,7 @@ function auditSiblingProjects() {
   const siblingSummaries = [];
 
   for (const entry of fs.readdirSync(parent, { withFileTypes: true })) {
-    if (!entry.isDirectory() || entry.name === currentName) continue;
+    if (!entry.isDirectory() || entry.name === currentName || inactiveSiblingPattern.test(entry.name)) continue;
     const candidate = path.join(parent, entry.name);
     const packageText = readCandidateFile(candidate, "package.json");
     const identityText = readCandidateFile(candidate, ".project-identity.json");

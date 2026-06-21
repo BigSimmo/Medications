@@ -403,6 +403,22 @@ function auditMaintenanceScriptSafety(): void {
   if (requireFile(syncRemote) && !text(syncRemote).includes("assert-project-boundary.ps1")) {
     fail(syncRemote, "Remote database sync must assert the repository boundary before touching DATABASE_URL.");
   }
+  if (requireFile(syncRemote)) {
+    const syncRemoteBody = text(syncRemote);
+    const guardDefinition = syncRemoteBody.indexOf("function Assert-DatabaseUrlAllowed");
+    const guardCall = syncRemoteBody.indexOf(
+      "Assert-DatabaseUrlAllowed",
+      guardDefinition + "function Assert-DatabaseUrlAllowed".length,
+    );
+    const schemaMigration = syncRemoteBody.indexOf("& $Node $Tsx $SchemaScript");
+    if (guardCall === -1 || schemaMigration === -1 || guardCall > schemaMigration) {
+      fail(syncRemote, "Remote database sync must validate DATABASE_URL before running schema migrations.");
+    }
+  }
+  const syncLocal = resolve(ROOT, "scripts/src/sync-local-db-from-snapshot.ts");
+  if (requireFile(syncLocal) && !text(syncLocal).includes("assertDatabaseUrlIsLocalUnlessAllowed")) {
+    fail(syncLocal, "Snapshot DB sync must fail closed for every non-local DATABASE_URL unless --allow-remote is supplied.");
+  }
   if (requireFile(codexGuard) && !text(codexGuard).includes("Trusted GitHub Actions checkout detected")) {
     fail(codexGuard, "Codex project guard must allow trusted GitHub Actions checkouts without requiring the ignored local root lock.");
   }

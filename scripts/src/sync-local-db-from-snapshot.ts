@@ -2,12 +2,13 @@
  * Guarded local database refresh from scripts/src/drugs-snapshot.json.
  *
  * Default mode is dry-run. Use --write to refresh a local database.
- * Obvious hosted/remote URLs are refused unless --allow-remote is supplied.
+ * Non-local URLs are refused unless --allow-remote is supplied.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { drugCreateSchema } from "../../artifacts/api-server/src/drug-schema.js";
+import { assertDatabaseUrlIsLocalUnlessAllowed } from "./db-url-safety.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -59,26 +60,7 @@ type Db = typeof import("@workspace/db")["db"];
 type Schema = typeof import("@workspace/db/schema");
 
 function assertDatabaseUrlIsAllowed(): void {
-  const raw = process.env.DATABASE_URL;
-  if (!raw) throw new Error("DATABASE_URL must be set.");
-
-  const url = new URL(raw);
-  const host = url.hostname.toLowerCase();
-  const localHosts = new Set(["localhost", "127.0.0.1", "::1", "host.docker.internal"]);
-  const looksHosted =
-    host.includes("railway") ||
-    host.includes("rlwy.net") ||
-    host.includes("neon.tech") ||
-    host.includes("supabase") ||
-    host.includes("render.com") ||
-    host.includes("amazonaws.com");
-
-  if (!ALLOW_REMOTE && !localHosts.has(host) && looksHosted) {
-    throw new Error(
-      `Refusing to refresh likely hosted database "${host}". ` +
-        "Use a local DATABASE_URL, or pass --allow-remote only after explicit approval.",
-    );
-  }
+  assertDatabaseUrlIsLocalUnlessAllowed(process.env.DATABASE_URL, ALLOW_REMOTE, "refresh");
 }
 
 function validateSnapshot(snapshot: DrugRecord[]): void {
