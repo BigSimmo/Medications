@@ -18,6 +18,7 @@ This is the only active working copy. Do not run Git, app servers, tests, or Cod
 - [Contribution Workflow](#contribution-workflow)
 - [Content Workflow](#content-workflow)
 - [Current Design Source Of Truth](#current-design-source-of-truth)
+- [Railway Deployment](#railway-deployment)
 - [Review Export](#review-export)
 - [GitHub Preparation](#github-preparation)
 
@@ -141,6 +142,10 @@ For a local production-style preview that builds first and then starts the API b
 ```powershell
 npm run preview
 ```
+
+## Railway Deployment
+
+Railway deployment is configured with `railway.toml` and the committed Dockerfile. Use `docs/railway-deployment.md` for required variables, first-run database behavior, and post-deploy checks.
 
 ## Repository And Runtime Guardrails
 
