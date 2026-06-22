@@ -202,10 +202,22 @@ export async function prepareDatabaseForRuntime(): Promise<void> {
   if (!process.env.DATABASE_URL?.trim()) return;
   if (!envEnabled("AUTO_ENSURE_DB_SCHEMA", true)) return;
 
-  const [{ pool, db }, schema] = await Promise.all([import("@workspace/db"), import("@workspace/db/schema")]);
-  await ensureSchema(pool);
+  const [{ pool, db }, schema] = await Promise.all([
+    import("@workspace/db"),
+    import("@workspace/db/schema"),
+  ]);
 
-  if (envEnabled("AUTO_SEED_DRUGS_IF_EMPTY", true)) {
-    await seedSnapshotIfEmpty(pool, db, schema);
+  // Serialize first-run schema/seed so parallel startups don't race and crash on unique constraints.
+  const BOOTSTRAP_LOCK_KEY = 924_112_431;
+
+  await pool.query("SELECT pg_advisory_lock($1)", [BOOTSTRAP_LOCK_KEY]);
+  try {
+    await ensureSchema(pool);
+
+    if (envEnabled("AUTO_SEED_DRUGS_IF_EMPTY", true)) {
+      await seedSnapshotIfEmpty(pool, db, schema);
+    }
+  } finally {
+    await pool.query("SELECT pg_advisory_unlock($1)", [BOOTSTRAP_LOCK_KEY]);
   }
 }
