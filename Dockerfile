@@ -9,7 +9,7 @@ COPY . .
 
 RUN pnpm install --frozen-lockfile --config.dangerously-allow-all-builds=true
 RUN pnpm exec tsc --build --force
-RUN LOCAL_CHECK_TYPECHECK_DONE=1 node scripts/build-workspace.mjs
+RUN pnpm run build:compile
 RUN pnpm prune --prod
 
 FROM node:24-bookworm-slim AS runtime
