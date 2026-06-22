@@ -21,9 +21,9 @@ This repository is now equipped with explicit operational endpoints and startup 
 
 1. Verify runtime behavior endpoints
    - `/__app-identity.json` returns project identity.
-- `/api/healthz` returns healthy status. (API port)
-- `/api/readyz` returns ready status and dependency status. (API port)
-- `/api/metrics` returns request/error counters and runtime metadata. (API port)
+   - `/api/healthz` returns healthy status. (API port)
+   - `/api/readyz` returns ready status and dependency status. (API port)
+   - `/api/metrics` returns request/error counters and runtime metadata. (API port)
 
 2. Validate readiness semantics
    - Healthy DB connection should report `ready` on `/api/readyz`.
@@ -48,6 +48,8 @@ This repository is now equipped with explicit operational endpoints and startup 
   - Includes `npm run verify:ci`.
 
 ## Stage 3 — Human release decision
+
+- For Railway hosting, follow `docs/railway-deployment.md`.
 
 - Confirm admin-write posture:
   - If `ADMIN_API_KEY` is not provided, API starts in read-only mode.

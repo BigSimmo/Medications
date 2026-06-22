@@ -1,4 +1,5 @@
 import app from "./app";
+import { prepareDatabaseForRuntime } from "./lib/database-bootstrap.js";
 import { logger } from "./lib/logger";
 import { isAdminApiKeyConfigured, getAdminApiKey } from "./middlewares/auth.js";
 
@@ -25,6 +26,13 @@ if (!isAdminApiKeyConfigured()) {
     { adminApiKeyPreview: `...${getAdminApiKey().slice(-4)}` },
     "ADMIN_API_KEY is set; write endpoints are enabled.",
   );
+}
+
+try {
+  await prepareDatabaseForRuntime();
+} catch (err) {
+  logger.error({ err }, "Database runtime preparation failed");
+  process.exit(1);
 }
 
 const server = app.listen(port, (err) => {

@@ -118,6 +118,19 @@ function assertBase({ requireRootLock = true, prefix = "identity" } = {}) {
   const cwd = process.cwd();
   if (!fs.existsSync(cwd)) fail("Current working directory does not exist.", [cwd], prefix);
   if (!pathIsInside(cwd, repoRoot)) fail("Current directory is not inside the verified project root.", ["Expected root: " + repoRoot, "Current: " + cwd], prefix);
+  if (process.env.CI === "true" && !fs.existsSync(path.join(repoRoot, ".git"))) {
+    info("CI build environment detected without .git directory; skipping Git root validation.", prefix);
+    const identity = loadIdentity();
+    const pkg = loadPackage();
+    const pm = detectPackageManager(repoRoot);
+    const framework = detectFramework(repoRoot, pkg);
+    if (pkg.name !== identity.packageName) fail("Package name does not match .project-identity.json.", ["Expected: " + identity.packageName, "Actual: " + pkg.name], prefix);
+    if (identity.expectedPackageManager && pm !== identity.expectedPackageManager) fail("Package manager does not match .project-identity.json.", ["Expected: " + identity.expectedPackageManager, "Actual: " + pm], prefix);
+    if (identity.expectedFramework && framework !== identity.expectedFramework) fail("Framework does not match .project-identity.json.", ["Expected: " + identity.expectedFramework, "Actual: " + framework], prefix);
+    if (identity.expectedSourceRoot && identity.expectedSourceRoot !== ".") fail("Unsupported expectedSourceRoot.", ["Configured: " + identity.expectedSourceRoot], prefix);
+    if (identity.allowMonorepo === false && hasWorkspaceConfig(repoRoot, pkg)) fail("Workspace config exists but allowMonorepo=false.", [], prefix);
+    return { identity, pkg, pm, framework, origin: "", gitRoot: "" };
+  }
   const gitRoot = runGit(["rev-parse", "--show-toplevel"], repoRoot);
   if (!gitRoot) fail("Git root could not be resolved.", [repoRoot], prefix);
   if (!samePath(gitRoot, repoRoot)) fail("Script root is not the Git root.", ["Script root: " + repoRoot, "Git root: " + gitRoot], prefix);

@@ -9,7 +9,7 @@ COPY . .
 
 RUN pnpm install --frozen-lockfile --config.dangerously-allow-all-builds=true
 RUN pnpm exec tsc --build --force
-RUN pnpm run build
+RUN pnpm run build:compile
 RUN pnpm prune --prod
 
 FROM node:24-bookworm-slim AS runtime
@@ -23,6 +23,7 @@ COPY --from=build /app/pnpm-workspace.yaml ./pnpm-workspace.yaml
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/artifacts/api-server ./artifacts/api-server
 COPY --from=build /app/lib ./lib
+COPY --from=build /app/scripts/src/drugs-snapshot.json ./scripts/src/drugs-snapshot.json
 
 EXPOSE 8080
 
