@@ -23,6 +23,7 @@ vi.mock("@workspace/db/schema", () => ({
   drugStats: {},
   drugSections: {},
   drugQuick: {},
+  schemaStatements: ["CREATE TABLE test (id int);", "CREATE INDEX idx_test_id ON test(id);"],
 }));
 
 // drug-schema is dynamically imported inside readSnapshot; mock it here.

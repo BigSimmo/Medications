@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 import type { db as Db } from "@workspace/db";
 import type * as Schema from "@workspace/db/schema";
-import { schemaStatements } from "@workspace/db/schema-statements";
+import { schemaStatements } from "@workspace/db/schema";
 
 type DbClient = typeof Db;
 type DbSchema = typeof Schema;

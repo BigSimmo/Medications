@@ -1,5 +1,5 @@
 import { pool } from "../../lib/db/src/index.js";
-import { schemaStatements } from "../../lib/db/src/schema-statements.js";
+import { schemaStatements } from "@workspace/db/schema";
 
 for (const statement of schemaStatements) {
   await pool.query(statement);
