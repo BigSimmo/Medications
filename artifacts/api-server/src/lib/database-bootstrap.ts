@@ -110,13 +110,45 @@ function snapshotPathCandidates(): string[] {
   ];
 }
 
-function readSnapshot(): DrugRecord[] {
+async function readSnapshot(): Promise<DrugRecord[]> {
   const snapshotPath = snapshotPathCandidates().find((candidate) => existsSync(candidate));
   if (!snapshotPath) {
     throw new Error("Unable to locate scripts/src/drugs-snapshot.json for empty database seeding.");
   }
 
-  return JSON.parse(readFileSync(snapshotPath, "utf8")) as DrugRecord[];
+  const raw = JSON.parse(readFileSync(snapshotPath, "utf8")) as DrugRecord[];
+  const { drugCreateSchema } = await import("../drug-schema.js");
+
+  const failures: string[] = [];
+  for (const drug of raw) {
+    const parsed = drugCreateSchema.safeParse({
+      name: drug.name,
+      class: drug.class,
+      subclass: drug.subclass,
+      category: drug.category,
+      accent: drug.accent,
+      tag: drug.tag,
+      schedule: drug.schedule,
+      stats: drug.stats,
+      sections: drug.sections,
+      quick: drug.quick ?? undefined,
+    });
+    if (!parsed.success) {
+      failures.push(
+        `${drug.slug}: ${parsed.error.issues
+          .map((i) => `${i.path.join(".") || "<root>"} ${i.message}`)
+          .join("; ")}`,
+      );
+    }
+  }
+
+  if (failures.length > 0) {
+    throw new Error(
+      `Snapshot failed API schema validation:\n${failures.slice(0, 20).join("\n")}`,
+    );
+  }
+
+  return raw;
 }
 
 async function ensureSchema(pool: { query: (sql: string, params?: unknown[]) => Promise<unknown> }): Promise<void> {
@@ -134,7 +166,7 @@ async function seedSnapshotIfEmpty(
   const [{ count = "0" } = { count: "0" }] = rows;
   if (Number(count) > 0) return Number(count);
 
-  const snapshot = readSnapshot();
+  const snapshot = await readSnapshot();
   await db.transaction(async (tx) => {
     for (const drug of snapshot) {
       const [inserted] = await tx
