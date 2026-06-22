@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 import type { db as Db } from "@workspace/db";
 import type * as Schema from "@workspace/db/schema";
+import { schemaStatements } from "@workspace/db/schema-statements";
 
 type DbClient = typeof Db;
 type DbSchema = typeof Schema;
@@ -46,54 +47,6 @@ interface DrugRecord {
   sections: DrugSection[];
   quick?: DrugQuickRow[] | null;
 }
-
-const schemaStatements = [
-  `CREATE TABLE IF NOT EXISTS public.drugs (
-    id serial PRIMARY KEY,
-    slug text NOT NULL UNIQUE,
-    name text NOT NULL,
-    class text NOT NULL,
-    subclass text NOT NULL,
-    category text NOT NULL,
-    accent text NOT NULL,
-    tag text NOT NULL,
-    schedule text NOT NULL
-  );`,
-  `CREATE INDEX IF NOT EXISTS drugs_name_idx ON public.drugs (name);`,
-  `CREATE INDEX IF NOT EXISTS drugs_category_idx ON public.drugs (category);`,
-  `CREATE TABLE IF NOT EXISTS public.drug_stats (
-    id serial PRIMARY KEY,
-    drug_id integer NOT NULL REFERENCES public.drugs(id) ON DELETE cascade,
-    label text NOT NULL,
-    value text NOT NULL,
-    cls text NOT NULL DEFAULT '',
-    flag text NOT NULL DEFAULT '',
-    sort_order integer NOT NULL DEFAULT 0
-  );`,
-  `CREATE INDEX IF NOT EXISTS drug_stats_drug_id_idx ON public.drug_stats (drug_id);`,
-  `CREATE TABLE IF NOT EXISTS public.drug_sections (
-    id serial PRIMARY KEY,
-    drug_id integer NOT NULL REFERENCES public.drugs(id) ON DELETE cascade,
-    section_title text NOT NULL,
-    section_type text NOT NULL,
-    section_sort integer NOT NULL DEFAULT 0,
-    row_key text NOT NULL,
-    row_val text NOT NULL,
-    row_tags text[] NOT NULL DEFAULT '{}',
-    row_patient jsonb DEFAULT NULL,
-    row_sort integer NOT NULL DEFAULT 0
-  );`,
-  `CREATE INDEX IF NOT EXISTS drug_sections_drug_id_idx ON public.drug_sections (drug_id);`,
-  `ALTER TABLE public.drug_sections ADD COLUMN IF NOT EXISTS row_patient jsonb;`,
-  `CREATE TABLE IF NOT EXISTS public.drug_quick (
-    id serial PRIMARY KEY,
-    drug_id integer NOT NULL REFERENCES public.drugs(id) ON DELETE cascade,
-    label text NOT NULL,
-    value text NOT NULL,
-    sort_order integer NOT NULL DEFAULT 0
-  );`,
-  `CREATE INDEX IF NOT EXISTS drug_quick_drug_id_idx ON public.drug_quick (drug_id);`,
-];
 
 function envEnabled(name: string, fallback: boolean): boolean {
   const value = process.env[name]?.trim().toLowerCase();
@@ -151,18 +104,18 @@ async function readSnapshot(): Promise<DrugRecord[]> {
   return raw;
 }
 
-async function ensureSchema(pool: { query: (sql: string, params?: unknown[]) => Promise<unknown> }): Promise<void> {
+async function ensureSchema(client: { query: (sql: string, params?: unknown[]) => Promise<unknown> }): Promise<void> {
   for (const statement of schemaStatements) {
-    await pool.query(statement);
+    await client.query(statement);
   }
 }
 
 async function seedSnapshotIfEmpty(
-  pool: { query: (sql: string, params?: unknown[]) => Promise<{ rows: { count: string }[] }> },
+  client: { query: (sql: string, params?: unknown[]) => Promise<{ rows: { count: string }[] }> },
   db: DbClient,
   schema: DbSchema,
 ): Promise<number> {
-  const { rows } = await pool.query("select count(*)::text as count from public.drugs");
+  const { rows } = await client.query("select count(*)::text as count from public.drugs");
   const [{ count = "0" } = { count: "0" }] = rows;
   if (Number(count) > 0) return Number(count);
 
@@ -239,17 +192,24 @@ export async function prepareDatabaseForRuntime(): Promise<void> {
     import("@workspace/db/schema"),
   ]);
 
-  // Serialize first-run schema/seed so parallel startups don't race and crash on unique constraints.
+  // Acquire a dedicated client so that pg_advisory_lock and pg_advisory_unlock
+  // are guaranteed to run on the same session-scoped connection. Using pool.query
+  // can route each call to a different pooled connection, which would cause the
+  // unlock to silently no-op and leak the lock across future pool connections.
   const BOOTSTRAP_LOCK_KEY = 924_112_431;
-
-  await pool.query("SELECT pg_advisory_lock($1)", [BOOTSTRAP_LOCK_KEY]);
+  const client = await pool.connect();
   try {
-    await ensureSchema(pool);
+    await client.query("SELECT pg_advisory_lock($1)", [BOOTSTRAP_LOCK_KEY]);
+    try {
+      await ensureSchema(client);
 
-    if (envEnabled("AUTO_SEED_DRUGS_IF_EMPTY", true)) {
-      await seedSnapshotIfEmpty(pool, db, schema);
+      if (envEnabled("AUTO_SEED_DRUGS_IF_EMPTY", true)) {
+        await seedSnapshotIfEmpty(client, db, schema);
+      }
+    } finally {
+      await client.query("SELECT pg_advisory_unlock($1)", [BOOTSTRAP_LOCK_KEY]);
     }
   } finally {
-    await pool.query("SELECT pg_advisory_unlock($1)", [BOOTSTRAP_LOCK_KEY]);
+    client.release();
   }
 }
