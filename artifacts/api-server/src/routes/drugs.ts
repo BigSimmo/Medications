@@ -7,7 +7,7 @@ import {
   type Response,
 } from "express";
 
-import { isDatabaseBootstrapReadyForRequests } from "../lib/database-bootstrap.js";
+import { getDatabaseBootstrapStatus, isDatabaseBootstrapReadyForRequests } from "../lib/database-bootstrap.js";
 import { requireApiKey } from "../middlewares/auth";
 import { sendValidatedError, sendValidatedJson, validateRequest } from "../middlewares/validation";
 import {
@@ -88,10 +88,15 @@ const requireDatabaseBootstrapReady: RequestHandler = (_req, res, next) => {
     return;
   }
 
+  const bootstrapStatus = getDatabaseBootstrapStatus();
   sendValidatedError(
     res,
     apiErrorResponseSchema,
-    { error: "Drug database service is starting" },
+    {
+      error: bootstrapStatus.status === "failed"
+        ? "Drug database service is unavailable"
+        : "Drug database service is starting",
+    },
     503,
   );
 };

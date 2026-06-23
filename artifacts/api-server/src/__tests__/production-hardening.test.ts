@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import request from "supertest";
 
 const mockGetDatabaseBootstrapStatus = vi.hoisted(() => vi.fn());
@@ -61,6 +61,10 @@ describe("production hardening HTTP behavior", () => {
     mockGetDatabaseBootstrapStatus.mockReturnValue(readyStatus);
     mockIsDatabaseBootstrapReadyForRequests.mockReturnValue(true);
     mockPoolQuery.mockResolvedValue({ rows: [{ ok: 1 }] });
+  });
+
+  afterEach(() => {
+    process.env = originalEnv;
   });
 
   it.each(["pending", "retrying", "failed"] as const)(
@@ -134,6 +138,24 @@ describe("production hardening HTTP behavior", () => {
 
     expect(res.status).toBe(503);
     expect(res.body).toEqual({ error: "Drug database service is starting" });
+  });
+
+  it("returns a stable unavailable message from drug routes after bootstrap fails", async () => {
+    mockGetDatabaseBootstrapStatus.mockReturnValue(
+      bootstrapStatus({
+        status: "failed",
+        attempts: 12,
+        completedAt: null,
+        lastError: "Database bootstrap attempt failed.",
+      }),
+    );
+    mockIsDatabaseBootstrapReadyForRequests.mockReturnValue(false);
+
+    const app = await loadApp();
+    const res = await request(app).get("/api/drugs");
+
+    expect(res.status).toBe(503);
+    expect(res.body).toEqual({ error: "Drug database service is unavailable" });
   });
 
   it("requires an admin bearer token for metrics in production", async () => {
