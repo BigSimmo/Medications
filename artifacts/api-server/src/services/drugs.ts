@@ -24,16 +24,19 @@ import {
 const SLUG_WRITE_ATTEMPTS = 3;
 type DrugResponseRow = GetDrugResponse["sections"][number]["rows"][number];
 
-function stripSectionText(value: unknown): string {
-  return String(value ?? "")
-    .replace(/\*\*(.*?)\*\*/g, "$1")
-    .replace(/!!(.*?)!!/g, "$1")
-    .trim();
+// Normalises whitespace only — preserves **bold** and !!caution!! markers so
+// the API returns faithful data. The renderer applies plainClinicalText() at
+// display time to strip markers for plain-text contexts (search snippets,
+// sibling card subtitles), and parseMarkdown() for rich-text rendering.
+function normalizeSectionText(value: unknown): string {
+  return String(value ?? "").replace(/\s+/g, " ").trim();
 }
 
 function slugify(name: string): string {
   return (
     name
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "") || "drug"
@@ -109,7 +112,7 @@ export async function getDrugCategories(): Promise<DrugCategoriesResponse> {
         continue;
       }
 
-      const stripped = stripSectionText(row.rowVal);
+      const stripped = normalizeSectionText(row.rowVal);
       if (!stripped) continue;
 
       if (row.sectionType === "ind") {

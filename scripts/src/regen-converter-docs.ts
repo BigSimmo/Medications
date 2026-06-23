@@ -23,6 +23,12 @@
  */
 import { readFileSync, writeFileSync, existsSync } from "fs";
 import { resolve } from "path";
+import {
+  STAT_CAP,
+  QUICK_CAP,
+  hexColorRegex,
+  drugCreateSchema,
+} from "../../artifacts/api-server/src/drug-schema.js";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const JS_PATH = resolve(ROOT, "artifacts/api-server/static/drug-guide.js");
@@ -192,58 +198,40 @@ export function parseRenderer(js: string): RendererFacts {
   };
 }
 
-export function parseSchema(ts: string): SchemaFacts {
-  // hex regex
-  const hexMatch = ts.match(/hexColorRegex\s*=\s*\/([^/]+)\//);
-  if (!hexMatch) throw new Error("Could not find hexColorRegex in drugs.ts");
+// ─── Schema field type inference ───────────────────────────────────────────
+// Maps well-known field names to their human-readable type labels used in
+// the converter docs tables. Update this when drugCreateSchema gains new fields.
 
-  // stat cap & quick cap
-  const statCapMatch = ts.match(/stats:\s*z\.array\(statSchema\)\.max\((\d+)/);
-  if (!statCapMatch) throw new Error("Could not find stats max cap in drug-schema.ts");
-  const quickCapMatch = ts.match(/quick:\s*z\.array\(quickSchema\)\.max\((\d+)/);
-  if (!quickCapMatch) throw new Error("Could not find quick max cap in drug-schema.ts");
+function inferSchemaFieldType(name: string): string {
+  if (name === "stats") return "Stat[]";
+  if (name === "sections") return "Section[]";
+  if (name === "quick") return "Quick[]";
+  if (name === "accent") return "string (#hex)";
+  return "string";
+}
 
-  // drugCreateSchema fields
-  const createMatch = ts.match(/drugCreateSchema\s*=\s*z\.object\(\{([\s\S]*?)\n\}\);/);
-  if (!createMatch) throw new Error("Could not find drugCreateSchema in drugs.ts");
-  const body = createMatch[1];
+export function parseSchema(): SchemaFacts {
+  // ── Caps and regex come directly from the exported schema constants ───────
+  // No regex parsing needed — these values are canonical exports from
+  // drug-schema.ts and are guaranteed to match what the server enforces.
+  const statCap = STAT_CAP;
+  const quickCap = QUICK_CAP;
+  const hexRegexSource = hexColorRegex.source;
 
-  // Merge continuation lines (starting with ".") onto the preceding field line so that
-  // multiline chained expressions like `accent: z\n  .string()\n  .regex(...)` are
-  // treated as a single logical line before type-detection.
-  const mergedLines: string[] = [];
-  for (const raw of body.split("\n")) {
-    const trimmed = raw.trim();
-    if (trimmed.startsWith(".") && mergedLines.length > 0) {
-      mergedLines[mergedLines.length - 1] += " " + trimmed;
-    } else {
-      mergedLines.push(raw);
-    }
-  }
+  // ── Field list derived from the actual Zod schema shape ───────────────────
+  // Using Object.entries(drugCreateSchema.shape) avoids regex parsing of
+  // TypeScript source and stays in sync with the real schema automatically.
+  const topLevel: { name: string; required: boolean; type: string }[] = Object.entries(
+    drugCreateSchema.shape,
+  ).map(([name, field]) => {
+    const required = !(field as { isOptional?: () => boolean }).isOptional?.();
+    const type = inferSchemaFieldType(name);
+    return { name, required: required ?? true, type };
+  });
 
-  const topLevel: { name: string; required: boolean; type: string }[] = [];
-  for (const line of mergedLines) {
-    const m = line.match(/^\s*(\w+)\s*:\s*(.+?)(,?\s*)$/);
-    if (!m) continue;
-    const name = m[1];
-    const expr = m[2].replace(/,$/, "").trim();
-    const required = !/\.optional\(\)\s*$/.test(expr);
-    let type = "string";
-    if (expr.startsWith("z.array(statSchema)")) type = "Stat[]";
-    else if (expr.startsWith("z.array(sectionSchema)")) type = "Section[]";
-    else if (expr.startsWith("z.array(quickSchema)")) type = "Quick[]";
-    else if (/z\.string\(\)/.test(expr) && /regex/.test(expr)) type = "string (#hex)";
-    else if (/z\.string\(\)/.test(expr)) type = "string";
-    topLevel.push({ name, required, type });
-  }
-  if (topLevel.length === 0) throw new Error("Failed to parse any fields from drugCreateSchema");
+  if (topLevel.length === 0) throw new Error("Failed to derive any fields from drugCreateSchema");
 
-  return {
-    hexRegexSource: hexMatch[1],
-    statCap: parseInt(statCapMatch[1], 10),
-    quickCap: parseInt(quickCapMatch[1], 10),
-    topLevel,
-  };
+  return { hexRegexSource, statCap, quickCap, topLevel };
 }
 
 // ─── Region content generation ─────────────────────────────────────────────
@@ -447,9 +435,7 @@ function main() {
 
   const DRUG_SCHEMA_TS_PATH = resolve(ROOT, "artifacts/api-server/src/drug-schema.ts");
   const facts = parseRenderer(readFileSync(JS_PATH, "utf8"));
-  const schema = parseSchema(
-    readFileSync(DRUG_SCHEMA_TS_PATH, "utf8") + "\n" + readFileSync(DRUGS_TS_PATH, "utf8"),
-  );
+  const schema = parseSchema();
 
   const targets: { path: string; fmt: Format }[] = [
     { path: PROMPT_PATH, fmt: "txt" },

@@ -9,7 +9,7 @@ const insertedDrug = {
   class: "ACE Inhibitor",
   subclass: "Sub",
   category: "Cardiology",
-  accent: "#abc123",
+  accent: "#2563eb",
   tag: "ACE",
   schedule: "Schedule 4",
 };
@@ -65,7 +65,7 @@ const validDrugBody = {
   class: "ACE Inhibitor",
   subclass: "Subclass A",
   category: "Cardiology",
-  accent: "#abc123",
+  accent: "#2563eb",
   tag: "ACE",
   schedule: "Schedule 4",
 };
@@ -146,6 +146,20 @@ describe("POST /api/drugs — validation", () => {
     expect(res.body.fields.accent).toBeDefined();
     const accentErrors: string[] = res.body.fields.accent;
     expect(accentErrors.some((msg) => msg.toLowerCase().includes("hex"))).toBe(true);
+  });
+
+  it("returns 400 with palette error when accent is a valid hex but not in the renderer palette", async () => {
+    const res = await request(app)
+      .post("/api/drugs")
+      .set("Authorization", "Bearer test-secret")
+      .send({ ...validDrugBody, accent: "#ffffff" });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe("Validation failed");
+    expect(res.body.fields).toBeDefined();
+    expect(res.body.fields.accent).toBeDefined();
+    const accentErrors: string[] = res.body.fields.accent;
+    expect(accentErrors.some((msg) => msg.toLowerCase().includes("palette"))).toBe(true);
   });
 
   it("returns 201 with id, slug, and name when the body is fully valid", async () => {
