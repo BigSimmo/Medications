@@ -263,6 +263,7 @@ describe("drugs service", () => {
         returning,
       })),
     });
+    createTx.select.mockReturnValue(makeQueryChain([]));
     createTx.delete.mockReturnValue({ where: () => makeQueryChain([]) });
 
     mockDb.transaction.mockImplementation(async (callback: (tx: Record<string, unknown>) => Promise<unknown>) =>
@@ -279,7 +280,7 @@ describe("drugs service", () => {
     });
 
     expect(result).toEqual({ id: 99, slug: "lisinopril", name: "Lisinopril" });
-    expect(createTx.select).not.toHaveBeenCalled();
+    expect(createTx.select).toHaveBeenCalledTimes(2);
     expect(createTx.insert).toHaveBeenCalledTimes(2);
   });
 
@@ -292,7 +293,9 @@ describe("drugs service", () => {
     };
 
     mockDb.select.mockReturnValueOnce(makeQueryChain([{ id: 1 }]));
-    updateTx.select.mockReturnValueOnce(makeQueryChain([updated]));
+    updateTx.select
+      .mockReturnValueOnce(makeQueryChain([]))
+      .mockReturnValueOnce(makeQueryChain([updated]));
     updateTx.update.mockReturnValue({
       set: vi.fn(() => ({
         where: vi.fn(() => Promise.resolve()),
