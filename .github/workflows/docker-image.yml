@@ -3,8 +3,21 @@ name: Docker Image CI
 on:
   push:
     branches: [ "main" ]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - docker-compose.yml
+      - deploy/**
+      - .github/workflows/docker-image.yml
   pull_request:
     branches: [ "main" ]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - docker-compose.yml
+      - deploy/**
+      - .github/workflows/docker-image.yml
+  workflow_dispatch:
 
 permissions:
   contents: read
