@@ -856,7 +856,7 @@ Each drug becomes ONE JSON object with this exact shape:
   "class":    <string, pharmacological class, e.g. "Partial mu-opioid agonist">,
   "subclass": <string, brand or sub-descriptor, e.g. "Suboxone Film">,
   "category": <string, therapeutic area, e.g. "Addiction Medicine">,
-  "accent":   <string, hex colour, e.g. "#dc2626">,
+  "accent":   <string, renderer palette hex colour, e.g. "#be123c">,
   "tag":      <string, short uppercase badge, e.g. "OST">,
   "schedule": <string, one of UNSCHEDULED|S2|S3|S4|S5|S6|S7|S8|S9|S10>,
   "stats":    [ { "label": "<2-3 words>", "value": "<short>",
@@ -1324,7 +1324,7 @@ OUTPUT (the JSON object the website renders):
     "class": "Partial mu-opioid agonist + naloxone deterrent",
     "subclass": "Suboxone Film",
     "category": "Addiction Medicine - Opioid Substitution Therapy",
-    "accent": "#dc2626",
+    "accent": "#be123c",
     "tag": "OST",
     "schedule": "S8",
     "stats": [

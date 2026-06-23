@@ -334,10 +334,8 @@ if (!existsSync(PROMPT_PATH) || !existsSync(GUIDE_PATH)) {
 
     const knownHexes = new Set(facts.palette.map((p) => p.hex.toLowerCase()));
     if (facts.addictionAccent) knownHexes.add(facts.addictionAccent.toLowerCase());
-    // Addiction-Medicine accent is documented but not bound to a C_* constant
-    // in the renderer; accept it explicitly. Plus the canonical Zod example
-    // hex used in the schema's validation error message.
-    knownHexes.add("#dc2626");
+    // The canonical Zod example hex used in the schema's validation error
+    // message is not a renderer accent and is allowed in prose.
     knownHexes.add("#aabbcc");
     // Only check hexes that look like accent palette entries (6-digit, listed
     // as JSON-like values or in palette tables — avoid false positives from

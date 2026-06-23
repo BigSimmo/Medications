@@ -452,7 +452,7 @@ D(
   "Partial mu-opioid agonist + naloxone deterrent",          // class
   "Suboxone Film",                                           // subclass
   "Addiction Medicine - Opioid Substitution Therapy",        // category
-  "#dc2626",                                                 // accent
+  "#be123c",                                                 // accent
   "OST",                                                     // tag
   "S8",                                                      // schedule
   [                                                          // stats
