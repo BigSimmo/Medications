@@ -258,7 +258,6 @@ describe("drugs service", () => {
         },
       ]);
 
-    createTx.select.mockReturnValue(makeQueryChain([]));
     createTx.insert.mockReturnValue({
       values: vi.fn(() => ({
         returning,
@@ -280,7 +279,7 @@ describe("drugs service", () => {
     });
 
     expect(result).toEqual({ id: 99, slug: "lisinopril", name: "Lisinopril" });
-    expect(createTx.select).toHaveBeenCalledTimes(2);
+    expect(createTx.select).not.toHaveBeenCalled();
     expect(createTx.insert).toHaveBeenCalledTimes(2);
   });
 
@@ -293,9 +292,7 @@ describe("drugs service", () => {
     };
 
     mockDb.select.mockReturnValueOnce(makeQueryChain([{ id: 1 }]));
-    updateTx.select
-      .mockReturnValueOnce(makeQueryChain([]))
-      .mockReturnValueOnce(makeQueryChain([updated]));
+    updateTx.select.mockReturnValueOnce(makeQueryChain([updated]));
     updateTx.update.mockReturnValue({
       set: vi.fn(() => ({
         where: vi.fn(() => Promise.resolve()),
@@ -313,7 +310,6 @@ describe("drugs service", () => {
 
     const result = await updateDrug(1, { name: "Lisinopril New" });
 
-    expect(eqMock).toHaveBeenCalledWith("drugs.slug", "lisinopril-new");
     expect(result).toEqual({ id: 1, slug: "lisinopril-new", name: "Lisinopril New" });
     expect(updateTx.update).toHaveBeenCalled();
     expect(updateTx.delete).not.toHaveBeenCalled();

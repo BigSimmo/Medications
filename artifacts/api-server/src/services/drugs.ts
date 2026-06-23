@@ -41,12 +41,19 @@ function slugify(name: string): string {
 }
 
 function slugWithSuffix(baseSlug: string): string {
-  return `${baseSlug}-${randomUUID().slice(0, 8)}`;
+  return `${baseSlug}-${randomUUID()}`;
 }
 
 function isUniqueViolation(err: unknown): boolean {
   const record = err as { code?: unknown; cause?: { code?: unknown } };
   return record.code === "23505" || record.cause?.code === "23505";
+}
+
+function slugConflictError(): Error & { statusCode: number; publicMessage: string } {
+  return Object.assign(
+    new Error("Failed to generate a unique slug after retries"),
+    { statusCode: 409, publicMessage: "A drug with this name already exists" },
+  );
 }
 
 const DRUG_LIST_SELECT = {
@@ -201,9 +208,9 @@ export async function getDrugByIdentifier(identifier: string): Promise<GetDrugRe
   >();
 
   for (const row of sectionRows) {
-    const key = `${row.sectionSort}__${row.sectionType}__${row.sectionTitle}`;
-    if (!sectionsMap.has(key)) {
-      sectionsMap.set(key, {
+    const sectionKey = JSON.stringify([row.sectionSort, row.sectionType, row.sectionTitle]);
+    if (!sectionsMap.has(sectionKey)) {
+      sectionsMap.set(sectionKey, {
         title: row.sectionTitle,
         type: row.sectionType,
         sort: row.sectionSort,
@@ -213,7 +220,7 @@ export async function getDrugByIdentifier(identifier: string): Promise<GetDrugRe
 
     const parsedPatient = patientMetadataSchema.safeParse(row.rowPatient);
 
-    sectionsMap.get(key)!.rows.push({
+    sectionsMap.get(sectionKey)!.rows.push({
       key: row.rowKey,
       val: row.rowVal,
       tags: row.rowTags,
@@ -277,23 +284,17 @@ async function fetchSourceReviewMap(
 }
 
 export async function createDrug(payload: DrugCreateRequest): Promise<DrugWriteResult> {
-  const slug = slugify(payload.name);
+  const baseSlug = slugify(payload.name);
 
   for (let attempt = 0; attempt < SLUG_WRITE_ATTEMPTS; attempt++) {
-    const candidateSlug = attempt === 0 ? slug : slugWithSuffix(slug);
+    const slug = attempt === 0 ? baseSlug : slugWithSuffix(baseSlug);
 
     try {
       const inserted = await db.transaction(async (tx) => {
-        const [conflict] = await tx
-          .select({ id: drugs.id })
-          .from(drugs)
-          .where(eq(drugs.slug, candidateSlug));
-        const finalSlug = conflict ? slugWithSuffix(slug) : candidateSlug;
-
         const [drugRecord] = await tx
           .insert(drugs)
           .values({
-            slug: finalSlug,
+            slug,
             name: payload.name,
             class: payload.class,
             subclass: payload.subclass,
@@ -371,7 +372,7 @@ export async function createDrug(payload: DrugCreateRequest): Promise<DrugWriteR
     }
   }
 
-  throw new Error("Failed to create drug after slug retry attempts");
+  throw slugConflictError();
 }
 
 export async function updateDrug(
@@ -409,14 +410,7 @@ export async function updateDrug(
 
         if (payload.name !== undefined) {
           const newSlug = slugify(payload.name);
-          const candidateSlug = attempt === 0 ? newSlug : slugWithSuffix(newSlug);
-          const [conflict] = await tx
-            .select({ id: drugs.id })
-            .from(drugs)
-            .where(eq(drugs.slug, candidateSlug));
-
-          updates.slug =
-            conflict && conflict.id !== id ? slugWithSuffix(newSlug) : candidateSlug;
+          updates.slug = attempt === 0 ? newSlug : slugWithSuffix(newSlug);
         }
 
         if (Object.keys(updates).length > 0) {
