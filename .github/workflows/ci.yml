@@ -56,6 +56,33 @@ jobs:
           LOCAL_CHECK_FORCE_CSS_BASELINE: "1"
         run: npm run final:preflight
 
+      - name: Build Docker image
+        run: docker build -t medications-api:test .
+
+      - name: Smoke Docker image
+        run: |
+          docker run -d --rm --name medications-api-smoke \
+            -e PORT=8080 \
+            -e NODE_ENV=production \
+            -e AUTO_ENSURE_DB_SCHEMA=0 \
+            -e ADMIN_API_KEY=ci-smoke-secret \
+            -p 8080:8080 \
+            medications-api:test
+
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8080/api/healthz; then
+              exit 0
+            fi
+            sleep 1
+          done
+
+          docker logs medications-api-smoke
+          exit 1
+
+      - name: Stop Docker smoke container
+        if: always()
+        run: docker rm -f medications-api-smoke || true
+
       - name: Upload Playwright failure artifacts
         if: failure()
         uses: actions/upload-artifact@v7

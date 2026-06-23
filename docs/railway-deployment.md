@@ -23,6 +23,10 @@ TRUST_PROXY=loopback, linklocal, uniquelocal
 ALLOWED_ORIGINS=https://<railway-domain>,https://<custom-domain-if-used>
 AUTO_ENSURE_DB_SCHEMA=1
 AUTO_SEED_DRUGS_IF_EMPTY=1
+DB_BOOTSTRAP_MAX_ATTEMPTS=12
+DB_BOOTSTRAP_INITIAL_DELAY_MS=1000
+DB_BOOTSTRAP_MAX_DELAY_MS=15000
+PUBLIC_METRICS=0
 ```
 
 Railway provides `PORT`; do not hard-code it.
@@ -31,11 +35,14 @@ Railway provides `PORT`; do not hard-code it.
 
 On startup, when `DATABASE_URL` is set:
 
-1. The API creates the required database tables and indexes if missing.
-2. If the `drugs` table is empty and `AUTO_SEED_DRUGS_IF_EMPTY` is not disabled, the API seeds the canonical snapshot bundled at `scripts/src/drugs-snapshot.json`.
-3. `/api/readyz` returns `200` only after the database dependency is reachable.
+1. The API starts listening immediately so `/api/healthz` can report process liveness.
+2. Database bootstrap runs in the background with retry/backoff.
+3. The API creates the required database tables and indexes if missing.
+4. If the `drugs` table is empty and `AUTO_SEED_DRUGS_IF_EMPTY` is not disabled, the API seeds the canonical snapshot bundled at `scripts/src/drugs-snapshot.json`.
+5. `/api/readyz` returns `503` while bootstrap is pending/retrying/failed, and `200` only after bootstrap is complete and the database dependency is reachable.
 
 Set `AUTO_SEED_DRUGS_IF_EMPTY=0` if restoring a production database from backup and you do not want automatic empty-database seeding.
+Set `AUTO_ENSURE_DB_SCHEMA=0` only when an external migration/release phase creates and maintains the schema.
 
 ## Post-Deploy Checks
 
@@ -43,6 +50,7 @@ After Railway reports the service healthy:
 
 ```powershell
 $env:PUBLISH_READINESS_URL = "https://<railway-domain>"
+$env:PUBLISH_READINESS_ADMIN_API_KEY = "<ADMIN_API_KEY>"
 npm run publish:readiness -- --skip-workspace-audit
 ```
 
@@ -50,11 +58,12 @@ Expected runtime endpoints:
 
 - `/api/healthz` returns `200`.
 - `/api/readyz` returns `200` with `database.status` set to `up`.
-- `/api/metrics` returns `200`.
+- `/api/metrics` returns `200` only with `Authorization: Bearer <ADMIN_API_KEY>` unless `PUBLIC_METRICS=1` is intentionally set.
 - `/api/drugs` returns seeded medication rows.
 
 ## Notes
 
 - Keep `ADMIN_API_KEY` secret. It enables write endpoints.
+- Keep `PUBLIC_METRICS=0` for public deployments unless your monitoring path cannot send the admin bearer token.
 - Use `ALLOWED_ORIGINS` for every Railway/custom browser origin that should call the API.
 - The Docker runtime image includes only app/runtime packages plus the canonical snapshot needed for first-run seeding.

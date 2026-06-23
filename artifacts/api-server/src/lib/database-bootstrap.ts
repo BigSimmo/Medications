@@ -9,6 +9,19 @@ import { schemaStatements } from "@workspace/db/schema";
 type DbClient = typeof Db;
 type DbSchema = typeof Schema;
 
+export type DatabaseBootstrapState = "not-required" | "pending" | "retrying" | "ready" | "failed";
+
+export interface DatabaseBootstrapStatus {
+  status: DatabaseBootstrapState;
+  required: boolean;
+  attempts: number;
+  maxAttempts: number;
+  lastAttemptAt: string | null;
+  nextRetryAt: string | null;
+  completedAt: string | null;
+  lastError: string | null;
+}
+
 interface DrugStat {
   label: string;
   value: string;
@@ -52,6 +65,59 @@ function envEnabled(name: string, fallback: boolean): boolean {
   const value = process.env[name]?.trim().toLowerCase();
   if (!value) return fallback;
   return !["0", "false", "no", "off"].includes(value);
+}
+
+function parsePositiveIntegerEnv(name: string, fallback: number): number {
+  const value = process.env[name]?.trim();
+  if (!value) return fallback;
+  const parsed = Number(value);
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
+}
+
+function databaseBootstrapRequired(): boolean {
+  return Boolean(process.env.DATABASE_URL?.trim()) && envEnabled("AUTO_ENSURE_DB_SCHEMA", true);
+}
+
+function retryConfig() {
+  const maxAttempts = parsePositiveIntegerEnv("DB_BOOTSTRAP_MAX_ATTEMPTS", 12);
+  const initialDelayMs = parsePositiveIntegerEnv("DB_BOOTSTRAP_INITIAL_DELAY_MS", 1_000);
+  const maxDelayMs = parsePositiveIntegerEnv("DB_BOOTSTRAP_MAX_DELAY_MS", 15_000);
+  return { maxAttempts, initialDelayMs, maxDelayMs };
+}
+
+function wait(ms: number): Promise<void> {
+  if (ms <= 0) return Promise.resolve();
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function publicBootstrapError(_error: unknown): string {
+  return "Database bootstrap attempt failed.";
+}
+
+let bootstrapStatus: DatabaseBootstrapStatus = {
+  status: databaseBootstrapRequired() ? "pending" : "not-required",
+  required: databaseBootstrapRequired(),
+  attempts: 0,
+  maxAttempts: retryConfig().maxAttempts,
+  lastAttemptAt: null,
+  nextRetryAt: null,
+  completedAt: null,
+  lastError: null,
+};
+
+function setBootstrapStatus(next: Partial<DatabaseBootstrapStatus>): void {
+  bootstrapStatus = {
+    ...bootstrapStatus,
+    ...next,
+  };
+}
+
+export function getDatabaseBootstrapStatus(): DatabaseBootstrapStatus {
+  return { ...bootstrapStatus };
+}
+
+export function isDatabaseBootstrapReadyForRequests(): boolean {
+  return !bootstrapStatus.required || bootstrapStatus.status === "ready";
 }
 
 function snapshotPathCandidates(): string[] {
@@ -183,10 +249,7 @@ async function seedSnapshotIfEmpty(
   return snapshot.length;
 }
 
-export async function prepareDatabaseForRuntime(): Promise<void> {
-  if (!process.env.DATABASE_URL?.trim()) return;
-  if (!envEnabled("AUTO_ENSURE_DB_SCHEMA", true)) return;
-
+async function prepareDatabaseOnce(): Promise<void> {
   const [{ pool, db }, schema] = await Promise.all([
     import("@workspace/db"),
     import("@workspace/db/schema"),
@@ -212,4 +275,61 @@ export async function prepareDatabaseForRuntime(): Promise<void> {
   } finally {
     client.release();
   }
+}
+
+export async function prepareDatabaseForRuntime(): Promise<void> {
+  const required = databaseBootstrapRequired();
+  const config = retryConfig();
+  setBootstrapStatus({
+    required,
+    maxAttempts: config.maxAttempts,
+    attempts: 0,
+    lastAttemptAt: null,
+    nextRetryAt: null,
+    completedAt: null,
+    lastError: null,
+    status: required ? "pending" : "not-required",
+  });
+
+  if (!required) return;
+
+  let delayMs = config.initialDelayMs;
+  let lastError: unknown;
+
+  for (let attempt = 1; attempt <= config.maxAttempts; attempt++) {
+    setBootstrapStatus({
+      attempts: attempt,
+      lastAttemptAt: new Date().toISOString(),
+      nextRetryAt: null,
+      status: attempt === 1 ? "pending" : "retrying",
+      lastError: attempt === 1 ? null : bootstrapStatus.lastError,
+    });
+
+    try {
+      await prepareDatabaseOnce();
+      setBootstrapStatus({
+        status: "ready",
+        completedAt: new Date().toISOString(),
+        nextRetryAt: null,
+        lastError: null,
+      });
+      return;
+    } catch (error) {
+      lastError = error;
+      const exhausted = attempt >= config.maxAttempts;
+      const nextRetryAt = exhausted ? null : new Date(Date.now() + delayMs).toISOString();
+      setBootstrapStatus({
+        status: exhausted ? "failed" : "retrying",
+        lastError: publicBootstrapError(error),
+        nextRetryAt,
+      });
+
+      if (exhausted) break;
+
+      await wait(delayMs);
+      delayMs = Math.min(delayMs * 2, config.maxDelayMs);
+    }
+  }
+
+  throw lastError instanceof Error ? lastError : new Error("Database bootstrap failed.");
 }

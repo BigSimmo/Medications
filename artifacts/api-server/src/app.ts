@@ -3,6 +3,7 @@ import express, {
   type Express,
   type NextFunction,
   type Request,
+  type RequestHandler,
   type Response,
 } from "express";
 import cors from "cors";
@@ -13,6 +14,7 @@ import pinoHttp from "pino-http";
 import router from "./routes";
 import { logger } from "./lib/logger";
 import { getAllowedOrigins, isCorsOriginAllowed } from "./cors-config";
+import { requireApiKey } from "./middlewares/auth";
 import { performance } from "node:perf_hooks";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -219,6 +221,12 @@ function parsePositiveIntegerEnv(name: string, fallback: number): number {
   return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
 }
 
+function envEnabled(name: string, fallback: boolean): boolean {
+  const value = process.env[name]?.trim().toLowerCase();
+  if (!value) return fallback;
+  return !["0", "false", "no", "off"].includes(value);
+}
+
 // Rate limiting is a production safeguard scoped to /api and disabled in
 // development so local/browser checks are not throttled. Hosted deployments can
 // tune these values without changing code.
@@ -246,9 +254,16 @@ const requestTimeout = (_req: express.Request, res: express.Response, next: expr
   next();
 };
 
-// Metrics are considered part of the API contract, so use the same API guard path.
-// Production still enforces rate limiting; this keeps monitoring predictable under load.
-app.get("/api/metrics", apiRateLimiter, requestTimeout, (_req, res) => {
+const requireMetricsAccess: RequestHandler = (req, res, next) => {
+  if (!isProduction || envEnabled("PUBLIC_METRICS", false)) {
+    next();
+    return;
+  }
+
+  requireApiKey(req, res, next);
+};
+
+app.get("/api/metrics", apiRateLimiter, requestTimeout, requireMetricsAccess, (_req, res) => {
   const requestCountByMethod = Object.entries(requestMetrics.requests.byMethod).map(([method, count]) => ({
     method,
     count,

@@ -1,5 +1,6 @@
 import { Router, type IRouter } from "express";
 import { HealthCheckResponse } from "@workspace/api-zod";
+import { getDatabaseBootstrapStatus } from "../lib/database-bootstrap.js";
 import { isAdminApiKeyConfigured } from "../middlewares/auth.js";
 
 const router: IRouter = Router();
@@ -40,9 +41,19 @@ async function checkDatabaseDependency(): Promise<DependencyStatus> {
 }
 
 function buildDependencySummary(database: DependencyStatus, writeEnabled: boolean) {
+  const bootstrap = getDatabaseBootstrapStatus();
   return {
     status: database.status,
     database,
+    bootstrap: {
+      status: bootstrap.status,
+      required: bootstrap.required,
+      attempts: bootstrap.attempts,
+      maxAttempts: bootstrap.maxAttempts,
+      nextRetryAt: bootstrap.nextRetryAt,
+      completedAt: bootstrap.completedAt,
+      lastError: bootstrap.lastError,
+    },
     writeEnabled,
     source: isAdminApiKeyConfigured() ? "configured" : "not-configured",
     timestamp: new Date().toISOString(),
@@ -50,15 +61,22 @@ function buildDependencySummary(database: DependencyStatus, writeEnabled: boolea
 }
 
 router.get("/readyz", async (_req, res) => {
-  const database = await checkDatabaseDependency();
+  const bootstrap = getDatabaseBootstrapStatus();
+  const bootstrapReady = !bootstrap.required || bootstrap.status === "ready";
+  const database = bootstrapReady
+    ? await checkDatabaseDependency()
+    : {
+        status: "degraded" as const,
+        message: "Database bootstrap is not ready.",
+      };
   const payload = {
-    status: database.status === "up" ? "ready" : "degraded",
+    status: bootstrapReady && database.status === "up" ? "ready" : "degraded",
     projectId: "medications",
     serviceName: "Clinical Drug Guide API",
     checks: buildDependencySummary(database, isAdminApiKeyConfigured()),
   };
 
-  if (database.status === "up") {
+  if (bootstrapReady && database.status === "up") {
     res.status(200).json(payload);
     return;
   }
@@ -68,7 +86,9 @@ router.get("/readyz", async (_req, res) => {
     status: "degraded",
     checks: {
       ...buildDependencySummary(database, isAdminApiKeyConfigured()),
-      reason: "Database dependency is not healthy",
+      reason: bootstrapReady
+        ? "Database dependency is not healthy"
+        : "Database bootstrap is not ready",
     },
   });
 });

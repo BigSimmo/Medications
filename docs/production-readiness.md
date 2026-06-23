@@ -23,11 +23,11 @@ This repository is now equipped with explicit operational endpoints and startup 
    - `/__app-identity.json` returns project identity.
    - `/api/healthz` returns healthy status. (API port)
    - `/api/readyz` returns ready status and dependency status. (API port)
-   - `/api/metrics` returns request/error counters and runtime metadata. (API port)
+   - `/api/metrics` returns request/error counters and runtime metadata when called with the admin bearer token, unless `PUBLIC_METRICS=1` is intentionally enabled. (API port)
 
 2. Validate readiness semantics
    - Healthy DB connection should report `ready` on `/api/readyz`.
-   - If DB is down or absent, it should report `degraded` and return HTTP 503 (this prevents false-positive rollouts).
+   - If DB bootstrap is pending, retrying, failed, or the DB is down/absent, `/api/readyz` should report `degraded` and return HTTP 503 (this prevents false-positive rollouts).
 
 3. Validate global error handling behavior in smoke checks
    - Trigger an invalid route + forced failure path in a controlled test run and confirm JSON 500 response.
@@ -42,6 +42,7 @@ This repository is now equipped with explicit operational endpoints and startup 
     - PowerShell: `$env:PUBLISH_READINESS_SKIP_WORKSPACE_AUDIT="1"; npm run publish:readiness`
     - Bash: `PUBLISH_READINESS_SKIP_WORKSPACE_AUDIT=1 npm run publish:readiness`
     - or `npm run publish:readiness -- --skip-workspace-audit`
+  - For hosted production metrics, set `PUBLISH_READINESS_ADMIN_API_KEY` or `ADMIN_API_KEY` in the shell so the metrics probe can authenticate.
 
 - Full gate (CI-level):
   - `npm run publish:readiness -- --with-ci`
@@ -54,8 +55,9 @@ This repository is now equipped with explicit operational endpoints and startup 
 - Confirm admin-write posture:
   - If `ADMIN_API_KEY` is not provided, API starts in read-only mode.
   - Write endpoints still require bearer token and will return 401 as expected.
+  - In production, `/api/metrics` also requires the admin bearer token unless `PUBLIC_METRICS=1`.
 
-- Confirm `/api/metrics` and `/api/readyz` are exposed in the deployment environment and reachable from your monitoring path.
+- Confirm `/api/metrics` and `/api/readyz` are reachable from your monitoring path with the intended auth headers.
 
 - Confirm no generated artifacts or secrets are staged for publish.
 

@@ -7,6 +7,7 @@ import {
   type Response,
 } from "express";
 
+import { isDatabaseBootstrapReadyForRequests } from "../lib/database-bootstrap.js";
 import { requireApiKey } from "../middlewares/auth";
 import { sendValidatedError, sendValidatedJson, validateRequest } from "../middlewares/validation";
 import {
@@ -80,6 +81,22 @@ function asyncRoute(handler: (req: Request, res: Response) => Promise<void>): Re
     void Promise.resolve(handler(req, res)).catch(next);
   };
 }
+
+const requireDatabaseBootstrapReady: RequestHandler = (_req, res, next) => {
+  if (isDatabaseBootstrapReadyForRequests()) {
+    next();
+    return;
+  }
+
+  sendValidatedError(
+    res,
+    apiErrorResponseSchema,
+    { error: "Drug database service is starting" },
+    503,
+  );
+};
+
+router.use(requireDatabaseBootstrapReady);
 
 router.get("/drugs", asyncRoute(async (_req, res) => {
   const { getDrugList } = await getDrugService();
