@@ -23,11 +23,8 @@ function fixtureEnv(port, values = {}) {
 }
 
 function sharedFixtureBaseUrl() {
-  for (const name of ["PLAYWRIGHT_BASE_URL", "PLAYWRIGHT_SHARED_FIXTURE_BASE_URL"]) {
-    const value = process.env[name];
-    if (value && value.trim()) return value.trim();
-  }
-  return "";
+  const value = process.env.PLAYWRIGHT_SHARED_FIXTURE_BASE_URL;
+  return value && value.trim() ? value.trim() : "";
 }
 
 function fixtureBaseUrl(fallback) {
@@ -40,7 +37,7 @@ function readPositiveIntEnv(name, fallback) {
 }
 
 function fixtureWebServer(port, values = {}, options = {}) {
-  if (process.env.PLAYWRIGHT_SKIP_WEB_SERVER === "1" || sharedFixtureBaseUrl()) return undefined;
+  if (sharedFixtureBaseUrl()) return undefined;
   return {
     command: fixtureCommand(port, options),
     port,
