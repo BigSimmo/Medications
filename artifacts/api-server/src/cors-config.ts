@@ -24,5 +24,6 @@ export function getAllowedOrigins(env: NodeJS.ProcessEnv = process.env): Set<str
 }
 
 export function isCorsOriginAllowed(origin: string | undefined, allowedOrigins: ReadonlySet<string>): boolean {
-  return !origin || allowedOrigins.has(origin);
+  if (!origin) return false;
+  return allowedOrigins.has(origin);
 }

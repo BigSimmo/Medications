@@ -181,10 +181,19 @@ const allowedOrigins = getAllowedOrigins();
 app.use(
   cors({
     origin(origin, cb) {
+      if (!origin) {
+        // No Origin header — non-browser client (curl, server-to-server).
+        // Pass through without setting CORS headers.
+        cb(null, false);
+        return;
+      }
       if (isCorsOriginAllowed(origin, allowedOrigins)) {
         cb(null, true);
       } else {
-        cb(new Error("Not allowed by CORS"));
+        // Do not throw from the global CORS layer. Mutating browser requests
+        // from blocked origins are rejected by csrfGuard below with a stable
+        // 403 response instead of surfacing as noisy 500s.
+        cb(null, false);
       }
     },
   }),
@@ -277,6 +286,30 @@ const requireMetricsAccess: RequestHandler = (req, res, next) => {
   requireApiKey(req, res, next);
 };
 
+// CSRF guard: for mutating requests that carry an Origin header (browser-sent),
+// verify the origin is explicitly allowed. Simple cross-origin form-POST requests
+// bypass CORS preflight but would still reach the API without this check.
+// Non-browser clients (curl, server-to-server) send no Origin header and are
+// unaffected.
+const CSRF_MUTATING_METHODS = new Set(["POST", "PUT", "DELETE", "PATCH"]);
+const csrfGuard: RequestHandler = (req, res, next) => {
+  if (!CSRF_MUTATING_METHODS.has(req.method)) {
+    next();
+    return;
+  }
+  const origin = req.headers["origin"];
+  if (!origin) {
+    next();
+    return;
+  }
+  if (!isCorsOriginAllowed(origin, allowedOrigins)) {
+    res.set("Cache-Control", "no-store");
+    res.status(403).json({ error: "Forbidden: cross-origin request rejected" });
+    return;
+  }
+  next();
+};
+
 app.get("/api/metrics", apiRateLimiter, requestTimeout, requireMetricsAccess, (_req, res) => {
   const requestCountByMethod = Object.entries(requestMetrics.requests.byMethod).map(([method, count]) => ({
     method,
@@ -322,7 +355,7 @@ app.get("/api/metrics", apiRateLimiter, requestTimeout, requireMetricsAccess, (_
   });
 });
 
-app.use("/api", apiRateLimiter, requestTimeout, router);
+app.use("/api", apiRateLimiter, requestTimeout, csrfGuard, router);
 
 // Serve static assets with long-lived cache headers (ETags handle revalidation)
 app.use(
@@ -365,7 +398,11 @@ const apiErrorHandler: ErrorRequestHandler = (err: unknown, req, res, next: Next
   const statusCode = Number.isInteger(statusCandidate) && statusCandidate >= 400 && statusCandidate <= 599
     ? statusCandidate
     : 500;
-  const publicMessage = typeof errorRecord.publicMessage === "string" && errorRecord.publicMessage.trim()
+  // Only expose publicMessage for 4xx client errors where a descriptive message
+  // is intentional. For 5xx server errors always return a generic message so
+  // that internal details (e.g. SQL errors) are never leaked to clients.
+  const publicMessage = statusCode >= 400 && statusCode < 500
+    && typeof errorRecord.publicMessage === "string" && errorRecord.publicMessage.trim()
     ? errorRecord.publicMessage
     : statusCode === 500
       ? "Internal server error"

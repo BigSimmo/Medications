@@ -3,7 +3,24 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { marked } from "marked";
+import { Marked } from "marked";
+
+// Escape raw HTML blocks rather than passing them through so that any
+// future script or tag injected into the bundled markdown file is inert.
+const safeMarked = new Marked({
+  gfm: true,
+  breaks: false,
+  renderer: {
+    html({ text }) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    },
+  },
+});
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -45,8 +62,7 @@ function staticAssetVersion(assetName: string): string {
 
 function buildHtml(): string {
   const md = readFileSync(resolveQuickrefPath(), "utf-8");
-  marked.setOptions({ gfm: true, breaks: false });
-  const body = marked.parse(md, { async: false }) as string;
+  const body = safeMarked.parse(md, { async: false }) as string;
   const cssHref = `/api/static/converter-quickref.css?v=${staticAssetVersion("converter-quickref.css")}`;
 
   return `<!DOCTYPE html>
