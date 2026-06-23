@@ -45,7 +45,7 @@ describe("CORS origin configuration", () => {
     expect(isCorsOriginAllowed("http://localhost:5173", allowedOrigins)).toBe(false);
   });
 
-  it("allows missing origin requests for same-origin and non-browser clients", () => {
-    expect(isCorsOriginAllowed(undefined, new Set())).toBe(true);
+  it("rejects requests with no Origin header", () => {
+    expect(isCorsOriginAllowed(undefined, new Set())).toBe(false);
   });
 });
