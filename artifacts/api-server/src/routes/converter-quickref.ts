@@ -1,9 +1,9 @@
 import { Router, type IRouter } from "express";
-import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
+import { staticAssetVersion } from "../lib/static-utils.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,27 +20,6 @@ function resolveQuickrefPath(): string {
     if (existsSync(c)) return c;
   }
   return candidates[0]!;
-}
-
-// Content-hash a static asset so the long-lived cache is busted on deploy.
-// The stylesheet is served from /api/static (same origin) which satisfies the
-// strict CSP (style-src 'self') — inlining it in a <style> block was blocked.
-function staticAssetVersion(assetName: string): string {
-  // Mirror app.ts `resolveStaticDir`: the served static dir is `<bundle>/static`
-  // in production (dist/static) and `../static` from source. Check the bundled
-  // location first so the hash matches the file the browser actually fetches —
-  // otherwise it falls back to "1" in a dist-only deploy and never busts cache.
-  const candidates = [
-    path.join(__dirname, "static", assetName),
-    path.join(__dirname, "..", "static", assetName),
-    path.join(__dirname, "..", "..", "static", assetName),
-  ];
-  for (const c of candidates) {
-    if (existsSync(c)) {
-      return createHash("sha256").update(readFileSync(c)).digest("hex").slice(0, 12);
-    }
-  }
-  return "1";
 }
 
 function buildHtml(): string {
