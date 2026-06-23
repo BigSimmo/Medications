@@ -18,11 +18,12 @@ function loadProjectIdentity(): {
   packageName: string;
   displayName: string;
 } {
-  // Resolve upward from src/lib (source) or dist/ (production bundle).
+  // Resolve upward from src/lib (source) or dist/lib (production bundle).
   const candidates = [
-    path.join(__dirname, "..", ".project-identity.json"),       // dist/../.project-identity.json
-    path.join(__dirname, "..", "..", ".project-identity.json"), // src/lib/../../.project-identity.json (source)
-    path.join(__dirname, "..", "..", "..", "..", "..", ".project-identity.json"), // workspace root
+    path.join(__dirname, "..", ".project-identity.json"),
+    path.join(__dirname, "..", "..", ".project-identity.json"),
+    path.join(__dirname, "..", "..", "..", ".project-identity.json"),
+    path.join(__dirname, "..", "..", "..", "..", ".project-identity.json"), // repo root
   ];
 
   for (const c of candidates) {
