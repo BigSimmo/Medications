@@ -103,12 +103,13 @@ const requireDatabaseBootstrapReady: RequestHandler = (_req, res, next) => {
 
 router.use(requireDatabaseBootstrapReady);
 
-router.get("/drugs", asyncRoute(async (_req, res) => {
+router.get("/drugs", asyncRoute(async (req, res) => {
   const { getDrugList } = await getDrugService();
   const index = await getDrugList();
+  const apiBasePath = req.baseUrl || "/api";
   setListCacheHeaders(res);
   res.set("Deprecation", "true");
-  res.set("Link", '</api/drugs/categories>; rel="successor-version"');
+  res.set("Link", `<${apiBasePath}/drugs/categories>; rel="successor-version"`);
   sendValidatedJson(res, getDrugsResponseSchema, index);
 }));
 
