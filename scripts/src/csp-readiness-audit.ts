@@ -14,9 +14,12 @@ const TARGET_CANDIDATES = [
   "artifacts/api-server/static/drug-guide-provenance.js",
 ];
 
+const fileContents = new Map<string, string>();
+
 const targets = TARGET_CANDIDATES.filter((file) => {
   try {
-    readFileSync(path.resolve(ROOT, file), "utf8");
+    const contents = readFileSync(path.resolve(ROOT, file), "utf8");
+    fileContents.set(file, contents);
     return true;
   } catch {
     return false;
@@ -49,8 +52,7 @@ function lineNumberForIndex(text: string, index: number): number {
 
 const findings: Finding[] = [];
 for (const file of targets) {
-  const absolute = path.resolve(ROOT, file);
-  const text = readFileSync(absolute, "utf8");
+  const text = fileContents.get(file) ?? "";
   for (const { bucket, pattern } of patterns) {
     pattern.lastIndex = 0;
     for (const match of text.matchAll(pattern)) {

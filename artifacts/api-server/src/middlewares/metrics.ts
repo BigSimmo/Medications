@@ -36,8 +36,17 @@ function incrementCounter(target: Record<string, number>, key: string): void {
   target[key] = (target[key] ?? 0) + 1;
 }
 
+// Normalise dynamic path segments to bound the number of metric keys.
+// Numeric segments and drug identifiers (numeric IDs or slugs) become :id so
+// the map stays bounded regardless of how many individual drugs are accessed.
+function normalizePath(p: string): string {
+  return p
+    .replace(/(\/api(?:\/v\d+)?\/drugs\/)(?!categories(?:\/|$))[^/]+(?=\/|$)/g, "$1:id")
+    .replace(/\/\d+(?=\/|$)/g, "/:id");
+}
+
 function registerPathHit(req: Request): void {
-  incrementCounter(requestMetrics.responses.byPath, `${req.method} ${req.path}`);
+  incrementCounter(requestMetrics.responses.byPath, `${req.method} ${normalizePath(req.path)}`);
 }
 
 /**

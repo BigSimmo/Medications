@@ -47,8 +47,13 @@ function warn(file: string, msg: string): void {
   findings.push({ level: "WARN", file: rel(file), msg });
 }
 
+const fileCache = new Map<string, string>();
+
 function text(path: string): string {
-  return readFileSync(path, "utf8");
+  if (!fileCache.has(path)) {
+    fileCache.set(path, readFileSync(path, "utf8"));
+  }
+  return fileCache.get(path)!;
 }
 
 function requireFile(path: string): boolean {

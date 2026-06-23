@@ -99,10 +99,19 @@ export function createApp(): Express {
   app.use(
     cors({
       origin(origin, cb) {
+        if (!origin) {
+          // No Origin header — non-browser client (curl, server-to-server).
+          // Pass through without setting CORS headers.
+          cb(null, false);
+          return;
+        }
         if (isCorsOriginAllowed(origin, allowedOrigins)) {
           cb(null, true);
         } else {
-          cb(new Error("Not allowed by CORS"));
+          // Do not throw from the global CORS layer. Mutating browser requests
+          // from blocked origins are rejected by csrfGuard below with a stable
+          // 403 response instead of surfacing as noisy 500s.
+          cb(null, false);
         }
       },
     }),
@@ -177,7 +186,31 @@ export function createApp(): Express {
     });
   });
 
-  app.use("/api", apiRateLimiter, requestTimeout, router);
+  // CSRF guard: for mutating requests that carry an Origin header (browser-sent),
+  // verify the origin is explicitly allowed. Simple cross-origin form-POST requests
+  // bypass CORS preflight but would still reach the API without this check.
+  // Non-browser clients (curl, server-to-server) send no Origin header and are
+  // unaffected.
+  const csrfMutatingMethods = new Set(["POST", "PUT", "DELETE", "PATCH"]);
+  const csrfGuard = (req: Request, res: express.Response, next: NextFunction) => {
+    if (!csrfMutatingMethods.has(req.method)) {
+      next();
+      return;
+    }
+    const origin = req.headers["origin"];
+    if (!origin) {
+      next();
+      return;
+    }
+    if (!isCorsOriginAllowed(origin, allowedOrigins)) {
+      res.set("Cache-Control", "no-store");
+      res.status(403).json({ error: "Forbidden: cross-origin request rejected" });
+      return;
+    }
+    next();
+  };
+
+  app.use("/api", apiRateLimiter, requestTimeout, csrfGuard, router);
 
   // Serve static assets with long-lived cache headers (ETags handle revalidation)
   app.use(
@@ -220,7 +253,11 @@ export function createApp(): Express {
     const statusCode = Number.isInteger(statusCandidate) && statusCandidate >= 400 && statusCandidate <= 599
       ? statusCandidate
       : 500;
-    const publicMessage = typeof errorRecord.publicMessage === "string" && errorRecord.publicMessage.trim()
+    // Only expose publicMessage for 4xx client errors where a descriptive message
+    // is intentional. For 5xx server errors always return a generic message so
+    // that internal details (e.g. SQL errors) are never leaked to clients.
+    const publicMessage = statusCode >= 400 && statusCode < 500
+      && typeof errorRecord.publicMessage === "string" && errorRecord.publicMessage.trim()
       ? errorRecord.publicMessage
       : statusCode === 500
         ? "Internal server error"
