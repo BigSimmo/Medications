@@ -176,7 +176,10 @@ app.use(
       if (isCorsOriginAllowed(origin, allowedOrigins)) {
         cb(null, true);
       } else {
-        cb(new Error("Not allowed by CORS"));
+        // Do not throw from the global CORS layer. Mutating browser requests
+        // from blocked origins are rejected by csrfGuard below with a stable
+        // 403 response instead of surfacing as noisy 500s.
+        cb(null, false);
       }
     },
   }),
