@@ -55,10 +55,12 @@ function incrementCounter(target: Record<string, number>, key: string): void {
 }
 
 // Normalise dynamic path segments to bound the number of metric keys.
-// Numeric segments (e.g. /api/drugs/42) become :id so the map stays
-// bounded regardless of how many individual drug IDs are accessed.
+// Numeric segments and drug identifiers (numeric IDs or slugs) become :id so
+// the map stays bounded regardless of how many individual drugs are accessed.
 function normalizePath(p: string): string {
-  return p.replace(/\/\d+(?=\/|$)/g, "/:id");
+  return p
+    .replace(/(\/api(?:\/v\d+)?\/drugs\/)(?!categories(?:\/|$))[^/]+(?=\/|$)/g, "$1:id")
+    .replace(/\/\d+(?=\/|$)/g, "/:id");
 }
 
 function registerPathHit(req: Request): void {

@@ -192,7 +192,7 @@ export async function getDrugByIdentifier(identifier: string): Promise<GetDrugRe
   ]);
 
   const sectionsMap = new Map<
-    number,
+    string,
     {
       title: string;
       type: string;
@@ -208,8 +208,9 @@ export async function getDrugByIdentifier(identifier: string): Promise<GetDrugRe
   >();
 
   for (const row of sectionRows) {
-    if (!sectionsMap.has(row.sectionSort)) {
-      sectionsMap.set(row.sectionSort, {
+    const sectionKey = JSON.stringify([row.sectionSort, row.sectionType, row.sectionTitle]);
+    if (!sectionsMap.has(sectionKey)) {
+      sectionsMap.set(sectionKey, {
         title: row.sectionTitle,
         type: row.sectionType,
         sort: row.sectionSort,
@@ -219,7 +220,7 @@ export async function getDrugByIdentifier(identifier: string): Promise<GetDrugRe
 
     const parsedPatient = patientMetadataSchema.safeParse(row.rowPatient);
 
-    sectionsMap.get(row.sectionSort)!.rows.push({
+    sectionsMap.get(sectionKey)!.rows.push({
       key: row.rowKey,
       val: row.rowVal,
       tags: row.rowTags,
