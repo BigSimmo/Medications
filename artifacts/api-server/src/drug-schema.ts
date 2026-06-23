@@ -38,7 +38,6 @@ export const ACCENT_PALETTE = [
   "#0284c7", // C_CV   — Cardiovascular
   "#b45309", // C_GI   — Gastrointestinal
   "#16a34a", // C_ENDO — Endocrine
-  "#dc2626", // Addiction medicine (OST, AUD, naloxone) — no C_* constant
 ] as const;
 
 type AccentPaletteHex = (typeof ACCENT_PALETTE)[number];

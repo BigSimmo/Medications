@@ -210,7 +210,7 @@ function inferSchemaFieldType(name: string): string {
   return "string";
 }
 
-export function parseSchema(): SchemaFacts {
+export function parseSchema(_source?: string): SchemaFacts {
   // ── Caps and regex come directly from the exported schema constants ───────
   // No regex parsing needed — these values are canonical exports from
   // drug-schema.ts and are guaranteed to match what the server enforces.

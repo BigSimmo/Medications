@@ -886,7 +886,7 @@ Top-level fields accepted by `POST /api/drugs` (`drugCreateSchema`):
   class       yes        string
   subclass    yes        string
   category    yes        string
-  accent      yes        string
+  accent      yes        string (#hex)
   tag         yes        string
   schedule    yes        string
   stats       no         Stat[]

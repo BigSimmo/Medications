@@ -578,7 +578,7 @@ Any leading word not in this list renders neutral and should fail review. `CRITI
 | `class` | yes | string |
 | `subclass` | yes | string |
 | `category` | yes | string |
-| `accent` | yes | string |
+| `accent` | yes | string (#hex) |
 | `tag` | yes | string |
 | `schedule` | yes | string |
 | `stats` | no | Stat[] |
