@@ -210,6 +210,11 @@ export function createApp(): Express {
     next();
   };
 
+  // API v1 — versioned entry point for backwards-compatible evolution.
+  // The same router handles both /api and /api/v1; existing /api clients continue
+  // to work unchanged while new clients can target /api/v1.
+  app.use("/api/v1", apiRateLimiter, requestTimeout, csrfGuard, router);
+
   app.use("/api", apiRateLimiter, requestTimeout, csrfGuard, router);
 
   // Serve static assets with long-lived cache headers (ETags handle revalidation)

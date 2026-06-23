@@ -452,7 +452,7 @@ D(
   "Partial mu-opioid agonist + naloxone deterrent",          // class
   "Suboxone Film",                                           // subclass
   "Addiction Medicine - Opioid Substitution Therapy",        // category
-  "#dc2626",                                                 // accent
+  "#be123c",                                                 // accent
   "OST",                                                     // tag
   "S8",                                                      // schedule
   [                                                          // stats
@@ -578,7 +578,7 @@ Any leading word not in this list renders neutral and should fail review. `CRITI
 | `class` | yes | string |
 | `subclass` | yes | string |
 | `category` | yes | string |
-| `accent` | yes | string |
+| `accent` | yes | string (#hex) |
 | `tag` | yes | string |
 | `schedule` | yes | string |
 | `stats` | no | Stat[] |

@@ -402,7 +402,21 @@ components:
           minLength: 1
         accent:
           type: string
-          pattern: "^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$"
+          enum:
+            - "#2563eb"
+            - "#059669"
+            - "#0d9488"
+            - "#0891b2"
+            - "#7c3aed"
+            - "#6366f1"
+            - "#d97706"
+            - "#e11d48"
+            - "#475569"
+            - "#ea580c"
+            - "#be123c"
+            - "#0284c7"
+            - "#b45309"
+            - "#16a34a"
         tag:
           type: string
           minLength: 1
@@ -443,7 +457,21 @@ components:
           minLength: 1
         accent:
           type: string
-          pattern: "^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$"
+          enum:
+            - "#2563eb"
+            - "#059669"
+            - "#0d9488"
+            - "#0891b2"
+            - "#7c3aed"
+            - "#6366f1"
+            - "#d97706"
+            - "#e11d48"
+            - "#475569"
+            - "#ea580c"
+            - "#be123c"
+            - "#0284c7"
+            - "#b45309"
+            - "#16a34a"
         tag:
           type: string
           minLength: 1
