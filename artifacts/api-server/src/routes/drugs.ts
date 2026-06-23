@@ -25,36 +25,66 @@ import {
   type DrugNumericIdParams,
   type DrugUpdateRequest,
 } from "../contracts/drugs.js";
-import {
-  getDrugList,
-  getDrugCategories,
-  getDrugByIdentifier,
-  createDrug,
-  updateDrug,
-  deleteDrugById,
-} from "../services/drugs.js";
+type DrugServiceModule = typeof import("../services/drugs.js");
 
 /**
  * The drug service interface. Explicit type allows tests to inject a mock
  * service via createDrugsRouter(mockService) without touching @workspace/db.
  */
-export type DrugService = {
-  getDrugList: typeof getDrugList;
-  getDrugCategories: typeof getDrugCategories;
-  getDrugByIdentifier: typeof getDrugByIdentifier;
-  createDrug: typeof createDrug;
-  updateDrug: typeof updateDrug;
-  deleteDrugById: typeof deleteDrugById;
-};
+export type DrugService = Pick<
+  DrugServiceModule,
+  | "getDrugList"
+  | "getDrugCategories"
+  | "getDrugByIdentifier"
+  | "createDrug"
+  | "updateDrug"
+  | "deleteDrugById"
+>;
 
 const defaultDrugService: DrugService = {
-  getDrugList,
-  getDrugCategories,
-  getDrugByIdentifier,
-  createDrug,
-  updateDrug,
-  deleteDrugById,
+  async getDrugList() {
+    return (await getDrugService()).getDrugList();
+  },
+  async getDrugCategories() {
+    return (await getDrugService()).getDrugCategories();
+  },
+  async getDrugByIdentifier(identifier) {
+    return (await getDrugService()).getDrugByIdentifier(identifier);
+  },
+  async createDrug(payload) {
+    return (await getDrugService()).createDrug(payload);
+  },
+  async updateDrug(id, payload) {
+    return (await getDrugService()).updateDrug(id, payload);
+  },
+  async deleteDrugById(id) {
+    return (await getDrugService()).deleteDrugById(id);
+  },
 };
+
+let drugServicePromise: Promise<DrugServiceModule> | null = null;
+
+function serviceUnavailableError(error: unknown): Error & {
+  statusCode: number;
+  publicMessage: string;
+} {
+  const unavailable = new Error("Drug database service is unavailable.");
+  unavailable.cause = error;
+  return Object.assign(unavailable, {
+    statusCode: 503,
+    publicMessage: "Drug database service is unavailable",
+  });
+}
+
+async function getDrugService(): Promise<DrugServiceModule> {
+  try {
+    drugServicePromise ??= import("../services/drugs.js");
+    return await drugServicePromise;
+  } catch (error) {
+    drugServicePromise = null;
+    throw serviceUnavailableError(error);
+  }
+}
 
 function setListCacheHeaders(res: Response): void {
   res.set("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
