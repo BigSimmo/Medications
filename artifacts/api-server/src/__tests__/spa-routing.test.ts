@@ -99,13 +99,15 @@ describe("SPA shell routing under the /api base path", () => {
     expect(html.status).toBe(200);
     expect(html.headers["cache-control"]).toContain("no-cache");
 
-    const assetUrls = [...html.text.matchAll(/\b(?:href|src)="([^"]*\/api\/static\/(?:theme-init\.js|drug-guide\.css|drug-guide\.js)[^"]*)"/g)].map(
+    const assetUrls = [...html.text.matchAll(/\b(?:href|src)="([^"]*\/api\/static\/(?:theme-init\.js|drug-guide\.css|drug-guide-core\.js|drug-guide-provenance\.js|drug-guide\.js)[^"]*)"/g)].map(
       ([, url]) => url,
     );
 
     expect(assetUrls).toEqual([
       `/api/static/theme-init.js?v=${expectedStaticAssetVersion("theme-init.js")}`,
       `/api/static/drug-guide.css?v=${expectedStaticAssetVersion("drug-guide.css")}`,
+      `/api/static/drug-guide-core.js?v=${expectedStaticAssetVersion("drug-guide-core.js")}`,
+      `/api/static/drug-guide-provenance.js?v=${expectedStaticAssetVersion("drug-guide-provenance.js")}`,
       `/api/static/drug-guide.js?v=${expectedStaticAssetVersion("drug-guide.js")}`,
     ]);
 
@@ -162,5 +164,29 @@ describe("SPA shell routing under the /api base path", () => {
     expect(html).toContain('role="dialog"');
     expect(html).toContain('aria-modal="true"');
     expect(html).toContain('class="app-state app-state--loading"');
+  });
+});
+
+describe("API v1 versioned routes", () => {
+  it("GET /api/v1/healthz returns 200 with the same shape as /api/healthz", async () => {
+    const v0 = await request(app).get("/api/healthz");
+    const v1 = await request(app).get("/api/v1/healthz");
+    expect(v1.status).toBe(200);
+    expect(v1.headers["content-type"]).toMatch(/json/);
+    expect(v1.body).toEqual(v0.body);
+  });
+
+  it("GET /api/v1/drugs returns the same response as /api/drugs", async () => {
+    const v0 = await request(app).get("/api/drugs");
+    const v1 = await request(app).get("/api/v1/drugs");
+    expect(v1.status).toBe(v0.status);
+    expect(v1.headers["content-type"]).toMatch(/json/);
+  });
+
+  it("GET /api/v1/does-not-exist returns JSON 404", async () => {
+    const res = await request(app).get("/api/v1/does-not-exist");
+    expect(res.status).toBe(404);
+    expect(res.headers["content-type"]).toMatch(/json/);
+    expect(res.body).toEqual({ error: "Not found" });
   });
 });

@@ -152,12 +152,25 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+const VERSIONED_ASSETS = [
+  "theme-init.js",
+  "drug-guide.css",
+  "drug-guide-core.js",
+  "drug-guide-provenance.js",
+  "drug-guide.js",
+];
+
 function renderSpaShell(): string {
   let html = readFileSync(resolveSpaShellPath(), "utf8");
-  for (const assetName of ["theme-init.js", "drug-guide.css", "drug-guide.js"]) {
+  for (const assetName of VERSIONED_ASSETS) {
     const assetUrl = `/api/static/${assetName}`;
     const versionedAssetUrl = `${assetUrl}?v=${staticAssetVersion(assetName)}`;
-    html = html.replace(new RegExp(`${escapeRegExp(assetUrl)}(?:\\?v=[^"]*)?`, "g"), versionedAssetUrl);
+    // Anchor the replacement to src="..." or href="..." attribute values only so
+    // that occurrences in code blocks or inline text are never touched.
+    html = html.replace(
+      new RegExp(`((?:src|href)=")${escapeRegExp(assetUrl)}(?:\\?[^"]*)?`, "g"),
+      `$1${versionedAssetUrl}`,
+    );
   }
   return html;
 }
@@ -354,6 +367,11 @@ app.get("/api/metrics", apiRateLimiter, requestTimeout, requireMetricsAccess, (_
     nodeVersion: process.version,
   });
 });
+
+// API v1 — versioned entry point for backwards-compatible evolution.
+// The same router handles both /api and /api/v1; existing /api clients continue
+// to work unchanged while new clients can target /api/v1.
+app.use("/api/v1", apiRateLimiter, requestTimeout, csrfGuard, router);
 
 app.use("/api", apiRateLimiter, requestTimeout, csrfGuard, router);
 
