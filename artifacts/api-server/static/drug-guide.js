@@ -2636,7 +2636,7 @@ if (typeof document !== 'undefined') (() => {
 
   const renderSiblingsPanel = (siblings, drug) => {
     const cardsHTML = siblings.map(s => {
-      const subtitle = escHtml(s.summary || s.subclass || s.class || '');
+      const subtitle = escHtml(plainClinicalText(s.summary) || s.subclass || s.class || '');
       return `<button type="button" class="${escHtml(withAccentClass('sibling-card', s.accent))}" data-id="${escHtml(s.id)}" aria-label="View ${escHtml(s.name)}">
         <div class="sibling-card-bar"></div>
         <div class="sibling-card-body">
@@ -2843,7 +2843,7 @@ if (typeof document !== 'undefined') (() => {
   // re-processed by subsequent token replacements.
   const highlightSnippet = (snippet, tokens) => {
     if (!snippet) return '';
-    const safe = escHtml(snippet);
+    const safe = escHtml(plainClinicalText(snippet));
     if (!tokens || !tokens.length) return safe;
     const pattern = tokens
       .map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
@@ -2854,7 +2854,7 @@ if (typeof document !== 'undefined') (() => {
   const findBestIndication = (d, tokens) => {
     if (!d.indications || !d.indications.length) return '';
     for (const ind of d.indications) {
-      const indLower = ind.toLowerCase();
+      const indLower = plainClinicalText(ind).toLowerCase();
       for (const token of tokens) {
         if (indLower.includes(token)) {
           return ind.length > 80 ? ind.slice(0, 79) + '\u2026' : ind;
@@ -2868,7 +2868,7 @@ if (typeof document !== 'undefined') (() => {
   const scoreIndication = (d, tokens, searchTerm) => {
     if (!d.indications || !d.indications.length) return 0;
     let score = 0;
-    const allText = d.indications.join(' ').toLowerCase();
+    const allText = d.indications.map(plainClinicalText).join(' ').toLowerCase();
     // Phrase-level bonus: the literal search term appears somewhere in the indications.
     if (searchTerm && allText.includes(searchTerm)) score += 10;
     // Token coverage: each token found anywhere in all indications adds 1.
@@ -2879,7 +2879,7 @@ if (typeof document !== 'undefined') (() => {
     // so drugs with a single tightly-matching indication beat drugs that merely
     // have many indications with scattered single-token hits.
     for (const ind of d.indications) {
-      const indLower = ind.toLowerCase();
+      const indLower = plainClinicalText(ind).toLowerCase();
       const matchCount = tokens.filter(t => indLower.includes(t)).length;
       if (matchCount > 1) score += matchCount;
     }

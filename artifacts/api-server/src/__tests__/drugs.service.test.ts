@@ -76,7 +76,7 @@ const sampleDrug = {
   class: "ACE Inhibitor",
   subclass: "Sub",
   category: "Cardiology",
-  accent: "#aa0000",
+  accent: "#2563eb",
   tag: "ACE",
   schedule: "Schedule 4",
 };
@@ -88,7 +88,7 @@ const secondDrug = {
   class: "CCB",
   subclass: "Sub",
   category: "Cardiology",
-  accent: "#00aa00",
+  accent: "#059669",
   tag: "AML",
   schedule: "Schedule 4",
 };
@@ -273,7 +273,7 @@ describe("drugs service", () => {
       class: "ACE Inhibitor",
       subclass: "Sub",
       category: "Cardiology",
-      accent: "#aa0000",
+      accent: "#2563eb",
       tag: "ACE",
       schedule: "Schedule 4",
     });

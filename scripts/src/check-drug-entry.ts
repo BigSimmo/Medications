@@ -276,6 +276,8 @@ function mappingAuditCheck(drug: DrugEntry, audit: MappingAudit): Finding[] {
 
 function slugifyName(s: string): string {
   return s
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")

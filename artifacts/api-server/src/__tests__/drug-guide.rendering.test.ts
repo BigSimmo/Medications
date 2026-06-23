@@ -127,6 +127,15 @@ describe("slugify", () => {
   it("handles slash-separated names", () => {
     expect(utils.slugify("Co-amoxiclav / Augmentin")).toBe("co-amoxiclav-augmentin");
   });
+
+  it("normalises diacritics to their base ASCII letter", () => {
+    expect(utils.slugify("naïve")).toBe("naive");
+    expect(utils.slugify("Résumé")).toBe("resume");
+  });
+
+  it("removes trademark and copyright symbols", () => {
+    expect(utils.slugify("Clopidogrel\u00ae")).toBe("clopidogrel");
+  });
 });
 
 // ─────────────────────────────────────────────

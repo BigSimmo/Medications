@@ -24,8 +24,8 @@
  */
 import { readFileSync } from "fs";
 import { resolve } from "path";
-import { drugCreateSchema } from "../../artifacts/api-server/src/drug-schema.js";
-import { parseRenderer, parseSchema } from "./regen-converter-docs.js";
+import { drugCreateSchema, STAT_CAP, QUICK_CAP } from "../../artifacts/api-server/src/drug-schema.js";
+import { parseRenderer } from "./regen-converter-docs.js";
 import {
   indicationTagSet,
   isKnownSeverityWord,
@@ -37,8 +37,6 @@ export { drugCreateSchema };
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const JS_PATH = resolve(ROOT, "artifacts/api-server/static/drug-guide.js");
-const DRUGS_TS_PATH = resolve(ROOT, "artifacts/api-server/src/routes/drugs.ts");
-const DRUG_SCHEMA_TS_PATH = resolve(ROOT, "artifacts/api-server/src/drug-schema.ts");
 
 // ─── Violation type ───────────────────────────────────────────────────────
 
@@ -67,26 +65,6 @@ export function loadRendererConstants(): RendererConstants {
   if (_constants) return _constants;
 
   const RENDERER = parseRenderer(readFileSync(JS_PATH, "utf8"));
-  const SCHEMA = parseSchema(
-    readFileSync(DRUG_SCHEMA_TS_PATH, "utf8") + "\n" + readFileSync(DRUGS_TS_PATH, "utf8"),
-  );
-
-  // ─── Startup drift guard ──────────────────────────────────────────────
-  // Verify parseSchema() still agrees with the real drugCreateSchema shape.
-  // Catches drift between the regex-based parser and the actual Zod object
-  // without requiring a local hand-maintained mirror.
-  const expected = SCHEMA.topLevel.map((f) => f.name).sort();
-  const actual = Object.keys(drugCreateSchema.shape).sort();
-  const missing = expected.filter((f) => !actual.includes(f));
-  const extra = actual.filter((f) => !expected.includes(f));
-  if (missing.length || extra.length) {
-    console.error(
-      `FATAL: parseSchema() result drifted from the real drugCreateSchema in drug-schema.ts. ` +
-        `Missing in parsed: [${missing.join(", ")}]. Extra in parsed: [${extra.join(", ")}]. ` +
-        `Update regen-converter-docs.ts parseSchema() to match the real schema.`,
-    );
-    process.exit(2);
-  }
 
   const SECTION_CODES = new Set(RENDERER.sectionCodes.map((s) => s.code));
   const CANONICAL_ORDER = RENDERER.sectionCodes.map((s) => s.code);
@@ -96,8 +74,6 @@ export function loadRendererConstants(): RendererConstants {
   const SEVERITY_WORDS = new Set(RENDERER.severityWords.map((s) => s.word));
   const SEVERITY_TYPES = new Set(RENDERER.severityEligibleTypes);
   const TAGS_ALLOWLIST = indicationTagSet();
-  const STAT_CAP = SCHEMA.statCap;
-  const QUICK_CAP = SCHEMA.quickCap;
 
   _constants = {
     SECTION_CODES,
