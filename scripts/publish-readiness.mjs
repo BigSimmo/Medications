@@ -12,6 +12,7 @@ const rootUrl = process.env.PUBLISH_READINESS_URL ?? `http://${defaultHost}:${de
 const runCiGate = process.argv.includes("--with-ci") || process.argv.includes("--full") || process.env.PUBLISH_READINESS_WITH_CI === "1";
 const skipWorkspaceAudit = process.argv.includes("--skip-workspace-audit") || process.env.PUBLISH_READINESS_SKIP_WORKSPACE_AUDIT === "1";
 const skipRuntime = process.env.PUBLISH_READINESS_SKIP_RUNTIME === "1" || process.argv.includes("--skip-runtime");
+const adminApiKey = process.env.PUBLISH_READINESS_ADMIN_API_KEY ?? process.env.ADMIN_API_KEY ?? "";
 
 function runCommand(label, command, args, options = {}) {
   const executable = command === "npm" && process.env.npm_execpath ? process.execPath : command;
@@ -40,8 +41,11 @@ function runCommand(label, command, args, options = {}) {
   console.log(`PASS ${label}`);
 }
 
-async function checkJson(url, expectations = {}) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(10_000) });
+async function checkJson(url, expectations = {}, headers = {}) {
+  const response = await fetch(url, {
+    headers,
+    signal: AbortSignal.timeout(10_000),
+  });
   const body = await response.text();
   if (!response.ok) {
     throw new Error(`GET ${url} returned ${response.status} ${response.statusText}: ${body.slice(0, 500)}`);
@@ -80,7 +84,11 @@ async function runRuntimeChecks() {
     throw new Error(`readyz endpoint returned unexpected status: ${readiness.status}`);
   }
 
-  await checkJson(endpoints[3]);
+  await checkJson(
+    endpoints[3],
+    {},
+    adminApiKey ? { Authorization: `Bearer ${adminApiKey}` } : {},
+  );
   console.log("[publish-readiness] runtime endpoints returned expected responses");
 }
 

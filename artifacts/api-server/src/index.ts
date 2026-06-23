@@ -1,5 +1,5 @@
 import app from "./app";
-import { prepareDatabaseForRuntime } from "./lib/database-bootstrap.js";
+import { getDatabaseBootstrapStatus, prepareDatabaseForRuntime } from "./lib/database-bootstrap.js";
 import { logger } from "./lib/logger";
 import { isAdminApiKeyConfigured, getAdminApiKey } from "./middlewares/auth.js";
 
@@ -28,13 +28,6 @@ if (!isAdminApiKeyConfigured()) {
   );
 }
 
-try {
-  await prepareDatabaseForRuntime();
-} catch (err) {
-  logger.error({ err }, "Database runtime preparation failed");
-  process.exit(1);
-}
-
 const server = app.listen(port, (err) => {
   if (err) {
     logger.error({ err }, "Error listening on port");
@@ -43,6 +36,17 @@ const server = app.listen(port, (err) => {
 
   logger.info({ port }, "Server listening");
 });
+
+void prepareDatabaseForRuntime()
+  .then(() => {
+    logger.info({ bootstrap: getDatabaseBootstrapStatus() }, "Database runtime preparation complete");
+  })
+  .catch((err: unknown) => {
+    logger.error(
+      { err, bootstrap: getDatabaseBootstrapStatus() },
+      "Database runtime preparation exhausted retry attempts",
+    );
+  });
 
 const SHUTDOWN_TIMEOUT_MS = 10_000;
 
