@@ -702,14 +702,11 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 4vw, 3rem);
   background: var(--surface); border-bottom: 1px solid var(--rule-soft);
   position: relative; overflow: hidden;
-  /* Padding eases for the compact-on-scroll resize; background is NOT transitioned
-     so the sticky header snaps to a solid surface the instant it sticks (no
-     translucent window where scrolling content bleeds through — keeps the scrolled
-     header opaque per expectStickyReadable). */
-  transition: padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Keep scroll-state changes visual only; layout sizing is fixed per viewport. */
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 .sticky-header.scrolled .hero {
-  padding: 0.85rem clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 4vw, 3rem);
   background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
 }
 
@@ -724,19 +721,19 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
 .hero-inner { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; gap: 1.5rem; max-width: var(--content-max); margin: 0 auto; min-width: 0; }
 
 .hero-left { min-width: 0; flex: 1 1 auto; }
-.hero-eyebrow { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; font-weight: 700; transition: font-size 0.4s cubic-bezier(0.16, 1, 0.3, 1), margin-bottom 0.4s ease; }
-.hero-name { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; color: var(--ink); letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 0.6rem; text-wrap: balance; transition: font-size 0.4s cubic-bezier(0.16, 1, 0.3, 1), margin-bottom 0.4s ease; }
-.hero-class { font-family: var(--font-sans); font-size: 0.95rem; color: #475569; font-weight: 400; line-height: 1.5; transition: font-size 0.4s ease; }
+.hero-eyebrow { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; font-weight: 700; }
+.hero-name { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; color: var(--ink); letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 0.6rem; text-wrap: balance; }
+.hero-class { font-family: var(--font-sans); font-size: 0.95rem; color: #475569; font-weight: 400; line-height: 1.5; }
 .hero-class b { color: var(--accent); font-weight: 600; }
 
-.sticky-header.scrolled .hero-name { font-size: 1.35rem; margin-bottom: 0.2rem; }
-.sticky-header.scrolled .hero-eyebrow { font-size: 0.65rem; margin-bottom: 0.2rem; }
-.sticky-header.scrolled .hero-class { font-size: 0.85rem; }
+.sticky-header.scrolled .hero-name { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 0.6rem; }
+.sticky-header.scrolled .hero-eyebrow { font-size: 0.7rem; margin-bottom: 0.4rem; }
+.sticky-header.scrolled .hero-class { font-size: 0.95rem; }
 
-.hero-right { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-.sticky-header.scrolled .hero-right { transform: scale(0.9); transform-origin: right; }
+.hero-right { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
+.sticky-header.scrolled .hero-right { transform: none; transform-origin: right; }
 
-.hero-badge, .hero-schedule { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.35rem 0.65rem; border-radius: 8px; border: 1px solid var(--rule-soft); white-space: nowrap; box-shadow: 0 1px 2px rgba(15,23,42,0.04); transition: font-size 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.4s ease, border-radius 0.4s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; cursor: default; pointer-events: none; position: relative; display: inline-flex; align-items: center; justify-content: center; line-height: 1.2; }
+.hero-badge, .hero-schedule { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.35rem 0.65rem; border-radius: 8px; border: 1px solid var(--rule-soft); white-space: nowrap; box-shadow: 0 1px 2px rgba(15,23,42,0.04); transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; cursor: default; pointer-events: none; position: relative; display: inline-flex; align-items: center; justify-content: center; line-height: 1.2; }
 .hero-badge { color: var(--accent); background: var(--surface); border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
 .hero-schedule { color: #334155; background: #f1f5f9; border: 1px solid rgba(15,23,42,0.06); }
 
@@ -801,7 +798,6 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   line-height: 1.3;
   max-width: 100%;
   overflow-wrap: anywhere;
-  transition: font-size 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .stat-value {
   font-family: var(--font-sans); font-size: 1.05rem; font-weight: 700; color: var(--ink);
@@ -810,7 +806,6 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   line-height: 1.2;
   min-height: 1em;
   max-width: 100%;
-  transition: font-size 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .stat-item.flagged .stat-value { color: #e11d48; }
@@ -8770,29 +8765,30 @@ body,
 
 .hero-right > .hero-compare-btn,
 .hero-right > .fav-btn {
-  width: auto;
-  padding-inline: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding-inline: 0;
+  font-size: 0;
 }
 
 .hero-compare-btn::after,
 .fav-btn::after {
-  display: inline-block;
-  margin-left: 0.42rem;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 750;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  color: currentColor;
-  opacity: 1;
+  content: none;
+  display: none;
 }
 
 .hero-compare-btn::after {
-  content: "Add";
+  content: none;
 }
 
 .fav-btn::after {
-  content: "Favourite";
+  content: none;
 }
 
 .stats-bar {
@@ -9094,11 +9090,11 @@ body,
   }
 
   .hero-right > .hero-compare-btn {
-    min-width: 74px;
+    min-width: 44px;
   }
 
   .hero-right > .fav-btn {
-    min-width: 104px;
+    min-width: 44px;
   }
 
   .sticky-header.scrolled .hero-compare-btn::after,
@@ -12083,11 +12079,13 @@ body {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .section-nav-wrap {
     display: none !important;
   }
+}
 
+@media (max-width: 768px) {
   .clinical-workspace {
     width: 100%;
     padding: 0.75rem 0.78rem calc(5.9rem + env(safe-area-inset-bottom, 0px));
@@ -13315,7 +13313,7 @@ button:active,
 }
 
 .section-nav-wrap {
-  margin-block: var(--p-space-3) !important;
+  margin: 0 0 var(--p-space-3) !important;
   background: color-mix(in srgb, var(--p-surface-raised) 82%, transparent) !important;
   backdrop-filter: blur(18px) saturate(1.1);
   -webkit-backdrop-filter: blur(18px) saturate(1.1);
@@ -14615,4 +14613,547 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
     background-image: none !important;
   }
 }
+}
+
+/* Narrow tablets and resized desktop previews keep the compact header/rail
+   layout. Small phones still use the bottom shortcut FAB. */
+@media (min-width: 641px) and (max-width: 768px) {
+  .hero {
+    padding: clamp(0.86rem, 1.7vw, 1.18rem) clamp(1.25rem, 4vw, 2rem) clamp(0.78rem, 1.35vw, 1rem) !important;
+  }
+
+  .hero-inner {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: var(--p-space-4) !important;
+    min-height: 5.25rem !important;
+    padding-inline: var(--p-space-4) !important;
+  }
+
+  .hero-left {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    text-align: left !important;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.68rem !important;
+    white-space: nowrap !important;
+  }
+
+  .hero-name {
+    font-size: clamp(2rem, 5vw, 2.45rem) !important;
+    line-height: 0.98 !important;
+  }
+
+  .hero-class {
+    font-size: clamp(0.92rem, 2vw, 1rem) !important;
+  }
+
+  .hero-right {
+    display: flex !important;
+    grid-template-columns: none !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    max-width: min(42vw, 360px) !important;
+    margin-top: 0 !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    overflow-x: auto !important;
+  }
+
+  .section-nav-wrap {
+    display: block !important;
+    margin-top: 0 !important;
+    padding-block: 0 !important;
+  }
+
+  .section-nav-wrap .sec-nav-strip {
+    padding-block: 0.24rem 0.28rem !important;
+  }
+
+  #sectionNav .sec-nav-strip .sec-nav-chip,
+  .sec-collapse-all-btn {
+    height: 40px !important;
+    min-height: 40px !important;
+  }
+
+  .mobile-clinical-dock.mobile-fab-root {
+    display: none !important;
+  }
+
+  .drug-stats-strip {
+    width: min(100% - 1.5rem, var(--content-max-wide, 1180px)) !important;
+    padding-inline: 0 !important;
+  }
+
+  .stats-inner {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    margin-inline: 0 !important;
+    padding-block: 0 !important;
+  }
+
+  .stat-item {
+    border-bottom: 0 !important;
+    min-height: 64px !important;
+    padding: 0.52rem 1rem !important;
+  }
+
+  .stat-item:nth-child(2n) {
+    border-right: 1px solid var(--p-border) !important;
+  }
+
+  .stat-item:last-child {
+    border-right: 0 !important;
+  }
+}
+
+/* Bottom support and footer polish.
+   Keep the lower clinical support cards aligned with the page rhythm while
+   preserving FAB clearance in the footer itself. */
+.quick-launch-chip {
+  min-height: 1.7rem !important;
+  white-space: normal !important;
+  text-align: center !important;
+  text-overflow: clip !important;
+  overflow: visible !important;
+  line-height: 1.12 !important;
+  overflow-wrap: normal !important;
+}
+
+.clinical-footer {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.clinical-footer .user-guide-launch-panel {
+  display: flex !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  align-self: stretch !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 1rem auto 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+}
+
+.clinical-footer .user-guide-open {
+  display: inline-flex !important;
+  width: auto !important;
+  min-width: 112px !important;
+  max-width: min(100%, 10rem) !important;
+  margin-inline: auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+  .clinical-workspace {
+    padding-bottom: 1.35rem !important;
+  }
+
+  .drug-page .siblings-panel .siblings-cards,
+  .siblings-cards {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)) !important;
+    gap: var(--p-space-3) !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    scroll-padding-inline: 0 !important;
+  }
+
+  .drug-page .siblings-panel .sibling-card,
+  .sibling-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: 1 1 auto !important;
+    flex-basis: auto !important;
+  }
+
+  .clinical-footer {
+    width: min(100% - 1rem, var(--content-max-wide, 1180px)) !important;
+    margin-inline: auto !important;
+    padding-bottom: clamp(2.35rem, 5vw, 3.25rem) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .clinical-workspace {
+    padding-bottom: 1.15rem !important;
+  }
+
+  .quick-launch-meta {
+    gap: 0.28rem !important;
+  }
+
+  .quick-launch-chip {
+    min-height: 2rem !important;
+    padding: 0.24rem 0.3rem !important;
+    font-size: 0.52rem !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  .clinical-brief-bottom .clinical-brief-grid,
+  .drug-support-stack-bottom .clinical-brief-grid,
+  .drug-priority-strip.drug-priority-strip-bottom .clinical-brief-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .clinical-brief-bottom .clinical-brief-item,
+  .drug-support-stack-bottom .clinical-brief-item,
+  .drug-priority-strip.drug-priority-strip-bottom .clinical-brief-item {
+    min-height: 0 !important;
+  }
+
+  .drug-page .siblings-panel .siblings-cards,
+  .siblings-cards {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: var(--p-space-2) !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    scroll-padding-inline: 0 !important;
+  }
+
+  .drug-page .siblings-panel .sibling-card,
+  .sibling-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: 1 1 auto !important;
+    flex-basis: auto !important;
+  }
+
+  .clinical-footer {
+    max-width: calc(100% - 1rem) !important;
+    margin-inline: auto !important;
+    padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* Mobile header alignment polish.
+   One inset token keeps the app bar, hero, stats, prescribing card and content
+   cards on the same vertical rails. */
+@media (max-width: 640px) {
+  :root {
+    --mobile-page-inset: max(1rem, env(safe-area-inset-left));
+    --mobile-page-inset-r: max(1rem, env(safe-area-inset-right));
+    --mobile-control-gap: 0.5rem;
+  }
+
+  #appBar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) repeat(4, 44px) !important;
+    align-items: center !important;
+    justify-content: stretch !important;
+    column-gap: var(--mobile-control-gap) !important;
+    padding-left: var(--mobile-page-inset) !important;
+    padding-right: var(--mobile-page-inset-r) !important;
+    overflow: hidden !important;
+  }
+
+  #currentDrugChip {
+    display: none !important;
+  }
+
+  #appBar .appbar-wordmark {
+    display: inline-flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    align-items: center !important;
+    overflow: hidden !important;
+  }
+
+  #appBar .appbar-title-text {
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  #themeToggleBtn,
+  #favouritesBtn,
+  #patientBtn,
+  #paletteBtn {
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    justify-self: center !important;
+  }
+
+  .hero {
+    padding: var(--p-space-5) 0 var(--p-space-5) !important;
+  }
+
+  .hero-inner {
+    width: 100% !important;
+    max-width: none !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-content: stretch !important;
+    align-items: stretch !important;
+    padding-left: var(--mobile-page-inset) !important;
+    padding-right: var(--mobile-page-inset-r) !important;
+  }
+
+  .hero-left,
+  .hero-right {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .hero-right {
+    display: grid !important;
+    grid-template-columns: repeat(4, 44px) !important;
+    gap: var(--mobile-control-gap) !important;
+    justify-content: start !important;
+    overflow: visible !important;
+  }
+
+  .drug-stats-strip {
+    width: 100% !important;
+    padding-left: var(--mobile-page-inset) !important;
+    padding-right: var(--mobile-page-inset-r) !important;
+  }
+
+  .stats-inner {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+  }
+
+  .clinical-workspace {
+    width: 100% !important;
+    padding-left: var(--mobile-page-inset) !important;
+    padding-right: var(--mobile-page-inset-r) !important;
+  }
+
+  .decision-panel,
+  .sections,
+  .section,
+  .clinical-brief,
+  .quick-prescribing-launch,
+  .siblings-panel {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .mobile-clinical-dock.mobile-fab-root.mobile-fab-clear-top,
+  .scroll-top-btn.scroll-clear-top {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(10px) !important;
+  }
+}
+
+@media (max-width: 430px) {
+  :root {
+    --mobile-page-inset: max(0.9rem, env(safe-area-inset-left));
+    --mobile-page-inset-r: max(0.9rem, env(safe-area-inset-right));
+    --mobile-control-gap: 0.375rem;
+  }
+}
+
+/* Scroll chrome stability.
+   Scrolled state may change surface treatment, but it must not resize the
+   sticky hero or its controls while the clinician is scrolling. */
+#stickyHeader.sticky-header.scrolled .hero,
+.sticky-header.scrolled .hero {
+  padding-block: 0 !important;
+  padding-inline: clamp(1.5rem, 4vw, 3rem) !important;
+}
+
+#stickyHeader.sticky-header.scrolled .hero-inner,
+.sticky-header.scrolled .hero-inner {
+  gap: var(--p-space-5) !important;
+  min-height: clamp(8.1rem, 13vw, 11.4rem) !important;
+  padding-block: clamp(0.86rem, 1.7vw, 1.18rem) clamp(0.78rem, 1.35vw, 1rem) !important;
+  padding-inline: var(--p-space-4) !important;
+}
+
+#stickyHeader.sticky-header.scrolled .hero-eyebrow,
+.sticky-header.scrolled .hero-eyebrow {
+  display: block !important;
+  font-size: 12px !important;
+  margin-bottom: var(--p-space-2) !important;
+}
+
+#stickyHeader.sticky-header.scrolled .hero-name,
+.sticky-header.scrolled .hero-name {
+  font-size: clamp(32px, 5vw, 44px) !important;
+  margin-bottom: var(--p-space-2) !important;
+}
+
+#stickyHeader.sticky-header.scrolled .hero-class,
+.sticky-header.scrolled .hero-class {
+  display: block !important;
+  font-size: 16px !important;
+  line-height: 1.45 !important;
+  margin-top: 0 !important;
+}
+
+.sticky-header.scrolled .hero-right {
+  transform: none !important;
+}
+
+.sticky-header.scrolled .hero-right > .hero-badge,
+.sticky-header.scrolled .hero-right > .hero-schedule,
+.sticky-header.scrolled .hero-right > .hero-compare-btn,
+.sticky-header.scrolled .hero-right > .fav-btn {
+  transform: none !important;
+}
+
+@media (max-width: 768px) {
+  #stickyHeader.sticky-header.scrolled .hero,
+  .sticky-header.scrolled .hero {
+    padding: var(--p-space-5) 0 var(--p-space-5) !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-inner,
+  .sticky-header.scrolled .hero-inner {
+    gap: var(--p-space-4) !important;
+    min-height: 7.25rem !important;
+    padding-block: 0.68rem 0.62rem !important;
+    padding-left: var(--mobile-page-inset, var(--p-space-4)) !important;
+    padding-right: var(--mobile-page-inset-r, var(--p-space-4)) !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-eyebrow,
+  .sticky-header.scrolled .hero-eyebrow {
+    display: block !important;
+    font-size: 12px !important;
+    margin-bottom: var(--p-space-2) !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-name,
+  .sticky-header.scrolled .hero-name {
+    font-size: clamp(30px, 9vw, 40px) !important;
+    margin-bottom: var(--p-space-2) !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-class,
+  .sticky-header.scrolled .hero-class {
+    display: block !important;
+    font-size: 16px !important;
+    line-height: 1.45 !important;
+    margin-top: 0 !important;
+  }
+
+  .sticky-header.scrolled .hero-right {
+    gap: 0.38rem !important;
+    margin-top: 0 !important;
+  }
+
+  .sticky-header.scrolled .hero-right > .hero-badge,
+  .sticky-header.scrolled .hero-right > .hero-schedule {
+    min-height: 32px !important;
+    height: 32px !important;
+    padding: 0 0.58rem !important;
+    border-radius: 8px !important;
+  }
+
+  .sticky-header.scrolled .hero-right > .hero-compare-btn,
+  .sticky-header.scrolled .hero-right > .fav-btn {
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    border-radius: 12px !important;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+  #stickyHeader.sticky-header.scrolled .hero,
+  .sticky-header.scrolled .hero {
+    padding: clamp(0.86rem, 1.7vw, 1.18rem) clamp(1.25rem, 4vw, 2rem) clamp(0.78rem, 1.35vw, 1rem) !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-inner,
+  .sticky-header.scrolled .hero-inner {
+    gap: var(--p-space-4) !important;
+    min-height: 5.25rem !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-eyebrow,
+  .sticky-header.scrolled .hero-eyebrow {
+    font-size: 0.68rem !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-name,
+  .sticky-header.scrolled .hero-name {
+    font-size: clamp(2rem, 5vw, 2.45rem) !important;
+    margin-bottom: 0.2rem !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-class,
+  .sticky-header.scrolled .hero-class {
+    font-size: clamp(0.92rem, 2vw, 1rem) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #stickyHeader.sticky-header.scrolled .hero,
+  .sticky-header.scrolled .hero {
+    padding: var(--p-space-5) 0 var(--p-space-5) !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-inner,
+  .sticky-header.scrolled .hero-inner {
+    gap: var(--p-space-4) !important;
+  }
+
+  .sticky-header.scrolled .hero-right {
+    display: grid !important;
+    grid-template-columns: repeat(4, 44px) !important;
+    gap: var(--mobile-control-gap) !important;
+    justify-content: start !important;
+    margin-top: var(--p-space-4) !important;
+  }
+
+  .sticky-header.scrolled .hero-right > .hero-badge,
+  .sticky-header.scrolled .hero-right > .hero-schedule {
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+  }
+}
+
+@media (max-width: 390px) {
+  #stickyHeader.sticky-header.scrolled .hero-inner,
+  .sticky-header.scrolled .hero-inner {
+    min-height: 7.4rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-header,
+  .sticky-header .hero,
+  .sticky-header .hero *,
+  .section-nav-wrap,
+  .mobile-clinical-dock,
+  .scroll-top-btn {
+    transition: none !important;
+    animation: none !important;
+  }
 }

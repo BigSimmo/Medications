@@ -1342,6 +1342,9 @@ if (typeof document !== 'undefined') (() => {
   let headerObserver = null;
   let headerScrollRaf = null;
   let stickyHeaderCompact = false;
+  let scrollTopControl = null;
+  let mobileFabClearanceRoot = null;
+  let mobileFabClearanceTarget = null;
   let sectionObserver = null;
   let sectionNavScrollCleanup = null;
   let sectionNavScrollTimer = null;
@@ -1388,9 +1391,19 @@ if (typeof document !== 'undefined') (() => {
   const setStickyHeaderScrolled = (scrolled) => {
     stickyHeaderCompact = !!scrolled;
     const header = document.getElementById('stickyHeader');
-    if (header) header.classList.toggle('scrolled', stickyHeaderCompact);
+    if (header && header.classList.contains('scrolled') !== stickyHeaderCompact) {
+      header.classList.toggle('scrolled', stickyHeaderCompact);
+    }
     const nav = document.getElementById('sectionNav');
-    if (nav) nav.classList.toggle('scrolled', stickyHeaderCompact);
+    if (nav && nav.classList.contains('scrolled') !== stickyHeaderCompact) {
+      nav.classList.toggle('scrolled', stickyHeaderCompact);
+    }
+  };
+
+  const getScrollTopControl = () => {
+    if (scrollTopControl?.isConnected) return scrollTopControl;
+    scrollTopControl = document.getElementById('scrollTopBtn');
+    return scrollTopControl;
   };
 
   const syncStickyHeaderScrolled = () => {
@@ -1400,6 +1413,8 @@ if (typeof document !== 'undefined') (() => {
       ? scrollTop > STICKY_HEADER_EXIT_SCROLL
       : scrollTop > STICKY_HEADER_ENTER_SCROLL;
     setStickyHeaderScrolled(shouldCompact);
+    getScrollTopControl()?.classList.toggle('visible', scrollTop > 400);
+    syncMobileFabClearance();
   };
 
   const scheduleStickyHeaderSync = () => {
@@ -1651,6 +1666,7 @@ if (typeof document !== 'undefined') (() => {
       const isFav = favs.includes(resolveDrugId(btn.getAttribute('data-id')));
       btn.classList.toggle('active', isFav);
       btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+      btn.setAttribute('aria-label', isFav ? 'Remove from favourites' : 'Add to favourites');
       btn.setAttribute('title', isFav ? 'Remove from favourites' : 'Add to favourites');
       const starSvg = btn.querySelector('svg');
       if (starSvg) starSvg.setAttribute('fill', isFav ? 'currentColor' : 'none');
@@ -2080,6 +2096,32 @@ if (typeof document !== 'undefined') (() => {
     };
   };
 
+  const getMobileFabClearanceRoot = () => {
+    if (mobileFabClearanceRoot?.isConnected) return mobileFabClearanceRoot;
+    mobileFabClearanceRoot = document.getElementById('mobileClinicalDock');
+    return mobileFabClearanceRoot;
+  };
+
+  const getMobileFabClearanceTarget = () => {
+    if (mobileFabClearanceTarget?.isConnected) return mobileFabClearanceTarget;
+    mobileFabClearanceTarget = document.querySelector('.clinical-brief-bottom') ||
+      document.querySelector('.quick-prescribing-launch') ||
+      document.querySelector('.stats-inner');
+    return mobileFabClearanceTarget;
+  };
+
+  const syncMobileFabClearance = () => {
+    const root = getMobileFabClearanceRoot();
+    const scrollBtn = getScrollTopControl();
+    if (!root || !DOM.main) return;
+    const mainTop = DOM.main.getBoundingClientRect().top;
+    const earlyCard = getMobileFabClearanceTarget();
+    const earlyCardBottom = earlyCard?.getBoundingClientRect().bottom || 0;
+    const inEarlyCardZone = earlyCardBottom > mainTop + 24;
+    root.classList.toggle('mobile-fab-clear-top', inEarlyCardZone);
+    scrollBtn?.classList.toggle('scroll-clear-top', inEarlyCardZone);
+  };
+
   const setFabSurfaceState = (surface, isOpen) => {
     if (!surface) return;
     surface.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
@@ -2248,20 +2290,33 @@ if (typeof document !== 'undefined') (() => {
 
     const pairs = chips.map(chip => ({ chip, el: document.getElementById(chip.dataset.secId) })).filter(p => p.el);
 
-    // Keep the nav strip positioned just below the sticky hero by watching
-    // the hero's height (it transitions between expanded and compact states).
+    // Keep the nav strip positioned below the sticky hero without chasing
+    // scroll-time transitions. Hidden mobile rails only need scroll padding.
     const stickyHeader = document.getElementById('stickyHeader');
+    let lastNavTop = null;
+    let lastScrollPaddingTop = null;
     const updateNavTop = () => {
-      const heroH = stickyHeader ? stickyHeader.offsetHeight : 0;
-      setStyleText(navEl, `top:${heroH}px`);
+      const heroH = stickyHeader ? Math.round(stickyHeader.getBoundingClientRect().height) : 0;
+      const navVisible = getComputedStyle(navEl).display !== 'none';
+      const navH = navVisible ? Math.round(navEl.getBoundingClientRect().height) : 0;
+      const navTop = navVisible ? `${heroH}px` : '';
+      if (lastNavTop !== navTop) {
+        if (navTop) navEl.style.top = navTop;
+        else navEl.style.removeProperty('top');
+        lastNavTop = navTop;
+      }
       if (DOM.main) {
-        setStyleText(DOM.main, `scroll-padding-top:${heroH + navEl.offsetHeight + 8}px`);
+        const scrollPaddingTop = `${heroH + navH + 8}px`;
+        if (lastScrollPaddingTop !== scrollPaddingTop) {
+          DOM.main.style.scrollPaddingTop = scrollPaddingTop;
+          lastScrollPaddingTop = scrollPaddingTop;
+        }
       }
     };
     updateNavTop();
     const navTopObserver = new ResizeObserver(updateNavTop);
-    if (stickyHeader) navTopObserver.observe(stickyHeader);
     navTopObserver.observe(navEl);
+    window.addEventListener('resize', updateNavTop, { passive: true });
 
     // Scroll-position-based highlight — works even when sections are collapsed,
     // because it checks the section header's position rather than intersection area.
@@ -2346,6 +2401,7 @@ if (typeof document !== 'undefined') (() => {
     sectionNavScrollCleanup = () => {
       DOM.main.removeEventListener('scroll', updateActiveChip);
       navTopObserver.disconnect();
+      window.removeEventListener('resize', updateNavTop);
       sectionNavActivate = null;
       sectionNavNavigate = null;
       sectionNavCancelPending = null;
@@ -2753,6 +2809,8 @@ if (typeof document !== 'undefined') (() => {
 
     const siblings = getSiblings(drug, drugMap);
 
+    mobileFabClearanceRoot = null;
+    mobileFabClearanceTarget = null;
     DOM.content.innerHTML = `
       <div class="drug-page">
         <div id="scroll-sentinel" aria-hidden="true"></div>
@@ -2767,8 +2825,8 @@ if (typeof document !== 'undefined') (() => {
               <div class="hero-right">
                 ${drug.tag ? `<span class="hero-badge" aria-label="Tag: ${escHtml(drug.tag)}" title="${escHtml(drug.tag)}">${escHtml(drug.tag)}</span>` : ''}
                 ${drug.schedule ? `<span class="hero-schedule" aria-label="Schedule ${escHtml(drug.schedule)}" title="${escHtml(SCHEDULE_DESCRIPTIONS[drug.schedule] || drug.schedule)}"><span class="hero-schedule-text">${escHtml(drug.schedule)}</span></span>` : ''}
-                <button class="hero-compare-btn${isInCompare(drug.id) ? ' active' : ''}" id="compareToggleBtn" data-id="${escHtml(drug.id)}" aria-label="${isInCompare(drug.id) ? 'Remove from comparison' : 'Add to comparison'}" title="${isInCompare(drug.id) ? 'Remove from comparison (C)' : 'Compare with another drug (C)'}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
-                <button id="favBtn" class="fav-btn${isFav ? ' active' : ''}" aria-label="Favourite" aria-pressed="${isFav ? 'true' : 'false'}" data-id="${escHtml(drug.id)}" title="${isFav ? 'Remove from favourites' : 'Add to favourites'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+                <button class="hero-compare-btn${isInCompare(drug.id) ? ' active' : ''}" id="compareToggleBtn" data-id="${escHtml(drug.id)}" aria-label="${isInCompare(drug.id) ? 'Remove from comparison' : 'Add to comparison'}" title="${isInCompare(drug.id) ? 'Remove from comparison (C)' : 'Compare with another drug (C)'}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="6.5" height="14" rx="1.7"/><rect x="14" y="5" width="6.5" height="14" rx="1.7"/><path d="M10 9h4M14 15h-4"/></svg></button>
+                <button id="favBtn" class="fav-btn${isFav ? ' active' : ''}" aria-label="${isFav ? 'Remove from favourites' : 'Add to favourites'}" aria-pressed="${isFav ? 'true' : 'false'}" data-id="${escHtml(drug.id)}" title="${isFav ? 'Remove from favourites' : 'Add to favourites'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
               </div>
             </div>
           </div>
@@ -2801,7 +2859,8 @@ if (typeof document !== 'undefined') (() => {
     }
 
     if (opts.scroll !== false) DOM.main.scrollTop = 0;
-    document.getElementById('scrollTopBtn')?.classList.toggle('visible', DOM.main.scrollTop > 400);
+    getScrollTopControl()?.classList.toggle('visible', DOM.main.scrollTop > 400);
+    syncMobileFabClearance();
 
     applyPatientContext();
     updateCompareToggleBtn();
@@ -2812,6 +2871,7 @@ if (typeof document !== 'undefined') (() => {
         const sentinel = document.getElementById('scroll-sentinel');
         if (sentinel && headerObserver) headerObserver.observe(sentinel);
         syncStickyHeaderScrolled();
+        syncMobileFabClearance();
         setupSectionNav();
         setupHorizontalDragScroll(DOM.content);
       });
@@ -3701,7 +3761,7 @@ if (typeof document !== 'undefined') (() => {
   const updateCompareBar = () => {
     const bar = document.getElementById('compareBar');
     if (!bar) return;
-    const scrollBtn = document.getElementById('scrollTopBtn');
+    const scrollBtn = getScrollTopControl();
     const mobileDock = document.getElementById('mobileClinicalDock');
     if (compareList.length === 0) {
       bar.classList.remove('visible');
@@ -4381,9 +4441,8 @@ if (typeof document !== 'undefined') (() => {
     DOM.userGuideHeader = document.getElementById('userGuideHeader');
     DOM.userGuideBody = document.getElementById('userGuideBody');
 
-    headerObserver = new IntersectionObserver(([e]) => {
-      const scrollTop = DOM.main ? DOM.main.scrollTop : 0;
-      setStickyHeaderScrolled(!e.isIntersecting || scrollTop > STICKY_HEADER_ENTER_SCROLL);
+    headerObserver = new IntersectionObserver(() => {
+      scheduleStickyHeaderSync();
     }, { root: DOM.main, threshold: 0, rootMargin: '0px' });
     DOM.main?.addEventListener('scroll', scheduleStickyHeaderSync, { passive: true });
     window.addEventListener('resize', scheduleStickyHeaderSync, { passive: true });
@@ -4850,15 +4909,13 @@ if (typeof document !== 'undefined') (() => {
     });
 
     // Scroll-to-top button
-    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    const scrollTopBtn = getScrollTopControl();
     if (scrollTopBtn) {
-      DOM.main.addEventListener('scroll', () => {
-        scrollTopBtn.classList.toggle('visible', DOM.main.scrollTop > 400);
-      }, { passive: true });
       scrollTopBtn.addEventListener('click', () => {
         DOM.main.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
+    window.addEventListener('resize', syncMobileFabClearance, { passive: true });
 
     // Browser back/forward + hash sync
     const routeFromHash = (historyMode = 'none') => {

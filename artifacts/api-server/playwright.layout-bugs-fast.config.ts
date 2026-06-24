@@ -28,6 +28,7 @@ export default defineConfig({
   },
   projects: [
     { name: 'mobile-390', use: { ...chromium, viewport: { width: 390, height: 844 } } },
+    { name: 'mobile-432', use: { ...chromium, viewport: { width: 432, height: 627 } } },
     { name: 'desktop-1280', use: { ...chromium, viewport: { width: 1280, height: 800 } } },
   ],
   webServer: fixtureWebServer(layoutBugsPort, { FIXTURE_MODE: '1' }),

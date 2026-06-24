@@ -78,6 +78,51 @@ async function expectStickyReadable(page: Page, context: string): Promise<void> 
   }
 }
 
+async function expectStickyHeaderHeightStable(page: Page, context: string): Promise<void> {
+  const result = await page.evaluate(async () => {
+    const main = document.getElementById('main');
+    const header = document.getElementById('stickyHeader');
+    const hero = document.querySelector<HTMLElement>('.hero');
+    const name = document.querySelector<HTMLElement>('.hero-name');
+    const eyebrow = document.querySelector<HTMLElement>('.hero-eyebrow');
+    if (!main || !header || !hero || !name || !eyebrow) {
+      return { missing: true, samples: [], transitions: null };
+    }
+    const readSample = (targetY: number) => ({
+      compact: header.classList.contains('scrolled'),
+      height: Math.round(header.getBoundingClientRect().height * 100) / 100,
+      scrollTop: Math.round(main.scrollTop),
+      targetY,
+    });
+    const samples = [];
+    for (const y of [0, 1, 5, 10, 50, 100, 250]) {
+      main.scrollTop = y;
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      samples.push(readSample(y));
+    }
+    return {
+      missing: false,
+      samples,
+      transitions: {
+        eyebrow: getComputedStyle(eyebrow).transition,
+        hero: getComputedStyle(hero).transition,
+        name: getComputedStyle(name).transition,
+      },
+    };
+  });
+
+  expect(result.missing, `${context}: sticky header elements exist`).toBe(false);
+  const heights = result.samples.map((sample) => sample.height);
+  expect(
+    Math.max(...heights) - Math.min(...heights),
+    `${context}: sticky header height should not resize while scrolling (${JSON.stringify(result.samples)})`,
+  ).toBeLessThanOrEqual(2);
+  expect(result.samples.some((sample) => sample.compact), `${context}: sticky compact state still activates`).toBe(true);
+  expect(result.transitions?.hero, `${context}: hero should not transition padding`).not.toMatch(/padding/i);
+  expect(result.transitions?.name, `${context}: title should not transition font sizing`).not.toMatch(/font-size|margin/i);
+  expect(result.transitions?.eyebrow, `${context}: eyebrow should not transition font sizing`).not.toMatch(/font-size|margin/i);
+}
+
 async function expectCopyIconsDoNotOverlapValues(page: Page, context: string): Promise<void> {
   await page.evaluate(() => {
     const main = document.getElementById('main');
@@ -132,6 +177,7 @@ test('fast daily layout guard covers core page, overlays, navigation, and copy g
   await loadDrug(page, 'acamprosate');
   await expectNoOverflow(page, `${context} initial`);
   await expectStickyReadable(page, `${context} sticky`);
+  await expectStickyHeaderHeightStable(page, `${context} sticky stability`);
   await expectCopyIconsDoNotOverlapValues(page, `${context} copy`);
 
   const viewportWidth = page.viewportSize()?.width ?? 1280;
