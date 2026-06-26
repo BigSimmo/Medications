@@ -873,8 +873,8 @@ if (typeof document !== 'undefined') (() => {
   const withAccentClass = (className, accent) => `${className} ${accentClass(accent)}`;
 
   const SEC_CLS = {summary:"summary", risk:"risk", dose:"dose", form:"form", ind:"ind", contra:"contra", inter:"inter", mon:"mon", pearl:"pearl", evid:"evid", spec:"spec", sel:"sel", comp:"comp", safe:"safe", src:"src"};
-  const SEC_NAV_LABELS = {summary:'Start here', dose:'Dose', form:'Formulation', ind:'Indications', evid:'Mechanism', risk:'Safety', contra:'Safety', inter:'Interactions', mon:'Monitor', pearl:'Counsel', spec:'Special Populations', sel:'Best Uses', comp:'Pros & Cons', safe:'Safety', src:'Verify'};
-  const SEC_NAV_SHORT_LABELS = {summary:'Start', dose:'Dose', form:'Form', ind:'Indications', evid:'Mechanism', risk:'Safety', contra:'Safety', inter:'Interactions', mon:'Monitor', pearl:'Counsel', spec:'Special', sel:'Best Uses', comp:'Pros & Cons', safe:'Safety', src:'Verify'};
+  const SEC_NAV_LABELS = {summary:'Start here', dose:'Dose', form:'Formulation', ind:'Indications', evid:'Mechanism', risk:'Risk Profile', contra:'Contraindications', inter:'Interactions', mon:'Monitor', pearl:'Counsel', spec:'Special Populations', sel:'Best Uses', comp:'Pros & Cons', safe:'Safety', src:'Verify'};
+  const SEC_NAV_SHORT_LABELS = {summary:'Start', dose:'Dose', form:'Form', ind:'Indications', evid:'Mechanism', risk:'Risk', contra:'Contra', inter:'Interactions', mon:'Monitor', pearl:'Counsel', spec:'Special', sel:'Best Uses', comp:'Pros & Cons', safe:'Safety', src:'Verify'};
   const SEC_ICONS = {
     summary: `<svg class="sec-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="10" height="12" rx="1.5"/><line x1="6" y1="6" x2="10" y2="6"/><line x1="6" y1="9" x2="10" y2="9"/><line x1="6" y1="12" x2="8.5" y2="12"/></svg>`,
     dose:    `<svg class="sec-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2l4 4-7 7-4-4z"/><line x1="2" y1="14" x2="4.5" y2="11.5"/><line x1="11.5" y1="1" x2="15" y2="4.5"/><line x1="6.5" y1="6" x2="10" y2="9.5"/></svg>`,
@@ -2096,6 +2096,13 @@ if (typeof document !== 'undefined') (() => {
     };
   };
 
+  const resetMainScrollForDrugView = (behavior = 'auto') => {
+    if (!DOM.main) return;
+    DOM.main.scrollTo({ top: 0, left: 0, behavior });
+    DOM.main.scrollTop = 0;
+    DOM.main.scrollLeft = 0;
+  };
+
   const getMobileFabClearanceRoot = () => {
     if (mobileFabClearanceRoot?.isConnected) return mobileFabClearanceRoot;
     mobileFabClearanceRoot = document.getElementById('mobileClinicalDock');
@@ -2125,6 +2132,7 @@ if (typeof document !== 'undefined') (() => {
   const setFabSurfaceState = (surface, isOpen) => {
     if (!surface) return;
     surface.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    surface.hidden = !isOpen;
     if (isOpen) surface.removeAttribute('inert');
     else surface.setAttribute('inert', '');
   };
@@ -2752,7 +2760,7 @@ if (typeof document !== 'undefined') (() => {
           message: "Loading medication details...",
           accent: drug.accent,
         });
-        if (opts.scroll !== false) DOM.main.scrollTop = 0;
+        if (opts.scroll !== false) resetMainScrollForDrugView();
         try {
           cached = await fetchDrug(drugId);
         } catch(e) {
@@ -2858,7 +2866,7 @@ if (typeof document !== 'undefined') (() => {
       guideHost.appendChild(guidePanel.firstElementChild);
     }
 
-    if (opts.scroll !== false) DOM.main.scrollTop = 0;
+    if (opts.scroll !== false || opts.resetScroll) resetMainScrollForDrugView();
     getScrollTopControl()?.classList.toggle('visible', DOM.main.scrollTop > 400);
     syncMobileFabClearance();
 
@@ -4916,6 +4924,14 @@ if (typeof document !== 'undefined') (() => {
       });
     }
     window.addEventListener('resize', syncMobileFabClearance, { passive: true });
+    let lastNarrowLayout = window.innerWidth <= 768;
+    window.addEventListener('resize', () => {
+      const nextNarrowLayout = window.innerWidth <= 768;
+      if (nextNarrowLayout !== lastNarrowLayout) {
+        lastNarrowLayout = nextNarrowLayout;
+        resetMainScrollForDrugView();
+      }
+    }, { passive: true });
 
     // Browser back/forward + hash sync
     const routeFromHash = (historyMode = 'none') => {
@@ -4938,7 +4954,7 @@ if (typeof document !== 'undefined') (() => {
       // Hash is a drug (or empty) — close the compare overlay if it is open
       if (compareViewOpen) closeCompareView({ updateHash: false });
       const hashDrug = getDrugFromHash();
-      if (hashDrug) showDrug(hashDrug, { scroll: false, force: true, history: historyMode });
+      if (hashDrug) showDrug(hashDrug, { resetScroll: true, force: true, history: historyMode });
       else if (currentDrug) syncHashForDrug(currentDrug, 'replace');
     };
     window.addEventListener('popstate', () => routeFromHash('none'));

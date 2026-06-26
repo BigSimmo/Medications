@@ -15157,3 +15157,252 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
     animation: none !important;
   }
 }
+
+/* Targeted fixes from the 2026-06-25 Acamprosate design audit.
+   Keep this block narrow: it repairs touch targets, readable microtype,
+   search overflow, and mobile entry density without changing the product
+   direction documented in docs/current-design-system.md. */
+#favouritesBtn .favourites-count,
+.favourites-count {
+  min-width: 18px !important;
+  height: 18px !important;
+  padding: 0 5px !important;
+  font-size: 11px !important;
+  line-height: 18px !important;
+}
+
+.scroll-top-btn {
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  min-height: 46px !important;
+}
+
+.cell-copy,
+.copy-action {
+  color: color-mix(in srgb, var(--p-text-2, #334155) 78%, transparent) !important;
+  border-color: color-mix(in srgb, var(--p-border-strong, #cbd5e1) 82%, transparent) !important;
+  background: color-mix(in srgb, var(--p-surface, #fff) 94%, transparent) !important;
+}
+
+.cell-copy:hover,
+.cell-copy:focus-visible,
+.copy-action:hover,
+.copy-action:focus-visible {
+  color: var(--p-text, #0f172a) !important;
+  border-color: color-mix(in srgb, var(--accent, var(--p-primary-2, #4f46e5)) 36%, var(--p-border-strong, #cbd5e1)) !important;
+  background: var(--p-surface, #fff) !important;
+}
+
+.section-head {
+  border-color: color-mix(in srgb, var(--accent, var(--p-primary-2, #4f46e5)) 14%, var(--p-border, #dbe4ef)) !important;
+}
+
+.section-head:hover,
+.section-head:focus-visible {
+  border-color: color-mix(in srgb, var(--accent, var(--p-primary-2, #4f46e5)) 28%, var(--p-border-strong, #cbd5e1)) !important;
+  box-shadow: var(--p-shadow-2, 0 10px 24px rgba(15, 23, 42, 0.08)) !important;
+}
+
+.section-chevron {
+  color: color-mix(in srgb, var(--accent, var(--p-primary-2, #4f46e5)) 72%, var(--p-text-2, #334155)) !important;
+  stroke-width: 3 !important;
+}
+
+#palettePanel {
+  overflow-x: hidden !important;
+}
+
+#paletteChips,
+#paletteTaskChips {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 0.5rem !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 1rem;
+  padding-inline: 1rem !important;
+  scrollbar-width: thin;
+}
+
+#paletteChips::after,
+#paletteTaskChips::after {
+  content: "";
+  flex: 0 0 0.5rem;
+}
+
+.palette-chip,
+.palette-task-chip {
+  flex: 0 0 auto !important;
+  min-height: 44px !important;
+  font-size: 12px !important;
+  letter-spacing: 0.035em !important;
+  line-height: 1.1 !important;
+}
+
+.palette-chip {
+  padding-inline: 0.82rem !important;
+}
+
+.palette-task-chip {
+  gap: 0.45rem !important;
+  padding-inline: 0.82rem !important;
+}
+
+.palette-task-chip .chip-count,
+.chip-count {
+  min-width: 24px !important;
+  height: 20px !important;
+  padding: 0 0.38rem !important;
+  font-size: 11px !important;
+  line-height: 20px !important;
+}
+
+#paletteList .nav-item {
+  gap: 0.72rem !important;
+  padding: 0.9rem 1rem !important;
+}
+
+#paletteList .nav-name {
+  font-size: 1rem !important;
+  line-height: 1.18 !important;
+}
+
+#paletteList .nav-sub {
+  font-size: 0.8rem !important;
+  line-height: 1.25 !important;
+}
+
+#paletteList .nav-source-row {
+  gap: 0.4rem !important;
+  margin-top: 0.36rem !important;
+}
+
+#paletteList .nav-source-badge,
+#paletteList .nav-source-date,
+#paletteList .nav-tag {
+  font-size: 0.72rem !important;
+  line-height: 1.15 !important;
+}
+
+#paletteFooter,
+#paletteFooterCount,
+#paletteFooter span {
+  font-size: 0.78rem !important;
+  letter-spacing: 0 !important;
+}
+
+#paletteFooter span:not(#paletteFooterCount) {
+  font-size: 0;
+}
+
+#paletteFooter span:not(#paletteFooterCount)::before {
+  content: "Enter to open · Esc to close";
+  font-size: 0.78rem;
+}
+
+.quick-launch-tabs,
+.quick-launch-tab-row {
+  gap: 0.5rem !important;
+}
+
+.quick-launch-tab,
+.quick-launch-pill,
+.quick-prescribing-open [class*="tab"] {
+  min-height: 42px !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.04em !important;
+}
+
+@media (max-width: 768px) {
+  .mobile-clinical-dock.mobile-fab-root [hidden],
+  .mobile-clinical-dock.mobile-fab-root [aria-hidden="true"][inert] {
+    display: none !important;
+  }
+
+  .mobile-fab-root .mobile-dock-item,
+  .mobile-fab-action {
+    min-width: 44px !important;
+    min-height: 50px !important;
+  }
+
+  .mobile-fab-section-list .mobile-dock-item {
+    min-width: 44px !important;
+    min-height: 50px !important;
+    padding-inline: 0.5rem !important;
+  }
+
+  .mobile-fab-order-num {
+    min-width: 1.35rem !important;
+    width: 1.35rem !important;
+    height: 1.35rem !important;
+    font-size: 0.56rem !important;
+  }
+
+  .hero {
+    padding-block: 1.35rem 1.15rem !important;
+  }
+
+  .hero-inner {
+    gap: 0.8rem !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-inner,
+  .sticky-header.scrolled .hero-inner {
+    min-height: auto !important;
+    gap: 0.8rem !important;
+  }
+
+  .sticky-header.scrolled .hero-right {
+    margin-top: 0.38rem !important;
+  }
+
+  .hero-eyebrow,
+  .stat-label,
+  .sec-cell-label,
+  .clinical-brief-label,
+  .quick-launch-kicker,
+  .quick-prescribing-kicker,
+  .cat-label {
+    font-size: 0.72rem !important;
+    letter-spacing: 0.055em !important;
+  }
+
+  .drug-stats-strip {
+    margin-top: 0 !important;
+  }
+
+  .stats-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .stat-card {
+    min-height: 72px !important;
+    padding-block: 0.8rem !important;
+  }
+
+  .quick-prescribing-launch {
+    margin-top: 1rem !important;
+  }
+
+  .quick-prescribing-open {
+    padding: 0.88rem !important;
+  }
+}
+
+@media (max-width: 430px) {
+  #palettePanel {
+    width: min(100vw - 16px, 38rem) !important;
+  }
+
+  #paletteChips,
+  #paletteTaskChips {
+    padding-inline: 0.75rem !important;
+  }
+
+  .palette-chip,
+  .palette-task-chip {
+    font-size: 11.5px !important;
+  }
+}
