@@ -39,6 +39,7 @@ interface GitPrePushGuard {
   branchFromRef(ref: string): string | null;
   decidePush(updates: PushUpdate[]): PushDecision;
   isDeleteUpdate(update: PushUpdate): boolean;
+  isFollowupBranch(branch: string): boolean;
   parsePrePushInput(input: string): PushUpdate[];
 }
 
@@ -70,7 +71,9 @@ describe("git pre-push guard", () => {
     ]);
 
     expect(decision.action).toBe("block-main");
-    expect(decision.blockedUpdates).toEqual(["refs/heads/codex/change -> refs/heads/main"]);
+    expect(decision.blockedUpdates).toEqual([
+      "refs/heads/codex/change -> refs/heads/main",
+    ]);
   });
 
   it("requires verification for feature branch updates", () => {
@@ -100,7 +103,10 @@ describe("git pre-push guard", () => {
         stamp: validStamp(),
         tree: "tree-a",
       }),
-    ).toEqual({ shouldRun: false, reason: "current HEAD has a fresh verify:ci success stamp" });
+    ).toEqual({
+      shouldRun: false,
+      reason: "current HEAD has a fresh verify:ci success stamp",
+    });
   });
 
   it("reruns verification when the stamp is stale, dirty, or forced", () => {
@@ -110,7 +116,11 @@ describe("git pre-push guard", () => {
         env: {},
         head: "head-a",
         nowMs,
-        stamp: validStamp({ verifiedAt: new Date(nowMs - guard.VERIFY_CI_STAMP_MAX_AGE_MS - 1).toISOString() }),
+        stamp: validStamp({
+          verifiedAt: new Date(
+            nowMs - guard.VERIFY_CI_STAMP_MAX_AGE_MS - 1,
+          ).toISOString(),
+        }),
         tree: "tree-a",
       }).reason,
     ).toBe("verify:ci stamp is older than 24 hours");
@@ -174,5 +184,16 @@ describe("git pre-push guard", () => {
       },
     ]);
     expect(guard.branchFromRef("refs/heads/codex/a")).toBe("codex/a");
+  });
+
+  it("recognizes slash- and hyphen-scoped follow-up branches", () => {
+    expect(guard.isFollowupBranch("codex/backup")).toBe(true);
+    expect(guard.isFollowupBranch("codex/backup/fix")).toBe(true);
+    expect(guard.isFollowupBranch("codex/backup-20260624-191825")).toBe(true);
+    expect(guard.isFollowupBranch("codex/local-backup-20260624")).toBe(true);
+    expect(guard.isFollowupBranch("codex/spark-ui")).toBe(true);
+    expect(guard.isFollowupBranch("codex/temporary")).toBe(true);
+    expect(guard.isFollowupBranch("codex/backups")).toBe(false);
+    expect(guard.isFollowupBranch("feature/backup-20260624")).toBe(false);
   });
 });

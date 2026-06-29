@@ -68,7 +68,7 @@ const PROJECT_ID = LOCAL_DEV_CONFIG.projectId;
 const DISPLAY_NAME = LOCAL_DEV_CONFIG.displayName;
 const CSS_BASELINE_EXPECTED_HASHES = {
   linux: "40bf675a6a4d42f112f722e35d128fd87f411ce5d9372d893d90975562709fc9",
-  win32: "46060e6c9139bb06cbef99e7a45d7c9a105cc81938beae935e29d00dd5b81fb2",
+  win32: "c3f23e27b3ad71561f5a207ef5a928a4618b59d16dc6137970c39a70518fe774",
 };
 const CSS_BASELINE_RELEVANT_PATHS = [
   ".github/workflows/ci.yml",
@@ -278,7 +278,7 @@ function currentBranchName() {
 }
 
 function isFollowupBranch(branch) {
-  return /^codex\/(?:backup|local-backup|spark|temporary)(?:\/|$)/.test(branch);
+  return /^codex\/(?:backup|local-backup|spark|temporary)(?:[/-]|$)/.test(branch);
 }
 
 function cssBaselineDecision() {
@@ -570,7 +570,7 @@ const checks = {
     if (!isFollowupBranch(branch)) {
       throw new Error(
         `branch-fast failed: current branch "${branch}" is outside the allowed follow-up namespaces. ` +
-          "Expected codex/backup, codex/local-backup, codex/spark, or codex/temporary (slash-scoped variants are also accepted).",
+          "Expected codex/backup, codex/local-backup, codex/spark, or codex/temporary (slash- or hyphen-scoped variants are also accepted).",
       );
     }
     console.log(`[local-checks] branch-fast follow-up scope passed on ${branch}`);

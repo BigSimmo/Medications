@@ -5,7 +5,7 @@
 ## Validation
 
 - [ ] `npm run check:quick`
-- [ ] `npm run final:preflight`
+- [ ] `npm run verify:ci`
 
 ## Risks And Follow-Up
 

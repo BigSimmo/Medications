@@ -123,34 +123,23 @@ async function expectStickyHeaderHeightStable(page: Page, context: string): Prom
   expect(result.transitions?.eyebrow, `${context}: eyebrow should not transition font sizing`).not.toMatch(/font-size|margin/i);
 }
 
-async function expectCopyIconsDoNotOverlapValues(page: Page, context: string): Promise<void> {
+async function expectNoCopyControls(page: Page, context: string): Promise<void> {
   await page.evaluate(() => {
     const main = document.getElementById('main');
     if (main) main.scrollTop = 0;
   });
   await page.locator('.sec-cell').first().scrollIntoViewIfNeeded();
-  const state = await page.locator('.sec-cell').first().evaluate((cell) => {
-    const copy = cell.querySelector<HTMLElement>('.cell-copy')?.getBoundingClientRect();
-    const label = cell.querySelector<HTMLElement>('.sec-cell-label')?.getBoundingClientRect();
-    const value = cell.querySelector<HTMLElement>('.sec-cell-value')?.getBoundingClientRect();
-    return copy && label && value
-      ? {
-          copyBottom: Math.round(copy.bottom),
-          copyLeft: Math.round(copy.left),
-          copyTop: Math.round(copy.top),
-          labelBottom: Math.round(label.bottom),
-          labelRight: Math.round(label.right),
-          valueLeft: Math.round(value.left),
-          valueTop: Math.round(value.top),
-        }
-      : null;
-  });
-  expect(state, `${context}: section copy geometry exists`).not.toBeNull();
-  if (!state) return;
-  expect(state.copyTop, `${context}: copy hit target starts in label region`).toBeLessThanOrEqual(state.valueTop);
-  expect(state.copyBottom, `${context}: transparent copy hit target should not deeply cover value`).toBeLessThanOrEqual(state.valueTop + 12);
-  expect(state.copyLeft, `${context}: copy icon sits near row right edge`).toBeGreaterThan(state.valueLeft);
-  expect(state.copyLeft, `${context}: copy icon stays inside label band`).toBeLessThanOrEqual(state.labelRight);
+  const selectors = [
+    '.copy-action',
+    '.cell-copy',
+    '.quick-prescribing-copy-card',
+    '.quick-prescribing-copy',
+    '.clinical-copy',
+    '.cv-copy',
+  ];
+  for (const selector of selectors) {
+    await expect(page.locator(selector), `${context}: ${selector} should not render`).toHaveCount(0);
+  }
 }
 
 async function waitForPanelFit(page: Page, selector: string): Promise<void> {
@@ -172,13 +161,13 @@ test.afterEach(async ({ page }, testInfo: TestInfo) => {
   expectNoUnexpectedBrowserErrors(pageErrors.get(page)!, testInfo.project.name);
 });
 
-test('fast daily layout guard covers core page, overlays, navigation, and copy geometry', async ({ page }, testInfo) => {
+test('fast daily layout guard covers core page, overlays, navigation, and removed copy controls', async ({ page }, testInfo) => {
   const context = testInfo.project.name;
   await loadDrug(page, 'acamprosate');
   await expectNoOverflow(page, `${context} initial`);
   await expectStickyReadable(page, `${context} sticky`);
   await expectStickyHeaderHeightStable(page, `${context} sticky stability`);
-  await expectCopyIconsDoNotOverlapValues(page, `${context} copy`);
+  await expectNoCopyControls(page, `${context} copy`);
 
   const viewportWidth = page.viewportSize()?.width ?? 1280;
   if (viewportWidth <= 768) {

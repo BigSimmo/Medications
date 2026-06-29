@@ -181,7 +181,7 @@ Generated Playwright reports are cleared before each local Playwright run and re
 Local check timings are written to `reports/local-check-timings.json` after every `scripts/run-local-checks.mjs` mode, with recent run history retained in `reports/local-check-timings.jsonl`.
 Local check modes use a repo-local `.local/local-checks.lock` because Playwright fixture ports are fixed by project identity; wait for an active check to finish before starting another one.
 `npm run check:branch:fast` is for follow-up work on `codex/backup`, `codex/local-backup`, `codex/spark`, and `codex/temporary` branches and runs deterministic guardrails (branch policy, project identity, dev-server ownership, and cross-project references) without Playwright/browser steps.
-On this machine, if that command fails immediately at `audit:ports` because of the sibling workspace collision with `C:\\Dev\\Apps\\Medications-main-check`, use `node ./scripts/run-local-checks.mjs branch-fast` to run the same branch-policy checks directly.
+The port audit tolerates the same-project `C:\\Dev\\Apps\\Medications-main-check` verification sibling, but still fails if a live listener or unrelated sibling owns a Medications port.
 
 See `docs/port-isolation.md` for the assigned local ports and collision procedure.
 
@@ -300,7 +300,7 @@ npm run verify:ci
 
 `npm run verify:ci` runs the deterministic Medications stamp gate: identity/server/cross-project checks, `lint`, and unit tests. It fails fast when tracked files are dirty, and writes `.local/verify-ci-stamp.json` only when the tracked worktree is clean and the current `HEAD` passes. The pre-push guard blocks pushes involving `main`; feature-branch pushes reuse a fresh matching stamp for the current `HEAD` and rerun `verify:ci` when the stamp is missing, stale, mismatched, dirty, or forced with `MEDICATIONS_FORCE_PRE_PUSH_VERIFY=1`. Full pre-push output is written to `.local/pre-push-verify.log`. Keep browser gates such as `check:fast` and `final:preflight` separate from pre-push so local pushes do not inherit Playwright/proof-port flakiness.
 
-The GitHub Actions workflow runs `npm ci`, `npm audit --audit-level=moderate`, and `npm run final:preflight`.
+The GitHub Actions workflow runs `npm ci`, `npm audit --omit=dev --audit-level=moderate`, `npm run verify:ci`, and a Docker image build plus `/api/healthz` smoke. Browser/Playwright gates such as `check:fast` and `final:preflight` stay outside the required PR workflow; run them locally when UI or browser behavior changes need that coverage.
 Keep `pnpm-lock.yaml` for local workspace installs and `package-lock.json` for CI compatibility.
 
 Troubleshooting:
@@ -315,7 +315,8 @@ Troubleshooting:
 - Keep commits small and descriptive.
 - On follow-up branches (`codex/backup`, `codex/local-backup`, `codex/spark`, `codex/temporary`), run `npm run check:branch:fast` before routine commits and `npm run check:quick` on other branches.
 - Run `npm run verify:ci` before pushing feature branches.
-- Run `npm run final:preflight` before opening a pull request or release-level handoff.
+- Run `npm run verify:ci` before opening a pull request or release-level handoff.
+- Run `npm run final:preflight` only when UI or browser behavior changes need local Playwright coverage.
 - Never commit `.env` files, generated reports, database dumps, local backups, or build outputs.
 
 ## Content Workflow

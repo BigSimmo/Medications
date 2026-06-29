@@ -13,7 +13,7 @@ const {
 const protectedBranch = "main";
 const zeroOid = /^0+$/;
 const repoRoot = path.resolve(__dirname, "..");
-const FOLLOWUP_BRANCH_PATTERN = /^codex\/(?:backup|local-backup|spark|temporary)(?:\/|$)/;
+const FOLLOWUP_BRANCH_PATTERN = /^codex\/(?:backup|local-backup|spark|temporary)(?:[/-]|$)/;
 
 function parsePrePushInput(input) {
   return String(input || "")
@@ -255,5 +255,6 @@ module.exports = {
   branchFromRef,
   decidePush,
   isDeleteUpdate,
+  isFollowupBranch,
   parsePrePushInput,
 };

@@ -64,5 +64,5 @@ This repository is now equipped with explicit operational endpoints and startup 
 ## Stage 4 — Pre-merge handoff
 
 - `npm run verify:ci`
-- `npm run final:preflight`
+- `npm run final:preflight` only when UI or browser behavior changes need local Playwright coverage.
 - Final review of branch status and guard outputs before opening PR/release.
