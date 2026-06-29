@@ -212,7 +212,7 @@ function auditFixtureDesignConfig(): void {
   if (!layoutBugsFastConfig.includes("layout-bugs-fast.spec.ts")) {
     fail(LAYOUT_BUGS_FAST_CONFIG, "Fast layout-bug config must run only layout-bugs-fast.spec.ts.");
   }
-  for (const guard of ["expectStickyReadable", "expectCopyIconsDoNotOverlapValues", "compare", "patient", "palette"]) {
+  for (const guard of ["expectStickyReadable", "expectNoCopyControls", "compare", "patient", "palette"]) {
     if (!layoutBugsFastSpec.includes(guard)) {
       fail(LAYOUT_BUGS_FAST_SPEC, `Fast layout-bug guard spec missing ${guard}.`);
     }

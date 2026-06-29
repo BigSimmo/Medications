@@ -88,7 +88,7 @@ pnpm run build
 ```
 
 Use `npm run check:branch:fast` when working on follow-up branches like `codex/backup`, `codex/local-backup`, `codex/spark`, or `codex/temporary` when you want deterministic, non-Playwright validation.
-If this fails because of the `C:\\Dev\\Apps\\Medications-main-check` sibling port overlap, use `node ./scripts/run-local-checks.mjs branch-fast` to run just the deterministic branch-policy checks.
+The port audit tolerates the same-project `C:\\Dev\\Apps\\Medications-main-check` verification sibling, but still fails if a live listener or unrelated sibling owns a Medications port.
 
 Use `npm run check:quick` for normal local work. Use `npm run final:preflight` before a major handoff or pull request.
 

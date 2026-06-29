@@ -873,8 +873,8 @@ if (typeof document !== 'undefined') (() => {
   const withAccentClass = (className, accent) => `${className} ${accentClass(accent)}`;
 
   const SEC_CLS = {summary:"summary", risk:"risk", dose:"dose", form:"form", ind:"ind", contra:"contra", inter:"inter", mon:"mon", pearl:"pearl", evid:"evid", spec:"spec", sel:"sel", comp:"comp", safe:"safe", src:"src"};
-  const SEC_NAV_LABELS = {summary:'Start here', dose:'Dose', form:'Formulation', ind:'Indications', evid:'Mechanism', risk:'Safety', contra:'Safety', inter:'Interactions', mon:'Monitor', pearl:'Counsel', spec:'Special Populations', sel:'Best Uses', comp:'Pros & Cons', safe:'Safety', src:'Verify'};
-  const SEC_NAV_SHORT_LABELS = {summary:'Start', dose:'Dose', form:'Form', ind:'Indications', evid:'Mechanism', risk:'Safety', contra:'Safety', inter:'Interactions', mon:'Monitor', pearl:'Counsel', spec:'Special', sel:'Best Uses', comp:'Pros & Cons', safe:'Safety', src:'Verify'};
+  const SEC_NAV_LABELS = {summary:'Start here', dose:'Dose', form:'Formulation', ind:'Indications', evid:'Mechanism', risk:'Risk Profile', contra:'Contraindications', inter:'Interactions', mon:'Monitor', pearl:'Counsel', spec:'Special Populations', sel:'Best Uses', comp:'Pros & Cons', safe:'Safety', src:'Verify'};
+  const SEC_NAV_SHORT_LABELS = {summary:'Start', dose:'Dose', form:'Form', ind:'Indications', evid:'Mechanism', risk:'Risk', contra:'Contra', inter:'Interactions', mon:'Monitor', pearl:'Counsel', spec:'Special', sel:'Best Uses', comp:'Pros & Cons', safe:'Safety', src:'Verify'};
   const SEC_ICONS = {
     summary: `<svg class="sec-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="10" height="12" rx="1.5"/><line x1="6" y1="6" x2="10" y2="6"/><line x1="6" y1="9" x2="10" y2="9"/><line x1="6" y1="12" x2="8.5" y2="12"/></svg>`,
     dose:    `<svg class="sec-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2l4 4-7 7-4-4z"/><line x1="2" y1="14" x2="4.5" y2="11.5"/><line x1="11.5" y1="1" x2="15" y2="4.5"/><line x1="6.5" y1="6" x2="10" y2="9.5"/></svg>`,
@@ -893,7 +893,6 @@ if (typeof document !== 'undefined') (() => {
     src:     `<svg class="sec-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h9l2 2v10H3z"/><line x1="6" y1="7" x2="11" y2="7"/><line x1="6" y1="10" x2="11" y2="10"/><line x1="6" y1="13" x2="9" y2="13"/></svg>`
   };
   const pearlIconSVG = `<svg class="pearl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
-  const copyIconSVG = `<svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
   const jumpIconSVG = `<svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>`;
 
   const plainClinicalText = (value) => String(value || '')
@@ -901,14 +900,6 @@ if (typeof document !== 'undefined') (() => {
     .replace(/!!(.*?)!!/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
-  const copyClinicalText = (value) => String(value || '')
-    .replace(/\*\*(.*?)\*\*/g, '$1')
-    .replace(/!!(.*?)!!/g, '$1')
-    .replace(/[ \t]+\n/g, '\n')
-    .replace(/\n[ \t]+/g, '\n')
-    .replace(/[ \t]{2,}/g, ' ')
-    .trim();
-
   const rowPlainText = (row) => {
     const key = plainClinicalText(row?.key || '');
     const val = plainClinicalText(row?.val || '');
@@ -929,13 +920,6 @@ if (typeof document !== 'undefined') (() => {
   const sourceConfidenceLabel = (provenance) => {
     const confidence = provenance?.confidence || (provenance?.state === 'reviewed' ? 'high' : provenance?.state === 'caution' ? 'caution' : 'unknown');
     return confidence === 'high' ? 'High confidence' : confidence === 'caution' ? 'Caution' : 'Unverified';
-  };
-
-  const sourceStatusText = (drug) => {
-    const provenance = getDrugProvenance(drug);
-    const label = provenance?.label || provenance?.status || 'Source status requires review';
-    const checkedAtText = provenance?.checkedAtText || provenance?.reviewDateText || 'Review date not provided';
-    return `${label} · ${checkedAtText} · ${sourceConfidenceLabel(provenance)}`;
   };
 
   const renderSourceStatusChip = (drug, extraClass = '') => {
@@ -962,34 +946,6 @@ if (typeof document !== 'undefined') (() => {
       <span class="source-status-chip-label">${escHtml(strongLabel)}</span>
       <span class="source-status-chip-meta">${escHtml(shortDate)} · ${escHtml(sourceConfidenceLabel(provenance))}</span>
     </span>`;
-  };
-
-  const renderCopyButton = (text, label = 'Copy', extraClass = '') => {
-    const value = copyClinicalText(text);
-    if (!value) return '';
-    const safeLabel = escHtml(label);
-    return `<button type="button" class="copy-action ${extraClass}" data-copy-text="${escHtml(value)}" data-copy-label="${safeLabel}" aria-label="${safeLabel}" title="${safeLabel}">${copyIconSVG}</button>`;
-  };
-
-  const copyFromButton = (copyBtn) => {
-    if (!copyBtn) return;
-    const text = copyBtn.getAttribute('data-copy-text') || '';
-    const finish = (ok) => {
-      const original = copyBtn.getAttribute('data-copy-label') || copyBtn.getAttribute('aria-label') || 'Copy';
-      copyBtn.classList.toggle('copied', ok);
-      copyBtn.setAttribute('aria-label', ok ? 'Copied' : 'Copy failed');
-      copyBtn.setAttribute('title', ok ? 'Copied' : 'Copy failed');
-      setTimeout(() => {
-        copyBtn.setAttribute('aria-label', original);
-        copyBtn.setAttribute('title', original);
-        copyBtn.classList.remove('copied');
-      }, 1400);
-    };
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(text).then(() => finish(true)).catch(() => finish(false));
-    } else {
-      finish(false);
-    }
   };
 
   const getFirstSectionIndex = (drug, sectionTypes) => {
@@ -1041,11 +997,6 @@ if (typeof document !== 'undefined') (() => {
     const items = buildClinicalSnapshotItems(drug);
     if (!items.length) return '';
     const className = withAccentClass(extraClass ? `clinical-brief ${extraClass}` : 'clinical-brief', drug.accent);
-    const noteText = [
-      drug.name,
-      ...items.map(item => `${item.label} - ${item.text}`),
-      'Review full section content before prescribing.',
-    ].join('\n');
     const itemHtml = items.map(item => `
       <button type="button" class="clinical-brief-item" data-sec-type="${escHtml(item.sectionType)}" data-sec-idx="${item.sectionIndex}" data-brief-sec-type="${escHtml(item.sectionType)}" data-brief-sec-idx="${item.sectionIndex}">
         <span class="clinical-brief-label">${escHtml(item.label)}</span>
@@ -1056,9 +1007,8 @@ if (typeof document !== 'undefined') (() => {
       <div class="clinical-brief-head">
         <div>
           <div class="clinical-brief-title">What matters now</div>
-          <div class="clinical-brief-subtitle">Pulled from existing drug sections. Check full source rows before acting or pasting.</div>
+          <div class="clinical-brief-subtitle">Pulled from existing drug sections. Check full source rows before acting.</div>
         </div>
-        ${renderCopyButton(noteText, 'Copy note', 'clinical-copy')}
       </div>
       <div class="clinical-brief-grid">${itemHtml}</div>
     </section>`;
@@ -1194,33 +1144,11 @@ if (typeof document !== 'undefined') (() => {
     ? drug.quick.filter(q => q && (q.label || q.value))
     : [];
 
-  const prescribingCheckPlainText = (drug, alerts = []) => {
-    if (!drug) return '';
-    const provenance = getDrugProvenance(drug);
-    const rows = getQuickRows(drug).map(q => `${plainClinicalText(q.label)}: ${plainClinicalText(q.value)}`.trim()).filter(Boolean);
-    const patientRows = alerts.length
-      ? alerts.slice(0, 8).map(alert => `${plainClinicalText(alert.label || alert.factor)}: ${plainClinicalText(alert.text.replace(/^.*?—\s*/, ''))} (${plainClinicalText(alert.rowReference || alert.sectionTitle || 'source row')})`)
-      : ['No active patient-context matches.'];
-    return [
-      `${drug.name} - Prescribing check`,
-      `Source status: ${plainClinicalText(provenance.label || provenance.status)}; ${plainClinicalText(provenance.checkedAtText || provenance.reviewDateText)}; confidence ${plainClinicalText(provenance.confidence || 'unknown')}`,
-      '',
-      'Quick prescribing rows:',
-      ...(rows.length ? rows : ['No quick prescribing rows available.']),
-      '',
-      'Patient-context matches:',
-      ...patientRows,
-      '',
-      'Local review aid only. Review full sections before prescribing.',
-    ].join('\n');
-  };
-
   const renderQuickPrescribingRows = (drug) => getQuickRows(drug).map(q =>
     `<div class="quick-prescribing-row">
       <div class="quick-prescribing-row-label"><span>${escHtml(q.label)}</span></div>
       <div class="quick-prescribing-row-content">
         <div class="quick-prescribing-row-value">${formatClinicalText(q.value, "quick")}</div>
-        ${renderCopyButton(`${q.label}: ${q.value}`, `Copy ${q.label}`, 'cell-copy quick-prescribing-copy')}
       </div>
     </div>`
   ).join("");
@@ -1292,19 +1220,12 @@ if (typeof document !== 'undefined') (() => {
       text: 'Favourite frequent medicines. Compare up to three.',
       actionLabel: 'Open favourites',
     },
-    {
-      icon: 'copy',
-      action: 'copy',
-      title: 'Copy safely',
-      text: 'Copied text is a draft. Review before pasting.',
-      actionLabel: 'Copy guidance',
-    },
   ];
 
   const GUIDE_STATUS = [
     { icon: 'shield', title: 'Local reference', text: 'Data remains on this device.' },
     { icon: 'clock', title: 'Temporary context', text: 'Highlights are not saved.' },
-    { icon: 'check', title: 'Review before pasting', text: 'Copied text is a draft.' },
+    { icon: 'check', title: 'Verify source rows', text: 'Use full sections for decisions.' },
   ];
 
   const guideIconSvg = (icon) => {
@@ -1314,7 +1235,6 @@ if (typeof document !== 'undefined') (() => {
       review: '<path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 3.5V8h4"/><path d="M9 12h6M9 16h5"/>',
       context: '<path d="M12 12.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path d="M5.2 20.2a6.8 6.8 0 0 1 13.6 0"/>',
       favourite: '<path d="m12 3.7 2.35 4.75 5.25.77-3.8 3.7.9 5.22L12 15.67l-4.7 2.47.9-5.22-3.8-3.7 5.25-.77L12 3.7Z"/>',
-      copy: '<rect x="8" y="8" width="11" height="13" rx="2"/><path d="M5 16V5.8C5 4.8 5.8 4 6.8 4H15"/>',
       shield: '<path d="M12 3.2 19 6v5.2c0 4.2-2.8 7.8-7 9.6-4.2-1.8-7-5.4-7-9.6V6l7-2.8Z"/><path d="m8.8 12.1 2.1 2.1 4.5-4.7"/>',
       clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.8V12l3 2"/>',
       check: '<circle cx="12" cy="12" r="8.5"/><path d="m8.4 12.2 2.4 2.4 4.8-5"/>',
@@ -1342,6 +1262,10 @@ if (typeof document !== 'undefined') (() => {
   let headerObserver = null;
   let headerScrollRaf = null;
   let stickyHeaderCompact = false;
+  let scrollTopControl = null;
+  let mobileFabClearanceRoot = null;
+  let mobileFabClearanceTarget = null;
+  let mobileFabFooterTarget = null;
   let sectionObserver = null;
   let sectionNavScrollCleanup = null;
   let sectionNavScrollTimer = null;
@@ -1388,9 +1312,19 @@ if (typeof document !== 'undefined') (() => {
   const setStickyHeaderScrolled = (scrolled) => {
     stickyHeaderCompact = !!scrolled;
     const header = document.getElementById('stickyHeader');
-    if (header) header.classList.toggle('scrolled', stickyHeaderCompact);
+    if (header && header.classList.contains('scrolled') !== stickyHeaderCompact) {
+      header.classList.toggle('scrolled', stickyHeaderCompact);
+    }
     const nav = document.getElementById('sectionNav');
-    if (nav) nav.classList.toggle('scrolled', stickyHeaderCompact);
+    if (nav && nav.classList.contains('scrolled') !== stickyHeaderCompact) {
+      nav.classList.toggle('scrolled', stickyHeaderCompact);
+    }
+  };
+
+  const getScrollTopControl = () => {
+    if (scrollTopControl?.isConnected) return scrollTopControl;
+    scrollTopControl = document.getElementById('scrollTopBtn');
+    return scrollTopControl;
   };
 
   const syncStickyHeaderScrolled = () => {
@@ -1400,6 +1334,8 @@ if (typeof document !== 'undefined') (() => {
       ? scrollTop > STICKY_HEADER_EXIT_SCROLL
       : scrollTop > STICKY_HEADER_ENTER_SCROLL;
     setStickyHeaderScrolled(shouldCompact);
+    getScrollTopControl()?.classList.toggle('visible', scrollTop > 400);
+    syncMobileFabClearance();
   };
 
   const scheduleStickyHeaderSync = () => {
@@ -1651,6 +1587,7 @@ if (typeof document !== 'undefined') (() => {
       const isFav = favs.includes(resolveDrugId(btn.getAttribute('data-id')));
       btn.classList.toggle('active', isFav);
       btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+      btn.setAttribute('aria-label', isFav ? 'Remove from favourites' : 'Add to favourites');
       btn.setAttribute('title', isFav ? 'Remove from favourites' : 'Add to favourites');
       const starSvg = btn.querySelector('svg');
       if (starSvg) starSvg.setAttribute('fill', isFav ? 'currentColor' : 'none');
@@ -1715,7 +1652,6 @@ if (typeof document !== 'undefined') (() => {
     if (!DOM.quickPrescribingHeader || !DOM.quickPrescribingBody) return false;
     const rows = getQuickRows(drug);
     if (!drug || !rows.length) return false;
-    const copyText = prescribingCheckPlainText(drug, getCurrentPatientAlerts());
     setStyleText(DOM.quickPrescribingPanel, `--accent:${drug.accent || '#4338ca'}`);
     DOM.quickPrescribingHeader.innerHTML = `
       <div class="quick-prescribing-head-main">
@@ -1726,12 +1662,11 @@ if (typeof document !== 'undefined') (() => {
       <div class="quick-prescribing-head-actions">
         <span class="quick-prescribing-badge">Quick prescribing</span>
         ${renderSourceStatusChip(drug, 'quick-prescribing-source-chip')}
-        ${renderCopyButton(copyText, 'Copy prescribing check', 'quick-prescribing-copy-card')}
         <button id="quickPrescribingClose" class="quick-prescribing-close" type="button" aria-label="Close quick prescribing card">×</button>
       </div>`;
     DOM.quickPrescribingBody.innerHTML = `
       <div class="quick-prescribing-grid">${renderQuickPrescribingRows(drug)}</div>
-      <div class="quick-prescribing-safety">Local rapid reference only. Not a recommendation. Review the full medication sections before prescribing. Review before pasting into the medical record.</div>`;
+      <div class="quick-prescribing-safety">Local rapid reference only. Not a recommendation. Review the full medication sections before prescribing.</div>`;
     DOM.quickPrescribingHeader.querySelector('#quickPrescribingClose')?.addEventListener('click', () => closeQuickPrescribingPanel());
     return true;
   };
@@ -1761,7 +1696,7 @@ if (typeof document !== 'undefined') (() => {
       <div class="user-guide-head-main">
         <div class="user-guide-kicker">App guide</div>
         <div class="user-guide-title">Clinical Drug Guide</div>
-        <div class="user-guide-subtitle">Search, review, compare, and copy safely during ward work.</div>
+        <div class="user-guide-subtitle">Search, review, compare, and apply context during ward work.</div>
       </div>
       <button id="userGuideClose" class="user-guide-close" type="button" aria-label="Close user guide">×</button>`;
 
@@ -1799,7 +1734,7 @@ if (typeof document !== 'undefined') (() => {
         <span class="user-guide-note-icon" aria-hidden="true">${guideIconSvg('shield')}</span>
         <span>
           <strong>For local clinical use only</strong>
-          Do not enter patient identifiers. Patient context is temporary and not saved. Always review copied text before clinical use.
+          Do not enter patient identifiers. Patient context is temporary and not saved. Always review source rows before clinical use.
         </span>
       </div>`;
     DOM.userGuideHeader.querySelector('#userGuideClose')?.addEventListener('click', () => closeUserGuidePanel());
@@ -1844,9 +1779,6 @@ if (typeof document !== 'undefined') (() => {
     if (action === 'sections') {
       runAfterUserGuideClose(() => scrollGuideTargetIntoView('#sectionNav'));
       return;
-    }
-    if (action === 'copy') {
-      runAfterUserGuideClose(() => scrollGuideTargetIntoView('.clinical-brief, .quick-prescribing-launch, .section'));
     }
   };
 
@@ -2038,11 +1970,11 @@ if (typeof document !== 'undefined') (() => {
     ).join('');
     const menuContent = `
       <div class="mobile-fab-menu-section mobile-fab-all-sections">
-        <div class="mobile-fab-section-label">Page order</div>
+        <div class="mobile-fab-section-label">Sections</div>
         <div class="mobile-fab-section-list">${allSectionButtons}</div>
       </div>
       <div class="mobile-fab-menu-section">
-        <div class="mobile-fab-section-label">Workflows</div>
+        <div class="mobile-fab-section-label">Tools</div>
         <div class="mobile-fab-action-grid">${actionButtons}</div>
       </div>`;
     const accentStyle = accent ? `--accent:${escHtml(accent)};--accent-wash:${escHtml(accent)}12` : '';
@@ -2080,9 +2012,58 @@ if (typeof document !== 'undefined') (() => {
     };
   };
 
+  const resetMainScrollForDrugView = (behavior = 'auto') => {
+    if (!DOM.main) return;
+    DOM.main.scrollTo({ top: 0, left: 0, behavior });
+    DOM.main.scrollTop = 0;
+    DOM.main.scrollLeft = 0;
+  };
+
+  const getMobileFabClearanceRoot = () => {
+    if (mobileFabClearanceRoot?.isConnected) return mobileFabClearanceRoot;
+    mobileFabClearanceRoot = document.getElementById('mobileClinicalDock');
+    return mobileFabClearanceRoot;
+  };
+
+  const getMobileFabClearanceTarget = () => {
+    if (mobileFabClearanceTarget?.isConnected) return mobileFabClearanceTarget;
+    mobileFabClearanceTarget = document.querySelector('.clinical-brief-bottom') ||
+      document.querySelector('.quick-prescribing-launch') ||
+      document.querySelector('.stats-inner');
+    return mobileFabClearanceTarget;
+  };
+
+  const getMobileFabFooterTarget = () => {
+    if (mobileFabFooterTarget?.isConnected) return mobileFabFooterTarget;
+    mobileFabFooterTarget = document.querySelector('.clinical-footer');
+    return mobileFabFooterTarget;
+  };
+
+  const syncMobileFabClearance = () => {
+    const root = getMobileFabClearanceRoot();
+    const scrollBtn = getScrollTopControl();
+    if (!root || !DOM.main) return;
+    const mainRect = DOM.main.getBoundingClientRect();
+    const mainTop = mainRect.top;
+    const earlyCard = getMobileFabClearanceTarget();
+    const earlyCardBottom = earlyCard?.getBoundingClientRect().bottom || 0;
+    const inEarlyCardZone = earlyCardBottom > mainTop + 24;
+    const footer = getMobileFabFooterTarget();
+    const footerRect = footer?.getBoundingClientRect();
+    const footerClearance = Math.min(144, Math.max(88, mainRect.height * 0.2));
+    const inFooterZone = !!footerRect && (
+      footerRect.top < mainRect.bottom - footerClearance ||
+      footerRect.bottom <= mainRect.bottom + 16
+    );
+    root.classList.toggle('mobile-fab-clear-top', inEarlyCardZone);
+    root.classList.toggle('mobile-fab-footer-zone', inFooterZone);
+    scrollBtn?.classList.toggle('scroll-clear-top', inEarlyCardZone);
+  };
+
   const setFabSurfaceState = (surface, isOpen) => {
     if (!surface) return;
     surface.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    surface.hidden = !isOpen;
     if (isOpen) surface.removeAttribute('inert');
     else surface.setAttribute('inert', '');
   };
@@ -2248,20 +2229,33 @@ if (typeof document !== 'undefined') (() => {
 
     const pairs = chips.map(chip => ({ chip, el: document.getElementById(chip.dataset.secId) })).filter(p => p.el);
 
-    // Keep the nav strip positioned just below the sticky hero by watching
-    // the hero's height (it transitions between expanded and compact states).
+    // Keep the nav strip positioned below the sticky hero without chasing
+    // scroll-time transitions. Hidden mobile rails only need scroll padding.
     const stickyHeader = document.getElementById('stickyHeader');
+    let lastNavTop = null;
+    let lastScrollPaddingTop = null;
     const updateNavTop = () => {
-      const heroH = stickyHeader ? stickyHeader.offsetHeight : 0;
-      setStyleText(navEl, `top:${heroH}px`);
+      const heroH = stickyHeader ? Math.round(stickyHeader.getBoundingClientRect().height) : 0;
+      const navVisible = getComputedStyle(navEl).display !== 'none';
+      const navH = navVisible ? Math.round(navEl.getBoundingClientRect().height) : 0;
+      const navTop = navVisible ? `${heroH}px` : '';
+      if (lastNavTop !== navTop) {
+        if (navTop) navEl.style.top = navTop;
+        else navEl.style.removeProperty('top');
+        lastNavTop = navTop;
+      }
       if (DOM.main) {
-        setStyleText(DOM.main, `scroll-padding-top:${heroH + navEl.offsetHeight + 8}px`);
+        const scrollPaddingTop = `${heroH + navH + 8}px`;
+        if (lastScrollPaddingTop !== scrollPaddingTop) {
+          DOM.main.style.scrollPaddingTop = scrollPaddingTop;
+          lastScrollPaddingTop = scrollPaddingTop;
+        }
       }
     };
     updateNavTop();
     const navTopObserver = new ResizeObserver(updateNavTop);
-    if (stickyHeader) navTopObserver.observe(stickyHeader);
     navTopObserver.observe(navEl);
+    window.addEventListener('resize', updateNavTop, { passive: true });
 
     // Scroll-position-based highlight — works even when sections are collapsed,
     // because it checks the section header's position rather than intersection area.
@@ -2346,6 +2340,7 @@ if (typeof document !== 'undefined') (() => {
     sectionNavScrollCleanup = () => {
       DOM.main.removeEventListener('scroll', updateActiveChip);
       navTopObserver.disconnect();
+      window.removeEventListener('resize', updateNavTop);
       sectionNavActivate = null;
       sectionNavNavigate = null;
       sectionNavCancelPending = null;
@@ -2696,7 +2691,7 @@ if (typeof document !== 'undefined') (() => {
           message: "Loading medication details...",
           accent: drug.accent,
         });
-        if (opts.scroll !== false) DOM.main.scrollTop = 0;
+        if (opts.scroll !== false) resetMainScrollForDrugView();
         try {
           cached = await fetchDrug(drugId);
         } catch(e) {
@@ -2739,7 +2734,7 @@ if (typeof document !== 'undefined') (() => {
         } else {
           valHTML = formatClinicalText(row.val, sec.type);
         }
-        return `<div class="sec-cell${warnCls}" data-sec-idx="${secIndex}" data-row-idx="${rowIndex}"><div class="sec-cell-label"><span>${escHtml(row.key)}</span></div><div class="sec-cell-value">${sec.type === "pearl" ? pearlIconSVG : ''}${valHTML}</div>${renderCopyButton(rowPlainText(row), `Copy ${row.key}`, 'cell-copy')}</div>`;
+        return `<div class="sec-cell${warnCls}" data-sec-idx="${secIndex}" data-row-idx="${rowIndex}"><div class="sec-cell-label"><span>${escHtml(row.key)}</span></div><div class="sec-cell-value">${sec.type === "pearl" ? pearlIconSVG : ''}${valHTML}</div></div>`;
       }).join("");
 
       const secClass = SEC_CLS[sec.type] || 'default';
@@ -2753,6 +2748,9 @@ if (typeof document !== 'undefined') (() => {
 
     const siblings = getSiblings(drug, drugMap);
 
+    mobileFabClearanceRoot = null;
+    mobileFabClearanceTarget = null;
+    mobileFabFooterTarget = null;
     DOM.content.innerHTML = `
       <div class="drug-page">
         <div id="scroll-sentinel" aria-hidden="true"></div>
@@ -2767,14 +2765,14 @@ if (typeof document !== 'undefined') (() => {
               <div class="hero-right">
                 ${drug.tag ? `<span class="hero-badge" aria-label="Tag: ${escHtml(drug.tag)}" title="${escHtml(drug.tag)}">${escHtml(drug.tag)}</span>` : ''}
                 ${drug.schedule ? `<span class="hero-schedule" aria-label="Schedule ${escHtml(drug.schedule)}" title="${escHtml(SCHEDULE_DESCRIPTIONS[drug.schedule] || drug.schedule)}"><span class="hero-schedule-text">${escHtml(drug.schedule)}</span></span>` : ''}
-                <button class="hero-compare-btn${isInCompare(drug.id) ? ' active' : ''}" id="compareToggleBtn" data-id="${escHtml(drug.id)}" aria-label="${isInCompare(drug.id) ? 'Remove from comparison' : 'Add to comparison'}" title="${isInCompare(drug.id) ? 'Remove from comparison (C)' : 'Compare with another drug (C)'}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
-                <button id="favBtn" class="fav-btn${isFav ? ' active' : ''}" aria-label="Favourite" aria-pressed="${isFav ? 'true' : 'false'}" data-id="${escHtml(drug.id)}" title="${isFav ? 'Remove from favourites' : 'Add to favourites'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+                <button class="hero-compare-btn${isInCompare(drug.id) ? ' active' : ''}" id="compareToggleBtn" data-id="${escHtml(drug.id)}" aria-label="${isInCompare(drug.id) ? 'Remove from comparison' : 'Add to comparison'}" title="${isInCompare(drug.id) ? 'Remove from comparison (C)' : 'Compare with another drug (C)'}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="6.5" height="14" rx="1.7"/><rect x="14" y="5" width="6.5" height="14" rx="1.7"/><path d="M10 9h4M14 15h-4"/></svg></button>
+                <button id="favBtn" class="fav-btn${isFav ? ' active' : ''}" aria-label="${isFav ? 'Remove from favourites' : 'Add to favourites'}" aria-pressed="${isFav ? 'true' : 'false'}" data-id="${escHtml(drug.id)}" title="${isFav ? 'Remove from favourites' : 'Add to favourites'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
               </div>
             </div>
           </div>
         </div>
-        ${renderSectionNav(drug.sections, drug.accent)}
         ${renderStatsStrip(drug, statsHTML)}
+        ${renderSectionNav(drug.sections, drug.accent)}
         ${renderMobileClinicalDock(drug.sections, drug.accent)}
         <div class="${escHtml(withAccentClass('clinical-workspace', drug.accent))}">
           ${renderDecisionPanel(drug, siblings)}
@@ -2800,8 +2798,9 @@ if (typeof document !== 'undefined') (() => {
       guideHost.appendChild(guidePanel.firstElementChild);
     }
 
-    if (opts.scroll !== false) DOM.main.scrollTop = 0;
-    document.getElementById('scrollTopBtn')?.classList.toggle('visible', DOM.main.scrollTop > 400);
+    if (opts.scroll !== false || opts.resetScroll) resetMainScrollForDrugView();
+    getScrollTopControl()?.classList.toggle('visible', DOM.main.scrollTop > 400);
+    syncMobileFabClearance();
 
     applyPatientContext();
     updateCompareToggleBtn();
@@ -2812,6 +2811,7 @@ if (typeof document !== 'undefined') (() => {
         const sentinel = document.getElementById('scroll-sentinel');
         if (sentinel && headerObserver) headerObserver.observe(sentinel);
         syncStickyHeaderScrolled();
+        syncMobileFabClearance();
         setupSectionNav();
         setupHorizontalDragScroll(DOM.content);
       });
@@ -3701,7 +3701,7 @@ if (typeof document !== 'undefined') (() => {
   const updateCompareBar = () => {
     const bar = document.getElementById('compareBar');
     if (!bar) return;
-    const scrollBtn = document.getElementById('scrollTopBtn');
+    const scrollBtn = getScrollTopControl();
     const mobileDock = document.getElementById('mobileClinicalDock');
     if (compareList.length === 0) {
       bar.classList.remove('visible');
@@ -4026,17 +4026,6 @@ if (typeof document !== 'undefined') (() => {
       });
       return new Set(values.map(v => v ?? '__missing__')).size > 1;
     }).length;
-    const compareNote = [
-      `Comparison: ${drugs.map(d => d.name).join(' vs ')}`,
-      `Mode: ${activeMode.label}`,
-      `Differing sections: ${diffLabels.length ? diffLabels.join(', ') : 'None found'}`,
-      `Differing key stats: ${statDiffCount}`,
-      '',
-      'Source status:',
-      ...drugs.map(d => `${d.name}: ${sourceStatusText(d)}`),
-      '',
-      'Review each full source row before changing management.',
-    ].join('\n');
     const summaryItems = [
       diffLabels.length ? `${diffLabels.length} clinical section${diffLabels.length === 1 ? '' : 's'} differ: ${diffLabels.slice(0, 5).join(', ')}${diffLabels.length > 5 ? '...' : ''}.` : 'No differing clinical sections detected by exact row comparison.',
       statDiffCount ? `${statDiffCount} key stat${statDiffCount === 1 ? '' : 's'} differ.` : 'Key stats are unchanged or unavailable for comparison.',
@@ -4048,7 +4037,6 @@ if (typeof document !== 'undefined') (() => {
           <div class="cv-summary-title">What changes between these drugs</div>
           <div class="cv-summary-subtitle">Exact row comparison from the selected records, not a recommendation.</div>
         </div>
-        ${renderCopyButton(compareNote, 'Copy comparison', 'cv-copy')}
       </div>
       <div class="cv-summary-list">${summaryItems.map(item => `<div class="cv-summary-item">${escHtml(item)}</div>`).join('')}</div>
     </section>`;
@@ -4381,9 +4369,8 @@ if (typeof document !== 'undefined') (() => {
     DOM.userGuideHeader = document.getElementById('userGuideHeader');
     DOM.userGuideBody = document.getElementById('userGuideBody');
 
-    headerObserver = new IntersectionObserver(([e]) => {
-      const scrollTop = DOM.main ? DOM.main.scrollTop : 0;
-      setStickyHeaderScrolled(!e.isIntersecting || scrollTop > STICKY_HEADER_ENTER_SCROLL);
+    headerObserver = new IntersectionObserver(() => {
+      scheduleStickyHeaderSync();
     }, { root: DOM.main, threshold: 0, rootMargin: '0px' });
     DOM.main?.addEventListener('scroll', scheduleStickyHeaderSync, { passive: true });
     window.addEventListener('resize', scheduleStickyHeaderSync, { passive: true });
@@ -4497,13 +4484,6 @@ if (typeof document !== 'undefined') (() => {
     DOM.favouritesPanelClose?.addEventListener('click', () => closeFavouritesPanel());
     DOM.favouritesSearch?.addEventListener('input', renderFavouritesPanel);
     DOM.quickPrescribingBackdrop?.addEventListener('click', () => closeQuickPrescribingPanel());
-    DOM.quickPrescribingPanel?.addEventListener('click', (e) => {
-      const copyBtn = e.target.closest('.copy-action');
-      if (!copyBtn) return;
-      e.preventDefault();
-      e.stopPropagation();
-      copyFromButton(copyBtn);
-    });
     DOM.userGuideBackdrop?.addEventListener('click', () => closeUserGuidePanel());
     DOM.favouritesSearchOpen?.addEventListener('click', () => {
       closeFavouritesPanel({ restoreFocus: false });
@@ -4738,14 +4718,6 @@ if (typeof document !== 'undefined') (() => {
 
     // Content click delegation: fav button + section collapse + pa-section-link
     DOM.content.addEventListener('click', e => {
-      const copyBtn = e.target.closest('.copy-action');
-      if (copyBtn) {
-        e.preventDefault();
-        e.stopPropagation();
-        copyFromButton(copyBtn);
-        return;
-      }
-
       const quickPrescribingBtn = e.target.closest('[data-action="open-quick-prescribing"]');
       if (quickPrescribingBtn) {
         e.preventDefault();
@@ -4850,15 +4822,21 @@ if (typeof document !== 'undefined') (() => {
     });
 
     // Scroll-to-top button
-    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    const scrollTopBtn = getScrollTopControl();
     if (scrollTopBtn) {
-      DOM.main.addEventListener('scroll', () => {
-        scrollTopBtn.classList.toggle('visible', DOM.main.scrollTop > 400);
-      }, { passive: true });
       scrollTopBtn.addEventListener('click', () => {
         DOM.main.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
+    window.addEventListener('resize', syncMobileFabClearance, { passive: true });
+    let lastNarrowLayout = window.innerWidth <= 768;
+    window.addEventListener('resize', () => {
+      const nextNarrowLayout = window.innerWidth <= 768;
+      if (nextNarrowLayout !== lastNarrowLayout) {
+        lastNarrowLayout = nextNarrowLayout;
+        resetMainScrollForDrugView();
+      }
+    }, { passive: true });
 
     // Browser back/forward + hash sync
     const routeFromHash = (historyMode = 'none') => {
@@ -4881,7 +4859,7 @@ if (typeof document !== 'undefined') (() => {
       // Hash is a drug (or empty) — close the compare overlay if it is open
       if (compareViewOpen) closeCompareView({ updateHash: false });
       const hashDrug = getDrugFromHash();
-      if (hashDrug) showDrug(hashDrug, { scroll: false, force: true, history: historyMode });
+      if (hashDrug) showDrug(hashDrug, { resetScroll: true, force: true, history: historyMode });
       else if (currentDrug) syncHashForDrug(currentDrug, 'replace');
     };
     window.addEventListener('popstate', () => routeFromHash('none'));

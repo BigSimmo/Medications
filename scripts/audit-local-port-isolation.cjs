@@ -36,6 +36,7 @@ const docExtensions = new Set([".md", ".markdown"]);
 const sensitiveRuntimeFilePattern =
   /(^|\/)(package\.json|vite\.config\.[cm]?[jt]s|next\.config\.[cm]?[jt]s|astro\.config\.[cm]?[jt]s|svelte\.config\.[cm]?[jt]s|playwright.*\.config\.ts|cypress\.config\.[cm]?[jt]s|docker-compose.*\.ya?ml|Dockerfile|scripts\/.*|artifacts\/api-server\/src\/.*|artifacts\/api-server\/tests\/.*)$/i;
 const inactiveSiblingPattern = /(?:^|[-_.])(backup|archive|quarantine)(?:[-_.]|$)|[-_.]worktree[-_.]backup$/i;
+const verificationSiblingSuffixes = new Set(["main-check"]);
 
 function normalizePath(value) {
   const resolved = path.resolve(String(value || ""));
@@ -131,7 +132,7 @@ function siblingConfigSignatures() {
 
 function staticAuditCacheKey() {
   return JSON.stringify({
-    version: 1,
+    version: 2,
     projectId: LOCAL_DEV_CONFIG.projectId,
     ports: {
       allowedLocalPorts: LOCAL_DEV_CONFIG.allowedLocalPorts,
@@ -496,6 +497,30 @@ function readCandidateFile(candidate, relativePath) {
   }
 }
 
+function readCandidateJson(candidate, relativePath) {
+  const text = readCandidateFile(candidate, relativePath);
+  if (!text) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
+function isSameProjectVerificationSibling(candidate, entryName) {
+  const currentName = path.basename(root);
+  const expectedNames = [...verificationSiblingSuffixes].map((suffix) => `${currentName}-${suffix}`.toLowerCase());
+  if (!expectedNames.includes(entryName.toLowerCase())) return false;
+
+  const identity = readCandidateJson(candidate, ".project-identity.json");
+  const packageJson = readCandidateJson(candidate, "package.json");
+  return (
+    identity?.projectId === LOCAL_DEV_CONFIG.projectId &&
+    identity?.packageName === LOCAL_DEV_CONFIG.packageName &&
+    packageJson?.name === LOCAL_DEV_CONFIG.packageName
+  );
+}
+
 function extractPorts(text) {
   const ports = new Set();
   for (const match of text.matchAll(/\b(?:localhost|127\.0\.0\.1):(\d+)\b/g)) ports.add(Number(match[1]));
@@ -537,8 +562,10 @@ function auditSiblingProjects() {
         return "(unknown)";
       }
     })();
+    const isVerificationSibling = isSameProjectVerificationSibling(candidate, entry.name);
     siblingSummaries.push({ path: candidate, packageName, ports });
     for (const port of ports) {
+      if (isVerificationSibling && required.has(port)) continue;
       if (required.has(port)) collisions.push(`${candidate} (${packageName}) config references current-project port ${port}`);
     }
   }
@@ -581,7 +608,13 @@ async function main() {
   console.log("Local port isolation audit passed.");
 }
 
-main().catch((error) => {
-  console.error("[port-isolation] audit crashed:", error.stack || error.message);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((error) => {
+    console.error("[port-isolation] audit crashed:", error.stack || error.message);
+    process.exit(1);
+  });
+}
+
+module.exports = {
+  isSameProjectVerificationSibling,
+};

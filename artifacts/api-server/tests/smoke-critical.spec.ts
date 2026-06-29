@@ -67,7 +67,7 @@ test.describe('Critical smoke', () => {
     await expect.poll(async () => page.evaluate(() => window.localStorage.getItem('cg_patient_ctx'))).toBeNull();
   });
 
-  test('source badges, patient why-matched text, prescribing check copy, and recent dedupe render', async ({ page }) => {
+  test('source badges, patient why-matched text, quick prescribing, and recent dedupe render', async ({ page }) => {
     await goHome(page);
     await loadDrugBySearch(page, 'bupropion');
     await loadDrugBySearch(page, 'acamprosate');
@@ -93,11 +93,10 @@ test.describe('Critical smoke', () => {
     await expect(page.locator('.quick-prescribing-launch')).toContainText('Quick prescribing');
     await page.locator('.quick-prescribing-launch [data-action="open-quick-prescribing"]').click();
     await expect(page.locator('#quickPrescribingPanel')).toHaveAttribute('aria-hidden', 'false');
-    const payload = await page.locator('#quickPrescribingHeader .quick-prescribing-copy-card').getAttribute('data-copy-text');
-    expect(payload).toContain('Acamprosate - Prescribing check');
-    expect(payload).toContain('Source status: Source-reviewed entry');
-    expect(payload).toContain('Patient-context matches:');
-    expect(payload).toContain('Review full sections before prescribing.');
+    await expect(page.locator('#quickPrescribingHeader')).toContainText('Source reviewed');
+    await expect(page.locator('#quickPrescribingBody')).toContainText('Local rapid reference only');
+    await expect(page.locator('#quickPrescribingPanel .copy-action')).toHaveCount(0);
+    await expect(page.locator('#quickPrescribingPanel .cell-copy')).toHaveCount(0);
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(1);

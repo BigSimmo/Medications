@@ -702,14 +702,11 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 4vw, 3rem);
   background: var(--surface); border-bottom: 1px solid var(--rule-soft);
   position: relative; overflow: hidden;
-  /* Padding eases for the compact-on-scroll resize; background is NOT transitioned
-     so the sticky header snaps to a solid surface the instant it sticks (no
-     translucent window where scrolling content bleeds through — keeps the scrolled
-     header opaque per expectStickyReadable). */
-  transition: padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Keep scroll-state changes visual only; layout sizing is fixed per viewport. */
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 .sticky-header.scrolled .hero {
-  padding: 0.85rem clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 4vw, 3rem);
   background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
 }
 
@@ -724,19 +721,19 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
 .hero-inner { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; gap: 1.5rem; max-width: var(--content-max); margin: 0 auto; min-width: 0; }
 
 .hero-left { min-width: 0; flex: 1 1 auto; }
-.hero-eyebrow { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; font-weight: 700; transition: font-size 0.4s cubic-bezier(0.16, 1, 0.3, 1), margin-bottom 0.4s ease; }
-.hero-name { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; color: var(--ink); letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 0.6rem; text-wrap: balance; transition: font-size 0.4s cubic-bezier(0.16, 1, 0.3, 1), margin-bottom 0.4s ease; }
-.hero-class { font-family: var(--font-sans); font-size: 0.95rem; color: #475569; font-weight: 400; line-height: 1.5; transition: font-size 0.4s ease; }
+.hero-eyebrow { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; font-weight: 700; }
+.hero-name { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; color: var(--ink); letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 0.6rem; text-wrap: balance; }
+.hero-class { font-family: var(--font-sans); font-size: 0.95rem; color: #475569; font-weight: 400; line-height: 1.5; }
 .hero-class b { color: var(--accent); font-weight: 600; }
 
-.sticky-header.scrolled .hero-name { font-size: 1.35rem; margin-bottom: 0.2rem; }
-.sticky-header.scrolled .hero-eyebrow { font-size: 0.65rem; margin-bottom: 0.2rem; }
-.sticky-header.scrolled .hero-class { font-size: 0.85rem; }
+.sticky-header.scrolled .hero-name { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 0.6rem; }
+.sticky-header.scrolled .hero-eyebrow { font-size: 0.7rem; margin-bottom: 0.4rem; }
+.sticky-header.scrolled .hero-class { font-size: 0.95rem; }
 
-.hero-right { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-.sticky-header.scrolled .hero-right { transform: scale(0.9); transform-origin: right; }
+.hero-right { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
+.sticky-header.scrolled .hero-right { transform: none; transform-origin: right; }
 
-.hero-badge, .hero-schedule { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.35rem 0.65rem; border-radius: 8px; border: 1px solid var(--rule-soft); white-space: nowrap; box-shadow: 0 1px 2px rgba(15,23,42,0.04); transition: font-size 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.4s ease, border-radius 0.4s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; cursor: default; pointer-events: none; position: relative; display: inline-flex; align-items: center; justify-content: center; line-height: 1.2; }
+.hero-badge, .hero-schedule { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.35rem 0.65rem; border-radius: 8px; border: 1px solid var(--rule-soft); white-space: nowrap; box-shadow: 0 1px 2px rgba(15,23,42,0.04); transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; cursor: default; pointer-events: none; position: relative; display: inline-flex; align-items: center; justify-content: center; line-height: 1.2; }
 .hero-badge { color: var(--accent); background: var(--surface); border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
 .hero-schedule { color: #334155; background: #f1f5f9; border: 1px solid rgba(15,23,42,0.06); }
 
@@ -801,7 +798,6 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   line-height: 1.3;
   max-width: 100%;
   overflow-wrap: anywhere;
-  transition: font-size 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .stat-value {
   font-family: var(--font-sans); font-size: 1.05rem; font-weight: 700; color: var(--ink);
@@ -810,7 +806,6 @@ button { background: none; border: none; cursor: pointer; outline: none; font-fa
   line-height: 1.2;
   min-height: 1em;
   max-width: 100%;
-  transition: font-size 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .stat-item.flagged .stat-value { color: #e11d48; }
@@ -8770,29 +8765,30 @@ body,
 
 .hero-right > .hero-compare-btn,
 .hero-right > .fav-btn {
-  width: auto;
-  padding-inline: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding-inline: 0;
+  font-size: 0;
 }
 
 .hero-compare-btn::after,
 .fav-btn::after {
-  display: inline-block;
-  margin-left: 0.42rem;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 750;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  color: currentColor;
-  opacity: 1;
+  content: none;
+  display: none;
 }
 
 .hero-compare-btn::after {
-  content: "Add";
+  content: none;
 }
 
 .fav-btn::after {
-  content: "Favourite";
+  content: none;
 }
 
 .stats-bar {
@@ -9094,11 +9090,11 @@ body,
   }
 
   .hero-right > .hero-compare-btn {
-    min-width: 74px;
+    min-width: 44px;
   }
 
   .hero-right > .fav-btn {
-    min-width: 104px;
+    min-width: 44px;
   }
 
   .sticky-header.scrolled .hero-compare-btn::after,
@@ -12083,11 +12079,13 @@ body {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .section-nav-wrap {
     display: none !important;
   }
+}
 
+@media (max-width: 768px) {
   .clinical-workspace {
     width: 100%;
     padding: 0.75rem 0.78rem calc(5.9rem + env(safe-area-inset-bottom, 0px));
@@ -13315,7 +13313,7 @@ button:active,
 }
 
 .section-nav-wrap {
-  margin-block: var(--p-space-3) !important;
+  margin: 0 0 var(--p-space-3) !important;
   background: color-mix(in srgb, var(--p-surface-raised) 82%, transparent) !important;
   backdrop-filter: blur(18px) saturate(1.1);
   -webkit-backdrop-filter: blur(18px) saturate(1.1);
@@ -14615,4 +14613,3016 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
     background-image: none !important;
   }
 }
+}
+
+/* Narrow tablets and resized desktop previews keep the compact header/rail
+   layout. Small phones still use the bottom shortcut FAB. */
+@media (min-width: 641px) and (max-width: 768px) {
+  .hero {
+    padding: clamp(0.86rem, 1.7vw, 1.18rem) clamp(1.25rem, 4vw, 2rem) clamp(0.78rem, 1.35vw, 1rem) !important;
+  }
+
+  .hero-inner {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: var(--p-space-4) !important;
+    min-height: 5.25rem !important;
+    padding-inline: var(--p-space-4) !important;
+  }
+
+  .hero-left {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    text-align: left !important;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.68rem !important;
+    white-space: nowrap !important;
+  }
+
+  .hero-name {
+    font-size: clamp(2rem, 5vw, 2.45rem) !important;
+    line-height: 0.98 !important;
+  }
+
+  .hero-class {
+    font-size: clamp(0.92rem, 2vw, 1rem) !important;
+  }
+
+  .hero-right {
+    display: flex !important;
+    grid-template-columns: none !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    max-width: min(42vw, 360px) !important;
+    margin-top: 0 !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    overflow-x: auto !important;
+  }
+
+  .section-nav-wrap {
+    display: block !important;
+    margin-top: 0 !important;
+    padding-block: 0 !important;
+  }
+
+  .section-nav-wrap .sec-nav-strip {
+    padding-block: 0.24rem 0.28rem !important;
+  }
+
+  #sectionNav .sec-nav-strip .sec-nav-chip,
+  .sec-collapse-all-btn {
+    height: 40px !important;
+    min-height: 40px !important;
+  }
+
+  .mobile-clinical-dock.mobile-fab-root {
+    display: none !important;
+  }
+
+  .drug-stats-strip {
+    width: min(100% - 1.5rem, var(--content-max-wide, 1180px)) !important;
+    padding-inline: 0 !important;
+  }
+
+  .stats-inner {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    margin-inline: 0 !important;
+    padding-block: 0 !important;
+  }
+
+  .stat-item {
+    border-bottom: 0 !important;
+    min-height: 64px !important;
+    padding: 0.52rem 1rem !important;
+  }
+
+  .stat-item:nth-child(2n) {
+    border-right: 1px solid var(--p-border) !important;
+  }
+
+  .stat-item:last-child {
+    border-right: 0 !important;
+  }
+}
+
+/* Bottom support and footer polish.
+   Keep the lower clinical support cards aligned with the page rhythm while
+   preserving FAB clearance in the footer itself. */
+.quick-launch-chip {
+  min-height: 1.7rem !important;
+  white-space: normal !important;
+  text-align: center !important;
+  text-overflow: clip !important;
+  overflow: visible !important;
+  line-height: 1.12 !important;
+  overflow-wrap: normal !important;
+}
+
+.clinical-footer {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.clinical-footer .user-guide-launch-panel {
+  display: flex !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  align-self: stretch !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 1rem auto 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+}
+
+.clinical-footer .user-guide-open {
+  display: inline-flex !important;
+  width: auto !important;
+  min-width: 112px !important;
+  max-width: min(100%, 10rem) !important;
+  margin-inline: auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+  .clinical-workspace {
+    padding-bottom: 1.35rem !important;
+  }
+
+  .drug-page .siblings-panel .siblings-cards,
+  .siblings-cards {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)) !important;
+    gap: var(--p-space-3) !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    scroll-padding-inline: 0 !important;
+  }
+
+  .drug-page .siblings-panel .sibling-card,
+  .sibling-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: 1 1 auto !important;
+    flex-basis: auto !important;
+  }
+
+  .clinical-footer {
+    width: min(100% - 1rem, var(--content-max-wide, 1180px)) !important;
+    margin-inline: auto !important;
+    padding-bottom: clamp(2.35rem, 5vw, 3.25rem) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .clinical-workspace {
+    padding-bottom: 1.15rem !important;
+  }
+
+  .quick-launch-meta {
+    gap: 0.28rem !important;
+  }
+
+  .quick-launch-chip {
+    min-height: 2rem !important;
+    padding: 0.24rem 0.3rem !important;
+    font-size: 0.52rem !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  .clinical-brief-bottom .clinical-brief-grid,
+  .drug-support-stack-bottom .clinical-brief-grid,
+  .drug-priority-strip.drug-priority-strip-bottom .clinical-brief-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .clinical-brief-bottom .clinical-brief-item,
+  .drug-support-stack-bottom .clinical-brief-item,
+  .drug-priority-strip.drug-priority-strip-bottom .clinical-brief-item {
+    min-height: 0 !important;
+  }
+
+  .drug-page .siblings-panel .siblings-cards,
+  .siblings-cards {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: var(--p-space-2) !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    scroll-padding-inline: 0 !important;
+  }
+
+  .drug-page .siblings-panel .sibling-card,
+  .sibling-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: 1 1 auto !important;
+    flex-basis: auto !important;
+  }
+
+  .clinical-footer {
+    max-width: calc(100% - 1rem) !important;
+    margin-inline: auto !important;
+    padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* Mobile header alignment polish.
+   One inset token keeps the app bar, hero, stats, prescribing card and content
+   cards on the same vertical rails. */
+@media (max-width: 640px) {
+  :root {
+    --mobile-page-inset: max(1rem, env(safe-area-inset-left));
+    --mobile-page-inset-r: max(1rem, env(safe-area-inset-right));
+    --mobile-control-gap: 0.5rem;
+  }
+
+  #appBar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) repeat(4, 44px) !important;
+    align-items: center !important;
+    justify-content: stretch !important;
+    column-gap: var(--mobile-control-gap) !important;
+    padding-left: var(--mobile-page-inset) !important;
+    padding-right: var(--mobile-page-inset-r) !important;
+    overflow: hidden !important;
+  }
+
+  #currentDrugChip {
+    display: none !important;
+  }
+
+  #appBar .appbar-wordmark {
+    display: inline-flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    align-items: center !important;
+    overflow: hidden !important;
+  }
+
+  #appBar .appbar-title-text {
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  #themeToggleBtn,
+  #favouritesBtn,
+  #patientBtn,
+  #paletteBtn {
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    justify-self: center !important;
+  }
+
+  .hero {
+    padding: var(--p-space-5) 0 var(--p-space-5) !important;
+  }
+
+  .hero-inner {
+    width: 100% !important;
+    max-width: none !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-content: stretch !important;
+    align-items: stretch !important;
+    padding-left: var(--mobile-page-inset) !important;
+    padding-right: var(--mobile-page-inset-r) !important;
+  }
+
+  .hero-left,
+  .hero-right {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .hero-right {
+    display: grid !important;
+    grid-template-columns: repeat(4, 44px) !important;
+    gap: var(--mobile-control-gap) !important;
+    justify-content: start !important;
+    overflow: visible !important;
+  }
+
+  .drug-stats-strip {
+    width: 100% !important;
+    padding-left: var(--mobile-page-inset) !important;
+    padding-right: var(--mobile-page-inset-r) !important;
+  }
+
+  .stats-inner {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+  }
+
+  .clinical-workspace {
+    width: 100% !important;
+    padding-left: var(--mobile-page-inset) !important;
+    padding-right: var(--mobile-page-inset-r) !important;
+  }
+
+  .decision-panel,
+  .sections,
+  .section,
+  .clinical-brief,
+  .quick-prescribing-launch,
+  .siblings-panel {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .mobile-clinical-dock.mobile-fab-root.mobile-fab-clear-top,
+  .scroll-top-btn.scroll-clear-top {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(10px) !important;
+  }
+}
+
+@media (max-width: 430px) {
+  :root {
+    --mobile-page-inset: max(0.9rem, env(safe-area-inset-left));
+    --mobile-page-inset-r: max(0.9rem, env(safe-area-inset-right));
+    --mobile-control-gap: 0.375rem;
+  }
+}
+
+/* Scroll chrome stability.
+   Scrolled state may change surface treatment, but it must not resize the
+   sticky hero or its controls while the clinician is scrolling. */
+#stickyHeader.sticky-header.scrolled .hero,
+.sticky-header.scrolled .hero {
+  padding-block: 0 !important;
+  padding-inline: clamp(1.5rem, 4vw, 3rem) !important;
+}
+
+#stickyHeader.sticky-header.scrolled .hero-inner,
+.sticky-header.scrolled .hero-inner {
+  gap: var(--p-space-5) !important;
+  min-height: clamp(8.1rem, 13vw, 11.4rem) !important;
+  padding-block: clamp(0.86rem, 1.7vw, 1.18rem) clamp(0.78rem, 1.35vw, 1rem) !important;
+  padding-inline: var(--p-space-4) !important;
+}
+
+#stickyHeader.sticky-header.scrolled .hero-eyebrow,
+.sticky-header.scrolled .hero-eyebrow {
+  display: block !important;
+  font-size: 12px !important;
+  margin-bottom: var(--p-space-2) !important;
+}
+
+#stickyHeader.sticky-header.scrolled .hero-name,
+.sticky-header.scrolled .hero-name {
+  font-size: clamp(32px, 5vw, 44px) !important;
+  margin-bottom: var(--p-space-2) !important;
+}
+
+#stickyHeader.sticky-header.scrolled .hero-class,
+.sticky-header.scrolled .hero-class {
+  display: block !important;
+  font-size: 16px !important;
+  line-height: 1.45 !important;
+  margin-top: 0 !important;
+}
+
+.sticky-header.scrolled .hero-right {
+  transform: none !important;
+}
+
+.sticky-header.scrolled .hero-right > .hero-badge,
+.sticky-header.scrolled .hero-right > .hero-schedule,
+.sticky-header.scrolled .hero-right > .hero-compare-btn,
+.sticky-header.scrolled .hero-right > .fav-btn {
+  transform: none !important;
+}
+
+@media (max-width: 768px) {
+  #stickyHeader.sticky-header.scrolled .hero,
+  .sticky-header.scrolled .hero {
+    padding: var(--p-space-5) 0 var(--p-space-5) !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-inner,
+  .sticky-header.scrolled .hero-inner {
+    gap: var(--p-space-4) !important;
+    min-height: 7.25rem !important;
+    padding-block: 0.68rem 0.62rem !important;
+    padding-left: var(--mobile-page-inset, var(--p-space-4)) !important;
+    padding-right: var(--mobile-page-inset-r, var(--p-space-4)) !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-eyebrow,
+  .sticky-header.scrolled .hero-eyebrow {
+    display: block !important;
+    font-size: 12px !important;
+    margin-bottom: var(--p-space-2) !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-name,
+  .sticky-header.scrolled .hero-name {
+    font-size: clamp(30px, 9vw, 40px) !important;
+    margin-bottom: var(--p-space-2) !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-class,
+  .sticky-header.scrolled .hero-class {
+    display: block !important;
+    font-size: 16px !important;
+    line-height: 1.45 !important;
+    margin-top: 0 !important;
+  }
+
+  .sticky-header.scrolled .hero-right {
+    gap: 0.38rem !important;
+    margin-top: 0 !important;
+  }
+
+  .sticky-header.scrolled .hero-right > .hero-badge,
+  .sticky-header.scrolled .hero-right > .hero-schedule {
+    min-height: 32px !important;
+    height: 32px !important;
+    padding: 0 0.58rem !important;
+    border-radius: 8px !important;
+  }
+
+  .sticky-header.scrolled .hero-right > .hero-compare-btn,
+  .sticky-header.scrolled .hero-right > .fav-btn {
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    border-radius: 12px !important;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+  #stickyHeader.sticky-header.scrolled .hero,
+  .sticky-header.scrolled .hero {
+    padding: clamp(0.86rem, 1.7vw, 1.18rem) clamp(1.25rem, 4vw, 2rem) clamp(0.78rem, 1.35vw, 1rem) !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-inner,
+  .sticky-header.scrolled .hero-inner {
+    gap: var(--p-space-4) !important;
+    min-height: 5.25rem !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-eyebrow,
+  .sticky-header.scrolled .hero-eyebrow {
+    font-size: 0.68rem !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-name,
+  .sticky-header.scrolled .hero-name {
+    font-size: clamp(2rem, 5vw, 2.45rem) !important;
+    margin-bottom: 0.2rem !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-class,
+  .sticky-header.scrolled .hero-class {
+    font-size: clamp(0.92rem, 2vw, 1rem) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #stickyHeader.sticky-header.scrolled .hero,
+  .sticky-header.scrolled .hero {
+    padding: var(--p-space-5) 0 var(--p-space-5) !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-inner,
+  .sticky-header.scrolled .hero-inner {
+    gap: var(--p-space-4) !important;
+  }
+
+  .sticky-header.scrolled .hero-right {
+    display: grid !important;
+    grid-template-columns: repeat(4, 44px) !important;
+    gap: var(--mobile-control-gap) !important;
+    justify-content: start !important;
+    margin-top: var(--p-space-4) !important;
+  }
+
+  .sticky-header.scrolled .hero-right > .hero-badge,
+  .sticky-header.scrolled .hero-right > .hero-schedule {
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+  }
+}
+
+@media (max-width: 390px) {
+  #stickyHeader.sticky-header.scrolled .hero-inner,
+  .sticky-header.scrolled .hero-inner {
+    min-height: 7.4rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-header,
+  .sticky-header .hero,
+  .sticky-header .hero *,
+  .section-nav-wrap,
+  .mobile-clinical-dock,
+  .scroll-top-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Targeted fixes from the 2026-06-25 Acamprosate design audit.
+   Keep this block narrow: it repairs touch targets, readable microtype,
+   search overflow, and mobile entry density without changing the product
+   direction documented in docs/current-design-system.md. */
+#favouritesBtn .favourites-count,
+.favourites-count {
+  min-width: 18px !important;
+  height: 18px !important;
+  padding: 0 5px !important;
+  font-size: 11px !important;
+  line-height: 18px !important;
+}
+
+.scroll-top-btn {
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  min-height: 46px !important;
+}
+
+.cell-copy,
+.copy-action {
+  color: color-mix(in srgb, var(--p-text-2, #334155) 78%, transparent) !important;
+  border-color: color-mix(in srgb, var(--p-border-strong, #cbd5e1) 82%, transparent) !important;
+  background: color-mix(in srgb, var(--p-surface, #fff) 94%, transparent) !important;
+}
+
+.cell-copy:hover,
+.cell-copy:focus-visible,
+.copy-action:hover,
+.copy-action:focus-visible {
+  color: var(--p-text, #0f172a) !important;
+  border-color: color-mix(in srgb, var(--accent, var(--p-primary-2, #4f46e5)) 36%, var(--p-border-strong, #cbd5e1)) !important;
+  background: var(--p-surface, #fff) !important;
+}
+
+.section-head {
+  border-color: color-mix(in srgb, var(--accent, var(--p-primary-2, #4f46e5)) 14%, var(--p-border, #dbe4ef)) !important;
+}
+
+.section-head:hover,
+.section-head:focus-visible {
+  border-color: color-mix(in srgb, var(--accent, var(--p-primary-2, #4f46e5)) 28%, var(--p-border-strong, #cbd5e1)) !important;
+  box-shadow: var(--p-shadow-2, 0 10px 24px rgba(15, 23, 42, 0.08)) !important;
+}
+
+.section-chevron {
+  color: color-mix(in srgb, var(--accent, var(--p-primary-2, #4f46e5)) 72%, var(--p-text-2, #334155)) !important;
+  stroke-width: 3 !important;
+}
+
+#palettePanel {
+  overflow-x: hidden !important;
+}
+
+#paletteChips,
+#paletteTaskChips {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 0.5rem !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 1rem;
+  padding-inline: 1rem !important;
+  scrollbar-width: thin;
+}
+
+#paletteChips::after,
+#paletteTaskChips::after {
+  content: "";
+  flex: 0 0 0.5rem;
+}
+
+.palette-chip,
+.palette-task-chip {
+  flex: 0 0 auto !important;
+  min-height: 44px !important;
+  font-size: 12px !important;
+  letter-spacing: 0.035em !important;
+  line-height: 1.1 !important;
+}
+
+.palette-chip {
+  padding-inline: 0.82rem !important;
+}
+
+.palette-task-chip {
+  gap: 0.45rem !important;
+  padding-inline: 0.82rem !important;
+}
+
+.palette-task-chip .chip-count,
+.chip-count {
+  min-width: 24px !important;
+  height: 20px !important;
+  padding: 0 0.38rem !important;
+  font-size: 11px !important;
+  line-height: 20px !important;
+}
+
+#paletteList .nav-item {
+  gap: 0.72rem !important;
+  padding: 0.9rem 1rem !important;
+}
+
+#paletteList .nav-name {
+  font-size: 1rem !important;
+  line-height: 1.18 !important;
+}
+
+#paletteList .nav-sub {
+  font-size: 0.8rem !important;
+  line-height: 1.25 !important;
+}
+
+#paletteList .nav-source-row {
+  gap: 0.4rem !important;
+  margin-top: 0.36rem !important;
+}
+
+#paletteList .nav-source-badge,
+#paletteList .nav-source-date,
+#paletteList .nav-tag {
+  font-size: 0.72rem !important;
+  line-height: 1.15 !important;
+}
+
+#paletteFooter,
+#paletteFooterCount,
+#paletteFooter span {
+  font-size: 0.78rem !important;
+  letter-spacing: 0 !important;
+}
+
+#paletteFooter span:not(#paletteFooterCount) {
+  font-size: 0;
+}
+
+#paletteFooter span:not(#paletteFooterCount)::before {
+  content: "Enter to open · Esc to close";
+  font-size: 0.78rem;
+}
+
+.quick-launch-tabs,
+.quick-launch-tab-row {
+  gap: 0.5rem !important;
+}
+
+.quick-launch-tab,
+.quick-launch-pill,
+.quick-prescribing-open [class*="tab"] {
+  min-height: 42px !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.04em !important;
+}
+
+@media (max-width: 768px) {
+  .mobile-clinical-dock.mobile-fab-root [hidden],
+  .mobile-clinical-dock.mobile-fab-root [aria-hidden="true"][inert] {
+    display: none !important;
+  }
+
+  .mobile-fab-root .mobile-dock-item,
+  .mobile-fab-action {
+    min-width: 44px !important;
+    min-height: 50px !important;
+  }
+
+  .mobile-fab-section-list .mobile-dock-item {
+    min-width: 44px !important;
+    min-height: 50px !important;
+    padding-inline: 0.5rem !important;
+  }
+
+  .mobile-fab-order-num {
+    min-width: 1.35rem !important;
+    width: 1.35rem !important;
+    height: 1.35rem !important;
+    font-size: 0.56rem !important;
+  }
+
+  .hero {
+    padding-block: 1.35rem 1.15rem !important;
+  }
+
+  .hero-inner {
+    gap: 0.8rem !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-inner,
+  .sticky-header.scrolled .hero-inner {
+    min-height: auto !important;
+    gap: 0.8rem !important;
+  }
+
+  .sticky-header.scrolled .hero-right {
+    margin-top: 0.38rem !important;
+  }
+
+  .hero-eyebrow,
+  .stat-label,
+  .sec-cell-label,
+  .clinical-brief-label,
+  .quick-launch-kicker,
+  .quick-prescribing-kicker,
+  .cat-label {
+    font-size: 0.72rem !important;
+    letter-spacing: 0.055em !important;
+  }
+
+  .drug-stats-strip {
+    margin-top: 0 !important;
+  }
+
+  .stats-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .stat-card {
+    min-height: 72px !important;
+    padding-block: 0.8rem !important;
+  }
+
+  .quick-prescribing-launch {
+    margin-top: 1rem !important;
+  }
+
+  .quick-prescribing-open {
+    padding: 0.88rem !important;
+  }
+}
+
+@media (max-width: 430px) {
+  #palettePanel {
+    width: min(100vw - 16px, 38rem) !important;
+  }
+
+  #paletteChips,
+  #paletteTaskChips {
+    padding-inline: 0.75rem !important;
+  }
+
+  .palette-chip,
+  .palette-task-chip {
+    font-size: 11.5px !important;
+  }
+}
+
+/* 2026-06-29 mobile header polish.
+   Keep this as the final mobile override: earlier audit blocks intentionally
+   use !important, so these rules need to sit last to keep phone chrome compact. */
+@media (max-width: 768px) {
+  html,
+  body {
+    height: 100dvh;
+    min-height: 100dvh;
+  }
+
+  body {
+    overflow: hidden;
+  }
+
+  #main {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)) !important;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #appBar {
+    min-height: calc(48px + env(safe-area-inset-top)) !important;
+    padding-top: env(safe-area-inset-top) !important;
+    padding-bottom: 4px !important;
+    grid-template-columns: minmax(0, 1fr) repeat(4, 44px) !important;
+    background: rgba(248, 251, 255, 0.96) !important;
+    border-bottom: 1px solid rgba(190, 203, 220, 0.64) !important;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.86), 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    backdrop-filter: blur(18px) saturate(1.12) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(1.12) !important;
+  }
+
+  #themeToggleBtn,
+  #favouritesBtn,
+  #patientBtn,
+  #paletteBtn {
+    border-radius: 12px !important;
+  }
+
+  .sticky-header,
+  #stickyHeader.sticky-header {
+    position: sticky !important;
+    top: 0 !important;
+  }
+
+  .hero,
+  #stickyHeader.sticky-header.scrolled .hero,
+  .sticky-header.scrolled .hero {
+    padding: 0 !important;
+  }
+
+  .hero-inner,
+  #stickyHeader.sticky-header.scrolled .hero-inner,
+  .sticky-header.scrolled .hero-inner {
+    min-height: 0 !important;
+    gap: 0.46rem !important;
+    padding-block: 0.56rem 0.5rem !important;
+    padding-left: var(--mobile-page-inset, max(0.9rem, env(safe-area-inset-left))) !important;
+    padding-right: var(--mobile-page-inset-r, max(0.9rem, env(safe-area-inset-right))) !important;
+  }
+
+  .hero-eyebrow,
+  #stickyHeader.sticky-header.scrolled .hero-eyebrow,
+  .sticky-header.scrolled .hero-eyebrow {
+    display: block !important;
+    margin-bottom: 0.1rem !important;
+    font-size: 0.62rem !important;
+    letter-spacing: 0.06em !important;
+    line-height: 1.15 !important;
+  }
+
+  .hero-name,
+  #stickyHeader.sticky-header.scrolled .hero-name,
+  .sticky-header.scrolled .hero-name {
+    margin-bottom: 0.1rem !important;
+    font-size: clamp(1.55rem, 7.4vw, 1.95rem) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.035em !important;
+  }
+
+  .hero-class,
+  #stickyHeader.sticky-header.scrolled .hero-class,
+  .sticky-header.scrolled .hero-class {
+    display: block !important;
+    font-size: 0.82rem !important;
+    line-height: 1.22 !important;
+  }
+
+  .hero-right,
+  .sticky-header.scrolled .hero-right {
+    display: grid !important;
+    grid-template-columns: repeat(4, 40px) !important;
+    gap: 0.32rem !important;
+    justify-content: start !important;
+    margin-top: 0 !important;
+    width: auto !important;
+    overflow: visible !important;
+  }
+
+  .hero-right > .hero-badge,
+  .hero-right > .hero-schedule,
+  .hero-right > .hero-compare-btn,
+  .hero-right > .fav-btn,
+  .sticky-header.scrolled .hero-right > .hero-badge,
+  .sticky-header.scrolled .hero-right > .hero-schedule,
+  .sticky-header.scrolled .hero-right > .hero-compare-btn,
+  .sticky-header.scrolled .hero-right > .fav-btn {
+    width: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    border-radius: 11px !important;
+  }
+
+  .hero-badge,
+  .hero-schedule {
+    font-size: 0.58rem !important;
+    letter-spacing: 0.025em !important;
+  }
+
+  .drug-stats-strip {
+    margin-top: 0.42rem !important;
+    margin-bottom: 0.62rem !important;
+    border-radius: 14px !important;
+  }
+
+  .drug-stats-strip .stat-item,
+  .stat-item,
+  .stat-card {
+    min-height: 56px !important;
+    padding-block: 0.52rem !important;
+  }
+
+  .stat-label {
+    margin-bottom: 0.1rem !important;
+    font-size: 0.62rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .stat-value {
+    font-size: 0.94rem !important;
+    line-height: 1.12 !important;
+  }
+
+  .clinical-workspace {
+    row-gap: 0.68rem !important;
+  }
+
+  .quick-prescribing-launch {
+    margin-top: 0.62rem !important;
+  }
+
+  .quick-prescribing-open {
+    grid-template-columns: 2rem minmax(0, 1fr) auto !important;
+    gap: 0.42rem 0.56rem !important;
+    padding: 0.64rem !important;
+    border-radius: 14px !important;
+  }
+
+  .quick-launch-icon {
+    width: 2rem !important;
+    height: 2rem !important;
+    min-width: 2rem !important;
+    border-radius: 11px !important;
+  }
+
+  .quick-launch-kicker {
+    font-size: 0.62rem !important;
+    line-height: 1 !important;
+  }
+
+  .quick-launch-title {
+    font-size: 0.88rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .quick-launch-chip {
+    min-height: 1.36rem !important;
+    font-size: 0.5rem !important;
+  }
+
+  .sections {
+    padding-top: 0.78rem !important;
+    gap: 0.82rem !important;
+  }
+
+  .section-head {
+    min-height: 48px !important;
+    padding-block: 0.58rem !important;
+  }
+
+  .clinical-brief,
+  .quick-prescribing-launch,
+  .section {
+    border-radius: 12px !important;
+  }
+
+  .mobile-clinical-dock.mobile-fab-root {
+    right: max(0.72rem, env(safe-area-inset-right)) !important;
+    bottom: max(0.72rem, env(safe-area-inset-bottom)) !important;
+  }
+
+  .mobile-clinical-dock.mobile-fab-root.mobile-fab-clear-top {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .mobile-fab-button {
+    width: 54px !important;
+    height: 54px !important;
+    min-width: 54px !important;
+    min-height: 54px !important;
+    border-radius: 17px !important;
+  }
+
+  .mobile-fab-active-label {
+    display: none !important;
+  }
+
+  .hero-inner,
+  #stickyHeader.sticky-header.scrolled .hero-inner,
+  .sticky-header.scrolled .hero-inner {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 0.48rem !important;
+    padding-block: 0.34rem !important;
+  }
+
+  .hero-left,
+  #stickyHeader.sticky-header.scrolled .hero-left,
+  .sticky-header.scrolled .hero-left {
+    min-width: 0 !important;
+  }
+
+  .hero-eyebrow,
+  .hero-class,
+  #stickyHeader.sticky-header.scrolled .hero-eyebrow,
+  .sticky-header.scrolled .hero-eyebrow,
+  #stickyHeader.sticky-header.scrolled .hero-class,
+  .sticky-header.scrolled .hero-class {
+    display: none !important;
+  }
+
+  .hero-name,
+  #stickyHeader.sticky-header.scrolled .hero-name,
+  .sticky-header.scrolled .hero-name {
+    margin: 0 !important;
+    font-size: clamp(1.05rem, 4.6vw, 1.28rem) !important;
+    line-height: 1.05 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  .hero-right,
+  #stickyHeader.sticky-header.scrolled .hero-right,
+  .sticky-header.scrolled .hero-right {
+    grid-template-columns: repeat(4, 36px) !important;
+    gap: 0.24rem !important;
+  }
+
+  .hero-right > .hero-badge,
+  .hero-right > .hero-schedule,
+  .hero-right > .hero-compare-btn,
+  .hero-right > .fav-btn,
+  #stickyHeader.sticky-header.scrolled .hero-right > .hero-badge,
+  #stickyHeader.sticky-header.scrolled .hero-right > .hero-schedule,
+  #stickyHeader.sticky-header.scrolled .hero-right > .hero-compare-btn,
+  #stickyHeader.sticky-header.scrolled .hero-right > .fav-btn,
+  .sticky-header.scrolled .hero-right > .hero-badge,
+  .sticky-header.scrolled .hero-right > .hero-schedule,
+  .sticky-header.scrolled .hero-right > .hero-compare-btn,
+  .sticky-header.scrolled .hero-right > .fav-btn {
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    border-radius: 10px !important;
+  }
+}
+
+@media (max-width: 430px) {
+  #appBar {
+    grid-template-columns: 44px repeat(4, 44px) !important;
+  }
+
+  #appBar .appbar-wordmark {
+    justify-content: center !important;
+  }
+
+  #appBar .appbar-title-text {
+    display: none !important;
+  }
+
+  #appBar .appbar-logo-mark {
+    display: inline-flex !important;
+    width: 2rem !important;
+    height: 2rem !important;
+    flex: 0 0 2rem !important;
+    border-radius: 11px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero-inner,
+  #stickyHeader.sticky-header.scrolled .hero-inner,
+  .sticky-header.scrolled .hero-inner {
+    min-height: 0 !important;
+  }
+
+  .hero-name,
+  #stickyHeader.sticky-header.scrolled .hero-name,
+  .sticky-header.scrolled .hero-name {
+    font-size: clamp(1.48rem, 7.2vw, 1.78rem) !important;
+  }
+}
+
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 768px) {
+    html,
+    body {
+      min-height: -webkit-fill-available;
+    }
+  }
+}
+
+/* Final readability and tray-clearance guards. */
+#appBar,
+.sticky-header,
+.sticky-header .hero,
+.sticky-header.scrolled .hero,
+#stickyHeader.sticky-header.scrolled .hero {
+  background: var(--p-surface-raised, #ffffff) !important;
+}
+
+#appBar {
+  backdrop-filter: blur(12px) saturate(1.04) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.04) !important;
+}
+
+@media (max-width: 768px) {
+  .compare-bar:not(.visible) {
+    display: none !important;
+  }
+
+  .compare-bar.visible {
+    display: block !important;
+  }
+
+  .scroll-top-btn.compare-bar-visible {
+    bottom: calc(12rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* The stat card already has neutral grid dividers; colored tick marks compete
+   with the clinical values and make the surface look patched-on. */
+.drug-stats-strip .stat-item::before {
+  display: none !important;
+}
+
+/* Mobile header interaction: visually roomier at rest, compact while scrolling.
+   The shrink uses transform/opacity rather than changing header height, avoiding
+   scroll jumps while still giving the sticky header a responsive feel. */
+@media (max-width: 768px) {
+  .hero-inner,
+  #stickyHeader.sticky-header.scrolled .hero-inner,
+  .sticky-header.scrolled .hero-inner {
+    min-height: 64px !important;
+    padding-block: 0.42rem !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+  }
+
+  .hero-left {
+    position: relative !important;
+    min-height: 44px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+  }
+
+  .hero-eyebrow {
+    display: none !important;
+  }
+
+  .hero-name,
+  #stickyHeader.sticky-header.scrolled .hero-name,
+  .sticky-header.scrolled .hero-name {
+    margin: 0 !important;
+    max-width: 100% !important;
+    font-size: clamp(1.28rem, 5.9vw, 1.58rem) !important;
+    line-height: 1.02 !important;
+    transform: translateY(-0.34rem) scale(1) !important;
+    transform-origin: left center !important;
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms ease !important;
+  }
+
+  .hero-class {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0.08rem !important;
+    display: block !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    color: color-mix(in srgb, var(--accent, #4338ca) 46%, var(--p-text-2, #334155)) !important;
+    font-size: 0.72rem !important;
+    line-height: 1.1 !important;
+    opacity: 0.92 !important;
+    transform: translateY(0) !important;
+    transition: opacity 140ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+
+  .hero-right,
+  #stickyHeader.sticky-header.scrolled .hero-right,
+  .sticky-header.scrolled .hero-right {
+    grid-template-columns: repeat(4, 40px) !important;
+    gap: 0.3rem !important;
+    align-items: center !important;
+  }
+
+  .hero-right > .hero-badge,
+  .hero-right > .hero-schedule,
+  .hero-right > .hero-compare-btn,
+  .hero-right > .fav-btn,
+  #stickyHeader.sticky-header.scrolled .hero-right > .hero-badge,
+  #stickyHeader.sticky-header.scrolled .hero-right > .hero-schedule,
+  #stickyHeader.sticky-header.scrolled .hero-right > .hero-compare-btn,
+  #stickyHeader.sticky-header.scrolled .hero-right > .fav-btn,
+  .sticky-header.scrolled .hero-right > .hero-badge,
+  .sticky-header.scrolled .hero-right > .hero-schedule,
+  .sticky-header.scrolled .hero-right > .hero-compare-btn,
+  .sticky-header.scrolled .hero-right > .fav-btn {
+    width: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    border-radius: 12px !important;
+    transform: scale(1) !important;
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease !important;
+    transform-origin: center !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-name,
+  .sticky-header.scrolled .hero-name {
+    transform: translateY(0) scale(0.86) !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-class,
+  .sticky-header.scrolled .hero-class {
+    opacity: 0 !important;
+    transform: translateY(0.28rem) !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-right > .hero-badge,
+  #stickyHeader.sticky-header.scrolled .hero-right > .hero-schedule,
+  #stickyHeader.sticky-header.scrolled .hero-right > .hero-compare-btn,
+  #stickyHeader.sticky-header.scrolled .hero-right > .fav-btn,
+  .sticky-header.scrolled .hero-right > .hero-badge,
+  .sticky-header.scrolled .hero-right > .hero-schedule,
+  .sticky-header.scrolled .hero-right > .hero-compare-btn,
+  .sticky-header.scrolled .hero-right > .fav-btn {
+    transform: scale(0.88) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-name,
+  .hero-class,
+  .hero-right > .hero-badge,
+  .hero-right > .hero-schedule,
+  .hero-right > .hero-compare-btn,
+  .hero-right > .fav-btn {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-class {
+    font-size: 0 !important;
+  }
+
+  .hero-class b {
+    font-size: 0.72rem !important;
+    line-height: 1.1 !important;
+  }
+}
+
+/* 2026-06-29 mobile FAB refinement.
+   The shortcut control should feel like quiet app chrome, not a second primary
+   call-to-action. Keep hit targets usable while reducing visual weight. */
+@media (max-width: 768px) {
+  .mobile-clinical-dock.mobile-fab-root {
+    right: max(0.78rem, env(safe-area-inset-right)) !important;
+    bottom: max(0.78rem, env(safe-area-inset-bottom)) !important;
+  }
+
+  .mobile-fab-button {
+    width: 48px !important;
+    min-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    border-radius: 15px !important;
+    border-color: color-mix(in srgb, var(--accent, #4338ca) 18%, rgba(190, 203, 220, 0.86)) !important;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(248, 251, 255, 0.86)),
+      color-mix(in srgb, var(--accent, #4338ca) 4%, #ffffff) !important;
+    color: color-mix(in srgb, var(--accent, #4338ca) 58%, #334155) !important;
+    box-shadow:
+      0 10px 24px rgba(15, 23, 42, 0.14),
+      0 1px 3px rgba(15, 23, 42, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.86) !important;
+    backdrop-filter: blur(14px) saturate(1.04) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(1.04) !important;
+  }
+
+  .mobile-fab-button::before {
+    inset: -8px !important;
+    border-radius: 22px !important;
+  }
+
+  .mobile-fab-root.menu-open .mobile-fab-button,
+  .mobile-fab-root.sheet-open .mobile-fab-button {
+    border-color: color-mix(in srgb, var(--accent, #4338ca) 22%, rgba(190, 203, 220, 0.86)) !important;
+    background:
+      linear-gradient(180deg, #ffffff, color-mix(in srgb, var(--accent, #4338ca) 3%, #ffffff)),
+      #ffffff !important;
+    color: color-mix(in srgb, var(--accent, #4338ca) 60%, #1e293b) !important;
+    box-shadow:
+      0 10px 24px rgba(15, 23, 42, 0.14),
+      0 0 0 2px color-mix(in srgb, var(--accent, #4338ca) 5%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+  }
+
+  .mobile-fab-ring {
+    inset: 6px !important;
+    border-radius: 12px !important;
+    border-color: color-mix(in srgb, var(--accent, #4338ca) 16%, transparent) !important;
+    background: color-mix(in srgb, var(--accent-wash, rgba(67, 56, 202, 0.08)) 18%, transparent) !important;
+    opacity: 0.46 !important;
+  }
+
+  .mobile-fab-icon {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .mobile-fab-icon .sec-icon {
+    width: 18px !important;
+    height: 18px !important;
+    stroke-width: 1.85 !important;
+  }
+
+  .mobile-fab-active-label {
+    display: none !important;
+  }
+
+  .mobile-fab-backdrop {
+    background: rgba(15, 23, 42, 0.07) !important;
+    backdrop-filter: blur(1.5px) saturate(1.01) !important;
+    -webkit-backdrop-filter: blur(1.5px) saturate(1.01) !important;
+  }
+
+  .mobile-fab-sheet-backdrop {
+    background: rgba(15, 23, 42, 0.12) !important;
+    backdrop-filter: blur(1.5px) !important;
+    -webkit-backdrop-filter: blur(1.5px) !important;
+  }
+
+  .mobile-fab-panel {
+    right: 0 !important;
+    bottom: calc(100% + 0.62rem) !important;
+    width: min(21.25rem, calc(100vw - 1.1rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))) !important;
+    gap: 0.56rem !important;
+    padding: 0.62rem !important;
+    border-radius: 18px !important;
+    border-color: rgba(203, 213, 225, 0.78) !important;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(248, 251, 255, 0.93)),
+      color-mix(in srgb, var(--accent, #4338ca) 3%, #ffffff) !important;
+    box-shadow:
+      0 14px 36px rgba(15, 23, 42, 0.16),
+      0 1px 4px rgba(15, 23, 42, 0.07),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(18px) saturate(1.08) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(1.08) !important;
+    transform: translateY(0.36rem) scale(0.988) !important;
+  }
+
+  .mobile-fab-root.menu-open .mobile-fab-panel {
+    transform: translateY(0) scale(1) !important;
+  }
+
+  .mobile-fab-menu-section {
+    gap: 0.38rem !important;
+  }
+
+  .mobile-fab-section-label {
+    padding-inline: 0.08rem !important;
+    color: var(--p-muted, #64748b) !important;
+    font-size: 0.58rem !important;
+    font-weight: 820 !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  .mobile-fab-section-label::after {
+    background: linear-gradient(90deg, rgba(203, 213, 225, 0.76), rgba(203, 213, 225, 0)) !important;
+  }
+
+  .mobile-fab-section-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0.3rem !important;
+  }
+
+  .mobile-fab-action-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.34rem !important;
+  }
+
+  .mobile-fab-root .mobile-dock-item,
+  .mobile-fab-action {
+    min-height: 44px !important;
+    gap: 0.42rem !important;
+    padding: 0.42rem 0.48rem !important;
+    border-radius: 12px !important;
+    border-color: rgba(203, 213, 225, 0.68) !important;
+    background: rgba(255, 255, 255, 0.68) !important;
+    color: var(--p-text-2, #334155) !important;
+    font-size: 0.66rem !important;
+    font-weight: 780 !important;
+    box-shadow: none !important;
+  }
+
+  .mobile-fab-section-list .mobile-dock-item {
+    min-height: 44px !important;
+    gap: 0.22rem !important;
+    padding: 0.34rem 0.34rem !important;
+    border-radius: 11px !important;
+    font-size: 0.61rem !important;
+    font-weight: 800 !important;
+  }
+
+  .mobile-fab-order-num {
+    width: 1rem !important;
+    height: 1rem !important;
+    border-color: rgba(203, 213, 225, 0.82) !important;
+    background: rgba(248, 250, 252, 0.78) !important;
+    color: var(--p-muted, #64748b) !important;
+    font-size: 0.42rem !important;
+  }
+
+  .mobile-fab-root .mobile-dock-item .sec-icon,
+  .mobile-fab-action .sec-icon {
+    width: 14px !important;
+    height: 14px !important;
+    stroke-width: 1.75 !important;
+  }
+
+  .mobile-fab-section-list .mobile-dock-item .sec-icon {
+    display: none !important;
+  }
+
+  .mobile-fab-action {
+    min-height: 50px !important;
+  }
+
+  .mobile-fab-action-copy {
+    gap: 0.08rem !important;
+  }
+
+  .mobile-fab-action-label {
+    color: var(--p-text, #16233a) !important;
+    font-size: 0.66rem !important;
+    font-weight: 820 !important;
+  }
+
+  .mobile-fab-action-hint {
+    color: var(--p-muted, #64748b) !important;
+    font-size: 0.54rem !important;
+    font-weight: 660 !important;
+  }
+
+  .mobile-fab-root .mobile-dock-item:hover,
+  .mobile-fab-root .mobile-dock-item:focus-visible,
+  .mobile-fab-action:hover,
+  .mobile-fab-action:focus-visible {
+    border-color: color-mix(in srgb, var(--accent, #4338ca) 24%, rgba(203, 213, 225, 0.78)) !important;
+    background: color-mix(in srgb, var(--accent, #4338ca) 5%, #ffffff) !important;
+    color: color-mix(in srgb, var(--accent, #4338ca) 64%, var(--p-text, #16233a)) !important;
+  }
+
+  .mobile-fab-root .mobile-dock-item[aria-current="page"] {
+    border-color: color-mix(in srgb, var(--accent, #4338ca) 30%, rgba(203, 213, 225, 0.86)) !important;
+    background: color-mix(in srgb, var(--accent, #4338ca) 8%, #ffffff) !important;
+    color: color-mix(in srgb, var(--accent, #4338ca) 70%, var(--p-text, #16233a)) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent, #4338ca) 10%, transparent) !important;
+  }
+
+  .mobile-fab-root .mobile-dock-item[aria-current="page"] .mobile-fab-order-num {
+    border-color: color-mix(in srgb, var(--accent, #4338ca) 34%, rgba(203, 213, 225, 0.92)) !important;
+    background: #ffffff !important;
+    color: color-mix(in srgb, var(--accent, #4338ca) 72%, #1e293b) !important;
+  }
+
+  .mobile-fab-sheet {
+    left: max(0.54rem, env(safe-area-inset-left)) !important;
+    right: max(0.54rem, env(safe-area-inset-right)) !important;
+    max-height: min(76dvh, 38rem) !important;
+    padding: 0.28rem 0.64rem calc(0.7rem + env(safe-area-inset-bottom)) !important;
+    border-radius: 22px 22px 0 0 !important;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 251, 255, 0.94)),
+      #ffffff !important;
+    box-shadow: 0 -14px 40px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+  }
+
+  .mobile-fab-sheet-scroll {
+    gap: 0.56rem !important;
+    padding-bottom: 0.18rem !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .mobile-fab-section-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .mobile-fab-panel {
+    width: min(20rem, calc(100vw - 0.9rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))) !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .mobile-fab-button,
+  .mobile-fab-panel,
+  .mobile-fab-sheet {
+    background: var(--p-surface, #ffffff) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-clinical-dock.mobile-fab-root.compare-visible,
+  body:has(#palette.open) .mobile-clinical-dock.mobile-fab-root,
+  body:has(#favouritesPanel.open) .mobile-clinical-dock.mobile-fab-root,
+  body:has(#patientPanel.open) .mobile-clinical-dock.mobile-fab-root,
+  body:has(#quickPrescribingPanel.open) .mobile-clinical-dock.mobile-fab-root,
+  body:has(#userGuidePanel.open) .mobile-clinical-dock.mobile-fab-root,
+  body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(0.55rem) scale(0.98) !important;
+  }
+}
+
+/* 2026-06-29 bottom support contrast and phone footer behavior.
+   This is the closing page area, so keep it readable and calm while letting
+   the mobile shortcut chrome yield when the footer is in view. */
+.siblings-panel {
+  border: 1px solid rgba(148, 163, 184, 0.36) !important;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f9fcff 100%),
+    #ffffff !important;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 12px 28px rgba(15, 23, 42, 0.055) !important;
+}
+
+.siblings-panel-header {
+  margin-bottom: 0.82rem !important;
+}
+
+.siblings-panel-icon {
+  width: 24px !important;
+  height: 24px !important;
+  color: color-mix(in srgb, var(--accent, #4338ca) 68%, #111827) !important;
+  border-color: color-mix(in srgb, var(--accent, #4338ca) 28%, rgba(148, 163, 184, 0.72)) !important;
+  background: #ffffff !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.82) !important;
+}
+
+.siblings-panel-title {
+  color: #111827 !important;
+  letter-spacing: 0 !important;
+}
+
+.siblings-panel-class-btn {
+  min-height: 40px !important;
+  color: color-mix(in srgb, var(--accent, #4338ca) 64%, #111827) !important;
+  border-color: color-mix(in srgb, var(--accent, #4338ca) 28%, rgba(148, 163, 184, 0.72)) !important;
+  background:
+    linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--accent, #4338ca) 3%, #f8fbff) 100%),
+    #ffffff !important;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.035),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+  letter-spacing: 0 !important;
+}
+
+.siblings-panel-class-btn::after {
+  opacity: 0.78 !important;
+}
+
+.siblings-panel-class-btn:hover,
+.siblings-panel-class-btn:focus-visible {
+  color: color-mix(in srgb, var(--accent, #4338ca) 72%, #0f172a) !important;
+  border-color: color-mix(in srgb, var(--accent, #4338ca) 38%, rgba(148, 163, 184, 0.78)) !important;
+  background:
+    linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--accent, #4338ca) 5%, #ffffff) 100%),
+    #ffffff !important;
+}
+
+.siblings-cards {
+  gap: 0.72rem !important;
+}
+
+.sibling-card {
+  border-color: rgba(148, 163, 184, 0.38) !important;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #fbfdff 100%),
+    #ffffff !important;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.035),
+    0 8px 20px rgba(15, 23, 42, 0.045) !important;
+}
+
+.sibling-card:hover,
+.sibling-card:focus-visible {
+  border-color: color-mix(in srgb, var(--sib-accent, var(--accent, #4338ca)) 34%, rgba(148, 163, 184, 0.82)) !important;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    0 12px 26px rgba(15, 23, 42, 0.06) !important;
+}
+
+.sibling-card-bar {
+  width: 4px !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--sib-accent, var(--accent, #4338ca)) 88%, #1f2937) 0%,
+    color-mix(in srgb, var(--sib-accent, var(--accent, #4338ca)) 58%, #ffffff) 100%
+  ) !important;
+}
+
+.sibling-card-name {
+  color: #111827 !important;
+  letter-spacing: 0 !important;
+}
+
+.sibling-card-tag {
+  display: inline-flex !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  align-items: center !important;
+  min-height: 1.05rem !important;
+  padding: 0.12rem 0.32rem !important;
+  border: 1px solid color-mix(in srgb, var(--sib-accent, var(--accent, #4338ca)) 22%, rgba(203, 213, 225, 0.9)) !important;
+  border-radius: 999px !important;
+  color: color-mix(in srgb, var(--sib-accent, var(--accent, #4338ca)) 72%, #111827) !important;
+  background: color-mix(in srgb, var(--sib-accent, var(--accent, #4338ca)) 7%, #ffffff) !important;
+  font-size: 0.56rem !important;
+  letter-spacing: 0 !important;
+}
+
+.sibling-card-sub {
+  color: #42526a !important;
+}
+
+.clinical-footer {
+  border-top: 1px solid rgba(148, 163, 184, 0.42) !important;
+  color: #334155 !important;
+}
+
+.clinical-footer-title {
+  color: #1e293b !important;
+  font-weight: 760 !important;
+  letter-spacing: 0 !important;
+}
+
+.clinical-footer-text {
+  max-width: min(100%, 42rem) !important;
+  color: #475569 !important;
+  line-height: 1.5 !important;
+}
+
+.clinical-footer .user-guide-open {
+  max-width: 8.75rem !important;
+  min-height: 44px !important;
+  color: #111827 !important;
+  border-color: rgba(148, 163, 184, 0.5) !important;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f8fbff 100%),
+    #ffffff !important;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 8px 18px rgba(15, 23, 42, 0.06) !important;
+}
+
+.clinical-footer .user-guide-open:hover,
+.clinical-footer .user-guide-open:focus-visible {
+  border-color: color-mix(in srgb, var(--accent, #4338ca) 28%, rgba(148, 163, 184, 0.72)) !important;
+  color: color-mix(in srgb, var(--accent, #4338ca) 60%, #111827) !important;
+}
+
+@media (max-width: 768px) {
+  #main {
+    padding-bottom: 0 !important;
+  }
+
+  #content-wrapper {
+    padding-bottom: calc(0.85rem + env(safe-area-inset-bottom)) !important;
+  }
+
+  .clinical-workspace {
+    padding-bottom: 0.45rem !important;
+  }
+
+  .drug-support-stack-bottom {
+    margin-bottom: 0 !important;
+  }
+
+  .siblings-panel {
+    margin-block: 1rem 0 !important;
+    padding: 0.9rem !important;
+    border-radius: 15px !important;
+  }
+
+  .siblings-panel-header {
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
+    gap: 0.5rem !important;
+    margin-bottom: 0.72rem !important;
+  }
+
+  .siblings-panel-title {
+    font-size: 0.96rem !important;
+    line-height: 1.15 !important;
+  }
+
+  .siblings-panel-class-btn {
+    max-width: 46vw !important;
+    min-height: 40px !important;
+    padding: 0.36rem 0.62rem !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    font-size: 0.62rem !important;
+    font-weight: 820 !important;
+  }
+
+  .sibling-card {
+    min-height: 88px !important;
+    border-radius: 13px !important;
+  }
+
+  .sibling-card-body {
+    gap: 0.3rem !important;
+    padding: 0.78rem 0.82rem !important;
+  }
+
+  .sibling-card-name {
+    font-size: 0.94rem !important;
+    line-height: 1.14 !important;
+  }
+
+  .sibling-card-sub {
+    font-size: 0.76rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .clinical-footer {
+    max-width: calc(100% - 1rem) !important;
+    margin-top: 0.75rem !important;
+    padding: 1.05rem 0.75rem calc(1.25rem + env(safe-area-inset-bottom)) !important;
+  }
+
+  .clinical-footer-title {
+    margin-bottom: 0.55rem !important;
+    font-size: 0.66rem !important;
+  }
+
+  .clinical-footer-text {
+    font-size: 0.8rem !important;
+  }
+
+  .clinical-footer .user-guide-launch-panel {
+    margin-top: 0.9rem !important;
+  }
+
+  .clinical-footer .user-guide-open {
+    width: auto !important;
+    min-width: 112px !important;
+    height: 44px !important;
+    max-height: 44px !important;
+    padding: 0 0.9rem !important;
+  }
+
+  .mobile-clinical-dock.mobile-fab-root.mobile-fab-footer-zone {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(0.55rem) scale(0.98) !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .siblings-panel {
+    padding: 0.82rem !important;
+  }
+
+  .siblings-panel-class-btn {
+    max-width: 42vw !important;
+  }
+}
+
+/* 2026-06-29 mobile header/stats attachment.
+   The prescribing stats belong to the drug header on phones. Keep this as a
+   borderless continuation, not a clipped card or boxed panel. */
+@media (max-width: 640px) {
+  .sticky-header,
+  #stickyHeader.sticky-header,
+  .sticky-header .hero,
+  #stickyHeader.sticky-header .hero {
+    background: #fbfdff !important;
+  }
+
+  .sticky-header,
+  #stickyHeader.sticky-header {
+    border-bottom-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .sticky-header .hero,
+  #stickyHeader.sticky-header .hero {
+    border-bottom-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .drug-stats-strip {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 0 0.72rem !important;
+    padding: 0.2rem var(--mobile-page-inset-r, max(0.9rem, env(safe-area-inset-right))) 0.72rem var(--mobile-page-inset, max(0.9rem, env(safe-area-inset-left))) !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fbfdff !important;
+    box-shadow:
+      0 1px 0 rgba(190, 203, 220, 0.5),
+      0 12px 22px rgba(15, 23, 42, 0.055) !important;
+  }
+
+  .drug-stats-strip .stats-inner {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .drug-stats-strip .stat-item,
+  .stats-inner .stat-item {
+    min-height: 58px !important;
+    padding: 0.66rem 0.82rem !important;
+    border-color: transparent !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .drug-stats-strip .stat-item:nth-child(odd) {
+    border-right: 1px solid rgba(190, 203, 220, 0.62) !important;
+  }
+
+  .drug-stats-strip .stat-item:nth-child(even),
+  .drug-stats-strip .stat-item:last-child {
+    border-right: 0 !important;
+  }
+
+  .drug-stats-strip .stat-item:nth-child(-n + 2) {
+    border-bottom: 1px solid rgba(190, 203, 220, 0.62) !important;
+  }
+
+  .drug-stats-strip .stat-item:nth-last-child(-n + 2) {
+    border-bottom: 0 !important;
+  }
+
+  .drug-stats-strip .stat-item::before,
+  .drug-stats-strip .stat-item.flagged::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  .drug-stats-strip .stat-label {
+    color: #4b5f7a !important;
+    letter-spacing: 0.05em !important;
+  }
+
+  .drug-stats-strip .stat-value {
+    color: #081426 !important;
+  }
+
+  .drug-stats-strip .stat-item.flagged .stat-value,
+  .drug-stats-strip .stat-value.hi {
+    color: #be123c !important;
+  }
+}
+
+/* 2026-06-29 patient clinical context sheet.
+   Keep actions outside the scrolling form so phone users can reach every
+   clinical flag without the footer controls covering the last rows. */
+#patientPanelContent {
+  isolation: isolate !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+#patientPanelContent .pp-header {
+  min-height: 64px !important;
+  padding: calc(0.78rem + env(safe-area-inset-top)) 1rem 0.78rem !important;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f8fbff 100%) !important;
+  border-bottom: 1px solid rgba(190, 203, 220, 0.72) !important;
+}
+
+#patientPanelContent .pp-title {
+  font-family: var(--p-font-display, var(--font-display)) !important;
+  font-size: clamp(0.96rem, 2.8vw, 1.08rem) !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em !important;
+  color: #081426 !important;
+}
+
+#patientPanelContent .pp-close {
+  width: 40px !important;
+  min-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(190, 203, 220, 0.72) !important;
+  background: rgba(248, 251, 255, 0.9) !important;
+  color: #24344d !important;
+  box-shadow: none !important;
+}
+
+#patientPanelContent .pp-close:hover,
+#patientPanelContent .pp-close:focus-visible {
+  background: #ffffff !important;
+  border-color: rgba(99, 116, 139, 0.48) !important;
+  color: #081426 !important;
+}
+
+#patientPanelContent .pp-body {
+  gap: 0 !important;
+  padding: 1rem 1rem 1.1rem !important;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #fbfdff 44%, #f8fbff 100%) !important;
+  scrollbar-gutter: stable;
+}
+
+#patientPanelContent .pp-intro {
+  margin: 0 0 0.72rem !important;
+  color: #334155 !important;
+  font-size: 0.82rem !important;
+  line-height: 1.55 !important;
+}
+
+#patientPanelContent .pp-match-count {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 34px !important;
+  width: 100% !important;
+  margin: 0 0 0.66rem !important;
+  padding: 0.36rem 0.64rem !important;
+  border: 1px solid rgba(190, 203, 220, 0.72) !important;
+  border-radius: 9px !important;
+  background: rgba(248, 251, 255, 0.94) !important;
+  color: #4b5f7a !important;
+  font-family: var(--p-font-mono, var(--font-mono)) !important;
+  font-size: 0.68rem !important;
+  font-weight: 680 !important;
+  letter-spacing: 0.01em !important;
+  white-space: normal !important;
+}
+
+#patientPanelContent .pp-match-count.has-matches {
+  border-color: rgba(5, 150, 105, 0.32) !important;
+  background: rgba(236, 253, 245, 0.78) !important;
+  color: #047857 !important;
+}
+
+#patientPanelContent .pp-active-chips {
+  min-height: 0 !important;
+  margin: 0 0 0.78rem !important;
+  gap: 0.34rem !important;
+}
+
+#patientPanelContent .pp-active-empty {
+  color: #64748b !important;
+  font-size: 0.78rem !important;
+}
+
+#patientPanelContent .pp-live-preview {
+  margin: 0 0 1rem !important;
+  padding: 0.78rem 0.82rem !important;
+  border: 1px solid rgba(190, 203, 220, 0.7) !important;
+  border-radius: 12px !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 251, 255, 0.94) 100%) !important;
+  box-shadow: none !important;
+}
+
+#patientPanelContent .pp-live-title {
+  margin: 0 0 0.22rem !important;
+  font-size: 0.83rem !important;
+  line-height: 1.15 !important;
+  color: #081426 !important;
+}
+
+#patientPanelContent .pp-live-text {
+  color: #334155 !important;
+  font-size: 0.78rem !important;
+}
+
+#patientPanelContent .pp-section-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.55rem !important;
+  margin: 1rem 0 0.58rem !important;
+  padding: 0.82rem 0 0 !important;
+  border-top: 1px solid rgba(203, 213, 225, 0.68) !important;
+  color: #4b5f7a !important;
+  font-family: var(--p-font-mono, var(--font-mono)) !important;
+  font-size: 0.64rem !important;
+  font-weight: 760 !important;
+  letter-spacing: 0.11em !important;
+}
+
+#patientPanelContent .pp-live-preview + .pp-section-header {
+  margin-top: 0.1rem !important;
+}
+
+#patientPanelContent .pp-divider {
+  display: none !important;
+}
+
+#patientPanelContent .pp-field {
+  gap: 0.4rem !important;
+  margin: 0 0 0.82rem !important;
+}
+
+#patientPanelContent .pp-field label {
+  color: #24344d !important;
+  font-size: 0.79rem !important;
+  font-weight: 720 !important;
+}
+
+#patientPanelContent .pp-field input,
+#patientPanelContent .pp-field select {
+  min-height: 48px !important;
+  padding: 0.64rem 0.78rem !important;
+  border: 1px solid rgba(190, 203, 220, 0.78) !important;
+  border-radius: 12px !important;
+  background: #f8fbff !important;
+  color: #081426 !important;
+  font-size: 16px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+}
+
+#patientPanelContent .pp-field input::placeholder {
+  color: #64748b !important;
+}
+
+#patientPanelContent .pp-field input:focus,
+#patientPanelContent .pp-field select:focus {
+  border-color: #2563eb !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.13) !important;
+}
+
+#patientPanelContent .pp-age-hint,
+#patientPanelContent .pp-scr-hint,
+#patientPanelContent .pp-egfr-hint,
+#patientPanelContent .pp-qtc-hint {
+  min-height: 0.72rem !important;
+  color: #047857 !important;
+  font-size: 0.68rem !important;
+  line-height: 1.35 !important;
+}
+
+#patientPanelContent .pp-sex-toggle {
+  display: grid !important;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 0.72fr) minmax(0, 1.3fr) !important;
+  gap: 0.38rem !important;
+}
+
+#patientPanelContent .pp-sex-btn,
+#patientPanelContent .pp-btn-secondary,
+#patientPanelContent .pp-btn-primary,
+#patientPanelContent .pp-storage-remove {
+  min-height: 46px !important;
+  border-radius: 12px !important;
+  font-size: 0.82rem !important;
+  font-weight: 780 !important;
+}
+
+#patientPanelContent .pp-sex-btn {
+  border: 1px solid rgba(190, 203, 220, 0.78) !important;
+  background: #ffffff !important;
+  color: #334155 !important;
+  box-shadow: none !important;
+}
+
+#patientPanelContent .pp-sex-btn.active {
+  background: #eaf2ff !important;
+  border-color: rgba(37, 99, 235, 0.44) !important;
+  color: #1d4ed8 !important;
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.1) !important;
+}
+
+#patientPanelContent .pp-sex-btn.active[data-value=""] {
+  background: #f1f5f9 !important;
+  border-color: rgba(148, 163, 184, 0.72) !important;
+  color: #334155 !important;
+  box-shadow: none !important;
+}
+
+#patientPanelContent .pp-allergy-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0.5rem !important;
+  padding: 0 !important;
+}
+
+#patientPanelContent .pp-checkbox-row {
+  justify-content: flex-start !important;
+  min-height: 46px !important;
+  padding: 0.58rem 0.68rem !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(190, 203, 220, 0.78) !important;
+  background: #ffffff !important;
+  color: #334155 !important;
+  font-size: 0.78rem !important;
+  line-height: 1.2 !important;
+  text-align: left !important;
+  box-shadow: none !important;
+}
+
+#patientPanelContent .pp-checkbox-row:hover,
+#patientPanelContent .pp-checkbox-row:focus-within {
+  background: #f8fbff !important;
+  border-color: rgba(37, 99, 235, 0.38) !important;
+  color: #1e3a8a !important;
+}
+
+#patientPanelContent .pp-checkbox-row:has(input:checked) {
+  background: rgba(255, 241, 242, 0.86) !important;
+  border-color: rgba(225, 29, 72, 0.34) !important;
+  color: #be123c !important;
+}
+
+#patientPanelContent .pp-checkbox-row input[type="checkbox"] {
+  width: 16px !important;
+  height: 16px !important;
+  accent-color: #be123c !important;
+}
+
+#patientPanelContent .pp-actions {
+  position: static !important;
+  inset: auto !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr) !important;
+  gap: 0.62rem !important;
+  padding: 0.76rem 1rem !important;
+  border-top: 1px solid rgba(190, 203, 220, 0.72) !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, #ffffff 100%) !important;
+  box-shadow: 0 -10px 24px rgba(15, 23, 42, 0.055) !important;
+  flex-shrink: 0 !important;
+}
+
+#patientPanelContent .pp-btn-secondary {
+  border: 1px solid rgba(190, 203, 220, 0.84) !important;
+  background: #ffffff !important;
+  color: #334155 !important;
+  box-shadow: none !important;
+}
+
+#patientPanelContent .pp-btn-secondary:hover,
+#patientPanelContent .pp-btn-secondary:focus-visible {
+  background: #f8fbff !important;
+  border-color: rgba(100, 116, 139, 0.5) !important;
+  color: #081426 !important;
+}
+
+#patientPanelContent .pp-btn-primary {
+  border: 1px solid #1d4ed8 !important;
+  background:
+    linear-gradient(180deg, #2f6dec 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.18) !important;
+}
+
+#patientPanelContent .pp-btn-primary:hover,
+#patientPanelContent .pp-btn-primary:focus-visible {
+  background:
+    linear-gradient(180deg, #2563eb 0%, #1e40af 100%) !important;
+}
+
+#patientPanelContent .pp-disclaimer {
+  padding: 0.58rem 1rem calc(0.72rem + env(safe-area-inset-bottom)) !important;
+  border-top: 1px solid rgba(226, 232, 240, 0.88) !important;
+  background: #f8fbff !important;
+  color: #475569 !important;
+  font-size: 0.7rem !important;
+  line-height: 1.45 !important;
+  flex-shrink: 0 !important;
+}
+
+@media (min-width: 641px) {
+  #patientPanelContent {
+    display: grid !important;
+    grid-template-rows: auto minmax(0, 1fr) auto auto !important;
+  }
+
+  #patientPanelContent .pp-body {
+    overflow-y: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #patientPanelContent {
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    display: grid !important;
+    grid-template-rows: auto minmax(0, 1fr) auto auto !important;
+    transform: translateY(100%) !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  #patientPanel.open #patientPanelContent {
+    transform: translateY(0) !important;
+  }
+
+  #patientPanelContent .pp-header {
+    padding-inline: max(0.9rem, env(safe-area-inset-left)) max(0.9rem, env(safe-area-inset-right)) !important;
+  }
+
+  #patientPanelContent .pp-body {
+    overflow-y: auto !important;
+    padding: 0.92rem max(0.9rem, env(safe-area-inset-right)) 1.1rem max(0.9rem, env(safe-area-inset-left)) !important;
+  }
+
+  #patientPanelContent .pp-actions {
+    padding-inline: max(0.9rem, env(safe-area-inset-left)) max(0.9rem, env(safe-area-inset-right)) !important;
+  }
+
+  #patientPanelContent .pp-disclaimer {
+    padding-inline: max(0.9rem, env(safe-area-inset-left)) max(0.9rem, env(safe-area-inset-right)) !important;
+  }
+}
+
+@media (max-width: 380px) {
+  #patientPanelContent .pp-body {
+    padding-top: 0.82rem !important;
+  }
+
+  #patientPanelContent .pp-sex-toggle,
+  #patientPanelContent .pp-actions {
+    gap: 0.44rem !important;
+  }
+
+  #patientPanelContent .pp-allergy-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  #patientPanelContent .pp-checkbox-row {
+    min-height: 44px !important;
+  }
+}
+
+/* 2026-06-29 search popup polish.
+   The search overlay is a clinical command sheet: compact, scroll-safe, and
+   quiet enough for repeated use during ward review. */
+#palettePanel {
+  display: grid !important;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(190, 203, 220, 0.82) !important;
+  border-radius: 18px !important;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #fbfdff 56%, #f8fbff 100%) !important;
+  color: #081426 !important;
+  box-shadow:
+    0 24px 64px rgba(15, 23, 42, 0.18),
+    0 2px 8px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+}
+
+#paletteBackdrop {
+  background: rgba(8, 20, 38, 0.34) !important;
+  backdrop-filter: blur(6px) saturate(1.04) !important;
+  -webkit-backdrop-filter: blur(6px) saturate(1.04) !important;
+}
+
+#palettePanel .palette-search-wrap {
+  min-height: 56px !important;
+  margin: 0.72rem 0.78rem 0.5rem !important;
+  padding: 0 0.72rem !important;
+  border: 1px solid rgba(168, 183, 204, 0.92) !important;
+  border-radius: 14px !important;
+  background: #ffffff !important;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.035),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+}
+
+#palettePanel .palette-search-wrap:focus-within {
+  border-color: rgba(37, 99, 235, 0.48) !important;
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.12),
+    0 8px 20px rgba(15, 23, 42, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+}
+
+#palettePanel .palette-search-icon {
+  width: 18px !important;
+  height: 18px !important;
+  color: #52667f !important;
+}
+
+#palettePanel #paletteInput,
+#palettePanel #paletteInput:focus {
+  min-height: 46px !important;
+  height: 46px !important;
+  padding: 0 !important;
+  color: #102033 !important;
+  font-size: 16px !important;
+  line-height: 1.3 !important;
+}
+
+#palettePanel #paletteInput::placeholder {
+  color: #5f7289 !important;
+}
+
+#palettePanel .search-clear {
+  width: 32px !important;
+  height: 32px !important;
+  border: 1px solid rgba(203, 213, 225, 0.82) !important;
+  border-radius: 999px !important;
+  background: #f8fbff !important;
+  color: #475569 !important;
+}
+
+#palettePanel .palette-esc-hint {
+  min-width: 2.15rem !important;
+  min-height: 1.72rem !important;
+  border: 1px solid rgba(190, 203, 220, 0.78) !important;
+  border-radius: 8px !important;
+  background: #f8fbff !important;
+  color: #52667f !important;
+  font-size: 0.62rem !important;
+  text-transform: uppercase !important;
+}
+
+#paletteChips,
+#paletteTaskChips,
+#paletteClassChips {
+  min-width: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  overscroll-behavior-x: contain !important;
+  scroll-snap-type: x proximity;
+  touch-action: pan-x !important;
+}
+
+#paletteChips::-webkit-scrollbar,
+#paletteTaskChips::-webkit-scrollbar,
+#paletteClassChips::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+
+#paletteChips {
+  flex-wrap: nowrap !important;
+  gap: 0.42rem !important;
+  padding: 0.04rem 0.78rem 0.48rem !important;
+  border-bottom: 0 !important;
+  scroll-padding-inline: 0.78rem !important;
+}
+
+#paletteTaskChips {
+  gap: 0.44rem !important;
+  padding: 0 0.78rem 0.62rem !important;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.86) !important;
+  scroll-padding-inline: 0.78rem !important;
+}
+
+#paletteClassChips {
+  flex-wrap: nowrap !important;
+  gap: 0.4rem !important;
+  padding: 0.48rem 0.78rem 0.56rem !important;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.86) !important;
+  background: rgba(248, 251, 255, 0.72) !important;
+  scroll-padding-inline: 0.78rem !important;
+}
+
+#paletteClassChips[hidden] {
+  display: none !important;
+}
+
+.palette-chip,
+.palette-task-chip,
+.palette-class-chip {
+  scroll-snap-align: start;
+  box-shadow: none !important;
+}
+
+.palette-chip {
+  min-height: 42px !important;
+  padding: 0 0.78rem !important;
+  border: 1px solid rgba(190, 203, 220, 0.74) !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  color: #253650 !important;
+  font-size: 0.64rem !important;
+  font-weight: 760 !important;
+  letter-spacing: 0.06em !important;
+}
+
+.palette-chip.active {
+  border-color: rgba(99, 102, 241, 0.38) !important;
+  background: rgba(238, 242, 255, 0.9) !important;
+  color: #4338ca !important;
+  box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.08) !important;
+}
+
+.palette-task-chip {
+  min-height: 42px !important;
+  padding: 0 0.72rem !important;
+  border: 1px solid rgba(190, 203, 220, 0.72) !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  color: #253650 !important;
+  font-size: 0.74rem !important;
+  font-weight: 760 !important;
+}
+
+.palette-task-chip.active {
+  border-color: rgba(37, 99, 235, 0.34) !important;
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+}
+
+.palette-task-chip .chip-count,
+.palette-class-chip .chip-count {
+  min-width: 1.42rem !important;
+  padding: 0.08rem 0.34rem !important;
+  border-radius: 999px !important;
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+}
+
+.palette-task-chip.active .chip-count,
+.palette-class-chip.active .chip-count {
+  background: #ffffff !important;
+  color: currentColor !important;
+}
+
+.palette-class-chip {
+  min-height: 38px !important;
+  padding: 0 0.7rem !important;
+  border: 1px solid rgba(190, 203, 220, 0.72) !important;
+  border-radius: 11px !important;
+  background: #ffffff !important;
+  color: #334155 !important;
+  font-size: 0.66rem !important;
+  font-weight: 720 !important;
+  letter-spacing: 0.01em !important;
+}
+
+.palette-class-chip.active {
+  border-color: rgba(37, 99, 235, 0.32) !important;
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+}
+
+#palettePanel #paletteList {
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  padding: 0.72rem 0.78rem 0.9rem !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(248, 251, 255, 0.9) 100%) !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(148, 163, 184, 0.42) transparent !important;
+}
+
+#palettePanel #paletteList::-webkit-scrollbar {
+  width: 8px !important;
+  height: 0 !important;
+}
+
+#palettePanel #paletteList::-webkit-scrollbar-thumb {
+  border: 2px solid transparent !important;
+  border-radius: 999px !important;
+  background: rgba(148, 163, 184, 0.42) !important;
+  background-clip: content-box !important;
+}
+
+#palettePanel .cat-label {
+  padding: 0.9rem 0.1rem 0.54rem !important;
+  color: #435670 !important;
+  font-size: 0.64rem !important;
+  font-weight: 820 !important;
+  letter-spacing: 0.12em !important;
+}
+
+#palettePanel #favsGroup .cat-label {
+  padding-top: 0.28rem !important;
+}
+
+#palettePanel .cat-group + .cat-group .cat-label,
+#palettePanel #recentGroup .cat-label {
+  padding-top: 1rem !important;
+}
+
+#palettePanel .nav-item {
+  width: 100% !important;
+  margin: 0 0 0.48rem !important;
+  padding: 0.72rem 0.78rem !important;
+  border: 1px solid rgba(203, 213, 225, 0.82) !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.035),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88) !important;
+}
+
+#palettePanel .nav-item:hover,
+#palettePanel .nav-item.focused,
+#palettePanel .nav-item.active {
+  padding-left: 0.78rem !important;
+  border-left-width: 1px !important;
+  border-color: color-mix(in srgb, var(--item-acc, var(--accent, #2563eb)) 32%, rgba(203, 213, 225, 0.82)) !important;
+  background:
+    linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--item-acc, var(--accent, #2563eb)) 4%, #ffffff) 100%) !important;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    inset 3px 0 0 color-mix(in srgb, var(--item-acc, var(--accent, #2563eb)) 48%, transparent) !important;
+}
+
+#palettePanel .nav-dot {
+  width: 8px !important;
+  height: 8px !important;
+  margin-top: 0.45rem !important;
+  opacity: 0.68 !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--item-acc, var(--accent, #2563eb)) 11%, transparent) !important;
+}
+
+#palettePanel .nav-name {
+  color: #102033 !important;
+  font-size: 0.96rem !important;
+  font-weight: 760 !important;
+  line-height: 1.16 !important;
+}
+
+#palettePanel .nav-sub {
+  margin-top: 0.18rem !important;
+  color: #465a74 !important;
+  font-size: 0.75rem !important;
+  line-height: 1.28 !important;
+}
+
+#palettePanel .nav-source-row {
+  margin-top: 0.42rem !important;
+}
+
+#palettePanel .nav-source-badge {
+  min-height: 1.3rem !important;
+  padding: 0.12rem 0.42rem !important;
+  border-radius: 6px !important;
+  font-size: 0.58rem !important;
+}
+
+#palettePanel .nav-tag {
+  align-self: center !important;
+  min-width: 2.15rem !important;
+  padding: 0.18rem 0.44rem !important;
+  border: 1px solid rgba(203, 213, 225, 0.86) !important;
+  border-radius: 7px !important;
+  background: #f8fbff !important;
+  color: #334155 !important;
+  font-size: 0.62rem !important;
+  text-align: center !important;
+}
+
+#paletteFooter {
+  min-height: 38px !important;
+  gap: 0.75rem !important;
+  padding: 0.42rem 0.78rem calc(0.42rem + env(safe-area-inset-bottom)) !important;
+  border-top: 1px solid rgba(226, 232, 240, 0.92) !important;
+  background: #f8fbff !important;
+  color: #334155 !important;
+  font-size: 0.66rem !important;
+}
+
+#paletteFooter > span:last-child {
+  color: #52667f !important;
+  text-align: right !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 640px) {
+  #palettePanel {
+    top: max(0.4rem, env(safe-area-inset-top)) !important;
+    right: max(0.42rem, env(safe-area-inset-right)) !important;
+    bottom: max(0.42rem, env(safe-area-inset-bottom)) !important;
+    left: max(0.42rem, env(safe-area-inset-left)) !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    border-radius: 18px !important;
+    transform: translateY(1.25rem) scale(0.99) !important;
+  }
+
+  #palette.open #palettePanel {
+    transform: translateY(0) scale(1) !important;
+  }
+
+  #palettePanel .palette-search-wrap {
+    margin: 0.62rem 0.62rem 0.46rem !important;
+    border-radius: 14px !important;
+  }
+
+  #paletteChips {
+    padding-inline: 0.62rem !important;
+    scroll-padding-inline: 0.62rem !important;
+  }
+
+  #paletteTaskChips {
+    padding-inline: 0.62rem !important;
+    scroll-padding-inline: 0.62rem !important;
+  }
+
+  #paletteClassChips {
+    padding-inline: 0.62rem !important;
+    scroll-padding-inline: 0.62rem !important;
+  }
+
+  #palettePanel #paletteList {
+    padding: 0.72rem 0.62rem 0.84rem !important;
+  }
+
+  #palettePanel .nav-item {
+    min-height: 82px !important;
+    padding: 0.74rem 0.7rem !important;
+    gap: 0.58rem !important;
+  }
+
+  #palettePanel .nav-name {
+    font-size: 0.95rem !important;
+  }
+
+  #palettePanel .nav-tag {
+    max-width: 5.9rem !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  #paletteFooter {
+    font-size: 0.64rem !important;
+  }
+
+  #paletteFooter > span:last-child {
+    max-width: none !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  #paletteFooter > span:last-child {
+    font-size: 0 !important;
+  }
+
+  #paletteFooter > span:last-child::before {
+    content: "Enter opens · Esc closes";
+    font-size: 0.64rem !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .palette-chip,
+  .palette-task-chip {
+    min-height: 40px !important;
+    border-radius: 11px !important;
+  }
+
+  #palettePanel .nav-item {
+    min-height: 78px !important;
+  }
+
+  #palettePanel .nav-source-date {
+    display: none !important;
+  }
+}
+
+/* 2026-06-29 desktop stats and typography polish.
+   Carry the phone stats treatment onto larger viewports and tune type for
+   repeated clinical reading without changing the information architecture. */
+:root {
+  --p-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --p-font-mono: "SFMono-Regular", "Cascadia Mono", "Segoe UI Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  --font-sans: var(--p-font-sans);
+  --font-display: var(--p-font-sans);
+  --font-mono: var(--p-font-mono);
+}
+
+body,
+input,
+select,
+textarea,
+button {
+  font-family: var(--p-font-sans) !important;
+  letter-spacing: 0 !important;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+}
+
+body {
+  line-height: 1.52 !important;
+}
+
+.hero-name,
+.section-title,
+.clinical-brief-title,
+.quick-launch-title,
+.siblings-panel-title,
+.sibling-card-name,
+.pp-title,
+.quick-prescribing-title,
+.user-guide-title,
+.cv-title,
+.nav-name,
+.favourite-name {
+  letter-spacing: 0 !important;
+  text-wrap: balance;
+}
+
+.hero-name {
+  line-height: 1.04 !important;
+}
+
+.hero-class,
+.sec-cell-value,
+.clinical-brief-value,
+.quick-prescribing-row-value,
+.sibling-card-sub,
+.clinical-footer-text,
+.pp-intro,
+.pp-live-text,
+.user-guide-item-text,
+.nav-sub {
+  line-height: 1.58 !important;
+}
+
+.stat-value,
+.dose-amt,
+.dose-max,
+.quick-prescribing-row-value,
+.cv-stat-value,
+.nav-source-date,
+.clinical-brief-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-eyebrow,
+.stat-label,
+.sec-cell-label,
+.clinical-brief-label,
+.quick-launch-kicker,
+.quick-prescribing-kicker,
+.cat-label,
+.palette-chip,
+.palette-task-chip,
+.palette-class-chip,
+.nav-tag,
+.clinical-footer-title,
+.pp-section-header {
+  letter-spacing: 0.04em !important;
+}
+
+.drug-stats-strip {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 0 0.82rem !important;
+  padding: 0 clamp(1rem, 3vw, 2rem) 0.82rem !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #fbfdff !important;
+  box-shadow:
+    0 1px 0 rgba(190, 203, 220, 0.48),
+    0 14px 28px rgba(15, 23, 42, 0.055) !important;
+}
+
+.drug-stats-strip .stats-inner {
+  width: 100% !important;
+  max-width: var(--content-max-wide) !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.drug-stats-strip .stat-item {
+  min-height: 68px !important;
+  padding: 0.78rem 0.92rem !important;
+  border: 0 !important;
+  border-right: 1px solid rgba(190, 203, 220, 0.62) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.drug-stats-strip .stat-item:last-child {
+  border-right: 0 !important;
+}
+
+.drug-stats-strip .stat-item::before,
+.drug-stats-strip .stat-item.flagged::before {
+  display: none !important;
+  content: none !important;
+}
+
+.drug-stats-strip .stat-label {
+  color: #4b5f7a !important;
+  font-size: 0.68rem !important;
+  font-weight: 760 !important;
+  letter-spacing: 0.05em !important;
+}
+
+.drug-stats-strip .stat-value {
+  color: #081426 !important;
+  font-size: clamp(1rem, 1.35vw, 1.12rem) !important;
+  font-weight: 760 !important;
+  line-height: 1.18 !important;
+}
+
+.drug-stats-strip .stat-item.flagged .stat-value,
+.drug-stats-strip .stat-value.hi {
+  color: #be123c !important;
+}
+
+@media (min-width: 641px) {
+  .sticky-header,
+  #stickyHeader.sticky-header,
+  .sticky-header .hero,
+  #stickyHeader.sticky-header .hero {
+    background: #fbfdff !important;
+  }
+
+  .sticky-header,
+  #stickyHeader.sticky-header,
+  .sticky-header .hero,
+  #stickyHeader.sticky-header .hero {
+    border-bottom-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .drug-stats-strip .stats-inner {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 900px) and (min-width: 641px) {
+  .drug-stats-strip .stats-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .drug-stats-strip .stat-item:nth-child(odd) {
+    border-right: 1px solid rgba(190, 203, 220, 0.62) !important;
+  }
+
+  .drug-stats-strip .stat-item:nth-child(even) {
+    border-right: 0 !important;
+  }
+
+  .drug-stats-strip .stat-item:nth-child(-n + 2) {
+    border-bottom: 1px solid rgba(190, 203, 220, 0.62) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .drug-stats-strip {
+    padding-left: var(--mobile-page-inset, max(0.9rem, env(safe-area-inset-left))) !important;
+    padding-right: var(--mobile-page-inset-r, max(0.9rem, env(safe-area-inset-right))) !important;
+  }
+}
+
+/* 2026-06-29 stats/header top alignment.
+   The section rail owns the row above stats; avoid a detached spacer when the
+   stats strip follows it so the drug header stack reaches the top cleanly. */
+#sectionNav.section-nav-wrap {
+  margin-bottom: 0 !important;
+}
+
+#sectionNav.section-nav-wrap:has(+ .drug-stats-strip) {
+  margin-bottom: 0 !important;
+}
+
+#sectionNav.section-nav-wrap + .drug-stats-strip {
+  margin-top: 0 !important;
+}
+
+.drug-stats-strip + #sectionNav.section-nav-wrap {
+  margin-top: 0 !important;
+}
+
+#stickyHeader.sticky-header + .drug-stats-strip {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+@media (min-width: 641px) {
+  #sectionNav.section-nav-wrap:has(+ .drug-stats-strip) {
+    margin-bottom: 0 !important;
+  }
+
+  #sectionNav.section-nav-wrap + .drug-stats-strip,
+  #stickyHeader.sticky-header + .drug-stats-strip {
+    padding-top: 0 !important;
+    padding-bottom: 0.66rem !important;
+  }
+
+  #sectionNav.section-nav-wrap + .drug-stats-strip .stat-item,
+  #stickyHeader.sticky-header + .drug-stats-strip .stat-item {
+    min-height: 64px !important;
+    padding-block: 0.66rem !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-right,
+  #stickyHeader.sticky-header.scrolled .hero-right,
+  .sticky-header.scrolled .hero-right {
+    grid-template-columns: repeat(2, 36px) repeat(2, 44px) !important;
+  }
+
+  .hero-right > .hero-compare-btn,
+  .hero-right > .fav-btn,
+  #stickyHeader.sticky-header.scrolled .hero-right > .hero-compare-btn,
+  #stickyHeader.sticky-header.scrolled .hero-right > .fav-btn,
+  .sticky-header.scrolled .hero-right > .hero-compare-btn,
+  .sticky-header.scrolled .hero-right > .fav-btn {
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    transform: none !important;
+  }
+
+  #stickyHeader.sticky-header:not(.scrolled) .hero-inner,
+  .sticky-header:not(.scrolled) .hero-inner {
+    min-height: 76px !important;
+    padding-block: 0.54rem !important;
+  }
+
+  #stickyHeader.sticky-header.scrolled .hero-inner,
+  .sticky-header.scrolled .hero-inner {
+    min-height: 76px !important;
+    padding-block: 0.54rem !important;
+  }
+
+  #stickyHeader.sticky-header:not(.scrolled) .hero-right,
+  .sticky-header:not(.scrolled) .hero-right {
+    grid-template-columns: repeat(4, 44px) !important;
+  }
+
+  #stickyHeader.sticky-header:not(.scrolled) .hero-right > .hero-badge,
+  #stickyHeader.sticky-header:not(.scrolled) .hero-right > .hero-schedule,
+  .sticky-header:not(.scrolled) .hero-right > .hero-badge,
+  .sticky-header:not(.scrolled) .hero-right > .hero-schedule {
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+  }
 }

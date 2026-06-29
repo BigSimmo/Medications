@@ -254,8 +254,8 @@ test('drug provenance status is visible and derived from the Sources row', async
   await expect(sourcesSection).toContainText('Source Check');
   await expect(sourcesSection).toContainText('checked 2026-05-10');
   await page.locator('.quick-prescribing-launch [data-action="open-quick-prescribing"]').click();
-  const payload = await page.locator('#quickPrescribingHeader .quick-prescribing-copy-card').getAttribute('data-copy-text');
-  expect(payload).toContain('Source status: Source-reviewed entry');
+  await expect(page.locator('#quickPrescribingHeader')).toContainText('Source reviewed');
+  await expect(page.locator('#quickPrescribingPanel .copy-action')).toHaveCount(0);
 });
 
 test('quick prescribing opens as a focused popup screen', async ({ page }) => {
@@ -277,57 +277,25 @@ test('quick prescribing opens as a focused popup screen', async ({ page }) => {
   await expect(page.locator('#quickPrescribingContent')).toBeVisible();
   await expect(page.locator('#quickPrescribingHeader')).toContainText('Acamprosate');
   await expect(page.locator('.quick-prescribing-safety')).toContainText('Not a recommendation');
-  await expect(page.locator('.quick-prescribing-safety')).toContainText('Review before pasting into the medical record');
   await expect(page.locator('.quick-prescribing-row')).toHaveCount(10);
-  await expect(page.locator('#quickPrescribingPanel .cell-copy').first()).toBeVisible();
-  await expect(page.locator('#quickPrescribingPanel .cell-copy').first()).toHaveAttribute('aria-label', /Copy/);
-  await expect(page.locator('#quickPrescribingPanel .cell-copy').first()).toHaveText('');
+  await expect(page.locator('#quickPrescribingPanel .copy-action')).toHaveCount(0);
+  await expect(page.locator('#quickPrescribingPanel .cell-copy')).toHaveCount(0);
+  await expect(page.locator('#quickPrescribingPanel .quick-prescribing-copy-card')).toHaveCount(0);
   const firstRowFit = await page.locator('.quick-prescribing-row').first().evaluate((row) => {
     const label = row.querySelector<HTMLElement>('.quick-prescribing-row-label');
     const value = row.querySelector<HTMLElement>('.quick-prescribing-row-value');
-    const copy = row.querySelector<HTMLElement>('.cell-copy');
     const labelRect = label?.getBoundingClientRect();
     const valueRect = value?.getBoundingClientRect();
-    const copyRect = copy?.getBoundingClientRect();
     const labelStyle = label ? getComputedStyle(label) : null;
     const rowStyle = getComputedStyle(row);
-    const before = copy ? window.getComputedStyle(copy, '::before') : null;
-    const visualWidth = before ? parseFloat(before.width || '0') : 0;
-    const visualHeight = before ? parseFloat(before.height || '0') : 0;
-    const visualRect =
-      copyRect && visualWidth && visualHeight
-        ? {
-            left: copyRect.left + (copyRect.width - visualWidth) / 2,
-            right: copyRect.left + (copyRect.width + visualWidth) / 2,
-            top: copyRect.top + (copyRect.height - visualHeight) / 2,
-            bottom: copyRect.top + (copyRect.height + visualHeight) / 2,
-          }
-        : null;
-    const overlapsValue =
-      !!visualRect &&
-      !!valueRect &&
-      visualRect.left < valueRect.right - 1 &&
-      visualRect.right > valueRect.left + 1 &&
-      visualRect.top < valueRect.bottom - 1 &&
-      visualRect.bottom > valueRect.top + 1;
     return {
-      copyVisualInLabel:
-        !!labelRect &&
-        !!visualRect &&
-        visualRect.top >= labelRect.top - 3 &&
-        visualRect.bottom <= labelRect.bottom + 3,
-      copyAvoidsValue: !overlapsValue,
-      copyInsideRow: !!copyRect && copyRect.right <= row.getBoundingClientRect().right + 1,
-      valueUsesRowWidth: !!valueRect && valueRect.width >= row.getBoundingClientRect().width - 72,
+      valueUsesRowWidth: !!valueRect && valueRect.width >= row.getBoundingClientRect().width - 40,
       rowBackground: rowStyle.backgroundColor,
       rowBackgroundImage: rowStyle.backgroundImage,
       labelBackground: labelStyle?.backgroundColor ?? '',
       labelBackgroundImage: labelStyle?.backgroundImage ?? '',
     };
   });
-  expect(firstRowFit.copyVisualInLabel, 'quick copy icon should sit in the coloured row heading').toBe(true);
-  expect(firstRowFit.copyAvoidsValue, 'quick copy icon surface should not cover quick row text').toBe(true);
-  expect(firstRowFit.copyInsideRow, 'quick copy icon should stay inside the row').toBe(true);
   expect(firstRowFit.valueUsesRowWidth, 'quick row text should keep the available content width').toBe(true);
   expect(
     firstRowFit.rowBackground !== 'rgba(0, 0, 0, 0)' || firstRowFit.rowBackgroundImage !== 'none',
@@ -346,102 +314,37 @@ test('quick prescribing opens as a focused popup screen', async ({ page }) => {
   await expect(launcher).toBeFocused();
 });
 
-test('copy controls render as accessible icon-only actions', async ({ page }) => {
-  const expectIconOnlyCopyControls = async (scopeSelector: string) => {
-    const audit = await page.evaluate((selector) => {
-      const scope = document.querySelector(selector);
-      if (!scope) return { visibleText: [], missingNames: [], offEdge: [], overlap: [], visualTooLarge: [], starkBackground: [] };
-      const buttons = Array.from(scope.querySelectorAll<HTMLElement>('.copy-action'));
-      return buttons.reduce(
-        (acc, button) => {
-          const rect = button.getBoundingClientRect();
-          const style = window.getComputedStyle(button);
-          const isVisible = rect.width > 0 && rect.height > 0 && style.visibility !== 'hidden' && style.display !== 'none';
-          if (!isVisible) return acc;
-          const text = button.textContent?.trim() ?? '';
-          const name = button.getAttribute('aria-label') || button.getAttribute('title') || '';
-          if (text) acc.visibleText.push(text);
-          if (!name) acc.missingNames.push(button.className);
-          const row = button.closest('.sec-cell, .quick-prescribing-row');
-          if (row) {
-            const rowRect = row.getBoundingClientRect();
-            if (rect.right > rowRect.right + 1) acc.offEdge.push(name || button.className);
-            const label = row.querySelector<HTMLElement>('.sec-cell-label, .quick-prescribing-row-label');
-            const value = row.querySelector<HTMLElement>('.sec-cell-value, .quick-prescribing-row-value');
-            const labelRect = label?.getBoundingClientRect();
-            const valueRect = value?.getBoundingClientRect();
-            const before = window.getComputedStyle(button, '::before');
-            const visualWidth = parseFloat(before.width || '0');
-            const visualHeight = parseFloat(before.height || '0');
-            const visualRect =
-              visualWidth && visualHeight
-                ? ({
-                    left: rect.left + (rect.width - visualWidth) / 2,
-                    right: rect.left + (rect.width + visualWidth) / 2,
-                    top: rect.top + (rect.height - visualHeight) / 2,
-                    bottom: rect.top + (rect.height + visualHeight) / 2,
-                  } as DOMRect)
-                : rect;
-            const overlaps = (target?: DOMRect) =>
-              !!target &&
-              visualRect.left < target.right - 1 &&
-              visualRect.right > target.left + 1 &&
-              visualRect.top < target.bottom - 1 &&
-              visualRect.bottom > target.top + 1;
-            const visualInLabel =
-              !!labelRect &&
-              visualRect.top >= labelRect.top - 4 &&
-              visualRect.bottom <= labelRect.bottom + 4;
-            if (!visualInLabel || overlaps(valueRect)) acc.overlap.push(name || button.className);
-          }
-          const before = window.getComputedStyle(button, '::before');
-          const visualWidth = parseFloat(before.width || '0');
-          const visualHeight = parseFloat(before.height || '0');
-          if (visualWidth >= rect.width || visualHeight >= rect.height) acc.visualTooLarge.push(name || button.className);
-          button.classList.add('copied');
-          const copiedStyle = window.getComputedStyle(button);
-          const copiedBefore = window.getComputedStyle(button, '::before');
-          const copiedButtonOpaqueWhite =
-            copiedStyle.backgroundColor === 'rgb(255, 255, 255)' ||
-            copiedStyle.backgroundColor === 'rgba(255, 255, 255, 0.92)' ||
-            copiedStyle.backgroundColor === 'rgba(255, 255, 255, 0.96)';
-          const copiedVisualTooLarge =
-            (parseFloat(copiedBefore.width || '0') > 24 || parseFloat(copiedBefore.height || '0') > 24) &&
-            copiedBefore.backgroundColor !== 'rgba(0, 0, 0, 0)';
-          if (copiedButtonOpaqueWhite || copiedVisualTooLarge) acc.starkBackground.push(name || button.className);
-          button.classList.remove('copied');
-          return acc;
-        },
-        {
-          visibleText: [] as string[],
-          missingNames: [] as string[],
-          offEdge: [] as string[],
-          overlap: [] as string[],
-          visualTooLarge: [] as string[],
-          starkBackground: [] as string[],
-        },
-      );
-    }, scopeSelector);
-
-    expect(audit.visibleText, `${scopeSelector} copy controls should not render text labels`).toEqual([]);
-    expect(audit.missingNames, `${scopeSelector} copy controls should keep accessible names`).toEqual([]);
-    expect(audit.offEdge, `${scopeSelector} copy controls should stay inside their row edge`).toEqual([]);
-    expect(audit.overlap, `${scopeSelector} copy controls should not cover row labels or values`).toEqual([]);
-    expect(audit.visualTooLarge, `${scopeSelector} visual icon surface should be smaller than the hit target`).toEqual([]);
-    expect(audit.starkBackground, `${scopeSelector} copy states should avoid large stark white fields`).toEqual([]);
+test('copy controls are not rendered in clinical content', async ({ page }) => {
+  const copySelectors = [
+    '.copy-action',
+    '.cell-copy',
+    '.quick-prescribing-copy-card',
+    '.quick-prescribing-copy',
+    '.clinical-copy',
+    '.cv-copy',
+  ];
+  const expectNoCopyControls = async (scopeSelector: string) => {
+    for (const selector of copySelectors) {
+      await expect(page.locator(`${scopeSelector} ${selector}`), `${scopeSelector} should omit ${selector}`).toHaveCount(0);
+    }
   };
 
   await loadDrug(page);
-  await expectIconOnlyCopyControls('#content');
+  await expectNoCopyControls('#content');
 
   await page.locator('[data-action="open-quick-prescribing"]').click();
   await expect(page.locator('#quickPrescribingPanel')).toHaveAttribute('aria-hidden', 'false');
-  await expectIconOnlyCopyControls('#quickPrescribingPanel');
+  await expectNoCopyControls('#quickPrescribingPanel');
+  await page.keyboard.press('Escape');
+
+  await page.locator('[data-action="open-user-guide"]').click();
+  await expect(page.locator('#userGuidePanel')).toHaveAttribute('aria-hidden', 'false');
+  await expect(page.locator('#userGuideBody')).not.toContainText('Copy safely');
   await page.keyboard.press('Escape');
 
   await page.goto('/#compare=acamprosate,bupropion-sr');
   await expect(page.locator('#compareView')).toHaveAttribute('aria-hidden', 'false', { timeout: 15_000 });
-  await expectIconOnlyCopyControls('#compareView');
+  await expectNoCopyControls('#compareView');
 });
 
 test('bottom user guide sits inside the footer source area and opens cleanly', async ({ page }) => {
@@ -484,14 +387,14 @@ test('bottom user guide sits inside the footer source area and opens cleanly', a
   await expect(page.locator('#userGuideContent')).not.toContainText('Available now');
   await expect(page.locator('.user-guide-status-strip')).toContainText('Local reference');
   await expect(page.locator('.user-guide-status-strip')).toContainText('Temporary context');
-  await expect(page.locator('.user-guide-status-strip')).toContainText('Review before pasting');
-  await expect(page.locator('.user-guide-item')).toHaveCount(5);
-  await expect(page.locator('.user-guide-item-action')).toHaveCount(5);
+  await expect(page.locator('.user-guide-status-strip')).toContainText('Verify source rows');
+  await expect(page.locator('.user-guide-item')).toHaveCount(4);
+  await expect(page.locator('.user-guide-item-action')).toHaveCount(4);
   await expect(page.locator('#userGuideBody')).toContainText('Find a medicine');
   await expect(page.locator('#userGuideBody')).toContainText('Review the page');
   await expect(page.locator('#userGuideBody')).toContainText('Use context carefully');
   await expect(page.locator('#userGuideBody')).toContainText('Save and compare');
-  await expect(page.locator('#userGuideBody')).toContainText('Copy safely');
+  await expect(page.locator('#userGuideBody')).not.toContainText('Copy safely');
   await expect(page.locator('#userGuideBody')).toContainText('For local clinical use only');
   await expect(page.locator('#userGuideBody')).toContainText('Do not enter patient identifiers');
   await expect(page.locator('.user-guide-available-chip')).toHaveCount(0);
@@ -566,9 +469,15 @@ test('bottom page polish keeps related medicines, guide, and footer compact', as
     const footer = rect('.clinical-footer');
     const footerText = rect('.clinical-footer-text');
     const visibleSiblingsPanel = visible('.siblings-panel');
+    const siblingsTitle = visibleSiblingsPanel?.querySelector<HTMLElement>('.siblings-panel-title') ?? null;
+    const classButton = visibleSiblingsPanel?.querySelector<HTMLElement>('.siblings-panel-class-btn') ?? null;
+    const footerTitle = document.querySelector<HTMLElement>('.clinical-footer-title');
+    const footerTextEl = document.querySelector<HTMLElement>('.clinical-footer-text');
     const cards = Array.from(visibleSiblingsPanel?.querySelectorAll<HTMLElement>('.sibling-card') ?? []).map((el) => {
       const r = el.getBoundingClientRect();
       const name = el.querySelector<HTMLElement>('.sibling-card-name');
+      const tag = el.querySelector<HTMLElement>('.sibling-card-tag');
+      const sub = el.querySelector<HTMLElement>('.sibling-card-sub');
       const style = getComputedStyle(el);
       return {
         width: r.width,
@@ -577,6 +486,10 @@ test('bottom page polish keeps related medicines, guide, and footer compact', as
         nameScrollHeight: name?.scrollHeight ?? 0,
         nameClientHeight: name?.clientHeight ?? 0,
         right: r.right,
+        nameColor: name ? getComputedStyle(name).color : null,
+        tagColor: tag ? getComputedStyle(tag).color : null,
+        tagBackground: tag ? getComputedStyle(tag).backgroundColor : null,
+        subColor: sub ? getComputedStyle(sub).color : null,
         background: style.backgroundColor,
         backgroundImage: style.backgroundImage,
         shadow: style.boxShadow,
@@ -598,6 +511,10 @@ test('bottom page polish keeps related medicines, guide, and footer compact', as
       gapSectionsToSupport: supportStack && sections ? supportStack.top - sections.bottom : null,
       gapFooterTextToGuide: footerText && guide ? guide.top - footerText.bottom : null,
       guideHeight: guide?.height ?? null,
+      siblingsTitleColor: siblingsTitle ? getComputedStyle(siblingsTitle).color : null,
+      siblingsClassButtonColor: classButton ? getComputedStyle(classButton).color : null,
+      footerTitleColor: footerTitle ? getComputedStyle(footerTitle).color : null,
+      footerTextColor: footerTextEl ? getComputedStyle(footerTextEl).color : null,
       guideButtonShadow: guideButtonStyle?.boxShadow ?? null,
       guideButtonBeforeContent: guideButtonBefore?.content ?? null,
       guideButtonBorderTop: guideButtonStyle ? parseFloat(guideButtonStyle.borderTopWidth || '0') : null,
@@ -648,7 +565,10 @@ test('bottom page polish keeps related medicines, guide, and footer compact', as
   expect(layout.guideButtonShadow, 'user guide launcher should be restrained').not.toContain('24px');
   expect(['none', 'normal', '""']).toContain(layout.guideButtonBeforeContent);
   expect(layout.guideButtonBorderTop ?? 0, 'user guide launcher should keep a fine border').toBeGreaterThanOrEqual(1);
-  expect(layout.visibleCopyLabels, 'copy controls should remain icon-only').toEqual([]);
+  expect(layout.siblingsTitleColor, 'related medicines title should keep high contrast').toBe('rgb(17, 24, 39)');
+  expect(layout.footerTitleColor, 'footer title should not use washed-out muted text').toBe('rgb(30, 41, 59)');
+  expect(layout.footerTextColor, 'footer source text should be readable on the page background').toBe('rgb(71, 85, 105)');
+  expect(layout.visibleCopyLabels, 'copy controls should not render visible labels').toEqual([]);
   expect(layout.cards.length).toBeGreaterThan(0);
   for (const card of layout.cards) {
     expect(card.height).toBeGreaterThanOrEqual(78);
@@ -657,6 +577,9 @@ test('bottom page polish keeps related medicines, guide, and footer compact', as
       'related medicine cards should have a solid premium surface',
     ).toBe(true);
     expect(card.shadow, 'related medicine cards should keep subtle elevation').not.toBe('none');
+    expect(card.nameColor, 'related medicine names should keep high contrast').toBe('rgb(17, 24, 39)');
+    expect(card.subColor, 'related medicine subtitles should be readable').toBe('rgb(66, 82, 106)');
+    expect(card.tagBackground, 'related medicine tags should not float as bare low-contrast text').not.toBe('rgba(0, 0, 0, 0)');
     expect(card.nameHeight).toBeGreaterThan(0);
     expect(card.nameScrollHeight, 'related card names should not be vertically clipped').toBeLessThanOrEqual(
       card.nameClientHeight + 1,
@@ -689,6 +612,207 @@ test('bottom page polish keeps related medicines, guide, and footer compact', as
       railReach.railRight + 1,
     );
   }
+
+  const footerFabState = await page.evaluate(async () => {
+    const main = document.getElementById('main');
+    if (!main) return null;
+    main.scrollTo({ top: main.scrollHeight, behavior: 'instant' });
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    await new Promise((resolve) => setTimeout(resolve, 220));
+    const root = document.getElementById('mobileClinicalDock');
+    const style = root ? getComputedStyle(root) : null;
+    return {
+      viewportWidth: window.innerWidth,
+      hasFooterZone: root?.classList.contains('mobile-fab-footer-zone') ?? false,
+      opacity: style?.opacity ?? null,
+      pointerEvents: style?.pointerEvents ?? null,
+    };
+  });
+  expect(footerFabState, 'footer FAB state is measurable').not.toBeNull();
+  if ((footerFabState?.viewportWidth ?? 9999) <= 768) {
+    expect(footerFabState?.hasFooterZone, 'mobile FAB should yield when the footer is in view').toBe(true);
+    expect(footerFabState?.opacity, 'mobile FAB should fade out at the footer').toBe('0');
+    expect(footerFabState?.pointerEvents, 'hidden footer FAB should not intercept taps').toBe('none');
+  }
+});
+
+test('mobile stats strip attaches directly to the drug header', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 1280) > 640, 'mobile-only stats/header attachment');
+  await loadDrug(page);
+
+  const attachment = await page.evaluate(() => {
+    const rect = (selector: string) => {
+      const el = document.querySelector<HTMLElement>(selector);
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      const style = getComputedStyle(el);
+      return {
+        top: r.top,
+        bottom: r.bottom,
+        left: r.left,
+        right: r.right,
+        width: r.width,
+        borderTopLeftRadius: parseFloat(style.borderTopLeftRadius || '0'),
+        borderTopRightRadius: parseFloat(style.borderTopRightRadius || '0'),
+        borderTopWidth: parseFloat(style.borderTopWidth || '0'),
+        borderRightWidth: parseFloat(style.borderRightWidth || '0'),
+        borderBottomWidth: parseFloat(style.borderBottomWidth || '0'),
+        borderLeftWidth: parseFloat(style.borderLeftWidth || '0'),
+        marginTop: parseFloat(style.marginTop || '0'),
+        boxShadow: style.boxShadow,
+        background: style.backgroundColor,
+        backgroundImage: style.backgroundImage,
+      };
+    };
+    const sticky = rect('#stickyHeader');
+    const stats = rect('.drug-stats-strip');
+    const inner = rect('.drug-stats-strip .stats-inner');
+    const itemBeforeDisplays = Array.from(document.querySelectorAll<HTMLElement>('.drug-stats-strip .stat-item')).map(
+      (item) => getComputedStyle(item, '::before').display,
+    );
+    const dividerColors = Array.from(document.querySelectorAll<HTMLElement>('.drug-stats-strip .stat-item')).map((item) => {
+      const style = getComputedStyle(item);
+      return {
+        right: style.borderRightColor,
+        bottom: style.borderBottomColor,
+      };
+    });
+    return {
+      viewportWidth: window.innerWidth,
+      sticky,
+      stats,
+      inner,
+      gapHeaderToStats: sticky && stats ? stats.top - sticky.bottom : null,
+      itemBeforeDisplays,
+      dividerColors,
+    };
+  });
+
+  expect(Math.abs(attachment.gapHeaderToStats ?? 999), 'mobile stats should attach directly to the drug header').toBeLessThanOrEqual(1);
+  expect(attachment.stats?.left ?? 999, 'mobile stats wrapper should not float inward from the viewport').toBeLessThanOrEqual(1);
+  expect(attachment.stats?.right ?? 0, 'mobile stats wrapper should reach the viewport edge').toBeGreaterThanOrEqual(
+    attachment.viewportWidth - 1,
+  );
+  expect(attachment.stats?.marginTop ?? 999, 'mobile stats wrapper should not create a gap below the header').toBe(0);
+  expect(attachment.stats?.borderTopLeftRadius ?? 999, 'mobile stats wrapper should not have a detached top-left radius').toBe(0);
+  expect(attachment.stats?.borderTopRightRadius ?? 999, 'mobile stats wrapper should not have a detached top-right radius').toBe(0);
+  expect(attachment.stats?.borderTopWidth ?? 999, 'mobile stats wrapper should not draw an enclosing box').toBe(0);
+  expect(attachment.stats?.borderRightWidth ?? 999, 'mobile stats wrapper should not draw an enclosing box').toBe(0);
+  expect(attachment.stats?.borderBottomWidth ?? 999, 'mobile stats wrapper should not draw an enclosing box').toBe(0);
+  expect(attachment.stats?.borderLeftWidth ?? 999, 'mobile stats wrapper should not draw an enclosing box').toBe(0);
+  expect(attachment.inner?.borderTopLeftRadius ?? 999, 'mobile stat grid should not have a detached top-left radius').toBe(0);
+  expect(attachment.inner?.borderTopRightRadius ?? 999, 'mobile stat grid should not have a detached top-right radius').toBe(0);
+  expect(attachment.inner?.borderTopWidth ?? 999, 'mobile stat grid should not draw an enclosing top seam').toBe(0);
+  expect(attachment.inner?.borderRightWidth ?? 999, 'mobile stat grid should not draw an enclosing box').toBe(0);
+  expect(attachment.inner?.borderBottomWidth ?? 999, 'mobile stat grid should not draw an enclosing box').toBe(0);
+  expect(attachment.inner?.borderLeftWidth ?? 999, 'mobile stat grid should not draw an enclosing box').toBe(0);
+  expect(attachment.inner?.background, 'mobile stat grid should inherit the header surface').toBe('rgba(0, 0, 0, 0)');
+  expect(attachment.inner?.backgroundImage, 'mobile stat grid should not render as a separate panel').toBe('none');
+  expect(attachment.itemBeforeDisplays, 'mobile stat items should not render colored accent slivers').toEqual([
+    'none',
+    'none',
+    'none',
+    'none',
+  ]);
+  for (const divider of attachment.dividerColors) {
+    expect(divider.right, 'mobile stat divider should stay neutral').not.toBe('rgb(225, 29, 72)');
+    expect(divider.bottom, 'mobile stat divider should stay neutral').not.toBe('rgb(225, 29, 72)');
+  }
+});
+
+test('desktop stats strip uses the same borderless continuation and readable typography', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) <= 640, 'desktop/tablet stats treatment only');
+  await loadDrug(page);
+
+  const audit = await page.evaluate(() => {
+    const read = (selector: string) => {
+      const el = document.querySelector<HTMLElement>(selector);
+      if (!el) return null;
+      const rect = el.getBoundingClientRect();
+      const style = getComputedStyle(el);
+      return {
+        top: Math.round(rect.top),
+        bottom: Math.round(rect.bottom),
+        left: Math.round(rect.left),
+        right: Math.round(rect.right),
+        width: Math.round(rect.width),
+        borderTopWidth: parseFloat(style.borderTopWidth || '0'),
+        borderRightWidth: parseFloat(style.borderRightWidth || '0'),
+        borderBottomWidth: parseFloat(style.borderBottomWidth || '0'),
+        borderLeftWidth: parseFloat(style.borderLeftWidth || '0'),
+        borderTopLeftRadius: parseFloat(style.borderTopLeftRadius || '0'),
+        borderTopRightRadius: parseFloat(style.borderTopRightRadius || '0'),
+        background: style.backgroundColor,
+        backgroundImage: style.backgroundImage,
+        boxShadow: style.boxShadow,
+        fontFamily: style.fontFamily,
+        letterSpacing: style.letterSpacing,
+        lineHeight: style.lineHeight,
+      };
+    };
+    const itemStyles = Array.from(document.querySelectorAll<HTMLElement>('.drug-stats-strip .stat-item')).map((item) => {
+      const style = getComputedStyle(item);
+      return {
+        beforeDisplay: getComputedStyle(item, '::before').display,
+        borderTopWidth: parseFloat(style.borderTopWidth || '0'),
+        borderLeftWidth: parseFloat(style.borderLeftWidth || '0'),
+        borderBottomWidth: parseFloat(style.borderBottomWidth || '0'),
+        borderRightWidth: parseFloat(style.borderRightWidth || '0'),
+      };
+    });
+    const columns = getComputedStyle(document.querySelector<HTMLElement>('.drug-stats-strip .stats-inner')!)
+      .gridTemplateColumns
+      .split(' ')
+      .filter(Boolean).length;
+    const nav = read('#sectionNav');
+    const navStyle = document.querySelector<HTMLElement>('#sectionNav')
+      ? getComputedStyle(document.querySelector<HTMLElement>('#sectionNav')!)
+      : null;
+    const stats = read('.drug-stats-strip');
+    return {
+      viewportWidth: window.innerWidth,
+      body: read('body'),
+      heroName: read('.hero-name'),
+      nav,
+      navMarginTop: navStyle ? parseFloat(navStyle.marginTop || '0') : null,
+      navMarginBottom: navStyle ? parseFloat(navStyle.marginBottom || '0') : null,
+      stats,
+      inner: read('.drug-stats-strip .stats-inner'),
+      statLabel: read('.drug-stats-strip .stat-label'),
+      statValue: read('.drug-stats-strip .stat-value'),
+      gapStatsToNav: nav && stats ? nav.top - stats.bottom : null,
+      columns,
+      itemStyles,
+    };
+  });
+
+  expect(audit.stats, 'stats wrapper exists').not.toBeNull();
+  expect(audit.inner, 'stats inner exists').not.toBeNull();
+  expect(audit.stats?.left, 'stats wrapper reaches viewport left').toBeLessThanOrEqual(1);
+  expect(audit.stats?.right, 'stats wrapper reaches viewport right').toBeGreaterThanOrEqual(audit.viewportWidth - 1);
+  expect(Math.abs(audit.gapStatsToNav ?? 999), 'section rail should attach directly below the stats strip').toBeLessThanOrEqual(1);
+  expect(audit.navMarginTop ?? 999, 'section rail should not leave a detached spacer below stats').toBe(0);
+  expect(audit.navMarginBottom ?? 999, 'section rail should not create a detached spacer before content').toBe(0);
+  expect(audit.stats?.borderTopWidth, 'stats wrapper should not draw an enclosing box').toBe(0);
+  expect(audit.stats?.borderRightWidth, 'stats wrapper should not draw an enclosing box').toBe(0);
+  expect(audit.stats?.borderBottomWidth, 'stats wrapper should not draw an enclosing box').toBe(0);
+  expect(audit.stats?.borderLeftWidth, 'stats wrapper should not draw an enclosing box').toBe(0);
+  expect(audit.inner?.borderTopWidth, 'stats grid should not draw an enclosing box').toBe(0);
+  expect(audit.inner?.borderRightWidth, 'stats grid should not draw an enclosing box').toBe(0);
+  expect(audit.inner?.borderBottomWidth, 'stats grid should not draw an enclosing box').toBe(0);
+  expect(audit.inner?.borderLeftWidth, 'stats grid should not draw an enclosing box').toBe(0);
+  expect(audit.inner?.borderTopLeftRadius, 'stats grid should not have a detached radius').toBe(0);
+  expect(audit.inner?.borderTopRightRadius, 'stats grid should not have a detached radius').toBe(0);
+  expect(audit.inner?.background, 'stats grid should inherit the header surface').toBe('rgba(0, 0, 0, 0)');
+  expect(audit.inner?.boxShadow, 'stats grid should not have a separate card shadow').toBe('none');
+  expect(audit.itemStyles.every((item) => item.beforeDisplay === 'none'), 'stats should not show coloured slivers').toBe(true);
+  expect(audit.itemStyles.some((item) => item.borderRightWidth === 1 || item.borderBottomWidth === 1), 'stats keep internal dividers').toBe(true);
+  expect(audit.columns, 'desktop/tablet stats use a responsive grid').toBeGreaterThanOrEqual(2);
+  expect(audit.heroName?.letterSpacing, 'hero display tracking should not be negative').toBe('normal');
+  expect(audit.body?.fontFamily ?? '', 'body uses the optimized system stack').toContain('system-ui');
+  expect(Number.parseFloat(audit.statLabel?.letterSpacing || '0'), 'stat label tracking is restrained').toBeLessThanOrEqual(1);
+  expect(Number.parseFloat(audit.statValue?.lineHeight || '0'), 'stat value line height remains readable').toBeGreaterThan(18);
 });
 
 test('user guide closes from backdrop and close control', async ({ page }) => {
@@ -795,7 +919,7 @@ test('user guide is site-wide rather than medication-specific', async ({ page })
   const naltrexoneGuide = await page.locator('#userGuideContent').innerText();
   expect(naltrexoneGuide).toContain('Clinical Drug Guide');
   expect(naltrexoneGuide).toContain('Find a medicine');
-  expect(naltrexoneGuide).toContain('Copy safely');
+  expect(naltrexoneGuide).not.toContain('Copy safely');
   expect(naltrexoneGuide).not.toContain('Naltrexone workflow');
   expect(naltrexoneGuide).not.toContain('Available now');
   await page.keyboard.press('Escape');
@@ -1019,8 +1143,6 @@ test('visible mobile controls keep functional touch targets across primary surfa
     '.sec-nav-chip',
     '.sec-collapse-all-btn',
     '.quick-prescribing-launch [data-action="open-quick-prescribing"]',
-    '.copy-action',
-    '.cell-copy',
     '.siblings-panel-class-btn',
   ]);
 
@@ -1053,9 +1175,7 @@ test('visible mobile controls keep functional touch targets across primary surfa
   await page.locator('[data-action="open-quick-prescribing"]').click();
   await expect(page.locator('#quickPrescribingPanel')).toHaveAttribute('aria-hidden', 'false');
   await expectMobileTouchTargets(page, 'quick prescribing controls', [
-    '.quick-prescribing-copy-card',
     '.quick-prescribing-close',
-    '.quick-prescribing-copy',
   ]);
   await page.keyboard.press('Escape');
   await expect(page.locator('#quickPrescribingPanel')).toHaveAttribute('aria-hidden', 'true');
@@ -1114,6 +1234,192 @@ test('patient panel opens, fits the viewport, traps Tab, and closes', async ({ p
 
   await page.keyboard.press('Escape');
   await expect(panel).toHaveAttribute('aria-hidden', 'true');
+});
+
+test('mobile patient context sheet keeps actions clear of clinical fields', async ({ page }) => {
+  const viewportWidth = page.viewportSize()?.width ?? 1280;
+  if (viewportWidth > 640) test.skip(true, 'mobile patient sheet layout only applies at phone widths');
+
+  await loadDrug(page);
+  await page.locator('#patientBtn').click();
+  await expect(page.locator('#patientPanel')).toHaveAttribute('aria-hidden', 'false');
+  await page.waitForFunction(() => {
+    const el = document.getElementById('patientPanelContent');
+    if (!el) return false;
+    const rect = el.getBoundingClientRect();
+    return rect.top >= -1 && rect.bottom <= window.innerHeight + 2;
+  });
+
+  const layout = await page.evaluate(() => {
+    const panel = document.getElementById('patientPanelContent') as HTMLElement | null;
+    const body = panel?.querySelector('.pp-body') as HTMLElement | null;
+    const actions = panel?.querySelector('.pp-actions') as HTMLElement | null;
+    const disclaimer = panel?.querySelector('.pp-disclaimer') as HTMLElement | null;
+    const defaultSex = document.getElementById('ppSexNone') as HTMLElement | null;
+    if (body) body.scrollTop = body.scrollHeight;
+    const checkboxRects = Array.from(document.querySelectorAll<HTMLElement>('#patientPanelContent .pp-checkbox-row')).map((el) => {
+      const rect = el.getBoundingClientRect();
+      return {
+        top: Math.round(rect.top),
+        bottom: Math.round(rect.bottom),
+        left: Math.round(rect.left),
+        right: Math.round(rect.right),
+      };
+    });
+    const panelRect = panel?.getBoundingClientRect();
+    const bodyRect = body?.getBoundingClientRect();
+    const actionsRect = actions?.getBoundingClientRect();
+    const disclaimerRect = disclaimer?.getBoundingClientRect();
+    const actionsStyle = actions ? getComputedStyle(actions) : null;
+    const defaultSexStyle = defaultSex ? getComputedStyle(defaultSex) : null;
+    return {
+      viewportWidth: window.innerWidth,
+      viewportHeight: window.innerHeight,
+      panel: panelRect
+        ? {
+            top: Math.round(panelRect.top),
+            right: Math.round(panelRect.right),
+            bottom: Math.round(panelRect.bottom),
+            left: Math.round(panelRect.left),
+            height: Math.round(panelRect.height),
+          }
+        : null,
+      body: bodyRect
+        ? {
+            top: Math.round(bodyRect.top),
+            bottom: Math.round(bodyRect.bottom),
+            overflowY: body ? getComputedStyle(body).overflowY : '',
+          }
+        : null,
+      actions: actionsRect
+        ? {
+            top: Math.round(actionsRect.top),
+            bottom: Math.round(actionsRect.bottom),
+            position: actionsStyle?.position ?? '',
+            display: actionsStyle?.display ?? '',
+          }
+        : null,
+      disclaimer: disclaimerRect
+        ? {
+            top: Math.round(disclaimerRect.top),
+            bottom: Math.round(disclaimerRect.bottom),
+          }
+        : null,
+      checkboxRects,
+      defaultSexBg: defaultSexStyle?.backgroundColor ?? '',
+      defaultSexColor: defaultSexStyle?.color ?? '',
+    };
+  });
+
+  expect(layout.panel, 'patient sheet panel is present').not.toBeNull();
+  expect(layout.body, 'patient sheet body is present').not.toBeNull();
+  expect(layout.actions, 'patient sheet actions are present').not.toBeNull();
+  expect(layout.disclaimer, 'patient sheet disclaimer is present').not.toBeNull();
+  expect(layout.panel?.left, 'panel left edge').toBeGreaterThanOrEqual(-1);
+  expect(layout.panel?.right, 'panel right edge').toBeLessThanOrEqual(layout.viewportWidth + 1);
+  expect(layout.panel?.top, 'panel top edge').toBeGreaterThanOrEqual(-1);
+  expect(layout.panel?.bottom, 'panel bottom edge').toBeLessThanOrEqual(layout.viewportHeight + 1);
+  expect(layout.panel?.height, 'panel fills the phone viewport').toBeGreaterThanOrEqual(layout.viewportHeight - 1);
+  expect(layout.body?.overflowY, 'only the form body scrolls').toMatch(/auto|scroll/);
+  expect(layout.body?.bottom, 'body ends before the action bar').toBeLessThanOrEqual((layout.actions?.top ?? 0) + 1);
+  expect(layout.actions?.position, 'actions are not sticky over fields').not.toBe('sticky');
+  expect(layout.actions?.top, 'actions sit below the scroll body').toBeGreaterThanOrEqual(layout.body?.bottom ?? 0);
+  expect(layout.disclaimer?.top, 'disclaimer follows the action row').toBeGreaterThanOrEqual(layout.actions?.bottom ?? 0);
+  expect(layout.disclaimer?.bottom, 'disclaimer remains inside viewport').toBeLessThanOrEqual(layout.viewportHeight + 1);
+  expect(layout.checkboxRects.length, 'allergy options render').toBeGreaterThanOrEqual(6);
+  const lastCheckbox = layout.checkboxRects.at(-1);
+  expect(lastCheckbox?.bottom, 'last allergy option is not covered by actions').toBeLessThanOrEqual((layout.actions?.top ?? 0) - 1);
+  expect(layout.defaultSexBg, 'default not-specified state is muted, not primary blue').not.toBe('rgb(37, 99, 235)');
+  expect(layout.defaultSexColor, 'default not-specified text remains readable').not.toBe('rgb(255, 255, 255)');
+
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#patientPanel')).toHaveAttribute('aria-hidden', 'true');
+});
+
+test('mobile search popup hides filter scrollbars and keeps results contained', async ({ page }) => {
+  const viewportWidth = page.viewportSize()?.width ?? 1280;
+  if (viewportWidth > 640) test.skip(true, 'mobile search popup layout only applies at phone widths');
+
+  await loadDrug(page);
+  await page.locator('#paletteBtn').click();
+  await expect(page.locator('#palette')).toHaveAttribute('aria-hidden', 'false');
+  await page.waitForFunction(() => {
+    const panel = document.getElementById('palettePanel');
+    if (!panel) return false;
+    const rect = panel.getBoundingClientRect();
+    return rect.top >= -1 && rect.bottom <= window.innerHeight + 2;
+  });
+
+  const palette = await page.evaluate(() => {
+    const rect = (selector: string) => {
+      const el = document.querySelector<HTMLElement>(selector);
+      if (!el) return null;
+      const box = el.getBoundingClientRect();
+      const style = getComputedStyle(el);
+      const scrollbar = getComputedStyle(el, '::-webkit-scrollbar');
+      return {
+        top: Math.round(box.top),
+        right: Math.round(box.right),
+        bottom: Math.round(box.bottom),
+        left: Math.round(box.left),
+        width: Math.round(box.width),
+        height: Math.round(box.height),
+        clientWidth: el.clientWidth,
+        scrollWidth: el.scrollWidth,
+        overflowX: style.overflowX,
+        scrollbarWidth: style.scrollbarWidth,
+        webkitScrollbarDisplay: scrollbar.display,
+        webkitScrollbarHeight: scrollbar.height,
+      };
+    };
+    const rowRects = Array.from(document.querySelectorAll<HTMLElement>('#palettePanel .nav-item')).slice(0, 6).map((row) => {
+      const box = row.getBoundingClientRect();
+      const style = getComputedStyle(row);
+      return {
+        right: Math.round(box.right),
+        width: Math.round(box.width),
+        minHeight: Math.round(box.height),
+        borderLeftWidth: parseFloat(style.borderLeftWidth || '0'),
+      };
+    });
+    return {
+      viewportWidth: window.innerWidth,
+      viewportHeight: window.innerHeight,
+      panel: rect('#palettePanel'),
+      search: rect('#palettePanel .palette-search-wrap'),
+      chips: rect('#paletteChips'),
+      taskChips: rect('#paletteTaskChips'),
+      list: rect('#palettePanel #paletteList'),
+      footer: rect('#paletteFooter'),
+      rows: rowRects,
+    };
+  });
+
+  expect(palette.panel, 'palette panel exists').not.toBeNull();
+  expect(palette.search, 'palette search exists').not.toBeNull();
+  expect(palette.footer, 'palette footer exists').not.toBeNull();
+  expect(palette.panel?.left, 'palette left edge').toBeGreaterThanOrEqual(-1);
+  expect(palette.panel?.right, 'palette right edge').toBeLessThanOrEqual(palette.viewportWidth + 1);
+  expect(palette.panel?.top, 'palette top edge').toBeGreaterThanOrEqual(-1);
+  expect(palette.panel?.bottom, 'palette bottom edge').toBeLessThanOrEqual(palette.viewportHeight + 1);
+  expect(palette.search?.height, 'search field remains touchable').toBeGreaterThanOrEqual(52);
+  for (const rail of [palette.chips, palette.taskChips]) {
+    expect(rail?.overflowX, 'filter rail remains horizontally scrollable').toMatch(/auto|scroll/);
+    expect(rail?.scrollbarWidth, 'filter rail hides Firefox scrollbar').toBe('none');
+    expect(['none', 'inline'], 'filter rail hides Chromium scrollbar').toContain(rail?.webkitScrollbarDisplay);
+    expect(Number.parseFloat(rail?.webkitScrollbarHeight || '0'), 'filter rail has no visible horizontal scrollbar').toBe(0);
+    expect(rail?.right, 'filter rail stays inside panel').toBeLessThanOrEqual((palette.panel?.right ?? 0) + 1);
+  }
+  expect(palette.list?.overflowX, 'result list should not horizontally scroll').toBe('hidden');
+  expect(palette.footer?.bottom, 'footer remains inside popup').toBeLessThanOrEqual((palette.panel?.bottom ?? 0) + 1);
+  for (const row of palette.rows) {
+    expect(row.right, 'result row stays inside popup').toBeLessThanOrEqual((palette.panel?.right ?? 0) + 1);
+    expect(row.minHeight, 'result row keeps readable touch height').toBeGreaterThanOrEqual(78);
+    expect(row.borderLeftWidth, 'result rows avoid a heavy left rail').toBeLessThanOrEqual(1);
+  }
+
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#palette')).toHaveAttribute('aria-hidden', 'true');
 });
 
 test('patient context validates inputs, applies chips, and highlights from structured metadata', async ({ page }) => {
@@ -1309,7 +1615,7 @@ test('drug detail layout keeps hero, stats, sections, and section nav usable', a
     };
   });
   expect(decisionLayout.panel, 'decision panel exists').not.toBeNull();
-  expect(decisionLayout.statsStrip, 'stats strip exists under the section navigation').not.toBeNull();
+  expect(decisionLayout.statsStrip, 'stats strip exists in the medication header stack').not.toBeNull();
   expect(decisionLayout.brief, 'What matters now exists in the active support area').not.toBeNull();
   expect(decisionLayout.quickLaunch, 'quick prescribing launcher exists in important column').not.toBeNull();
   expect(
@@ -1348,10 +1654,15 @@ test('drug detail layout keeps hero, stats, sections, and section nav usable', a
     );
   } else {
     expect(decisionLayout.nav!.display, 'desktop keeps the top section rail').not.toBe('none');
-    expect(decisionLayout.statsStrip!.top, 'desktop stats strip sits below the section navigation').toBeGreaterThanOrEqual(
-      decisionLayout.nav!.bottom - 1,
+    expect(decisionLayout.statsStrip!.top, 'desktop stats strip sits directly below the medication header').toBeGreaterThanOrEqual(
+      decisionLayout.hero!.bottom - 1,
     );
-    expect(decisionLayout.statsColumns, 'desktop stats strip uses a single row of four').toBe(4);
+    expect(decisionLayout.nav!.top, 'desktop section navigation sits directly below stats').toBeGreaterThanOrEqual(
+      decisionLayout.statsStrip!.bottom - 1,
+    );
+    expect(decisionLayout.statsColumns, 'stats strip uses the responsive desktop/tablet grid').toBe(
+      decisionLayout.viewportWidth >= 901 ? 4 : 2,
+    );
     if (decisionLayout.viewportWidth >= 1024) {
       expect(decisionLayout.panel!.position, 'desktop decision panel is sticky').toBe('sticky');
       expect(decisionLayout.panel!.left, 'desktop panel sits to the right of main sections').toBeGreaterThan(
@@ -1385,20 +1696,16 @@ test('drug detail layout keeps hero, stats, sections, and section nav usable', a
     ? '.decision-panel .clinical-brief'
     : '.drug-priority-strip .clinical-brief';
   const briefHeaderFit = await page.locator(`${visibleBriefSelector} .clinical-brief-head`).evaluate((head) => {
-    const copy = head.querySelector<HTMLElement>('.copy-action');
     const grid = head.closest<HTMLElement>('.clinical-brief')?.querySelector<HTMLElement>('.clinical-brief-grid');
-    const copyRect = copy?.getBoundingClientRect();
     const headRect = head.getBoundingClientRect();
     return {
       height: Math.round(headRect.height),
-      copyTopAligned: !!copyRect && copyRect.top <= headRect.top + 18,
       gridGap: grid ? Math.round(grid.getBoundingClientRect().top - headRect.bottom) : null,
-      copyInsideHeader: !!copyRect && copyRect.bottom <= headRect.bottom + 1,
+      copyControls: head.querySelectorAll('.copy-action, .clinical-copy').length,
     };
   });
   expect(briefHeaderFit.height, 'clinical brief header should stay compact').toBeLessThanOrEqual(96);
-  expect(briefHeaderFit.copyTopAligned, 'clinical brief copy icon should remain in the header action area').toBe(true);
-  expect(briefHeaderFit.copyInsideHeader, 'clinical brief copy icon should not create a detached row').toBe(true);
+  expect(briefHeaderFit.copyControls, 'clinical brief header should not include copy controls').toBe(0);
   expect(briefHeaderFit.gridGap, 'clinical brief grid should connect to the header').toBeLessThanOrEqual(1);
   const briefLabelFit = await page.locator(visibleBriefSelector).evaluate((brief) => {
     const labels = Array.from(brief.querySelectorAll<HTMLElement>('.clinical-brief-label')).map((label) => {
@@ -1450,20 +1757,8 @@ test('drug detail layout keeps hero, stats, sections, and section nav usable', a
     ).toBe(true);
     expect(label.color, `${label.text} should not be invisible`).not.toBe('rgba(0, 0, 0, 0)');
   }
-  const visibleCopyAction = page.locator('.copy-action').filter({ visible: true }).first();
-  await expect(visibleCopyAction).toBeVisible();
-  await expect(visibleCopyAction).toHaveAttribute('aria-label', /Copy/);
-  const visibleCopyLabels = await page.locator('.copy-action').evaluateAll((buttons) =>
-    buttons
-      .filter((button) => {
-        const rect = button.getBoundingClientRect();
-        const style = window.getComputedStyle(button);
-        return rect.width > 0 && rect.height > 0 && style.visibility !== 'hidden' && style.display !== 'none';
-      })
-      .map((button) => button.textContent?.trim() ?? '')
-      .filter(Boolean),
-  );
-  expect(visibleCopyLabels, 'copy controls should be icon-only while retaining accessible labels').toEqual([]);
+  await expect(page.locator('.copy-action')).toHaveCount(0);
+  await expect(page.locator('.cell-copy')).toHaveCount(0);
   await expect(page.locator('.stat-card')).toHaveCount(0);
   await expect(page.locator('.stat-item')).toHaveCount(4);
   await expect(page.locator('.stats-inner')).toContainText('Max Dose');
@@ -1797,7 +2092,7 @@ test('premium mobile FAB menu provides shortcuts, swipe sheet, and clean overlay
   const menu = page.locator('#mobileFabMenu');
   const sheet = page.locator('#mobileFabSheet');
 
-  if (viewportWidth > 768) {
+  if (viewportWidth > 640) {
     await expect(dock).toBeHidden();
     await expect(fab).toBeHidden();
     return;
@@ -1869,8 +2164,8 @@ test('premium mobile FAB menu provides shortcuts, swipe sheet, and clean overlay
   await expect(menu).toHaveAttribute('aria-hidden', 'false');
   await expect(fab).toHaveAttribute('aria-expanded', 'true');
   await expect(menu.locator('.mobile-fab-menu-section')).toHaveCount(2);
-  await expect(menu.locator('.mobile-fab-section-label')).toHaveText(['Page order', 'Workflows']);
-  await expect(menu.locator('.mobile-fab-all-sections')).toContainText('Page order');
+  await expect(menu.locator('.mobile-fab-section-label')).toHaveText(['Sections', 'Tools']);
+  await expect(menu.locator('.mobile-fab-all-sections')).toContainText('Sections');
   await expect(menu.locator('[data-fab-action="patient"]')).toBeVisible();
   await expect(menu.locator('[data-fab-action="search"]')).toBeVisible();
   await expect(menu.locator('[data-fab-action="compare"]')).toBeVisible();
@@ -2242,6 +2537,8 @@ test('section bodies omit section copy strips and badge wrappers render cleanly'
   await loadDrug(page);
   await expect(page.locator('.section-copy-row')).toHaveCount(0);
   await expect(page.locator('.section-copy')).toHaveCount(0);
+  await expect(page.locator('.section .copy-action')).toHaveCount(0);
+  await expect(page.locator('.section .cell-copy')).toHaveCount(0);
   const sectionFirstChildren = await page.locator('.section .section-body-inner').evaluateAll((els) =>
     els.map((el) => el.firstElementChild?.className ?? ''),
   );
@@ -2253,21 +2550,9 @@ test('section bodies omit section copy strips and badge wrappers render cleanly'
   const sectionRowAudit = await page.locator('.section.summary .sec-cell').first().evaluate((row) => {
     const label = row.querySelector<HTMLElement>('.sec-cell-label');
     const value = row.querySelector<HTMLElement>('.sec-cell-value');
-    const copy = row.querySelector<HTMLElement>('.cell-copy');
     const rowRect = row.getBoundingClientRect();
     const labelRect = label?.getBoundingClientRect();
     const valueRect = value?.getBoundingClientRect();
-    const copyRect = copy?.getBoundingClientRect();
-    const before = copy ? window.getComputedStyle(copy, '::before') : null;
-    const visualWidth = before ? parseFloat(before.width || '0') : 0;
-    const visualHeight = before ? parseFloat(before.height || '0') : 0;
-    const visualRect =
-      copyRect && visualWidth && visualHeight
-        ? {
-            top: copyRect.top + (copyRect.height - visualHeight) / 2,
-            bottom: copyRect.top + (copyRect.height + visualHeight) / 2,
-          }
-        : null;
     const style = getComputedStyle(row);
     return {
       display: style.display,
@@ -2275,11 +2560,7 @@ test('section bodies omit section copy strips and badge wrappers render cleanly'
       valueWidth: valueRect ? Math.round(valueRect.width) : 0,
       rowWidth: Math.round(rowRect.width),
       bottomGap: valueRect ? Math.round(rowRect.bottom - valueRect.bottom) : 999,
-      copyVisualInLabel:
-        !!labelRect &&
-        !!visualRect &&
-        visualRect.top >= labelRect.top - 4 &&
-        visualRect.bottom <= labelRect.bottom + 4,
+      copyControls: row.querySelectorAll('.copy-action, .cell-copy').length,
     };
   });
   expect(sectionRowAudit.display, 'section rows should use a single content column again').toBe('flex');
@@ -2290,7 +2571,7 @@ test('section bodies omit section copy strips and badge wrappers render cleanly'
     sectionRowAudit.rowWidth - 52,
   );
   expect(sectionRowAudit.bottomGap, 'section rows should not have a large empty copy-control gap').toBeLessThanOrEqual(16);
-  expect(sectionRowAudit.copyVisualInLabel, 'section copy icon should sit in the row label band').toBe(true);
+  expect(sectionRowAudit.copyControls, 'section rows should not include copy controls').toBe(0);
 
   const indications = page.locator('.section.ind').first();
   await expect(indications).toBeAttached();
