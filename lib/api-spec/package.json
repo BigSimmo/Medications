@@ -6,6 +6,6 @@
     "codegen": "node ./codegen.mjs"
   },
   "devDependencies": {
-    "orval": "^8.43.0"
+    "orval": "~8.23.0"
   }
 }
