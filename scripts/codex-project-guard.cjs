@@ -189,6 +189,7 @@ function assertRootLock(prefix = "identity") {
   if (!samePath(lockedRoot, repoRoot)) fail("Local root lock does not match current Git root.", ["Locked root: " + lockedRoot, "Current root: " + repoRoot, "If the repo was intentionally moved, run: npm run setup:root-lock"], prefix);
 }
 function setupRootLock() {
+  if (process.platform !== "win32") runPortableGuard("identity", "setup-root-lock");
   const context = assertBase({ requireRootLock: false, prefix: "setup-root-lock" });
   const localDir = path.join(repoRoot, ".local");
   fs.mkdirSync(localDir, { recursive: true });
@@ -298,7 +299,14 @@ function checkVerificationWorktree() {
   }
   info("Verification worktree guard passed for " + (context.identity.projectId || context.pkg.name) + ".", "verification-worktree");
 }
+function runPortableGuard(command, prefix) {
+  const result = spawnSync(process.execPath, [path.join(repoRoot, "scripts/portable-workflow.mjs"), command], { cwd: process.cwd(), encoding: "utf8", windowsHide: true });
+  if (result.stdout) process.stdout.write(result.stdout);
+  if (result.stderr) process.stderr.write(result.stderr);
+  if (result.error || result.status !== 0) fail("Portable checkout/listener guard failed; no preview URL is trusted.", [], prefix);
+}
 function checkServerOwner() {
+  if (process.platform !== "win32") return runPortableGuard("owner", "server-owner");
   const context = assertBase({ requireRootLock: true, prefix: "server-owner" });
   const config = getDevServerConfig(repoRoot, context.identity, context.pkg);
   if (!config.port) { warn("No configured dev server port was detected; skipping ownership check.", "server-owner"); return; }
@@ -362,7 +370,10 @@ async function checkBrowserPreviewAsync() {
   }
   warn("Browser preview is not running at " + rootUrl + "; default check allows not-running previews.", "browser-preview");
 }
-function checkBrowserPreview() { checkBrowserPreviewAsync().catch(error => fail("Browser preview check crashed.", [error.stack || error.message], "browser-preview")); }
+function checkBrowserPreview() {
+  if (process.platform !== "win32") return runPortableGuard("guard", "browser-preview");
+  checkBrowserPreviewAsync().catch(error => fail("Browser preview check crashed.", [error.stack || error.message], "browser-preview"));
+}
 function walkFiles(root, result = []) {
   for (const name of fs.readdirSync(root)) {
     if (ignoredDirs.has(name)) continue;
