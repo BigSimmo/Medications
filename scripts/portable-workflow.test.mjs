@@ -531,6 +531,167 @@ test("real pinned pnpm fails closed on stale dependency state without installing
   assert.deepEqual(JSON.parse(fs.readFileSync(pkgPath, "utf8")), pkg);
 });
 
+test("outer pinned pnpm applies the production workspace policy before running a stale-dependency script", (t) => {
+  const cli =
+    process.env.REPO_TEST_PNPM_CLI ||
+    process.env.REPO_PNPM_CLI ||
+    process.env.npm_execpath ||
+    "";
+  if (!/[/\\]pnpm\.[cm]?js$/i.test(cli) || !fs.existsSync(cli)) {
+    t.skip(
+      "Run via pinned pnpm or set REPO_TEST_PNPM_CLI for the outer package-manager contract.",
+    );
+    return;
+  }
+  const manager = JSON.parse(
+    fs.readFileSync(path.resolve(path.dirname(cli), "../package.json"), "utf8"),
+  );
+  assert.equal(manager.name, "pnpm");
+  assert.equal(manager.version, "11.1.1");
+  const workspace = fs.readFileSync(
+    path.join(root, "pnpm-workspace.yaml"),
+    "utf8",
+  );
+  const policy = workspace.match(
+    /^verifyDepsBeforeRun:[ \t]*error[ \t]*$/m,
+  )?.[0];
+  assert.ok(
+    policy,
+    "The production workspace must reject implicit dependency setup.",
+  );
+  const dir = fixture(t);
+  fs.mkdirSync(path.join(dir, "node_modules"));
+  fs.mkdirSync(path.join(dir, "scripts"));
+  fs.writeFileSync(
+    path.join(dir, "pnpm-workspace.yaml"),
+    "packages: []\n" + policy + "\n",
+  );
+  const pkgPath = path.join(dir, "package.json");
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+  pkg.dependencies = { "synthetic-must-not-install": "0.0.0" };
+  pkg.scripts = { "workflow:deps": "node scripts/outer-marker.cjs" };
+  fs.writeFileSync(pkgPath, JSON.stringify(pkg));
+  fs.writeFileSync(
+    path.join(dir, "scripts/outer-marker.cjs"),
+    'require("node:fs").writeFileSync("script-ran", "unexpected");',
+  );
+  const lockPath = path.join(dir, "pnpm-lock.yaml");
+  const lockBefore = fs.readFileSync(lockPath, "utf8");
+  // Test the checked-in workspace default. The direct Node entry avoids this
+  // package-manager boundary when a caller forces a different inherited policy.
+  const env = Object.fromEntries(
+    Object.entries(process.env).filter(
+      ([name]) =>
+        !/^(?:pnpm|npm)_config_verify[-_]deps[-_]before[-_]run$/i.test(name),
+    ),
+  );
+  Object.assign(env, {
+    COREPACK_ENABLE_NETWORK: "0",
+    npm_config_manage_package_manager_versions: "false",
+    npm_config_offline: "true",
+    npm_config_registry: "https://registry.synthetic.invalid",
+    XDG_CACHE_HOME: path.join(dir, ".cache"),
+    XDG_STATE_HOME: path.join(dir, ".state"),
+    XDG_DATA_HOME: path.join(dir, ".data"),
+  });
+  const result = spawnSync(
+    process.execPath,
+    [path.resolve(cli), "run", "workflow:deps"],
+    { cwd: dir, env, encoding: "utf8", timeout: 10_000 },
+  );
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(
+    result.stdout + result.stderr,
+    /ERR_PNPM_VERIFY_DEPS_BEFORE_RUN/,
+  );
+  assert.equal(fs.existsSync(path.join(dir, "script-ran")), false);
+  assert.deepEqual(fs.readdirSync(path.join(dir, "node_modules")), []);
+  assert.equal(fs.readFileSync(lockPath, "utf8"), lockBefore);
+  assert.deepEqual(JSON.parse(fs.readFileSync(pkgPath, "utf8")), pkg);
+
+  // npm ci is Medications' explicit CI install route. It has modules but no
+  // pnpm workspace-state cache; apply the actual scoped CI policy to prove
+  // typecheck/test scripts run without attempting a second package install.
+  const ci = fs.readFileSync(
+    path.join(root, ".github/workflows/ci.yml"),
+    "utf8",
+  );
+  const verifyStep = ci.match(
+    /- name: Run verify:ci\n([\s\S]*?)(?=\n      - name:|$)/,
+  )?.[1];
+  assert.ok(verifyStep);
+  assert.match(verifyStep, /run: npm run verify:ci/);
+  const ciPolicy = verifyStep.match(
+    /pnpm_config_verify_deps_before_run:[ \t]*["']?(false)["']?/,
+  )?.[1];
+  assert.equal(ciPolicy, "false");
+  const installed = path.join(dir, "node_modules/synthetic-must-not-install");
+  fs.mkdirSync(installed);
+  fs.writeFileSync(
+    path.join(installed, "package.json"),
+    JSON.stringify({
+      name: "synthetic-must-not-install",
+      version: "0.0.0",
+      main: "index.cjs",
+    }),
+  );
+  fs.writeFileSync(
+    path.join(installed, "index.cjs"),
+    'module.exports = "already-installed";',
+  );
+  fs.writeFileSync(
+    path.join(dir, "scripts/outer-marker.cjs"),
+    'const fs=require("node:fs"); const value=require("synthetic-must-not-install"); fs.appendFileSync("script-ran", process.argv[2]+":"+value+"\\n");',
+  );
+  pkg.scripts = {
+    typecheck: "node scripts/outer-marker.cjs typecheck",
+    test: "node scripts/outer-marker.cjs test",
+  };
+  fs.writeFileSync(pkgPath, JSON.stringify(pkg));
+  const installedBefore = fs
+    .readdirSync(installed)
+    .map((file) => [file, fs.readFileSync(path.join(installed, file), "utf8")]);
+  for (const script of ["typecheck", "test"]) {
+    const checked = spawnSync(
+      process.execPath,
+      [path.resolve(cli), "run", script],
+      {
+        cwd: dir,
+        env: { ...env, pnpm_config_verify_deps_before_run: ciPolicy },
+        encoding: "utf8",
+        timeout: 10_000,
+      },
+    );
+    assert.equal(checked.status, 0, checked.stdout + checked.stderr);
+    assert.doesNotMatch(
+      checked.stdout + checked.stderr,
+      /Packages:|Progress:|Installing/,
+    );
+  }
+  assert.equal(
+    fs.readFileSync(path.join(dir, "script-ran"), "utf8"),
+    "typecheck:already-installed\ntest:already-installed\n",
+  );
+  assert.deepEqual(fs.readdirSync(path.join(dir, "node_modules")), [
+    "synthetic-must-not-install",
+  ]);
+  assert.deepEqual(
+    fs
+      .readdirSync(installed)
+      .map((file) => [
+        file,
+        fs.readFileSync(path.join(installed, file), "utf8"),
+      ]),
+    installedBefore,
+  );
+  assert.equal(
+    fs.existsSync(path.join(dir, "node_modules/.pnpm-workspace-state-v1.json")),
+    false,
+  );
+  assert.equal(fs.readFileSync(lockPath, "utf8"), lockBefore);
+  assert.deepEqual(JSON.parse(fs.readFileSync(pkgPath, "utf8")), pkg);
+});
+
 test("preview JSON requests enforce a wall-clock limit despite trickled response activity", async (t) => {
   const server = http.createServer((req, res) => {
     res.writeHead(200, { "content-type": "application/json" });

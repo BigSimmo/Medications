@@ -50,7 +50,12 @@ jobs:
         timeout-minutes: 5
         run: npm audit --omit=dev --audit-level=moderate
 
+      # npm ci is authoritative for this job's dependencies. Its node_modules
+      # has no pnpm workspace-state cache; skip only that package-manager check.
+      # All verify:ci identity, lint/typecheck and unit gates still run.
       - name: Run verify:ci
+        env:
+          pnpm_config_verify_deps_before_run: "false"
         run: npm run verify:ci
 
       - name: Build Docker image
