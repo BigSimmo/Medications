@@ -48,6 +48,7 @@ function fixture(t, cleanup = true) {
       JSON.stringify({
         projectId: config.projectId,
         packageName: config.packageName,
+        localIdentity: { expectedDrugCount: 3 },
         devServer: {
           host: "127.0.0.1",
           port: config.port,
@@ -254,6 +255,7 @@ async function syntheticPreview(t, port) {
       JSON.stringify({
         projectId: synthetic.projectId,
         packageName: synthetic.packageName,
+        localIdentity: { expectedDrugCount: 3 },
         devServer: {
           host: "127.0.0.1",
           port,
@@ -482,4 +484,113 @@ test("dangling package-manager shim cannot overwrite an outside target", async (
   assert.equal(result.status, 1);
   assert.match(result.stderr, /Refusing linked\/non-file package-manager shim/);
   assert.equal(fs.existsSync(target), false);
+});
+
+test("real pinned pnpm fails closed on stale dependency state without installing", async (t) => {
+  const cli =
+    process.env.REPO_TEST_PNPM_CLI ||
+    process.env.REPO_PNPM_CLI ||
+    process.env.npm_execpath ||
+    "";
+  if (!/[/\\]pnpm\.[cm]?js$/i.test(cli) || !fs.existsSync(cli)) {
+    t.skip(
+      "Run via pinned pnpm or set REPO_TEST_PNPM_CLI for the real package-manager contract.",
+    );
+    return;
+  }
+  const manifest = JSON.parse(
+    fs.readFileSync(path.resolve(path.dirname(cli), "../package.json"), "utf8"),
+  );
+  assert.equal(manifest.name, "pnpm");
+  assert.equal(manifest.version, "11.1.1");
+  const f = await syntheticPreview(t, config.port);
+  fs.mkdirSync(path.join(f.dir, "node_modules"));
+  fs.writeFileSync(
+    path.join(f.dir, "pnpm-workspace.yaml"),
+    "packages: []\nverifyDepsBeforeRun: install\n",
+  );
+  const pkgPath = path.join(f.dir, "package.json");
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+  pkg.dependencies = { "synthetic-must-not-install": "0.0.0" };
+  fs.writeFileSync(pkgPath, JSON.stringify(pkg));
+  const result = f.command("verify", {
+    REPO_PNPM_CLI: path.relative(f.dir, cli),
+    pnpm_config_verify_deps_before_run: "install",
+    npm_config_offline: "true",
+    npm_config_registry: "https://registry.synthetic.invalid",
+    XDG_CACHE_HOME: path.join(f.dir, ".cache"),
+    XDG_STATE_HOME: path.join(f.dir, ".state"),
+    XDG_DATA_HOME: path.join(f.dir, ".data"),
+  });
+  assert.equal(result.status, 1);
+  assert.match(
+    result.stdout + result.stderr,
+    /ERR_PNPM_VERIFY_DEPS_BEFORE_RUN/,
+  );
+  assert.deepEqual(fs.readdirSync(path.join(f.dir, "node_modules")), []);
+  assert.deepEqual(JSON.parse(fs.readFileSync(pkgPath, "utf8")), pkg);
+});
+
+test("preview JSON requests enforce a wall-clock limit despite trickled response activity", async (t) => {
+  const server = http.createServer((req, res) => {
+    res.writeHead(200, { "content-type": "application/json" });
+    res.write('{"pending":');
+    const timer = setInterval(() => res.write(" "), 5);
+    res.on("close", () => clearInterval(timer));
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  await assert.rejects(
+    requestJson(`http://127.0.0.1:${server.address().port}/`, 50),
+    /total time limit/,
+  );
+});
+
+test("fixture snapshot cache refreshes same-count edits and refuses invalid replacements", async (t) => {
+  const { createJsonSnapshotCache } =
+    await import("./fixture-snapshot-cache.mjs");
+  const dir = fs.mkdtempSync(
+    path.join(os.tmpdir(), "fixture-snapshot-refresh-"),
+  );
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const file = path.join(dir, "synthetic-snapshot.json");
+  fs.writeFileSync(file, JSON.stringify([{ name: "synthetic-old" }]));
+  const load = createJsonSnapshotCache(file, (values) =>
+    values.map((value) => ({ ...value, transformed: true })),
+  );
+  const first = load();
+  assert.equal(load(), first);
+  fs.writeFileSync(file, JSON.stringify([{ name: "synthetic-new" }]));
+  assert.deepEqual(load(), [{ name: "synthetic-new", transformed: true }]);
+  fs.writeFileSync(file, "not valid JSON");
+  assert.throws(load, SyntaxError);
+  fs.writeFileSync(file, "[]");
+  assert.throws(load, /No fixture drug data/);
+});
+
+test("checkout rejects an approved origin inherited from global config", (t) => {
+  const dir = fixture(t);
+  execFileSync("git", ["-C", dir, "remote", "remove", "origin"]);
+  const globalConfig = path.join(dir, "global.gitconfig");
+  execFileSync("git", [
+    "config",
+    "--file",
+    globalConfig,
+    "remote.origin.url",
+    "https://github.com/" + config.repository + ".git",
+  ]);
+  const oldGlobal = process.env.GIT_CONFIG_GLOBAL;
+  const oldNoSystem = process.env.GIT_CONFIG_NOSYSTEM;
+  process.env.GIT_CONFIG_GLOBAL = globalConfig;
+  process.env.GIT_CONFIG_NOSYSTEM = "1";
+  t.after(() => {
+    if (oldGlobal === undefined) delete process.env.GIT_CONFIG_GLOBAL;
+    else process.env.GIT_CONFIG_GLOBAL = oldGlobal;
+    if (oldNoSystem === undefined) delete process.env.GIT_CONFIG_NOSYSTEM;
+    else process.env.GIT_CONFIG_NOSYSTEM = oldNoSystem;
+  });
+  assert.throws(
+    () => assertCheckout({ repo: dir, cwd: dir }),
+    /approved repository/,
+  );
 });

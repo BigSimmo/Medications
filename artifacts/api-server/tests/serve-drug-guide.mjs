@@ -1,3 +1,4 @@
+import { createJsonSnapshotCache } from '../../../scripts/fixture-snapshot-cache.mjs';
 import { previewIdentity } from '../../../scripts/portable-workflow.mjs';
 import http from 'http';
 import fs from 'fs';
@@ -49,7 +50,6 @@ const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
 };
 
-let fixtureDrugs = null;
 const socketsWithErrorHandler = new WeakSet();
 
 if (!FIXTURE_MODE && !API_UPSTREAM) {
@@ -119,14 +119,7 @@ function sourceReviewFromDrug(drug) {
   };
 }
 
-function loadFixtureDrugs() {
-  if (fixtureDrugs) return fixtureDrugs;
-  const raw = fs.readFileSync(SNAPSHOT_PATH, 'utf8');
-  const parsed = JSON.parse(raw);
-  if (!Array.isArray(parsed) || parsed.length === 0) {
-    throw new Error(`No fixture drug data found at ${SNAPSHOT_PATH}`);
-  }
-  fixtureDrugs = parsed.map((drug) => ({
+const loadFixtureDrugs = createJsonSnapshotCache(SNAPSHOT_PATH, (parsed) => parsed.map((drug) => ({
     ...drug,
     sourceReview: sourceReviewFromDrug(drug),
     indications: Array.isArray(drug.indications) && drug.indications.length > 0
@@ -136,9 +129,7 @@ function loadFixtureDrugs() {
           .flatMap((section) => section.rows || [])
           .map((row) => [row.key, row.val].filter(Boolean).join(' — ').trim())
           .filter(Boolean),
-  }));
-  return fixtureDrugs;
-}
+  })));
 
 function buildFixtureCategories() {
   const groups = new Map();

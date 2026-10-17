@@ -104,9 +104,32 @@ export function assertCheckout({
       );
     config.expectedDrugCount = identity.localIdentity.expectedDrugCount;
   }
-  const urls = git(["config", "--get-all", "remote.origin.url"], repo).split(
-    /\r?\n/,
+  // Read only the checkout's config files. In particular, do not let global
+  // or system config manufacture an origin for an otherwise unconfigured
+  // clone. A linked worktree may have an additional worktree-local config.
+  const configFiles = [
+    path.resolve(repo, git(["rev-parse", "--git-path", "config"], repo)),
+    path.resolve(
+      repo,
+      git(["rev-parse", "--git-path", "config.worktree"], repo),
+    ),
+  ].filter(
+    (file, index, files) =>
+      fs.existsSync(file) && files.indexOf(file) === index,
   );
+  const urls = [];
+  for (const file of configFiles) {
+    try {
+      urls.push(
+        ...git(
+          ["config", "--file", file, "--get-all", "remote.origin.url"],
+          repo,
+        ).split(/\r?\n/),
+      );
+    } catch {
+      // A missing origin in either local scope is handled below.
+    }
+  }
   if (
     urls.length !== 1 ||
     canonicalRemote(urls[0]) !== expected.repository.toLowerCase()
@@ -221,9 +244,14 @@ export function previewIdentity(req, res) {
   res.end(JSON.stringify(identityReply(challenge, token)));
   return true;
 }
-export function requestJson(url) {
+export function requestJson(url, timeoutMs = 2000) {
   return new Promise((resolve, reject) => {
-    const req = http.get(url, { timeout: 2000 }, (res) => {
+    let deadline;
+    const finish = (fn, value) => {
+      clearTimeout(deadline);
+      fn(value);
+    };
+    const req = http.get(url, { timeout: timeoutMs }, (res) => {
       let body = "";
       res.on("data", (chunk) => {
         body += chunk;
@@ -234,15 +262,19 @@ export function requestJson(url) {
         try {
           if (res.statusCode !== 200)
             throw new Error("Preview HTTP status " + res.statusCode);
-          resolve(JSON.parse(body));
+          finish(resolve, JSON.parse(body));
         } catch (error) {
-          reject(error);
+          finish(reject, error);
         }
       });
-      res.on("error", reject);
+      res.on("error", (error) => finish(reject, error));
     });
+    deadline = setTimeout(
+      () => req.destroy(new Error("Preview exceeded total time limit.")),
+      timeoutMs,
+    );
     req.on("timeout", () => req.destroy(new Error("Preview timed out.")));
-    req.on("error", reject);
+    req.on("error", (error) => finish(reject, error));
   });
 }
 export async function verifyPreview(state = readState()) {
@@ -397,7 +429,8 @@ export function runPnpm(args) {
       "Dependencies are not installed. Install explicitly before workflow:verify; no automatic bootstrap is allowed.",
     );
   // Never execute an arbitrary PATH shim: some hosted shims install dependencies on run.
-  const cli = process.env.REPO_PNPM_CLI || process.env.npm_execpath || "";
+  const cliInput = process.env.REPO_PNPM_CLI || process.env.npm_execpath || "";
+  const cli = path.resolve(process.cwd(), cliInput);
   if (!/[/\\]pnpm\.[cm]?js$/i.test(cli) || !fs.existsSync(cli))
     throw new Error(
       "Use preinstalled pnpm 11.1.1 to run workflow:verify, or set REPO_PNPM_CLI to its JS entry point.",
@@ -426,8 +459,8 @@ export function runPnpm(args) {
     throw new Error("Unsupported Windows pnpm path quoting.");
   const wrapper =
     process.platform === "win32"
-      ? `@"${process.execPath}" "${cli}" %*\r\n`
-      : `#!/usr/bin/env node\nconst {spawnSync}=require('node:child_process');const r=spawnSync(${JSON.stringify(process.execPath)},[${JSON.stringify(cli)},...process.argv.slice(2)],{stdio:'inherit',env:process.env});if(r.error)console.error(r.error.message);process.exit(r.status??1);\n`;
+      ? `@"${process.execPath}" "${cli}" --config.verify-deps-before-run=error %*\r\n`
+      : `#!/usr/bin/env node\nconst {spawnSync}=require('node:child_process');const r=spawnSync(${JSON.stringify(process.execPath)},[${JSON.stringify(cli)},"--config.verify-deps-before-run=error",...process.argv.slice(2)],{stdio:'inherit',env:process.env});if(r.error)console.error(r.error.message);process.exit(r.status??1);\n`;
   fs.writeFileSync(shim, wrapper, { mode: 0o700 });
   fs.chmodSync(shim, 0o700);
   const env = {
@@ -435,13 +468,19 @@ export function runPnpm(args) {
     PATH: bin + path.delimiter + (process.env.PATH ?? ""),
     COREPACK_ENABLE_NETWORK: "0",
     npm_config_manage_package_manager_versions: "false",
+    npm_config_verify_deps_before_run: "error",
+    pnpm_config_verify_deps_before_run: "error",
   };
-  const result = spawnSync(process.execPath, [cli, ...args], {
-    cwd: root,
-    env,
-    stdio: "inherit",
-    shell: false,
-  });
+  const result = spawnSync(
+    process.execPath,
+    [cli, "--config.verify-deps-before-run=error", ...args],
+    {
+      cwd: root,
+      env,
+      stdio: "inherit",
+      shell: false,
+    },
+  );
   if (result.error || result.status !== 0)
     throw new Error(
       "pnpm check failed: " +
