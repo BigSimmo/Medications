@@ -6,8 +6,16 @@ const command = process.argv[2];
 const args = process.argv.slice(3);
 try {
   if (process.platform !== "win32") {
-    if (command === "preflight") assertCheckout();
-    else await workflow(command, args);
+    if (command === "preflight") {
+      assertCheckout();
+      const check = spawnSync(
+        process.execPath,
+        [path.join(root, "scripts", "check-cross-project-refs.cjs")],
+        { cwd: process.cwd(), stdio: "inherit", shell: false },
+      );
+      if (check.error || check.status !== 0)
+        throw new Error("Cross-project reference check failed.");
+    } else await workflow(command, args);
   } else {
     if (command === "preflight") {
       for (const name of [
