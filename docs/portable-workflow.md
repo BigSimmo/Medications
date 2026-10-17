@@ -2,6 +2,19 @@
 
 The tracked `scripts/portable-workflow.mjs` uses Node 24 built-ins. Every command verifies that its script root, current directory and real Git root identify one checkout, with the exact approved GitHub origin, package name, pinned package manager and existing pnpm lockfile. HTTPS, Git SSH and SSH URL origins are accepted; substring matches, missing origins and foreign nested repositories fail. A linked worktree uses its own real checkout root. Renamed and detached Cloud clones are supported.
 
+## Direct Cloud entry before dependency setup
+
+Run the repository-owned helper directly for checkout admission, dependency inspection and preview guards:
+
+```sh
+node scripts/portable-workflow.mjs identity
+node scripts/portable-workflow.mjs deps
+node scripts/portable-workflow.mjs run
+node scripts/portable-workflow.mjs guard
+```
+
+The fixture preview and helper regressions use Node built-ins and need no dependency install. Package aliases invoked through pnpm require an explicitly installed workspace. The checked-in `verifyDepsBeforeRun: error` default rejects stale dependency state before a package script runs. Inherited pnpm settings can override that default before the helper starts, so use the direct Node entry for Cloud commands. The helper's internal verification subprocesses separately force the error policy through both environment prefixes and a CLI option.
+
 ## Preview ownership
 
 The fixture serves the checked-in medication guide and snapshot on reserved port 8081. It verifies the fixture health/identity endpoints and exactly 328 drugs in addition to instance ownership. It needs no install, credentials or database. Windows `app:run`, `app:link`, `app:guard` and `dev` retain the original exact-root PowerShell workstation route. The explicit `preview:cloud` and `preview:guard` commands use portable checkout identity on any host; Linux/macOS app aliases use the same portable route. `.project-boundary.json` remains the Windows workstation contract. Before existing build/test guards in a Cloud clone, run `check:checkout` and intentionally `setup:root-lock`; only repository-local lock/hook state is written. `workflow:verify` uses the existing identity/cross-project checks, workflow regression tests, lint/typecheck and unit tests; it requires normal installed dependencies and the local root lock, and does not run the clean-HEAD `verify:ci` stamp gate.
@@ -36,3 +49,5 @@ In a new Codex, Claude Code or Gemini CLI session, open the intended checkout/re
 Verification explicitly forces pnpm 11 to fail when dependency state is stale, using both environment prefixes and a CLI option. This prevents pnpm’s default implicit install and takes precedence over inherited install settings. Run an intentional install separately when prerequisites need repair. Relative `REPO_PNPM_CLI` paths are resolved before child commands change their working directory. Preview HTTP checks also have a total time limit, so a trickled response cannot keep verification pending indefinitely.
 
 The fixture cache rereads the snapshot source before reuse and refreshes transformed data after any content change, including edits that keep the same drug count. Malformed or empty replacements fail instead of returning the previous snapshot. The legacy `npm run dev` preflight also runs the existing cross-project scan, which requires the documented local root lock; the explicit portable preview commands remain independent of that legacy preflight.
+
+GitHub Actions intentionally installs with `npm ci`. Only its `verify:ci` step disables pnpm's workspace-state comparison because npm does not create that cache. The existing identity, lint/typecheck and unit checks still execute against the explicitly installed npm dependency tree. The repository default remains `error`, and the portable helper's own verification subprocesses still pin `error` through both environment prefixes and the CLI.
