@@ -22,6 +22,7 @@ export const config = {
   repository: "BigSimmo/Medications",
   port: 8081,
   url: "http://127.0.0.1:8081/",
+  expectedDrugCount: null,
   server: [
     "artifacts/api-server/tests/serve-drug-guide.mjs",
     "--port",
@@ -34,6 +35,7 @@ export const config = {
     ["run", "test:workflow"],
     ["run", "lint"],
     ["run", "test"],
+    ["run", "build"],
   ],
 };
 export const rootId = createHash("sha256").update(root).digest("hex");
@@ -93,11 +95,14 @@ export function assertCheckout({
       identity.devServer?.host !== "127.0.0.1" ||
       identity.devServer?.port !== expected.port ||
       identity.devServer?.url !== expected.url ||
-      identity.devServer?.strictPort !== true
+      identity.devServer?.strictPort !== true ||
+      !Number.isInteger(identity.localIdentity?.expectedDrugCount) ||
+      identity.localIdentity.expectedDrugCount <= 0
     )
       throw new Error(
         "Committed preview identity/host/port configuration drift.",
       );
+    config.expectedDrugCount = identity.localIdentity.expectedDrugCount;
   }
   const urls = git(["config", "--get-all", "remote.origin.url"], repo).split(
     /\r?\n/,
@@ -241,7 +246,19 @@ export function requestJson(url) {
   });
 }
 export async function verifyPreview(state = readState()) {
-  process.kill(state.pid, 0);
+  try {
+    process.kill(state.pid, 0);
+  } catch (error) {
+    if (error?.code === "ESRCH")
+      throw new Error(
+        "The managed preview process is no longer running. Inspect port " +
+          config.port +
+          ", then remove .local/portable-preview.json and any stale .local/portable-preview-start.lock before retrying.",
+      );
+    throw new Error(
+      "Could not verify the managed preview process: " + error.message,
+    );
+  }
   const challenge = randomBytes(32).toString("hex");
   validateReply(
     await requestJson(
@@ -262,7 +279,7 @@ export async function verifyPreview(state = readState()) {
       identity.port !== config.port ||
       identity.source !== "fixture" ||
       !Array.isArray(drugs) ||
-      drugs.length !== 328
+      drugs.length !== config.expectedDrugCount
     )
       throw new Error("Fixture identity, health or drug count mismatch.");
   }
