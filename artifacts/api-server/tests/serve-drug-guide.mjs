@@ -1,3 +1,4 @@
+import { previewIdentity } from '../../../scripts/portable-workflow.mjs';
 import http from 'http';
 import fs from 'fs';
 import path from 'path';
@@ -305,6 +306,7 @@ function serveHtml(res) {
 }
 
 const server = http.createServer((req, res) => {
+  if (previewIdentity(req, res)) return;
   // Suppress socket-level errors from abruptly disconnected Playwright pages.
   if (!socketsWithErrorHandler.has(req.socket)) {
     req.socket.on('error', () => {});

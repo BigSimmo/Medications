@@ -72,13 +72,6 @@ Final response for `dependency` must include:
 - Risks or follow-up work.
 - Confirmation that no commit or push was made unless explicitly requested.
 
-After setup:
-
-- Verify root `AGENTS.md` contains exactly one `## Dependency shortcut` section.
-- Show the final diff for `AGENTS.md`.
-- Summarize what changed.
-- Confirm no dependency update, install, test, build, audit, commit, or push was performed.
-
 ## Project overview
 
 Medications is a local Clinical Drug Guide workspace. It serves a static clinical medication guide through an Express API, maintains a canonical drug snapshot, and includes source-backed content review tooling.
@@ -93,52 +86,19 @@ Medications is a local Clinical Drug Guide workspace. It serves a static clinica
 - Tests: Vitest and Playwright
 - Build: TypeScript project references and esbuild
 
-## Setup
+## Setup and host routes
 
-Run commands from `C:\Dev\Apps\Medications`.
+Use Node.js 24+ and the declared pnpm 11.1.1. Read [SETUP.md](SETUP.md) and [portable workflow](docs/portable-workflow.md) for the selected host before running setup. Keep both committed lockfiles.
 
-```powershell
-npm ci
-pnpm install
-npm run check:env
-```
+- **Windows workstation:** run from `C:\Dev\Apps\Medications`. The existing PowerShell commands retain `.project-boundary.json`'s exact root, process ownership and fixture checks. `npm run dev`, `app:run`, `app:link` and `app:guard` select this route on Windows.
+- **Cloud/Linux/macOS clone:** run `npm run check:checkout` in the intended checkout. It checks the real Git root, exact approved origin and package/lockfile identity, including renamed clones and detached Cloud revisions. For existing build/test guards, intentionally run `npm run setup:root-lock` in that verified clone; this writes repository-local state and installs the managed pre-push hook, never home settings. The Windows absolute path applies only to the workstation route.
+- **Explicit portable preview on any host:** `npm run preview:cloud` starts or reuses the managed fixture; `npm run preview:guard` verifies it. `npm run app:run`/`app:link` select the same portable run/guard on Linux/macOS. The route never provisions providers or loads live API secrets. Fixture preview needs no dependency install, database or `.env`.
 
-Copy `.env.example` to `.env` only for local runtime secrets. Keep `.env` ignored and never commit real values.
-Keep both `package-lock.json` and `pnpm-lock.yaml` unless the lockfile strategy is intentionally changed.
+For “run”, “start app”, “open app”, “app link”, “show me” and equivalent requests, use `npm run app:run` (or the explicitly selected `preview:cloud`). Before UI/browser work use `npm run app:guard` (or `preview:guard`). Only use a link after the selected guard succeeds; an open browser tab is not evidence of ownership. Both routes use the reserved loopback port 8081 and check fixture identity, health and the 328-drug index. The portable route also checks a fresh challenge proving the listener's managed PID, checkout and strict port.
 
-## Development
+A medicine link accepts `npm run app:run -- -Slug acamprosate`; portable commands also accept `--slug acamprosate` and print a verified hash link. A wrong or unmanaged listener is a conflict, never a fallback URL. No portable command stops it. The Windows-only `dev:safe:stop-wrong` still requires explicit user approval.
 
-Use the guarded local fixture app:
-
-```powershell
-npm run dev
-```
-
-The fixture binds to `http://127.0.0.1:8081/` and verifies project identity before reporting success.
-
-For user requests such as “run”, “start app”, “open app”, “app link”, “generate link”, “show me”, or any equivalent request for the local app URL, start or verify the guarded local app before answering:
-
-```powershell
-npm run app:run
-```
-
-For a specific medicine page, pass the slug:
-
-```powershell
-npm run app:run -- -Slug acamprosate
-```
-
-`npm run app:run` uses this project's reserved local address, `http://127.0.0.1:8081/`, starts the fixture server if it is not running, and then prints the verified link. Only return or use the link after the command confirms the repository boundary, port ownership, app identity, health endpoint, drug index count, and local address.
-
-If port `8081` is occupied by the wrong project, do not trust or use that server. Report the conflict. Use `npm run dev:safe:stop-wrong` only if the user explicitly approves stopping the wrong local dev server.
-
-If the user asks for browser/UI work but forgets to say “run”, verify the active preview first:
-
-```powershell
-npm run app:link -- -Slug acamprosate
-```
-
-Do not trust an already-open browser tab until `npm run app:link` or `npm run app:run` confirms the expected Medications identity.
+Cloud loopback URLs are local to the execution host. Expose the verified port using an available host preview facility only when requested; verify the identity through that preview before describing it as shareable. Never invent a forwarded address. If exposure or guards are unavailable, report the UI evidence limitation and continue independent static work.
 
 ## Testing
 
@@ -278,18 +238,8 @@ Final `upload` responses must summarize the current branch/worktree state, wheth
 
 This Git root is the only editable scope. Do not edit sibling projects, parent folders, old clones, archive folders, quarantine folders, or cloud-synced duplicate repos from this repo. If identity, server ownership, browser preview identity, or contamination status is ambiguous, stop and report.
 
-## Shared local app guard
+## Repository-owned workflows and client adapters
 
-This project participates in the shared `C:\Dev\Apps\.local-dev` local app guard. Use these common commands for Codex preview work:
+`workflow:run`, `workflow:status`, `workflow:verify`, `workflow:deps`, and `workflow:clean-state` resolve to tracked helpers in this checkout. See [portable workflow](docs/portable-workflow.md) for their exact behavior. `audit:local-apps` checks this checkout's identity and configuration; it does not claim to audit an untracked sibling registry. `app:guard:timing` requires a successful selected preview guard within five seconds.
 
-```powershell
-npm run app:run
-npm run app:guard
-npm run audit:local-apps
-```
-
-- `app:run` starts or reuses this project's verified local app and prints the safe URL.
-- `app:guard` verifies that an already-running local app belongs to this project before relying on a browser tab.
-- `audit:local-apps` checks the shared registry for duplicate ports, denied default ports, missing runnable projects, and identity drift.
-
-For a new direct child project under `C:\Dev\Apps`, run `node ..\.local-dev\register-project.mjs` from the new project root before trusting any localhost URL.
+AGENTS is the rule source; root `CLAUDE.md` and `GEMINI.md` are thin native adapters for Claude Code and Gemini CLI. Verify actual entry/import loading in a fresh session using the current revision; file presence alone is not activation evidence. No external memory namespace is approved for this repository. Keep checkpoints in the repository or the authorized task workspace, and do not borrow another project's memory mapping.

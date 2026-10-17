@@ -9,9 +9,21 @@ This project is a local Clinical Drug Guide workspace. Local fixture development
 - npm 11+ for `npm ci`/CI-compatible installs.
 - PowerShell on Windows for the guarded local dev scripts.
 
+## Select the checkout and host
+
+On the Windows workstation, run from `C:\Dev\Apps\Medications`; its PowerShell exact-root guard remains unchanged. On an isolated Cloud/Linux/macOS clone, run from its repository root:
+
+```sh
+npm run check:checkout
+```
+
+This requires the exact approved origin, package-manager identity and matching real Git root. Renamed and detached clones are supported. `npm run preview:cloud` then provides a dependency-free fixture preview; `npm run preview:guard` verifies an existing managed instance. No secrets or provisioned services are needed. See [portable workflow](docs/portable-workflow.md) for ownership, recovery and host preview exposure.
+
+Before existing build/test identity checks in that verified clone, intentionally run `npm run setup:root-lock`. This writes `.local/project-root.lock` and installs the repository's managed pre-push hook; it does not change your home. It refuses to replace an unmanaged hook.
+
 ## Install
 
-Run commands from `C:\Dev\Apps\Medications`.
+Choose the repository's existing install mode only when dependencies are needed. Fixture preview and `test:workflow` use Node built-ins and need no install.
 
 ```powershell
 npm ci
@@ -48,13 +60,13 @@ Cloud, hosted database, auth, storage, DNS, monitoring, analytics, and billing-l
 
 ## Development
 
-Use the guarded fixture app:
+Use the guarded fixture app (Windows workstation guard on Windows; portable guard on Linux/macOS):
 
 ```powershell
 npm run dev
 ```
 
-Open `http://127.0.0.1:8081/`.
+Use only the link printed after guard success.
 
 The fixture server verifies the project identity and uses repository snapshot data, so it is the safest default for local browser work. This repository's dedicated local app address is `http://127.0.0.1:8081/`.
 
@@ -117,6 +129,6 @@ Generated `dist` output is local build output and should remain untracked.
 
 - If the dev port is occupied, run `npm run audit:ports` and verify the listener belongs to this project before stopping anything.
 - If a wrong local server is on the project port, use `npm run dev:safe:stop-wrong` only after confirming it is a local dev process.
-- If identity or boundary checks fail, stop and confirm the active root is `C:\Dev\Apps\Medications`.
+- If identity or boundary checks fail, stop and confirm the selected host route: exact workstation root on Windows, or approved checkout identity for the portable route.
 - If Playwright browsers cannot download in a restricted environment, set `PLAYWRIGHT_ALLOW_DOWNLOAD_FAILURE=1` only for that constrained validation and document that browser checks were skipped.
 - If live database checks are needed, set `DATABASE_URL` deliberately and verify it points to the intended local or approved database before running them.

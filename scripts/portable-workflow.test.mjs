@@ -1,0 +1,485 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import http from "node:http";
+import { randomBytes } from "node:crypto";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
+import {
+  assertCheckout,
+  canonicalRemote,
+  config,
+  identityReply,
+  isWithin,
+  previewIdentity,
+  requestJson,
+  root,
+  rootId,
+  validateReply,
+} from "./portable-workflow.mjs";
+
+// All writes use disposable synthetic fixtures. No app, install, real home or provider starts.
+function fixture(t, cleanup = true) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "repo-workflow-"));
+  if (cleanup) t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  execFileSync("git", ["init", "--quiet", dir]);
+  execFileSync("git", [
+    "-C",
+    dir,
+    "remote",
+    "add",
+    "origin",
+    "https://github.com/" + config.repository + ".git",
+  ]);
+  // A synthetic detached object ID is sufficient for rev-parse; no staging/committing.
+  fs.writeFileSync(path.join(dir, ".git", "HEAD"), "1".repeat(40) + "\n");
+  fs.writeFileSync(
+    path.join(dir, "package.json"),
+    JSON.stringify({ name: config.packageName, packageManager: "pnpm@11.1.1" }),
+  );
+  fs.writeFileSync(
+    path.join(dir, "pnpm-lock.yaml"),
+    "lockfileVersion: '9.0'\n",
+  );
+  if (config.identityFile)
+    fs.writeFileSync(
+      path.join(dir, config.identityFile),
+      JSON.stringify({
+        projectId: config.projectId,
+        packageName: config.packageName,
+        devServer: {
+          host: "127.0.0.1",
+          port: config.port,
+          url: config.url,
+          strictPort: true,
+        },
+      }),
+    );
+  return dir;
+}
+
+test("exact approved origin parsing rejects substring and credential tricks", () => {
+  for (const url of [
+    "https://github.com/BigSimmo/Yarn.git",
+    "git@github.com:BigSimmo/Yarn.git",
+    "ssh://git@github.com/BigSimmo/Yarn.git",
+  ])
+    assert.equal(canonicalRemote(url), "bigsimmo/yarn");
+  for (const url of [
+    "https://evil.example/BigSimmo/Yarn",
+    "https://github.com.evil/BigSimmo/Yarn",
+    "https://github.com/BigSimmo/Yarn-extra",
+    "https://token@github.com/BigSimmo/Yarn",
+  ])
+    assert.notEqual(canonicalRemote(url), "bigsimmo/yarn");
+});
+
+test("real checkout identity permits a renamed Cloud clone and detached revision", (t) => {
+  const dir = fixture(t);
+  const result = assertCheckout({ repo: dir, cwd: dir });
+  assert.equal(result.root, fs.realpathSync(dir));
+  assert.equal(result.revision, "1".repeat(40));
+  assert.equal(result.branch, "(detached)");
+  fs.mkdirSync(path.join(dir, "nested"));
+  assert.doesNotThrow(() =>
+    assertCheckout({ repo: dir, cwd: path.join(dir, "nested") }),
+  );
+});
+
+test("checkout rejects wrong remote, package, manager, lockfile and cwd", (t) => {
+  const dir = fixture(t);
+  assert.throws(
+    () => assertCheckout({ repo: dir, cwd: path.dirname(dir) }),
+    /inside this repository/,
+  );
+  execFileSync("git", [
+    "-C",
+    dir,
+    "remote",
+    "set-url",
+    "origin",
+    "https://github.com/" + config.repository + "-impostor.git",
+  ]);
+  assert.throws(
+    () => assertCheckout({ repo: dir, cwd: dir }),
+    /approved repository/,
+  );
+  execFileSync("git", [
+    "-C",
+    dir,
+    "remote",
+    "set-url",
+    "origin",
+    "https://github.com/" + config.repository + ".git",
+  ]);
+  for (const pkg of [
+    { name: "foreign", packageManager: "pnpm@11.1.1" },
+    { name: config.packageName, packageManager: "npm@11.1.1" },
+  ]) {
+    fs.writeFileSync(path.join(dir, "package.json"), JSON.stringify(pkg));
+    assert.throws(() => assertCheckout({ repo: dir, cwd: dir }), /Package/);
+  }
+  fs.writeFileSync(
+    path.join(dir, "package.json"),
+    JSON.stringify({ name: config.packageName, packageManager: "pnpm@11.1.1" }),
+  );
+  fs.unlinkSync(path.join(dir, "pnpm-lock.yaml"));
+  assert.throws(() => assertCheckout({ repo: dir, cwd: dir }), /Package/);
+});
+
+test("nested foreign Git repository cannot supply working-directory identity", (t) => {
+  const dir = fixture(t);
+  const nested = path.join(dir, "foreign");
+  fs.mkdirSync(nested);
+  execFileSync("git", ["init", "--quiet", nested]);
+  assert.throws(
+    () => assertCheckout({ repo: dir, cwd: nested }),
+    /same checkout/,
+  );
+});
+
+test("path boundary distinguishes sibling prefixes", () => {
+  assert.equal(isWithin(path.join(root, "scripts"), root), true);
+  assert.equal(isWithin(root + "-foreign", root), false);
+});
+
+test("challenge binds token, PID, exact checkout, project and strict port; replay fails", () => {
+  const challenge = randomBytes(32).toString("hex");
+  const state = {
+    token: randomBytes(32).toString("hex"),
+    projectId: config.projectId,
+    rootId,
+    pid: process.pid,
+    port: config.port,
+  };
+  const reply = identityReply(challenge, state.token);
+  assert.doesNotThrow(() => validateReply(reply, state, challenge));
+  for (const changed of [
+    { pid: process.pid + 1 },
+    { rootId: "foreign" },
+    { projectId: "foreign" },
+    { port: config.port + 1 },
+    { proof: "a".repeat(64) },
+  ])
+    assert.throws(() =>
+      validateReply({ ...reply, ...changed }, state, challenge),
+    );
+  assert.throws(() =>
+    validateReply(reply, state, randomBytes(32).toString("hex")),
+  );
+  assert.throws(
+    () => validateReply(reply, { ...state, token: "b".repeat(64) }, challenge),
+    /prove ownership/,
+  );
+});
+
+test("synthetic HTTP responder rejects missing token/challenge and authenticates ownership", async (t) => {
+  const old = process.env.REPO_PREVIEW_TOKEN;
+  const token = randomBytes(32).toString("hex");
+  process.env.REPO_PREVIEW_TOKEN = token;
+  t.after(() => {
+    if (old === undefined) delete process.env.REPO_PREVIEW_TOKEN;
+    else process.env.REPO_PREVIEW_TOKEN = old;
+  });
+  const server = http.createServer((req, res) => {
+    if (!previewIdentity(req, res)) {
+      res.writeHead(404);
+      res.end();
+    }
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  const url = `http://127.0.0.1:${server.address().port}/__portable-preview.json`;
+  await assert.rejects(requestJson(url), /403/);
+  const challenge = randomBytes(32).toString("hex");
+  const reply = await requestJson(url + "?challenge=" + challenge);
+  assert.doesNotThrow(() =>
+    validateReply(
+      reply,
+      {
+        token,
+        projectId: config.projectId,
+        rootId,
+        pid: process.pid,
+        port: config.port,
+      },
+      challenge,
+    ),
+  );
+  delete process.env.REPO_PREVIEW_TOKEN;
+  await assert.rejects(requestJson(url + "?challenge=" + challenge), /403/);
+});
+
+test("guard without managed state fails without emitting an app URL", () => {
+  // Test in this fresh checkout only: do not reuse a user's existing managed preview.
+  if (fs.existsSync(path.join(root, ".local/portable-preview.json"))) return;
+  const result = spawnSync(
+    process.execPath,
+    ["scripts/portable-workflow.mjs", "guard"],
+    { cwd: root, encoding: "utf8" },
+  );
+  assert.equal(result.status, 1);
+  assert.doesNotMatch(result.stdout, /https?:\/\//);
+  assert.match(result.stderr, /No managed preview state/);
+});
+
+test("advertised workflows remain repository-owned and native adapters point to AGENTS", () => {
+  const pkg = JSON.parse(
+    fs.readFileSync(path.join(root, "package.json"), "utf8"),
+  );
+  for (const [name, command] of Object.entries(pkg.scripts))
+    if (
+      name.startsWith("workflow:") ||
+      ["app:guard", "app:guard:timing", "audit:local-apps"].includes(name)
+    )
+      assert.doesNotMatch(command, /\.\.\/[.]local-dev/);
+  for (const file of ["CLAUDE.md", "GEMINI.md"])
+    assert.match(fs.readFileSync(path.join(root, file), "utf8"), /AGENTS\.md/);
+});
+
+async function syntheticPreview(t, port) {
+  const dir = fixture(t, false);
+  fs.mkdirSync(path.join(dir, "scripts"));
+  const synthetic = {
+    ...config,
+    projectId: "synthetic-preview",
+    port,
+    url: `http://127.0.0.1:${port}/`,
+    server: ["scripts/synthetic-server.mjs"],
+  };
+  if (config.identityFile)
+    fs.writeFileSync(
+      path.join(dir, config.identityFile),
+      JSON.stringify({
+        projectId: synthetic.projectId,
+        packageName: synthetic.packageName,
+        devServer: {
+          host: "127.0.0.1",
+          port,
+          url: synthetic.url,
+          strictPort: true,
+        },
+      }),
+    );
+  const source = fs
+    .readFileSync(path.join(root, "scripts/portable-workflow.mjs"), "utf8")
+    .replace(
+      "export const rootId =",
+      "Object.assign(config, " +
+        JSON.stringify(synthetic) +
+        ");\nexport const rootId =",
+    );
+  fs.writeFileSync(path.join(dir, "scripts/portable-workflow.mjs"), source);
+  fs.writeFileSync(
+    path.join(dir, "scripts/synthetic-server.mjs"),
+    `import http from 'node:http';
+import { config, previewIdentity } from './portable-workflow.mjs';
+const server = http.createServer((req, res) => { if (!previewIdentity(req, res)) { res.writeHead(404); res.end(); } });
+server.listen(config.port, '127.0.0.1');
+process.on('SIGTERM', () => server.close(() => process.exit(0)));
+`,
+  );
+  t.after(async () => {
+    const file = path.join(dir, ".local/portable-preview.json");
+    try {
+      if (fs.existsSync(file)) {
+        const state = JSON.parse(fs.readFileSync(file, "utf8"));
+        const challenge = randomBytes(32).toString("hex");
+        try {
+          validateReply(
+            await requestJson(
+              synthetic.url + "__portable-preview.json?challenge=" + challenge,
+            ),
+            state,
+            challenge,
+          );
+          process.kill(state.pid, "SIGTERM"); // Only the authenticated synthetic child from this fixture.
+          await new Promise((resolve) => setTimeout(resolve, 100));
+        } catch {
+          /* A dead/conflicting process is never stopped. */
+        }
+      }
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+  return {
+    dir,
+    synthetic,
+    command: (name, extraEnv = {}) =>
+      spawnSync(process.execPath, ["scripts/portable-workflow.mjs", name], {
+        cwd: dir,
+        encoding: "utf8",
+        timeout: 20_000,
+        env: { ...process.env, ...extraEnv },
+      }),
+  };
+}
+
+test("synthetic managed child starts, authenticates, reuses, and guards without application launch", async (t) => {
+  const probe = http.createServer();
+  await new Promise((resolve) => probe.listen(0, "127.0.0.1", resolve));
+  const port = probe.address().port;
+  await new Promise((resolve) => probe.close(resolve));
+  const f = await syntheticPreview(t, port);
+  const free = f.command("owner");
+  assert.equal(free.status, 0, free.stderr);
+  assert.match(free.stdout, /free at check time/);
+  const started = f.command("run");
+  assert.equal(started.status, 0, started.stderr);
+  assert.match(started.stdout, /Verified managed preview:/);
+  const first = JSON.parse(
+    fs.readFileSync(path.join(f.dir, ".local/portable-preview.json"), "utf8"),
+  );
+  const reused = f.command("run");
+  assert.equal(reused.status, 0, reused.stderr);
+  const second = JSON.parse(
+    fs.readFileSync(path.join(f.dir, ".local/portable-preview.json"), "utf8"),
+  );
+  assert.equal(first.pid, second.pid);
+  assert.equal(first.token, second.token);
+  assert.equal(f.command("guard").status, 0);
+  const owner = f.command("owner");
+  assert.equal(owner.status, 0, owner.stderr);
+  assert.match(owner.stdout, /managed listener verified/);
+});
+
+test("a foreign occupied port survives failed synthetic startup and yields no link", async (t) => {
+  const server = http.createServer((req, res) => {
+    res.writeHead(200, { "content-type": "application/json" });
+    res.end('{"foreign":true}');
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  const port = server.address().port;
+  const f = await syntheticPreview(t, port);
+  // Keep the test's foreign responder responsive while a separate CLI probes it.
+  const result = await new Promise((resolve) => {
+    const child = spawn(
+      process.execPath,
+      ["scripts/portable-workflow.mjs", "run"],
+      { cwd: f.dir, stdio: ["ignore", "pipe", "pipe"] },
+    );
+    let stdout = "",
+      stderr = "";
+    child.stdout.on("data", (chunk) => {
+      stdout += chunk;
+    });
+    child.stderr.on("data", (chunk) => {
+      stderr += chunk;
+    });
+    child.on("exit", (status) => resolve({ status, stdout, stderr }));
+  });
+  assert.equal(result.status, 1);
+  assert.doesNotMatch(result.stdout, /https?:\/\//);
+  assert.equal((await requestJson(f.synthetic.url)).foreign, true);
+  assert.equal(
+    fs.existsSync(path.join(f.dir, ".local/portable-preview.json")),
+    false,
+  );
+  assert.equal(
+    fs.existsSync(path.join(f.dir, ".local/portable-preview-start.lock")),
+    false,
+  );
+});
+
+test("startup refuses linked state directories before writing outside the synthetic checkout", async (t) => {
+  const f = await syntheticPreview(t, config.port);
+  const outside = fs.mkdtempSync(path.join(os.tmpdir(), "preview-outside-"));
+  t.after(() => fs.rmSync(outside, { recursive: true, force: true }));
+  fs.symlinkSync(
+    outside,
+    path.join(f.dir, ".local"),
+    process.platform === "win32" ? "junction" : "dir",
+  );
+  const result = f.command("run");
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Refusing linked/);
+  assert.deepEqual(fs.readdirSync(outside), []);
+  // Remove before fixture cleanup, which must not mistake this for managed state.
+  fs.unlinkSync(path.join(f.dir, ".local"));
+});
+
+test("verification refuses missing dependencies before invoking any package-manager shim", async (t) => {
+  const f = await syntheticPreview(t, config.port);
+  const result = f.command("verify");
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Dependencies are not installed/);
+  assert.equal(
+    fs.existsSync(path.join(f.dir, ".local/portable-pnpm-bin")),
+    false,
+  );
+});
+
+test("portable route leaves exact-root Windows boundary and original PowerShell guards intact", () => {
+  const boundary = JSON.parse(
+    fs.readFileSync(path.join(root, ".project-boundary.json"), "utf8"),
+  );
+  assert.equal(boundary.rootPolicy, "exact");
+  assert.equal(boundary.expectedRoot, String.raw`C:\Dev\Apps\Medications`);
+  assert.match(
+    fs.readFileSync(path.join(root, "scripts/preview-route.mjs"), "utf8"),
+    /process.platform !== "win32"/,
+  );
+  assert.match(
+    fs.readFileSync(
+      path.join(root, "scripts/assert-project-boundary.ps1"),
+      "utf8",
+    ),
+    /ScriptRoot -ne \$ExpectedRoot/,
+  );
+  assert.match(
+    fs.readFileSync(path.join(root, "scripts/start-project-dev.ps1"), "utf8"),
+    /Get-NetTCPConnection/,
+  );
+});
+
+test("dangling preview log link cannot create a file outside the synthetic checkout", async (t) => {
+  const f = await syntheticPreview(t, config.port);
+  const outside = fs.mkdtempSync(
+    path.join(os.tmpdir(), "preview-dangling-log-"),
+  );
+  t.after(() => fs.rmSync(outside, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(f.dir, ".local"));
+  const target = path.join(outside, "must-not-create.log");
+  fs.symlinkSync(target, path.join(f.dir, ".local/portable-preview.log"));
+  const result = f.command("run");
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Refusing linked\/non-file preview log/);
+  assert.equal(fs.existsSync(target), false);
+  assert.equal(
+    fs.existsSync(path.join(f.dir, ".local/portable-preview-start.lock")),
+    false,
+  );
+});
+
+test("dangling package-manager shim cannot overwrite an outside target", async (t) => {
+  const f = await syntheticPreview(t, config.port);
+  const outside = fs.mkdtempSync(
+    path.join(os.tmpdir(), "preview-dangling-shim-"),
+  );
+  t.after(() => fs.rmSync(outside, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(f.dir, "node_modules"));
+  fs.mkdirSync(path.join(f.dir, "synthetic-pnpm/bin"), { recursive: true });
+  fs.writeFileSync(
+    path.join(f.dir, "synthetic-pnpm/package.json"),
+    JSON.stringify({ name: "pnpm", version: "11.1.1" }),
+  );
+  const cli = path.join(f.dir, "synthetic-pnpm/bin/pnpm.cjs");
+  fs.writeFileSync(
+    cli,
+    'throw new Error("Synthetic package manager must not execute");',
+  );
+  const bin = path.join(f.dir, ".local/portable-pnpm-bin");
+  fs.mkdirSync(bin, { recursive: true });
+  const target = path.join(outside, "must-not-create");
+  fs.symlinkSync(
+    target,
+    path.join(bin, process.platform === "win32" ? "pnpm.cmd" : "pnpm"),
+  );
+  const result = f.command("verify", { REPO_PNPM_CLI: cli });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Refusing linked\/non-file package-manager shim/);
+  assert.equal(fs.existsSync(target), false);
+});

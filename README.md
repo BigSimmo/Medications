@@ -2,11 +2,7 @@
 
 Clean standalone export of the Medications / Clinical Drug Guide.
 
-This repository is the clean standalone source tree at:
-
-`C:\Dev\Apps\Medications`
-
-This is the only active working copy. Do not run Git, app servers, tests, or Codex work from copied, cloud-synced, archive, or sibling folders.
+The Windows workstation route is locked to `C:\Dev\Apps\Medications`. Isolated Cloud/Linux/macOS clones use checkout identity and the [repository-owned portable workflow](docs/portable-workflow.md); they do not weaken that workstation boundary. Operate only in the verified task checkout.
 
 ## Table Of Contents
 
@@ -74,13 +70,15 @@ See `SETUP.md` for the concise local setup, environment, and troubleshooting gui
 
 ## Run The App
 
+The commands below select the exact-root PowerShell guard on Windows and the repository-owned portable fixture guard on Linux/macOS. For an explicitly selected portable preview on any host, run `npm run check:checkout`, then `npm run preview:cloud`; use `npm run preview:guard` before relying on a browser. The fixture route needs no install, `.env`, live API, database or provider. Loopback links belong to the execution host; see [Cloud exposure and workflow contracts](docs/portable-workflow.md) before sharing a host preview URL.
+
 For local browser review, use the guarded fixture server. It binds only to `127.0.0.1:8081`, checks the repository boundary first, refuses a wrong app on the port, and verifies the Clinical Drug Guide identity before reporting success.
 
 ```powershell
 npm run dev
 ```
 
-Open: http://127.0.0.1:8081/
+Use the link printed after the guard succeeds.
 
 Identity endpoint: http://127.0.0.1:8081/__app-identity.json
 
@@ -149,7 +147,7 @@ Railway deployment is configured with `railway.toml` and the committed Dockerfil
 
 ## Repository And Runtime Guardrails
 
-The active standalone root is pinned in `.project-boundary.json` and checked by the guard scripts in `scripts/`.
+The Windows workstation root is pinned in `.project-boundary.json` and checked by the PowerShell guard scripts below. Cloud clones use `check:checkout`, `preview:cloud` and `preview:guard`; the remaining Windows-only cleanup/assert commands are not Cloud setup prerequisites.
 
 ```powershell
 npm run audit:workspace
@@ -307,7 +305,7 @@ Troubleshooting:
 
 - If `npm run dev` reports the port is occupied, use `npm run dev:safe:stop-wrong` only after confirming the process is a local dev server for this project.
 - If browser checks cannot install Playwright browsers in a restricted environment, set `PLAYWRIGHT_ALLOW_DOWNLOAD_FAILURE=1` only for that constrained run and note that browser coverage was skipped.
-- If identity or boundary checks fail, stop and verify this is the active root at `C:\Dev\Apps\Medications` before running tests or starting servers.
+- If identity or boundary checks fail, stop and verify the selected host route: exact Windows workstation root, or the approved real checkout for portable Cloud work.
 
 ## Contribution Workflow
 
@@ -337,18 +335,6 @@ Edited-drug layout checks use deterministic default slugs unless `EDITED_DRUG_SL
 
 No database sync or production write is part of content editing.
 
-## Shared local app guard
+## Repository-owned local workflow
 
-This project participates in the shared `C:\Dev\Apps\.local-dev` local app guard. Use these common commands for Codex preview work:
-
-```powershell
-npm run app:run
-npm run app:guard
-npm run audit:local-apps
-```
-
-- `app:run` starts or reuses this project's verified local app and prints the safe URL.
-- `app:guard` verifies that an already-running local app belongs to this project before relying on a browser tab.
-- `audit:local-apps` checks the shared registry for duplicate ports, denied default ports, missing runnable projects, and identity drift.
-
-For a new direct child project under `C:\Dev\Apps`, run `node ..\.local-dev\register-project.mjs` from the new project root before trusting any localhost URL.
+`app:run` and `app:guard` select the Windows workstation or portable host route. `audit:local-apps` now reports identity/configuration for this checkout only; it makes no shared-registry claim. The tracked `workflow:*` helpers require no sibling `.local-dev` directory or registration script. See [portable workflow](docs/portable-workflow.md) for exact commands and Cloud preview exposure.
