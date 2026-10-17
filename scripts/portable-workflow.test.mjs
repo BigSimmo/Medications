@@ -568,6 +568,107 @@ test("fixture snapshot cache refreshes same-count edits and refuses invalid repl
   assert.throws(load, /No fixture drug data/);
 });
 
+test("linked worktree accepts repeated approved local origins and rejects conflicts or absence", (t) => {
+  const dir = fixture(t);
+  // Borrow only existing Git objects read-only. No source checkout, index,
+  // staging or commit is created in this disposable synthetic repository.
+  const objects = path.resolve(
+    root,
+    execFileSync("git", ["rev-parse", "--git-path", "objects"], {
+      cwd: root,
+      encoding: "utf8",
+    }).trim(),
+  );
+  fs.mkdirSync(path.join(dir, ".git/objects/info"), { recursive: true });
+  fs.writeFileSync(
+    path.join(dir, ".git/objects/info/alternates"),
+    objects + "\n",
+  );
+  fs.writeFileSync(
+    path.join(dir, ".git/HEAD"),
+    execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }),
+  );
+  execFileSync("git", [
+    "-C",
+    dir,
+    "config",
+    "extensions.worktreeConfig",
+    "true",
+  ]);
+  const linked = path.join(dir, "linked");
+  execFileSync("git", [
+    "-C",
+    dir,
+    "worktree",
+    "add",
+    "--quiet",
+    "--detach",
+    "--no-checkout",
+    linked,
+    "HEAD",
+  ]);
+  for (const file of [
+    "package.json",
+    "pnpm-lock.yaml",
+    config.identityFile,
+  ].filter(Boolean))
+    fs.copyFileSync(path.join(dir, file), path.join(linked, file));
+  const local = (...args) =>
+    execFileSync("git", ["-C", linked, "config", "--worktree", ...args]);
+  local("remote.origin.url", "git@github.com:" + config.repository + ".git");
+  assert.equal(
+    assertCheckout({ repo: linked, cwd: linked }).root,
+    fs.realpathSync(linked),
+  );
+  local(
+    "--add",
+    "remote.origin.url",
+    "https://github.com/" + config.repository + ".git",
+  );
+  assert.doesNotThrow(() => assertCheckout({ repo: linked, cwd: linked }));
+  local(
+    "--add",
+    "remote.origin.url",
+    "https://github.com/other/repository.git",
+  );
+  assert.throws(
+    () => assertCheckout({ repo: linked, cwd: linked }),
+    /approved repository/,
+  );
+  local("--unset-all", "remote.origin.url");
+  assert.doesNotThrow(() => assertCheckout({ repo: linked, cwd: linked }));
+  execFileSync("git", [
+    "-C",
+    dir,
+    "config",
+    "--local",
+    "--unset-all",
+    "remote.origin.url",
+  ]);
+  assert.throws(
+    () => assertCheckout({ repo: linked, cwd: linked }),
+    /approved repository/,
+  );
+  const globalConfig = path.join(dir, "synthetic-global.gitconfig");
+  fs.writeFileSync(
+    globalConfig,
+    '[remote "origin"]\n  url = https://github.com/' +
+      config.repository +
+      ".git\n",
+  );
+  const oldGlobal = process.env.GIT_CONFIG_GLOBAL;
+  process.env.GIT_CONFIG_GLOBAL = globalConfig;
+  try {
+    assert.throws(
+      () => assertCheckout({ repo: linked, cwd: linked }),
+      /approved repository/,
+    );
+  } finally {
+    if (oldGlobal === undefined) delete process.env.GIT_CONFIG_GLOBAL;
+    else process.env.GIT_CONFIG_GLOBAL = oldGlobal;
+  }
+});
+
 test("checkout rejects an approved origin inherited from global config", (t) => {
   const dir = fixture(t);
   execFileSync("git", ["-C", dir, "remote", "remove", "origin"]);

@@ -131,11 +131,13 @@ export function assertCheckout({
     }
   }
   if (
-    urls.length !== 1 ||
-    canonicalRemote(urls[0]) !== expected.repository.toLowerCase()
+    urls.length === 0 ||
+    urls.some(
+      (url) => canonicalRemote(url) !== expected.repository.toLowerCase(),
+    )
   )
     throw new Error(
-      "Exactly one origin URL matching the approved repository is required.",
+      "Every checkout-local origin URL must match the approved repository; at least one is required.",
     );
   // A linked worktree has its own real root. Its common Git directory need not be below it.
   return {
