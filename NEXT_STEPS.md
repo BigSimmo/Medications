@@ -39,7 +39,7 @@
 ## Package manager and runtime
 
 - Package manager: pnpm 11.1.1 for local workspace development.
-- CI compatibility: `npm ci` with `package-lock.json`.
+- CI install: `pnpm install --frozen-lockfile` with `pnpm-lock.yaml` (the only lockfile).
 - Node version: Node.js 24 or newer; `.nvmrc` pins `24`.
 - Current inspected runtime: Node.js v24.15.0, npm 11.12.1, pnpm 11.1.1.
 
@@ -115,5 +115,5 @@ npm run check:quick
 ## Ready-to-paste Codex follow-up prompt
 
 ```text
-Continue from the cleaned Medications local environment. First run `npm run check:env` and inspect `NEXT_STEPS.md` and `ENVIRONMENT_REPORT.md`. Treat the existing dual-lockfile setup as intentional: pnpm 11.1.1 for local workspace development and npm/package-lock for CI compatibility. Use Node 24. Do not deploy, create cloud resources, modify database restore/sync logic, expose secrets, or run destructive commands. Keep fixture development on `npm run dev` at `http://127.0.0.1:8081/` unless the task explicitly requires the live API. Preserve pre-existing uncommitted changes unless explicitly asked to alter them. For routine validation, run `npm run check:quick`; for major handoff, run `npm run final:preflight`.
+Continue from the cleaned Medications local environment. First run `npm run check:env` and inspect `NEXT_STEPS.md` and `ENVIRONMENT_REPORT.md`. pnpm 11.1.1 is the only package manager; `pnpm-lock.yaml` is the only lockfile (CI uses `pnpm install --frozen-lockfile`). Use Node 24. Do not deploy, create cloud resources, modify database restore/sync logic, expose secrets, or run destructive commands. Keep fixture development on `npm run dev` at `http://127.0.0.1:8081/` unless the task explicitly requires the live API. Preserve pre-existing uncommitted changes unless explicitly asked to alter them. For routine validation, run `npm run check:quick`; for major handoff, run `npm run final:preflight`.
 ```

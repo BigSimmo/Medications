@@ -24,10 +24,6 @@ function workspacePackagePaths(rootPackage) {
   ];
 }
 
-function packagePathToLockKey(packagePath) {
-  return packagePath === "." ? "" : packagePath;
-}
-
 function readManifest(packagePath) {
   const manifestPath = path.join(root, packagePath === "." ? "" : packagePath, "package.json");
   return { packagePath, manifestPath, manifest: readJson(manifestPath) };
@@ -37,19 +33,6 @@ function collectManifestSpecifiers(manifest) {
   const specifiers = {};
   for (const field of dependencyFields) {
     for (const [name, specifier] of Object.entries(manifest[field] ?? {})) {
-      specifiers[name] = String(specifier);
-    }
-  }
-  return specifiers;
-}
-
-function collectPackageLockSpecifiers(packageLock, packagePath) {
-  const entry = packageLock.packages?.[packagePathToLockKey(packagePath)];
-  if (!entry) return undefined;
-
-  const specifiers = {};
-  for (const field of dependencyFields) {
-    for (const [name, specifier] of Object.entries(entry[field] ?? {})) {
       specifiers[name] = String(specifier);
     }
   }
@@ -119,21 +102,17 @@ function main() {
     .map(readManifest)
     .filter(({ manifestPath }) => existsSync(manifestPath));
 
-  const packageLock = readJson(path.join(root, "package-lock.json"));
   const pnpmImporters = parsePnpmImporters(readFileSync(path.join(root, "pnpm-lock.yaml"), "utf8"));
+  if (existsSync(path.join(root, "package-lock.json"))) {
+    console.error("[verify-lockfiles] package-lock.json must not exist: pnpm-lock.yaml is the only lockfile.");
+    process.exit(1);
+  }
+
   const errors = [];
 
   for (const { packagePath, manifest } of manifests) {
     const manifestSpecifiers = collectManifestSpecifiers(manifest);
-    const packageLockSpecifiers = collectPackageLockSpecifiers(packageLock, packagePath);
     const pnpmLockSpecifiers = pnpmImporters[normalizePath(packagePath)];
-
-    assertSpecifiersMatch({
-      sourceLabel: `${packagePath} package-lock.json`,
-      manifestSpecifiers,
-      lockSpecifiers: packageLockSpecifiers,
-      errors,
-    });
 
     assertSpecifiersMatch({
       sourceLabel: `${packagePath} pnpm-lock.yaml`,

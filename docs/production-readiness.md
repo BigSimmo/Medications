@@ -6,7 +6,7 @@ This repository is now equipped with explicit operational endpoints and startup 
 
 1. Keep environment explicit and reproducible
    - Ensure Node.js 24+.
-   - Ensure dependencies are aligned (`npm ci` + `pnpm install`).
+   - Ensure dependencies are aligned (`pnpm install --frozen-lockfile`).
    - Keep `.env.example` updated.
 
 2. Guard the repository identity

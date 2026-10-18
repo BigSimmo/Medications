@@ -68,36 +68,12 @@ function npmVersion() {
   return String(result.stdout || "").trim() || "unknown";
 }
 
-// `npm ci` (the documented CI/final-preflight install) creates no pnpm
-// workspace-state cache, so the repository's `verifyDepsBeforeRun: error`
-// default would stop nested pnpm scripts before any gate runs. Only for an
-// npm-installed tree without pnpm state, skip that one comparison; every
-// verify:ci gate still runs and pnpm still never installs implicitly.
-function stepEnv() {
-  const modules = path.join(repoRoot, "node_modules");
-  const npmInstalled = fs.existsSync(path.join(modules, ".package-lock.json"));
-  const pnpmState =
-    fs.existsSync(modules) &&
-    fs
-      .readdirSync(modules)
-      .some((name) => name.startsWith(".pnpm-workspace-state"));
-  if (
-    !npmInstalled ||
-    pnpmState ||
-    process.env.pnpm_config_verify_deps_before_run
-  ) {
-    return process.env;
-  }
-  return { ...process.env, pnpm_config_verify_deps_before_run: "false" };
-}
-
 function runStep(script) {
   const stepStarted = performance.now();
   console.log(`[verify:ci] npm run ${script}`);
   const { command, args } = npmCommand(["run", script]);
   const result = spawnSync(command, args, {
     cwd: repoRoot,
-    env: stepEnv(),
     stdio: "inherit",
     windowsHide: true,
   });

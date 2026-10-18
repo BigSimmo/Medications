@@ -17,7 +17,7 @@ const forceInstall = process.argv.includes("--force") || process.env.PLAYWRIGHT_
 const allowNetworkFailure = process.env.PLAYWRIGHT_ALLOW_DOWNLOAD_FAILURE === "1";
 
 if (!playwrightBin) {
-  console.error("Playwright is not installed. Run npm ci or pnpm install before running browser checks.");
+  console.error("Playwright is not installed. Run pnpm install before running browser checks.");
   process.exit(1);
 }
 

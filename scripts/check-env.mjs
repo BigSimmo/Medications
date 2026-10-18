@@ -48,7 +48,6 @@ const boundaryPath = path.join(root, ".project-boundary.json");
 
 requireFile(packageJsonPath);
 requireFile(path.join(root, "pnpm-lock.yaml"));
-requireFile(path.join(root, "package-lock.json"));
 requireFile(path.join(root, ".env.example"));
 requireFile(identityPath);
 requireFile(boundaryPath);
@@ -102,13 +101,13 @@ if (existsSync(envExamplePath)) {
 }
 
 if (!existsSync(path.join(root, "node_modules"))) {
-  warnings.push("node_modules is missing. Run npm ci for CI parity, then pnpm install for local workspace development.");
+  warnings.push("node_modules is missing. Run pnpm install (CI uses pnpm install --frozen-lockfile).");
 } else {
   notes.push("Dependency directory present: node_modules");
 }
 
-if (existsSync(path.join(root, "pnpm-lock.yaml")) && existsSync(path.join(root, "package-lock.json"))) {
-  notes.push("Both pnpm-lock.yaml and package-lock.json are present intentionally: pnpm for local workspace development, npm ci for CI compatibility.");
+if (existsSync(path.join(root, "package-lock.json"))) {
+  warnings.push("package-lock.json is present but pnpm-lock.yaml is the only supported lockfile. Remove it.");
 }
 
 if (!process.env.DATABASE_URL || !process.env.ADMIN_API_KEY) {

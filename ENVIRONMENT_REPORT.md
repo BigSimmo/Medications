@@ -14,7 +14,7 @@ Generated for local environment stabilisation. This report documents the current
 | Database layer             | PostgreSQL through Drizzle ORM                                                                                                                                           |
 | Package manager            | pnpm 11.1.1 for local workspace development                                                                                                                              |
 | Package manager evidence   | `packageManager: pnpm@11.1.1`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `.project-identity.json`, README/AGENTS guidance                                                 |
-| CI install compatibility   | `package-lock.json` and CI `npm ci` are intentionally present                                                                                                            |
+| CI install compatibility   | CI uses `pnpm install --frozen-lockfile`; no `package-lock.json`                                                                                                         |
 | Node requirement           | Node.js `>=24` from `package.json`; `.nvmrc` now pins local major version `24`                                                                                           |
 | Current inspected runtime  | Node.js v24.15.0, npm 11.12.1, pnpm 11.1.1                                                                                                                               |
 | Git state before this task | Existing uncommitted changes were present in `.gitignore`, `AGENTS.md`, `README.md`, `package.json`, validation scripts, and untracked `scripts/ensure-project-port.cjs` |
@@ -55,8 +55,7 @@ Commands intentionally not run by default:
 ## Lockfiles and dependency state
 
 - `pnpm-lock.yaml` exists and is the intended local workspace lockfile.
-- `package-lock.json` exists and is intentionally kept for `npm ci` and CI/final-preflight compatibility.
-- Multiple lockfiles are intentional, documented, and should not be deleted without an explicit lockfile strategy decision.
+- `package-lock.json` was removed: pnpm is canonical and `pnpm-lock.yaml` is the only lockfile.
 - `node_modules` was present during inspection.
 - No dependency additions or upgrades were made by this environment stabilisation task.
 

@@ -107,7 +107,7 @@ Medications is a local Clinical Drug Guide workspace. It serves a static clinica
 
 - Runtime: Node.js 24+
 - Language: TypeScript and JavaScript
-- Package manager: pnpm 11.1.1 for local workspace development, with npm/package-lock compatibility for CI
+- Package manager: pnpm 11.1.1 everywhere (local and CI); `pnpm-lock.yaml` is the only lockfile
 - API/app: Express 5 serving a static SPA and JSON routes
 - Database: PostgreSQL through Drizzle ORM
 - Tests: Vitest and Playwright
@@ -115,7 +115,7 @@ Medications is a local Clinical Drug Guide workspace. It serves a static clinica
 
 ## Setup and host routes
 
-Use Node.js 24+ and the declared pnpm 11.1.1. Read [SETUP.md](SETUP.md) and [portable workflow](docs/portable-workflow.md) for the selected host before running setup. Keep both committed lockfiles.
+Use Node.js 24+ and the declared pnpm 11.1.1. Read [SETUP.md](SETUP.md) and [portable workflow](docs/portable-workflow.md) for the selected host before running setup. Keep `pnpm-lock.yaml` as the only committed lockfile; do not add `package-lock.json`.
 
 - **Windows workstation:** run from `C:\Dev\Apps\Medications`. The existing PowerShell commands retain `.project-boundary.json`'s exact root, process ownership and fixture checks. `npm run dev`, `app:run`, `app:link` and `app:guard` select this route on Windows.
 - **Cloud/Linux/macOS clone:** run `npm run check:checkout` in the intended checkout. It checks the real Git root, exact approved origin and package/lockfile identity, including renamed clones and detached Cloud revisions. For existing build/test guards, intentionally run `npm run setup:root-lock` in that verified clone; this writes repository-local state and installs the managed pre-push hook, never home settings. The Windows absolute path applies only to the workstation route.
