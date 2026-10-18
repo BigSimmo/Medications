@@ -609,87 +609,22 @@ test("outer pinned pnpm applies the production workspace policy before running a
   assert.equal(fs.readFileSync(lockPath, "utf8"), lockBefore);
   assert.deepEqual(JSON.parse(fs.readFileSync(pkgPath, "utf8")), pkg);
 
-  // npm ci is Medications' explicit CI install route. It has modules but no
-  // pnpm workspace-state cache; apply the actual scoped CI policy to prove
-  // typecheck/test scripts run without attempting a second package install.
+  // pnpm install --frozen-lockfile is the only CI install route: it writes the
+  // workspace-state cache, so verify:ci runs under the default
+  // verifyDepsBeforeRun policy with no CI override.
   const ci = fs.readFileSync(
     path.join(root, ".github/workflows/ci.yml"),
     "utf8",
   );
+  assert.match(ci, /run: pnpm install --frozen-lockfile/);
+  assert.doesNotMatch(ci, /npm ci\b/);
   const verifyStep = ci.match(
     /- name: Run verify:ci\n([\s\S]*?)(?=\n      - name:|$)/,
   )?.[1];
   assert.ok(verifyStep);
-  assert.match(verifyStep, /run: npm run verify:ci/);
-  const ciPolicy = verifyStep.match(
-    /pnpm_config_verify_deps_before_run:[ \t]*["']?(false)["']?/,
-  )?.[1];
-  assert.equal(ciPolicy, "false");
-  const installed = path.join(dir, "node_modules/synthetic-must-not-install");
-  fs.mkdirSync(installed);
-  fs.writeFileSync(
-    path.join(installed, "package.json"),
-    JSON.stringify({
-      name: "synthetic-must-not-install",
-      version: "0.0.0",
-      main: "index.cjs",
-    }),
-  );
-  fs.writeFileSync(
-    path.join(installed, "index.cjs"),
-    'module.exports = "already-installed";',
-  );
-  fs.writeFileSync(
-    path.join(dir, "scripts/outer-marker.cjs"),
-    'const fs=require("node:fs"); const value=require("synthetic-must-not-install"); fs.appendFileSync("script-ran", process.argv[2]+":"+value+"\\n");',
-  );
-  pkg.scripts = {
-    typecheck: "node scripts/outer-marker.cjs typecheck",
-    test: "node scripts/outer-marker.cjs test",
-  };
-  fs.writeFileSync(pkgPath, JSON.stringify(pkg));
-  const installedBefore = fs
-    .readdirSync(installed)
-    .map((file) => [file, fs.readFileSync(path.join(installed, file), "utf8")]);
-  for (const script of ["typecheck", "test"]) {
-    const checked = spawnSync(
-      process.execPath,
-      [path.resolve(cli), "run", script],
-      {
-        cwd: dir,
-        env: { ...env, pnpm_config_verify_deps_before_run: ciPolicy },
-        encoding: "utf8",
-        timeout: 10_000,
-      },
-    );
-    assert.equal(checked.status, 0, checked.stdout + checked.stderr);
-    assert.doesNotMatch(
-      checked.stdout + checked.stderr,
-      /Packages:|Progress:|Installing/,
-    );
-  }
-  assert.equal(
-    fs.readFileSync(path.join(dir, "script-ran"), "utf8"),
-    "typecheck:already-installed\ntest:already-installed\n",
-  );
-  assert.deepEqual(fs.readdirSync(path.join(dir, "node_modules")), [
-    "synthetic-must-not-install",
-  ]);
-  assert.deepEqual(
-    fs
-      .readdirSync(installed)
-      .map((file) => [
-        file,
-        fs.readFileSync(path.join(installed, file), "utf8"),
-      ]),
-    installedBefore,
-  );
-  assert.equal(
-    fs.existsSync(path.join(dir, "node_modules/.pnpm-workspace-state-v1.json")),
-    false,
-  );
-  assert.equal(fs.readFileSync(lockPath, "utf8"), lockBefore);
-  assert.deepEqual(JSON.parse(fs.readFileSync(pkgPath, "utf8")), pkg);
+  assert.match(verifyStep, /run: pnpm run verify:ci/);
+  assert.doesNotMatch(verifyStep, /pnpm_config_verify_deps_before_run/);
+  assert.equal(fs.existsSync(path.join(root, "package-lock.json")), false);
 });
 
 test("preview JSON requests enforce a wall-clock limit despite trickled response activity", async (t) => {

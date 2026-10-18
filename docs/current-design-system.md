@@ -14,7 +14,7 @@ Generated build outputs, reports, browser artifacts, coverage folders, Playwrigh
 
 ## App Structure And Runtime
 
-- Root workspace: Node.js 24+, pnpm workspace with npm/package-lock compatibility.
+- Root workspace: Node.js 24+, pnpm workspace (`pnpm-lock.yaml` only).
 - Main user-facing app: static Clinical Drug Guide SPA served by `@workspace/api-server`.
 - Main shell: `artifacts/api-server/clinical-drug-guide.html`.
 - Main stylesheet: `artifacts/api-server/static/drug-guide.css`.

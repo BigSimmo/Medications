@@ -37,7 +37,7 @@ This is a pnpm workspace repository, not a single-package app root.
 - `.project-identity.json`: committed app identity, package-manager expectation, local port map, and browser identity contract.
 - `.project-boundary.json`: machine-specific active-root guard for this cleaned repository.
 
-The repository intentionally keeps both `pnpm-lock.yaml` and `package-lock.json`: pnpm is the local workspace package manager, while `npm ci` is supported for CI/final-preflight compatibility.
+pnpm is the canonical package manager and `pnpm-lock.yaml` is the only lockfile, locally and in CI.
 
 See `docs/project-structure.md` for the detailed folder boundary map and the
 long-term cleanup recommendation.
@@ -57,10 +57,9 @@ Do not introduce a new visual style, palette, trend, or component language durin
 
 ## Install
 
-Use Node.js 24 or newer. pnpm 11.1.1 is declared in `package.json` and used by Docker builds. `npm ci` is the recommended clean install path for GitHub Actions and final local preflight checks; `pnpm install` remains supported for local workspace development.
+Use Node.js 24 or newer. pnpm 11.1.1 is declared in `package.json` and used by Docker builds. GitHub Actions installs with `pnpm install --frozen-lockfile`; use `pnpm install` locally.
 
 ```powershell
-npm ci
 pnpm install
 ```
 
@@ -298,8 +297,8 @@ npm run verify:ci
 
 `npm run verify:ci` runs the deterministic Medications stamp gate: identity/server/cross-project checks, `lint`, and unit tests. It fails fast when tracked files are dirty, and writes `.local/verify-ci-stamp.json` only when the tracked worktree is clean and the current `HEAD` passes. The pre-push guard blocks pushes involving `main`; feature-branch pushes reuse a fresh matching stamp for the current `HEAD` and rerun `verify:ci` when the stamp is missing, stale, mismatched, dirty, or forced with `MEDICATIONS_FORCE_PRE_PUSH_VERIFY=1`. Full pre-push output is written to `.local/pre-push-verify.log`. Keep browser gates such as `check:fast` and `final:preflight` separate from pre-push so local pushes do not inherit Playwright/proof-port flakiness.
 
-The GitHub Actions workflow runs `npm ci`, `npm audit --omit=dev --audit-level=moderate`, `npm run verify:ci`, and a Docker image build plus `/api/healthz` smoke. Browser/Playwright gates such as `check:fast` and `final:preflight` stay outside the required PR workflow; run them locally when UI or browser behavior changes need that coverage.
-Keep `pnpm-lock.yaml` for local workspace installs and `package-lock.json` for CI compatibility.
+The GitHub Actions workflow runs `pnpm install --frozen-lockfile`, `pnpm audit --prod --audit-level moderate`, `pnpm run verify:ci`, and a Docker image build plus `/api/healthz` smoke. Browser/Playwright gates such as `check:fast` and `final:preflight` stay outside the required PR workflow; run them locally when UI or browser behavior changes need that coverage.
+`pnpm-lock.yaml` is the only lockfile; do not add `package-lock.json`.
 
 Troubleshooting:
 

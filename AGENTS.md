@@ -107,7 +107,7 @@ Medications is a local Clinical Drug Guide workspace. It serves a static clinica
 
 - Runtime: Node.js 24+
 - Language: TypeScript and JavaScript
-- Package manager: pnpm 11.1.1 for local workspace development, with npm/package-lock compatibility for CI
+- Package manager: pnpm 11.1.1 everywhere (local and CI); `pnpm-lock.yaml` is the only lockfile
 - API/app: Express 5 serving a static SPA and JSON routes
 - Database: PostgreSQL through Drizzle ORM
 - Tests: Vitest and Playwright

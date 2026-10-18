@@ -5,8 +5,7 @@ This project is a local Clinical Drug Guide workspace. Local fixture development
 ## Requirements
 
 - Node.js 24 or newer. `.nvmrc` pins the local major version to `24`.
-- pnpm 11.1.1 for local workspace development.
-- npm 11+ for `npm ci`/CI-compatible installs.
+- pnpm 11.1.1 (declared in `package.json` `packageManager`). pnpm is the only supported package manager.
 - PowerShell on Windows for the guarded local dev scripts.
 
 ## Select the checkout and host
@@ -26,11 +25,10 @@ Before existing build/test identity checks in that verified clone, intentionally
 Choose the repository's existing install mode only when dependencies are needed. Fixture preview and `test:workflow` use Node built-ins and need no install.
 
 ```powershell
-npm ci
 pnpm install
 ```
 
-`pnpm-lock.yaml` is the local workspace lockfile. `package-lock.json` is intentionally kept for CI compatibility.
+`pnpm-lock.yaml` is the only lockfile. CI installs with `pnpm install --frozen-lockfile`.
 
 ## Environment Variables
 
