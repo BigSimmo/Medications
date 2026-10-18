@@ -17,3 +17,7 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    ignore:
+      # Node major is pinned to 24 (.nvmrc + CI); only refresh digest and minor/patch.
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
