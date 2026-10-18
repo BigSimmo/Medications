@@ -103,15 +103,16 @@ function main() {
     .filter(({ manifestPath }) => existsSync(manifestPath));
 
   const pnpmImporters = parsePnpmImporters(readFileSync(path.join(root, "pnpm-lock.yaml"), "utf8"));
+  if (existsSync(path.join(root, "package-lock.json"))) {
+    console.error("[verify-lockfiles] package-lock.json must not exist: pnpm-lock.yaml is the only lockfile.");
+    process.exit(1);
+  }
+
   const errors = [];
 
   for (const { packagePath, manifest } of manifests) {
     const manifestSpecifiers = collectManifestSpecifiers(manifest);
     const pnpmLockSpecifiers = pnpmImporters[normalizePath(packagePath)];
-
-    if (existsSync(path.join(root, "package-lock.json"))) {
-      errors.push("package-lock.json must not exist: pnpm-lock.yaml is the only lockfile");
-    }
 
     assertSpecifiersMatch({
       sourceLabel: `${packagePath} pnpm-lock.yaml`,
