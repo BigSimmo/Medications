@@ -20,7 +20,9 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       github.ref_name == 'main' ||
       startsWith(github.ref_name, 'release/')
-    runs-on: windows-latest
+    # Hosted runners use the portable preview route; the exact-root Windows
+    # workstation guard (C:\Dev\Apps\Medications) can never pass on D:\a\...
+    runs-on: ubuntu-latest
     timeout-minutes: 15
 
     steps:
