@@ -149,6 +149,12 @@ export function upsertRowEdit(
   };
 }
 
+// A Source Review row awaiting clinical sign-off was set by a human review (the PsychSift audit
+// corrections). The appraiser must not propose replacing it with its older template text.
+export function keepsLaterReview(currentText: string): boolean {
+  return /awaiting clinical sign-off/i.test(currentText);
+}
+
 export function sourceReviewEdit(
   drug: DrugRecord,
   proposedText: string,
@@ -158,6 +164,7 @@ export function sourceReviewEdit(
   const section = drug.sections.find((entry) => entry.type === "src");
   const row = section?.rows.find((item) => item.key === "Source Review");
   if (row?.val === proposedText) return null;
+  if (row && keepsLaterReview(row.val)) return null;
 
   return {
     slug: drug.slug,

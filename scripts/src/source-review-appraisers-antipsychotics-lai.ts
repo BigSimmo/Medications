@@ -179,12 +179,11 @@ function makeAppraiser(config: AntipsychoticConfig): SourceReviewAppraiser {
   };
 }
 
-const qt500Patient: ProposedPatient = {
-  factors: ["qtc", "allergy-macrolide"],
+const ziprasidoneQtPatient: ProposedPatient = {
+  factors: ["qtc"],
   action: "contraindication",
   severity: "danger",
-  match: { qtc: { gte: 500 } },
-  note: "Ziprasidone contraindication row uses a QTc danger threshold of 500 ms; lower QTc prolongation remains a caution/monitoring prompt elsewhere.",
+  note: "ZELDOX PI 4.3 contraindicates any QT-interval prolongation or a history of it; the PI gives no number, so the alert uses the default QTc threshold. Co-prescribed QT-prolonging drugs (including macrolides) are checked by the interaction engine, not as an allergy.",
 };
 
 const configs: AntipsychoticConfig[] = [
@@ -554,12 +553,12 @@ const configs: AntipsychoticConfig[] = [
         drug,
         "contra",
         "Absolute",
-        "CRITICAL — Recent myocardial infarction, uncompensated heart failure, baseline **QTc** > 500 ms, concurrent use of other QTc-prolonging drugs (e.g., Sotalol, Amiodarone, Macrolides).",
-        "Keeps the contraindication text unchanged but corrects patient-context matching so QTc danger alert aligns to the row's >500 ms threshold.",
+        "CRITICAL — QT-interval prolongation or a history of it (any degree), congenital long QT syndrome, use with other drugs known to prolong the QT interval (e.g. Sotalol, Amiodarone, Macrolides), arrhythmias treated with Class IA or III antiarrhythmics, recent acute myocardial infarction, uncompensated heart failure, hypersensitivity.",
+        "Keeps the contraindication text unchanged; the PI contraindicates any QT prolongation, so the QTc alert uses the default threshold rather than 500 ms.",
         primaryIds,
         "clinical",
         "tga-pi",
-        qt500Patient,
+        ziprasidoneQtPatient,
       ),
     ],
   },
