@@ -129,7 +129,14 @@ function patient(
   return { factors, action, severity, ...(match ? { match } : {}), note };
 }
 
-function pregnancyPatient(drugName: string, severity: "caution" | "danger" | "info"): ProposedPatient {
+function pregnancyPatient(
+  drugName: string,
+  severity: "caution" | "danger" | "info",
+  existing?: ProposedPatient,
+): ProposedPatient {
+  const action = severity === "danger" ? "contraindication" : severity === "info" ? "info" : "caution";
+  // Keep a reviewed note when the row already carries the same risk level.
+  if (existing?.note && existing.action === action && existing.severity === severity) return existing;
   return {
     factors: ["pregnancy"],
     action: severity === "danger" ? "contraindication" : severity === "info" ? "info" : "caution",
@@ -159,7 +166,7 @@ function pregnancyEdit(
     primaryIds,
     "clinical",
     "tga-pi",
-    pregnancyPatient(drug.name, severity),
+    pregnancyPatient(drug.name, severity, row.patient),
   );
 }
 
@@ -202,7 +209,7 @@ const configs: SedativeAcuteCalmingConfig[] = [
       piFromArtg("385850", "KALMA Australian PI linked from ARTG 385850", "Kalma alprazolam Australian Product Information", benzoSupports),
       pbs("alprazolam"),
     ],
-    pregnancy: "danger",
+    pregnancy: "caution",
   },
   {
     slug: "clonazepam",
@@ -290,12 +297,12 @@ const configs: SedativeAcuteCalmingConfig[] = [
         drug,
         "contra",
         "Elderly & Frail",
-        "CAUTION — Massively increased sensitivity. Reduce doses by 50% or more. Give 0.5-1 mg increments.",
+        "CAUTION — Markedly increased sensitivity. For IV conscious sedation in elderly or severely ill patients the PI initial dose is 1-1.5 mg, and total doses above 3.5 mg are not usually necessary; titrate slowly.",
         "Changes elderly midazolam patient-context metadata from contraindication to dose-adjust caution.",
         primaryIds,
         "clinical",
         "tga-pi",
-        patient(["elderly"], "dose-adjust", "caution", "Older adults and frail patients require lower initial doses and slow titration.", {
+        patient(["elderly"], "dose-adjust", "caution", "Hypnovel PI: reduce the initial IV sedation dose to 1-1.5 mg in elderly or severely ill patients and titrate slowly.", {
           age: { gte: 65 },
         }),
       ),
@@ -531,14 +538,18 @@ const configs: SedativeAcuteCalmingConfig[] = [
         drug,
         "contra",
         "Absolute",
-        "CRITICAL — Known prolonged QTc > 500 ms, Parkinson's disease, severe CNS depression.",
-        "Aligns droperidol absolute QTc contraindication metadata threshold with the row text (>500 ms) instead of the lower caution threshold.",
+        "CRITICAL — QTc > 450 ms (women) or > 440 ms (men); acquired long QT (e.g. QT-prolonging drugs, hypokalaemia, hypomagnesaemia, clinically significant bradycardia); congenital long QT or a family history of it. Also: severe CNS depression, coma, Parkinson's disease, phaeochromocytoma, breastfeeding, hypersensitivity.",
+        "Aligns droperidol absolute QTc contraindication metadata with the PI thresholds (> 450 ms women, > 440 ms men) and the breastfeeding contraindication.",
         primaryIds,
         "clinical",
         "tga-pi",
-        patient(["qtc"], "contraindication", "danger", "Droperidol absolute contraindication row uses QTc >500 ms; lower QTc prolongation remains a caution/monitoring prompt elsewhere.", {
-          qtc: { gte: 500 },
-        }),
+        patient(
+          ["qtc", "lactation"],
+          "contraindication",
+          "danger",
+          "Droperidol Medsurge PI 4.3: not to be used with QTc > 450 ms (women) or > 440 ms (men); the alert uses the lower (male) threshold because the patient profile records no sex (Droperidol Lupin PI: > 450 ms). Breastfeeding is also a PI contraindication.",
+          { qtc: { gte: 441 } },
+        ),
       ),
     ],
   },
@@ -587,14 +598,17 @@ const configs: SedativeAcuteCalmingConfig[] = [
         drug,
         "contra",
         "Absolute",
-        "CRITICAL — Recent myocardial infarction, uncompensated heart failure, baseline **QTc** > 500 ms.",
-        "Aligns ziprasidone IM absolute QTc contraindication metadata threshold with the row text (>500 ms) instead of the lower caution threshold.",
+        "CRITICAL — QT-interval prolongation or a history of it (any degree), congenital long QT syndrome, use with other drugs known to prolong the QT interval, arrhythmias treated with Class IA or III antiarrhythmics, recent acute myocardial infarction, uncompensated heart failure, hypersensitivity.",
+        "Aligns ziprasidone IM absolute QTc contraindication metadata with the PI, which contraindicates any QT prolongation, so the alert uses the default QTc threshold.",
         primaryIds,
         "clinical",
         "tga-pi",
-        patient(["qtc"], "contraindication", "danger", "Ziprasidone IM absolute contraindication row uses QTc >500 ms; lower QTc prolongation remains a caution/monitoring prompt elsewhere.", {
-          qtc: { gte: 500 },
-        }),
+        patient(
+          ["qtc"],
+          "contraindication",
+          "danger",
+          "ZELDOX IM PI 4.3 contraindicates any QT-interval prolongation or a history of it; the PI gives no number, so the alert uses the default QTc threshold.",
+        ),
       ),
     ],
   },

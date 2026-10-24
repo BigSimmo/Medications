@@ -106,7 +106,7 @@ function sourceReviewFromDrug(drug) {
   const dateMatch = sourceText.match(/\b(20\d{2})-(\d{2})-(\d{2})\b/);
   const checkedAt = dateMatch ? `${dateMatch[1]}-${dateMatch[2]}-${dateMatch[3]}` : null;
   const checkedAtText = dateMatch ? `Checked ${dateMatch[3]}/${dateMatch[2]}/${dateMatch[1]}` : 'Review date not provided';
-  const caveat = /\b(pending|source\s+gap|source-gap|not\s+supported|do\s+not\s+rely|separately\s+source-reviewed|off-label)\b/i.test(sourceText);
+  const caveat = /\b(pending|source\s+gap|source-gap|not\s+supported|do\s+not\s+rely|separately\s+source-reviewed|awaiting\s+clinical\s+sign-off|off-label)\b/i.test(sourceText);
   const reviewed = /\b(source[- ]?backed|source\s+check|checked|review)\b/i.test(sourceText);
   const state = caveat ? 'caution' : reviewed ? 'reviewed' : 'unknown';
   return {

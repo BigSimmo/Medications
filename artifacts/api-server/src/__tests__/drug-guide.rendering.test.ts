@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { fileURLToPath } from "url";
 import path from "path";
+import { sourceReviewFromRows } from "../drug-source-review";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -591,6 +592,18 @@ describe("getDrugProvenance", () => {
     expect(provenance.state).toBe("caution");
     expect(provenance.status).toBe("Source review caveat");
     expect(provenance.reviewDateText).toBe("Review date not provided");
+  });
+
+  it("marks rows awaiting clinical sign-off as caveats", () => {
+    const val =
+      "Source Check — Australian PI checked 2026-05-10. Checked against source 20 Oct 2026 (audit); awaiting clinical sign-off.";
+    const provenance = utils.getDrugProvenance({
+      sections: [{ type: "src", title: "Sources", rows: [{ key: "Source Review", val }] }],
+    });
+
+    expect(provenance.state).toBe("caution");
+    expect(provenance.status).toBe("Source review caveat");
+    expect(sourceReviewFromRows([{ rowKey: "Source Review", rowVal: val }]).state).toBe("caution");
   });
 
   it("uses conservative source-required wording when no Sources row exists", () => {

@@ -98,7 +98,14 @@ function keepEdits(edits: Array<ProposedSnapshotEdit | null>): ProposedSnapshotE
   return edits.filter((edit): edit is ProposedSnapshotEdit => Boolean(edit));
 }
 
-function pregnancyPatient(drugName: string, severity: "caution" | "danger" = "caution"): ProposedPatient {
+function pregnancyPatient(
+  drugName: string,
+  severity: "caution" | "danger" = "caution",
+  existing?: ProposedPatient,
+): ProposedPatient {
+  const action = severity === "danger" ? "contraindication" : "caution";
+  // Keep a reviewed note when the row already carries the same risk level.
+  if (existing?.note && existing.action === action && existing.severity === severity) return existing;
   return {
     factors: ["pregnancy"],
     action: severity === "danger" ? "contraindication" : "caution",
@@ -126,7 +133,7 @@ function replacePregnancyMetadata(
     primaryIds,
     "clinical",
     "tga-pi",
-    pregnancyPatient(drug.name, severity),
+    pregnancyPatient(drug.name, severity, row.patient),
   );
 }
 
