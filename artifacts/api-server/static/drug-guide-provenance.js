@@ -70,7 +70,7 @@
     const dateMatch = sourceText.match(/\b(20\d{2}-\d{2}-\d{2})\b/);
     const checkedAt = dateMatch ? dateMatch[1] : null;
     const checkedAtText = checkedAt ? `Checked ${formatAustralianDate(checkedAt)}` : "Review date not provided";
-    const caveat = /\b(pending|source\s+gap|source-gap|not\s+supported|do\s+not\s+rely|separately\s+source-reviewed|off-label)\b/i.test(sourceText);
+    const caveat = /\b(pending|source\s+gap|source-gap|not\s+supported|do\s+not\s+rely|separately\s+source-reviewed|awaiting\s+clinical\s+sign-off|off-label)\b/i.test(sourceText);
     const reviewed = /\b(source[- ]?backed|source\s+check|checked|review)\b/i.test(sourceText);
     const state = caveat ? "caution" : reviewed ? "reviewed" : "unknown";
     const label = state === "reviewed"
