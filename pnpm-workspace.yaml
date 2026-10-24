@@ -42,7 +42,7 @@ overrides:
   "form-data@>=4.0.0 <4.0.6": 4.0.6
   "js-yaml@>=4.0.0 <4.3.2": 4.3.2
   esbuild: 0.28.1
-  "body-parser@>=2.0.0 <2.3.0": 2.3.0
+  "body-parser@>=2.0.0 <2.4.0": 2.4.0
   "compression@<1.8.2": 1.8.2
   "ip-address@<10.7.4": 10.7.4
   "proxy-addr@>=1.1.0 <2.0.8": 2.0.8

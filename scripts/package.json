@@ -44,7 +44,7 @@
     "@anthropic-ai/sdk": "^0.104.1",
     "@workspace/db": "file:../lib/db",
     "drizzle-orm": "^0.45.2",
-    "zod": "4.4.3"
+    "zod": "4.6.6"
   },
   "devDependencies": {
     "@types/node": "^25.9.3",
