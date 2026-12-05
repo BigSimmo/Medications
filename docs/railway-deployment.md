@@ -61,6 +61,12 @@ Expected runtime endpoints:
 - `/api/metrics` returns `200` only with `Authorization: Bearer <ADMIN_API_KEY>` unless `PUBLIC_METRICS=1` is intentionally set.
 - `/api/drugs` returns seeded medication rows.
 
+### Verify the public hostname
+
+When a custom domain serves users, check it from outside Railway after the generated Railway hostname passes. Open the public homepage and confirm it returns HTTP `200` and shows the Clinical Drug Guide. Request `/api/healthz` on that same public hostname and confirm `projectId` is `medications`. If an alternate hostname is configured as a redirect, check that it ends at the intended public homepage.
+
+These public checks need no admin key. If the Railway hostname passes but the public hostname returns Railway's `Application not found` page, record the public check as failed. Compare the Railway custom-domain binding and authoritative DNS records for that exact hostname before requesting a routing change. Record both hostnames and their check results in the release receipt.
+
 ## Notes
 
 - Keep `ADMIN_API_KEY` secret. It enables write endpoints.
