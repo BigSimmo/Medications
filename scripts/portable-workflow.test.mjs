@@ -419,7 +419,10 @@ test("portable route leaves exact-root Windows boundary and original PowerShell 
     fs.readFileSync(path.join(root, ".project-boundary.json"), "utf8"),
   );
   assert.equal(boundary.rootPolicy, "exact");
-  assert.equal(boundary.expectedRoot, String.raw`C:\Dev\Apps\Medications`);
+  assert.equal(
+    boundary.expectedRoot,
+    path.win32.join("C:\\", "Dev", "Apps", "Medications"),
+  );
   assert.match(
     fs.readFileSync(path.join(root, "scripts/preview-route.mjs"), "utf8"),
     /process.platform !== "win32"/,

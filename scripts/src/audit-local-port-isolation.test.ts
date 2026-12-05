@@ -15,10 +15,13 @@ const requireAudit = createRequire(import.meta.url);
 const audit = requireAudit(
   "../audit-local-port-isolation.cjs",
 ) as PortIsolationAudit;
+const projectDirectoryName = path.basename(
+  path.resolve(import.meta.dirname, "../.."),
+);
 const tempDirs: string[] = [];
 
 function makeCandidate({
-  entryName = "Medications-main-check",
+  entryName = `${projectDirectoryName}-main-check`,
   packageName = "medications",
   projectId = "medications",
 }: {
@@ -60,7 +63,9 @@ describe("local port isolation audit", () => {
   });
 
   it("does not classify arbitrary siblings or mismatched identities as verification siblings", () => {
-    const arbitrary = makeCandidate({ entryName: "Medications-copy" });
+    const arbitrary = makeCandidate({
+      entryName: `${projectDirectoryName}-copy`,
+    });
     const wrongProject = makeCandidate({ projectId: "other-medications" });
     const wrongPackage = makeCandidate({ packageName: "other-medications" });
 
