@@ -1,6 +1,23 @@
 [build]
 builder = "DOCKERFILE"
 dockerfilePath = "Dockerfile"
+watchPatterns = [
+  "Dockerfile",
+  ".dockerignore",
+  "railway.toml",
+  "package.json",
+  "pnpm-lock.yaml",
+  "pnpm-workspace.yaml",
+  ".npmrc",
+  ".project-identity.json",
+  "tsconfig.json",
+  "tsconfig.base.json",
+  "artifacts/api-server/**",
+  "lib/**",
+  "scripts/ensure-pnpm.mjs",
+  "scripts/package.json",
+  "scripts/src/drugs-snapshot.json",
+]
 
 [deploy]
 healthcheckPath = "/api/readyz"
