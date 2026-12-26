@@ -73,3 +73,12 @@ These public checks need no admin key. If the Railway hostname passes but the pu
 - Keep `PUBLIC_METRICS=0` for public deployments unless your monitoring path cannot send the admin bearer token.
 - Use `ALLOWED_ORIGINS` for every Railway/custom browser origin that should call the API.
 - The Docker runtime image includes only app/runtime packages plus the canonical snapshot needed for first-run seeding.
+
+## Live Service Sync Notes (2027-01-01 Railway Cutoff)
+
+Committed `railway.toml` is the canonical config for the web service (`builder = "DOCKERFILE"`, `dockerfilePath = "Dockerfile"`, `healthcheckPath = "/api/readyz"`, and 15 `watchPatterns` covering `Dockerfile`, `.dockerignore`, `railway.toml`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `.npmrc`, `.project-identity.json`, `tsconfig.json`, `tsconfig.base.json`, `artifacts/api-server/**`, `lib/**`, `scripts/ensure-pnpm.mjs`, `scripts/package.json`, and `scripts/src/drugs-snapshot.json`).
+
+Observed drift against live Railway services (2026-12-26 audit) to reconcile in Railway settings before 2027-01-01:
+
+- `@workspace/api-server`: watches only `/artifacts/api-server/**` (missing the other 14 `railway.toml` `watchPatterns`), uses `buildCommand: pnpm --filter @workspace/api-server build` instead of the `Dockerfile` builder, and has no `healthcheckPath` (repo expects `/api/readyz`).
+- `@workspace/api-spec`: watches only `/lib/api-spec/**` and uses `healthcheckPath = "/api/livez"` (verify whether this service should be removed or aligned with the monorepo Docker build and `/api/readyz`).
