@@ -26,8 +26,8 @@ This repository is now equipped with explicit operational endpoints and startup 
    - `/api/metrics` returns request/error counters and runtime metadata when called with the admin bearer token, unless `PUBLIC_METRICS=1` is intentionally enabled. (API port)
 
 2. Validate readiness semantics
-   - Healthy DB connection should report `ready` on `/api/readyz`.
-   - If DB bootstrap is pending, retrying, failed, the DB is down/absent, or any catalogue table (`drugs`, `drug_stats`, `drug_sections`, `drug_quick`) is missing or empty, `/api/readyz` should report `degraded` and return HTTP 503 (this prevents false-positive rollouts). Its message never includes the database error text. It does not check each medicine, so a partial restore still needs a content check.
+   - A healthy DB connection with a populated catalogue should report `ready` on `/api/readyz`.
+   - If DB bootstrap is pending, retrying, failed, the DB is down/absent, or any catalogue table (`drugs`, `drug_stats`, `drug_sections`, `drug_quick`) is missing or empty, `/api/readyz` should report `degraded` and return HTTP 503 (this prevents false-positive rollouts). Its message never includes the database error text; the cause is in the server log. It does not check each medicine, so a partial restore still needs a content check.
 
 3. Validate global error handling behavior in smoke checks
    - Trigger an invalid route + forced failure path in a controlled test run and confirm JSON 500 response.

@@ -1,6 +1,7 @@
 import { Router, type IRouter } from "express";
 import { HealthCheckResponse } from "@workspace/api-zod";
 import { getDatabaseBootstrapStatus } from "../lib/database-bootstrap.js";
+import { logger } from "../lib/logger.js";
 import { isAdminApiKeyConfigured } from "../middlewares/auth.js";
 
 const router: IRouter = Router();
@@ -43,7 +44,9 @@ async function checkDatabaseDependency(): Promise<DependencyStatus> {
       return { status: "degraded", message: "Required catalogue data is missing." };
     }
     return { status: "up" };
-  } catch {
+  } catch (error) {
+    // The response stays generic; the cause goes to the server log only.
+    logger.warn({ err: error }, "Readiness database check failed");
     return {
       status: "degraded",
       message: "Database dependency check failed.",

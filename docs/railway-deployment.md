@@ -39,7 +39,7 @@ On startup, when `DATABASE_URL` is set:
 2. Database bootstrap runs in the background with retry/backoff.
 3. The API creates the required database tables and indexes if missing.
 4. If the `drugs` table is empty and `AUTO_SEED_DRUGS_IF_EMPTY` is not disabled, the API seeds the canonical snapshot bundled at `scripts/src/drugs-snapshot.json`.
-5. `/api/readyz` returns `503` while bootstrap is pending/retrying/failed, and `200` only after bootstrap is complete, the database is reachable, and `drugs`, `drug_stats`, `drug_sections` and `drug_quick` each exist and hold rows. With `AUTO_SEED_DRUGS_IF_EMPTY=0` and an empty database, the deployment stays unhealthy until the catalogue is restored.
+5. `/api/readyz` returns `503` while bootstrap is pending/retrying/failed, and `200` only after bootstrap is complete, the database is reachable, and `drugs`, `drug_stats`, `drug_sections` and `drug_quick` each exist and hold rows. With `AUTO_SEED_DRUGS_IF_EMPTY=0` and an empty database, the deployment fails its healthcheck: restore the catalogue, then redeploy. Seeding never runs while `drugs` has rows, so if only a details table was emptied, every deployment fails until that data is restored.
 
 Set `AUTO_SEED_DRUGS_IF_EMPTY=0` if restoring a production database from backup and you do not want automatic empty-database seeding.
 Set `AUTO_ENSURE_DB_SCHEMA=0` only when an external migration/release phase creates and maintains the schema.
