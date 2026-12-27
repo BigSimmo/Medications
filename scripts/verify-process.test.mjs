@@ -33,3 +33,31 @@ test("only clean verified pushed commits pass the local guard", {skip: process.p
   writeFileSync(join(cwd, "scripts/verify-ci.mjs"), "// changed");
   assert.equal(run("git-pre-push-guard.cjs"), 1);
 });
+
+test("drift check sees staged, unstaged and committed OpenAPI changes from the nested workspace", t => {
+  const root = mkdtempSync(join(tmpdir(), "contract-check-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const cwd = join(root, "lib", "api-spec");
+  mkdirSync(cwd, { recursive: true });
+  const contract = join(cwd, "openapi.yaml");
+  const script = join(cwd, "codegen.mjs");
+  copyFileSync(new URL("../lib/api-spec/codegen.mjs", import.meta.url), script);
+  const git = (...args) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
+  const commit = () => git("-c", "user.name=Fixture", "-c", "user.email=test@example.invalid", "commit", "-qm", "fixture");
+  git("init", "-q", root);
+  writeFileSync(contract, "openapi: 3.0.0\n");
+  git("add", "openapi.yaml");
+  commit();
+  const base = git("rev-parse", "HEAD");
+  const check = (...args) => spawnSync(process.execPath, [script, "--check-only", "--base", base, ...args], { cwd }).status;
+  assert.equal(check(), 0);
+  assert.equal(check("--base", "missing"), 0);
+  assert.equal(check("--base", "missing", "--strict-missing-refs"), 1);
+  writeFileSync(contract, "openapi: 3.1.0\n");
+  assert.equal(check(), 1);
+  git("add", "openapi.yaml");
+  assert.equal(check(), 1);
+  commit();
+  assert.equal(check(), 1);
+  assert.equal(check("--base", "HEAD"), 0);
+});

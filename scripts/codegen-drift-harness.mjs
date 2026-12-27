@@ -16,7 +16,7 @@ function runHarness(args = []) {
   });
 
   return {
-    status: result.status ?? 0,
+    status: result.status ?? 1,
     output: `${result.stdout ?? ""}${result.stderr ?? ""}`,
     error: result.error ?? null,
     signal: result.signal ?? null,
