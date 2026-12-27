@@ -17656,16 +17656,21 @@ body {
     }
 
     /* Hints, warnings and errors keep their meaning, in tokens that are readable on the dark sheet. */
-    & #patientPanelContent :is(.pp-age-hint, .pp-scr-hint, .pp-egfr-hint, .pp-qtc-hint, .pp-match-count.has-matches) {
+    & #patientPanelContent :is(.pp-scr-hint, .pp-egfr-hint, .pp-qtc-hint, .pp-match-count.has-matches) {
       color: var(--p-success) !important;
     }
 
-    & #patientPanelContent .pp-qtc-hint.qtc-borderline {
+    & #patientPanelContent :is(.pp-age-hint, .pp-qtc-hint.qtc-borderline) {
       color: var(--p-warning) !important;
     }
 
-    & #patientPanelContent :is(.pp-qtc-hint.qtc-prolonged, .pp-validation) {
+    & #patientPanelContent :is(.pp-qtc-hint.qtc-prolonged, .kidney-severe, .pp-validation) {
       color: var(--p-danger) !important;
+    }
+
+    & #patientPanelContent .pp-live-preview.has-danger {
+      background: var(--p-danger-bg) !important;
+      border-color: color-mix(in srgb, var(--p-danger) 48%, transparent) !important;
     }
 
     & #patientPanelContent .pp-validation.pp-validation-info {
