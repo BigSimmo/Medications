@@ -5,6 +5,11 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+// Never let the caller's Git environment or config reach the fixture repositories.
+for (const name of Object.keys(process.env)) if (name.startsWith("GIT_")) delete process.env[name];
+process.env.GIT_CONFIG_GLOBAL = process.platform === "win32" ? "NUL" : "/dev/null";
+process.env.GIT_CONFIG_NOSYSTEM = "1";
+
 test("only clean verified pushed commits pass the local guard", {skip: process.platform === "win32"}, t => {
   const cwd = mkdtempSync(join(tmpdir(), "verification-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
