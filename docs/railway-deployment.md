@@ -104,7 +104,7 @@ Copy every field from `railway.toml` into Railway dashboard settings before the 
 
 No medication data file is modified by this ops documentation update. Before reopening `prescribing.tools` or setting `AUTO_SEED_DRUGS_IF_EMPTY=1`:
 
-- **WA Monitored Medicines Prescribing Code (Dec 2024 -> 7 Dec 2026) review needed:** `scripts/src/drugs-snapshot.json` still references the superseded **Dec 2024** edition (`MP00002.2` was updated 7 December 2026) in at least `buprenorphine` (line 635), `buprenorphine-naloxone` (line 1018), and `methadone` (line 2127). Refresh these citations only during the owner-signed-off clinical review pass.
+- **WA Monitored Medicines Prescribing Code (Dec 2024 -> 7 Dec 2026) review needed:** `scripts/src/drugs-snapshot.json` still references the superseded **Dec 2024** edition (`MP00002.2` was updated 7 December 2026) in at least `buprenorphine-sl-depot` (line 635), `buprenorphine-naloxone` (line 1018), and `methadone` (line 2127). Refresh these citations only during the owner-signed-off clinical review pass.
 - **Gabapentin scheduling self-contradiction:** `scripts/src/drugs-snapshot.json` lines 64308 and 64559 say `"increasing Schedule 8 restrictions"` while Gabapentin is classified as a Schedule 4 Monitored Medicine in WA (same typo exists in `PsychSift/data/medications-snapshot.json`). Requires owner clinical sign-off before fixing.
 - **Cross-system snapshot parity:** Reconcile all 64 diverging slugs against `PsychSift/data/medications-snapshot.json`, the internal contradictions inside `topiramate` and `oxybutynin`, and the duplicate `warfarin-vka` / `warfarin-anticoagulant` entries before any relaunch.
 
