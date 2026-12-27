@@ -794,3 +794,24 @@ test("checkout rejects an approved origin inherited from global config", (t) => 
     /approved repository/,
   );
 });
+
+test("API dev launcher resolves the environment and both child steps from its own package", (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "api-dev-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const api = path.join(dir, "artifacts/api-server");
+  fs.mkdirSync(path.join(api, "dist"), { recursive: true });
+  fs.mkdirSync(path.join(dir, "scripts"));
+  fs.writeFileSync(path.join(dir, "scripts/local-dev-config.cjs"), "exports.LOCAL_DEV_CONFIG = {}");
+  fs.copyFileSync(path.join(root, "artifacts/api-server/dev.mjs"), path.join(api, "dev.mjs"));
+  fs.writeFileSync(path.join(dir, ".env"), "PORT=4567");
+  for (const file of ["build.mjs", "dist/index.mjs"]) {
+    fs.writeFileSync(path.join(api, file), "process.stdout.write(process.env.PORT + ';')");
+  }
+  const cwd = path.join(dir, "external", "wd", "nested");
+  fs.mkdirSync(cwd, { recursive: true });
+  fs.writeFileSync(path.join(dir, "external", ".env"), "PORT=9999");
+  const stdout = execFileSync(process.execPath, [path.join(api, "dev.mjs")], {
+    cwd, encoding: "utf8", env: { ...process.env, PORT: "" },
+  });
+  assert.equal(stdout, "4567;4567;");
+});
