@@ -1,0 +1,6 @@
+# Exact historical findings confirmed as false positives. Each entry silences one
+# rule on one line of one commit; anything new is still reported.
+# Medicine row labels (JSON "key" fields) in the drugs snapshot:
+#   "Opiate/Alcohol Withdrawal" and "Oropharyngeal/Esophageal Thrush"
+ea48036337bf692db6be99486fa0eaea199f396a:scripts/src/drugs-snapshot.json:generic-api-key:22022
+ea48036337bf692db6be99486fa0eaea199f396a:scripts/src/drugs-snapshot.json:generic-api-key:47386
