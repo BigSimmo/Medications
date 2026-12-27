@@ -81,12 +81,17 @@ export const apiErrorResponseSchema = z.object({
   fields: z.record(z.string(), z.array(z.string())).optional(),
 });
 
+// PostgreSQL serial IDs are positive signed 32-bit integers.
+export function validDrugIdentifier(id: string): boolean {
+  return !/^\d+$/.test(id) || (Number(id) > 0 && Number(id) <= 2_147_483_647);
+}
+
 export const drugIdParamsSchema = z.object({
-  id: z.string().trim().min(1),
+  id: z.string().trim().min(1).refine(validDrugIdentifier),
 });
 
 export const numericDrugIdParamsSchema = z.object({
-  id: z.string().trim().regex(/^\d+$/),
+  id: z.string().trim().regex(/^\d+$/).refine(validDrugIdentifier),
 });
 
 export type DrugCreateRequest = DrugCreateInput;

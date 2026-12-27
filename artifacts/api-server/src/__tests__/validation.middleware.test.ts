@@ -52,9 +52,12 @@ describe("validation middleware", () => {
   it("rejects invalid response payloads with 500 and schema fields", () => {
     const status = vi.fn().mockReturnThis();
     const json = vi.fn();
-    const res = { status, json };
+    const res = { status, json, set: vi.fn(), removeHeader: vi.fn() };
 
     sendValidatedJson(res as never, z.object({ ok: z.boolean() }), { ok: 123 }, 200);
+    expect(res.set).toHaveBeenCalledWith("Cache-Control", "no-store");
+    expect(res.removeHeader).toHaveBeenCalledWith("Cache-Tag");
+    expect(res.removeHeader).toHaveBeenCalledWith("Surrogate-Key");
 
     expect(status).toHaveBeenCalledWith(500);
     expect(json).toHaveBeenCalledWith(expect.objectContaining({

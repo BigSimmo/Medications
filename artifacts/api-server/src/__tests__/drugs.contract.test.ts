@@ -12,6 +12,11 @@ import {
 
 describe("drug API contracts", () => {
   it("validates numeric and general id params", () => {
+    for (const schema of [drugIdParamsSchema, numericDrugIdParamsSchema]) {
+      expect(schema.safeParse({ id: "2147483647" }).success).toBe(true);
+      expect(schema.safeParse({ id: "2147483648" }).success).toBe(false);
+      expect(schema.safeParse({ id: "0" }).success).toBe(false);
+    }
     expect(drugIdParamsSchema.safeParse({ id: "lisinopril" }).success).toBe(true);
     expect(drugIdParamsSchema.safeParse({ id: "" }).success).toBe(false);
     expect(drugIdParamsSchema.safeParse({ id: 1 }).success).toBe(false);

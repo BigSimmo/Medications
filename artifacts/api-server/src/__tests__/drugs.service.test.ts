@@ -237,6 +237,11 @@ describe("drugs service", () => {
     ]);
   });
 
+  it.each(["0", "2147483648", "9".repeat(400)])("rejects out-of-range IDs before lookup (%s)", async (id) => {
+    expect(await getDrugByIdentifier(id)).toBeNull();
+    expect(mockDb.select).not.toHaveBeenCalled();
+  });
+
   it("returns null for missing identifier in getDrugByIdentifier", async () => {
     mockDb.select.mockReturnValueOnce(makeQueryChain([]));
 
