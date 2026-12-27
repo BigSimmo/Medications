@@ -24,12 +24,14 @@ function npmCommand(args) {
 }
 
 function runGit(args) {
-  return spawnSync("git", args, {
+  const result = spawnSync("git", args, {
     cwd: repoRoot,
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
     windowsHide: true,
-  }).stdout.trim();
+  });
+  if (result.status !== 0) throw new Error("Git verification failed: " + args[0]);
+  return result.stdout.trim();
 }
 
 function trackedWorktreeIsClean() {
@@ -78,7 +80,7 @@ function runStep(script) {
     windowsHide: true,
   });
   const seconds = ((performance.now() - stepStarted) / 1000).toFixed(1);
-  const status = result.status ?? (result.error ? 1 : 0);
+  const status = result.status ?? 1;
   stepResults.push({ error: result.error, script, seconds, status });
   console.log(`[verify:ci] ${script}: ${seconds}s`);
   if (result.error) throw new Error(`could not start npm run ${script}: ${result.error.message}`);
@@ -123,8 +125,10 @@ let exitCode = 0;
 
 try {
   assertTrackedWorktreeClean();
+  const startHead = runGit(["rev-parse", "HEAD"]);
   for (const step of VERIFY_CI_STEPS) runStep(step);
 
+  if (!startHead || runGit(["rev-parse", "HEAD"]) !== startHead) throw new Error("HEAD changed during verification");
   if (trackedWorktreeIsClean()) {
     writeSuccessStamp();
   } else {

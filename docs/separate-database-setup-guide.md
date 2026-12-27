@@ -323,7 +323,7 @@ When API contracts change:
 pnpm --filter @workspace/api-spec run codegen -- --check-only --base origin/main --head HEAD
 ```
 
-If this reports drift, run the real generation step:
+Exit code 1 means `openapi.yaml` differs from the base (committed, staged or unstaged). It does not compare the generated clients, so it stays at 1 for a genuine contract change until that change is merged. When it reports drift, run the real generation step and review the generated files with the contract:
 
 ```powershell
 pnpm --filter @workspace/api-spec run codegen -- --base origin/main --head HEAD
@@ -356,7 +356,7 @@ For the local-checks mode wrapper:
 npm run check:codegen-drift
 ```
 
-Use this in CI or other reproducible environments; it uses strict missing-ref behavior for check-only and fails fast when refs are unavailable.
+This is a manual signal, not a required gate: a branch that changes the contract on purpose fails it even after regeneration, so do not make it a required CI check. With `CI=1` it also fails fast when refs are unavailable.
 
 When converter docs drift:
 

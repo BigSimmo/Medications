@@ -1,6 +1,7 @@
 import { Router, type IRouter } from "express";
 import { HealthCheckResponse } from "@workspace/api-zod";
 import { getDatabaseBootstrapStatus } from "../lib/database-bootstrap.js";
+import { logger } from "../lib/logger.js";
 import { isAdminApiKeyConfigured } from "../middlewares/auth.js";
 
 const router: IRouter = Router();
@@ -30,12 +31,25 @@ async function checkDatabaseDependency(): Promise<DependencyStatus> {
       };
     }
 
-    await dbModule.pool.query("SELECT 1");
+    // Ready means the catalogue holds medicines and that none of the tables their details are read from
+    // is empty. An empty details table means clinicians would see medicines without that content. A single
+    // medicine may legitimately lack stats, sections or quick rows, so that alone does not fail readiness.
+    const result = await dbModule.pool.query(`
+      SELECT 1 WHERE EXISTS (SELECT 1 FROM public.drugs)
+        AND EXISTS (SELECT 1 FROM public.drug_stats)
+        AND EXISTS (SELECT row_patient FROM public.drug_sections)
+        AND EXISTS (SELECT 1 FROM public.drug_quick)
+    `);
+    if (!result.rows.length) {
+      return { status: "degraded", message: "Required catalogue data is missing." };
+    }
     return { status: "up" };
   } catch (error) {
+    // The response stays generic; the cause goes to the server log only.
+    logger.warn({ err: error }, "Readiness database check failed");
     return {
       status: "degraded",
-      message: error instanceof Error ? error.message : "Database dependency check failed.",
+      message: "Database dependency check failed.",
     };
   }
 }

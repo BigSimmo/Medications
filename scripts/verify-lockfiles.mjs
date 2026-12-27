@@ -85,6 +85,12 @@ function assertSpecifiersMatch({ sourceLabel, manifestSpecifiers, lockSpecifiers
     return;
   }
 
+  for (const name of Object.keys(lockSpecifiers)) {
+    if (!Object.hasOwn(manifestSpecifiers, name)) {
+      errors.push(`${sourceLabel}: unexpected ${name} (absent from manifest)`);
+    }
+  }
+
   for (const [name, expected] of Object.entries(manifestSpecifiers)) {
     const actual = lockSpecifiers[name];
     if (actual === undefined) {

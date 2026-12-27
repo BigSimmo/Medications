@@ -1,7 +1,7 @@
 import app from "./app";
 import { getDatabaseBootstrapStatus, prepareDatabaseForRuntime } from "./lib/database-bootstrap.js";
 import { logger } from "./lib/logger";
-import { isAdminApiKeyConfigured, getAdminApiKey } from "./middlewares/auth.js";
+import { isAdminApiKeyConfigured } from "./middlewares/auth.js";
 
 const rawPort = process.env["PORT"];
 
@@ -23,7 +23,6 @@ if (!isAdminApiKeyConfigured()) {
   );
 } else {
   logger.info(
-    { adminApiKeyPreview: `...${getAdminApiKey().slice(-4)}` },
     "ADMIN_API_KEY is set; write endpoints are enabled.",
   );
 }

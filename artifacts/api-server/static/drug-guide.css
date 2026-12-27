@@ -16616,6 +16616,12 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
   box-shadow: none !important;
 }
 
+/* Keep the red tint when the preview includes a contraindication. */
+#patientPanelContent .pp-live-preview.has-danger {
+  border-color: rgba(190, 18, 60, 0.32) !important;
+  background: #fff1f2 !important;
+}
+
 #patientPanelContent .pp-live-title {
   margin: 0 0 0.22rem !important;
   font-size: 0.83rem !important;
@@ -16692,6 +16698,16 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
   color: #047857 !important;
   font-size: 0.68rem !important;
   line-height: 1.35 !important;
+}
+
+/* The shared hint colour above is green. Cautions and warnings must never inherit it. */
+#patientPanelContent .pp-age-hint,
+#patientPanelContent .pp-qtc-hint.qtc-borderline {
+  color: #b45309 !important;
+}
+
+#patientPanelContent .pp-qtc-hint.qtc-prolonged {
+  color: #be123c !important;
 }
 
 #patientPanelContent .pp-sex-toggle {
