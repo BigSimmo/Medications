@@ -12,6 +12,7 @@ describe("remote database sync wrapper safety", () => {
     expect(hasRemoteSyncGuard(script.replace("function Assert-DatabaseUrlAllowed", "function Missing"))).toBe(false);
     expect(hasRemoteSyncGuard(script.replace(/^Assert-DatabaseUrlAllowed/m, "# Assert-DatabaseUrlAllowed"))).toBe(false);
     expect(hasRemoteSyncGuard("& $Node $Tsx $SchemaScript\n" + script)).toBe(false);
+    expect(hasRemoteSyncGuard("if ($true) { & $Node $Tsx $SchemaScript }\n" + script)).toBe(false);
     const guardDefinition = script.indexOf("function Assert-DatabaseUrlAllowed");
     const guardCall = script.indexOf("Assert-DatabaseUrlAllowed", guardDefinition + "function Assert-DatabaseUrlAllowed".length);
     const migrationCall = script.indexOf("& $Node $Tsx $SchemaScript");
