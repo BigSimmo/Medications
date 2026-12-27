@@ -27,7 +27,7 @@ This repository is now equipped with explicit operational endpoints and startup 
 
 2. Validate readiness semantics
    - Healthy DB connection should report `ready` on `/api/readyz`.
-   - If DB bootstrap is pending, retrying, failed, or the DB is down/absent, `/api/readyz` should report `degraded` and return HTTP 503 (this prevents false-positive rollouts).
+   - If DB bootstrap is pending, retrying, failed, the DB is down/absent, a catalogue table is missing or `drugs` is empty, `/api/readyz` should report `degraded` and return HTTP 503 (this prevents false-positive rollouts). Its message never includes the database error text.
 
 3. Validate global error handling behavior in smoke checks
    - Trigger an invalid route + forced failure path in a controlled test run and confirm JSON 500 response.
