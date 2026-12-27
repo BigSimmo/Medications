@@ -101,18 +101,14 @@ describe("production hardening HTTP behavior", () => {
     expect(res.body.status).toBe("ready");
     expect(res.body.checks.bootstrap.status).toBe("ready");
     expect(res.body.checks.database.status).toBe("up");
-    for (const table of ["drugs", "drug_stats", "drug_sections", "drug_quick"]) {
-      expect(mockPoolQuery).toHaveBeenCalledWith(expect.stringContaining("public." + table));
-    }
-    // Only medicines must be present; stats, sections and quick rows are optional per medicine.
+    // Every catalogue table must hold rows, so a wiped details table is never reported as ready.
     const sql = String(mockPoolQuery.mock.calls[0]?.[0]);
-    expect(sql).toMatch(/\bEXISTS \(SELECT 1 FROM public\.drugs\)/);
-    for (const table of ["drug_stats", "drug_sections", "drug_quick"]) {
-      expect(sql).toMatch(new RegExp(`NOT EXISTS \\(SELECT [a-z_0-9]+ FROM public\\.${table} WHERE false\\)`));
+    for (const table of ["drugs", "drug_stats", "drug_sections", "drug_quick"]) {
+      expect(sql).toMatch(new RegExp(`(?<!NOT )EXISTS \\(SELECT [a-z_0-9]+ FROM public\\.${table}\\)`));
     }
   });
 
-  it("reports degraded readiness if the catalogue is empty after bootstrap", async () => {
+  it("reports degraded readiness if catalogue data is missing after bootstrap", async () => {
     mockPoolQuery.mockResolvedValueOnce({ rows: [] });
     const res = await request(await loadApp()).get("/api/readyz");
     expect(res.status).toBe(503);

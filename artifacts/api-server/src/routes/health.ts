@@ -30,14 +30,14 @@ async function checkDatabaseDependency(): Promise<DependencyStatus> {
       };
     }
 
-    // Ready means the catalogue has medicines and every table (and the row_patient column) it is read
-    // from exists. Stats, sections and quick rows are optional per medicine, so their tables may be empty:
-    // "WHERE false" still makes the query fail when a table or column is missing, without needing a row.
+    // Ready means the catalogue holds medicines and that none of the tables their details are read from
+    // is empty. An empty details table means clinicians would see medicines without that content. A single
+    // medicine may legitimately lack stats, sections or quick rows, so that alone does not fail readiness.
     const result = await dbModule.pool.query(`
       SELECT 1 WHERE EXISTS (SELECT 1 FROM public.drugs)
-        AND NOT EXISTS (SELECT 1 FROM public.drug_stats WHERE false)
-        AND NOT EXISTS (SELECT row_patient FROM public.drug_sections WHERE false)
-        AND NOT EXISTS (SELECT 1 FROM public.drug_quick WHERE false)
+        AND EXISTS (SELECT 1 FROM public.drug_stats)
+        AND EXISTS (SELECT row_patient FROM public.drug_sections)
+        AND EXISTS (SELECT 1 FROM public.drug_quick)
     `);
     if (!result.rows.length) {
       return { status: "degraded", message: "Required catalogue data is missing." };
