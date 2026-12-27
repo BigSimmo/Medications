@@ -2674,3 +2674,25 @@ test('dark surfaces and section shortcuts follow the active viewport', async ({ 
     el => el.getBoundingClientRect().right - window.innerWidth,
   )).toBeLessThanOrEqual(1);
 });
+
+test('custom hex accents reach the rendered drug surfaces', async ({ page }) => {
+  await page.route('**/api/drugs/categories', async route => {
+    const response = await route.fetch();
+    const categories = await response.json();
+    for (const category of categories) {
+      for (const drug of category.drugs) {
+        if (drug.slug === 'acamprosate') drug.accent = '#AbC123';
+      }
+    }
+    await route.fulfill({ response, json: categories });
+  });
+  await page.route('**/api/drugs/acamprosate', async route => {
+    const response = await route.fetch();
+    await route.fulfill({ response, json: { ...await response.json(), accent: '#AbC123' } });
+  });
+  await loadDrug(page);
+  for (const selector of ['#stickyHeader', '#stickyHeader .hero', '.drug-stats-strip']) {
+    const actual = await page.locator(selector).evaluate(el => getComputedStyle(el).getPropertyValue('--accent').trim());
+    expect(actual).toBe('#abc123');
+  }
+});
