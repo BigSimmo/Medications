@@ -16706,6 +16706,8 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
   color: #b45309 !important;
 }
 
+#patientPanelContent .pp-scr-hint.kidney-severe,
+#patientPanelContent .pp-egfr-hint.kidney-severe,
 #patientPanelContent .pp-qtc-hint.qtc-prolonged {
   color: #be123c !important;
 }

@@ -19,6 +19,8 @@ function lastRule(selector: string): { index: number; body: string } {
 describe("patient panel warning colours", () => {
   it.each([
     [".pp-qtc-hint.qtc-prolonged", "#be123c"],
+    [".pp-egfr-hint.kidney-severe", "#be123c"],
+    [".pp-scr-hint.kidney-severe", "#be123c"],
     [".pp-qtc-hint.qtc-borderline", "#b45309"],
     [".pp-age-hint", "#b45309"],
   ])("shows %s in its warning colour", (state, colour) => {
