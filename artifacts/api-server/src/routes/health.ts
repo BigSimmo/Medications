@@ -30,12 +30,20 @@ async function checkDatabaseDependency(): Promise<DependencyStatus> {
       };
     }
 
-    await dbModule.pool.query("SELECT 1");
+    const result = await dbModule.pool.query(`
+      SELECT 1 WHERE EXISTS (SELECT 1 FROM public.drugs)
+        AND EXISTS (SELECT 1 FROM public.drug_stats)
+        AND EXISTS (SELECT row_patient FROM public.drug_sections)
+        AND EXISTS (SELECT 1 FROM public.drug_quick)
+    `);
+    if (!result.rows.length) {
+      return { status: "degraded", message: "Required catalogue data is missing." };
+    }
     return { status: "up" };
-  } catch (error) {
+  } catch {
     return {
       status: "degraded",
-      message: error instanceof Error ? error.message : "Database dependency check failed.",
+      message: "Database dependency check failed.",
     };
   }
 }

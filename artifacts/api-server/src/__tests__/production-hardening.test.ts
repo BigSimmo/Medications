@@ -101,7 +101,23 @@ describe("production hardening HTTP behavior", () => {
     expect(res.body.status).toBe("ready");
     expect(res.body.checks.bootstrap.status).toBe("ready");
     expect(res.body.checks.database.status).toBe("up");
-    expect(mockPoolQuery).toHaveBeenCalledWith("SELECT 1");
+    for (const table of ["drugs", "drug_stats", "drug_sections", "drug_quick"]) {
+      expect(mockPoolQuery).toHaveBeenCalledWith(expect.stringContaining("public." + table));
+    }
+  });
+
+  it("reports degraded readiness if the catalogue is empty after bootstrap", async () => {
+    mockPoolQuery.mockResolvedValueOnce({ rows: [] });
+    const res = await request(await loadApp()).get("/api/readyz");
+    expect(res.status).toBe(503);
+    expect(res.body.checks.database.status).toBe("degraded");
+  });
+
+  it("reports a missing schema without revealing internal query details", async () => {
+    mockPoolQuery.mockRejectedValueOnce(new Error("private schema diagnostic"));
+    const res = await request(await loadApp()).get("/api/readyz");
+    expect(res.status).toBe(503);
+    expect(res.text).not.toContain("private schema diagnostic");
   });
 
   it("returns 200 from readyz when bootstrap is disabled and the database ping succeeds", async () => {
