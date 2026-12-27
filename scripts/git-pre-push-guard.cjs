@@ -197,6 +197,16 @@ function runVerifyCi() {
   return result.status ?? 1;
 }
 
+function pushedState(updates) {
+  const state = currentGitState();
+  if (!state.head || updates.some(update =>
+    !isDeleteUpdate(update) && branchFromRef(update.remoteRef) && update.localOid !== state.head
+  )) {
+    throw new Error("Check out the commit being pushed and verify each distinct branch tip separately.");
+  }
+  return state;
+}
+
 function main() {
   const updates = parsePrePushInput(fs.readFileSync(0, "utf8"));
   const decision = decidePush(updates);
@@ -224,7 +234,7 @@ function main() {
     }
     console.log("[pre-push] npm run check:branch:fast passed.");
   }
-  const stampDecision = assessVerifyStamp({ ...currentGitState(), stamp: readVerifyStamp() });
+  const stampDecision = assessVerifyStamp({ ...pushedState(updates), stamp: readVerifyStamp() });
   if (!stampDecision.shouldRun) {
     console.log("[pre-push] " + stampDecision.reason + "; skipping npm run verify:ci.");
     return;
@@ -235,6 +245,8 @@ function main() {
     console.error("[pre-push] FAIL: npm run verify:ci failed. Push was blocked.");
     process.exit(status || 1);
   }
+  const verified = assessVerifyStamp({ ...pushedState(updates), stamp: readVerifyStamp(), env: {} });
+  if (verified.shouldRun) throw new Error("Verification incomplete: " + verified.reason);
   console.log("[pre-push] npm run verify:ci passed; continuing push.");
 }
 

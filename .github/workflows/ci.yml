@@ -39,6 +39,11 @@ jobs:
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
 
+      - name: Verify direct dependency specifiers
+        run: |
+          node --test scripts/verify-lockfiles.test.mjs scripts/verify-process.test.mjs
+          node scripts/verify-lockfiles.mjs
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
