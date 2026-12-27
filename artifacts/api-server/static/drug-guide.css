@@ -14615,8 +14615,8 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
 }
 }
 
-/* Narrow tablets and resized desktop previews keep the compact header/rail
-   layout. Small phones still use the bottom shortcut FAB. */
+/* Narrow tablets and resized desktop previews keep the compact header
+   layout. Navigation uses the bottom shortcut FAB through 768px. */
 @media (min-width: 641px) and (max-width: 768px) {
   .hero {
     padding: clamp(0.86rem, 1.7vw, 1.18rem) clamp(1.25rem, 4vw, 2rem) clamp(0.78rem, 1.35vw, 1rem) !important;
@@ -14665,23 +14665,7 @@ body:has(#compareView.open) .mobile-clinical-dock.mobile-fab-root {
     overflow-x: auto !important;
   }
 
-  .section-nav-wrap {
-    display: block !important;
-    margin-top: 0 !important;
-    padding-block: 0 !important;
-  }
-
-  .section-nav-wrap .sec-nav-strip {
-    padding-block: 0.24rem 0.28rem !important;
-  }
-
-  #sectionNav .sec-nav-strip .sec-nav-chip,
-  .sec-collapse-all-btn {
-    height: 40px !important;
-    min-height: 40px !important;
-  }
-
-  .mobile-clinical-dock.mobile-fab-root {
+  #sectionNav.section-nav-wrap {
     display: none !important;
   }
 
@@ -17642,5 +17626,69 @@ body {
     max-width: 44px !important;
     height: 44px !important;
     min-height: 44px !important;
+  }
+}
+
+/* Keep the attached stats and patient sheet on the selected theme. */
+@media screen {
+  :root[data-theme="dark"] {
+    & #stickyHeader.sticky-header,
+    & #stickyHeader.sticky-header .hero,
+    & .drug-stats-strip,
+    & #patientPanelContent :is(.pp-header, .pp-body, .pp-actions, .pp-disclaimer) {
+      background: var(--p-surface) !important;
+      color: var(--p-text) !important;
+    }
+
+    & #stickyHeader .hero-name,
+    & .drug-stats-strip .stat-value,
+    & #patientPanelContent :is(.pp-title, .pp-live-title, .pp-field label) {
+      color: var(--p-text) !important;
+    }
+
+    & .drug-stats-strip .stat-label,
+    & #patientPanelContent :is(.pp-live-text, .pp-intro, .pp-section-header, .pp-active-empty) {
+      color: var(--p-text-2) !important;
+    }
+
+    & #patientPanelContent :is(.pp-close, .pp-live-preview, .pp-match-count, .pp-field input, .pp-field select, .pp-sex-btn, .pp-checkbox-row, .pp-btn-secondary) {
+      background: var(--p-surface-raised) !important;
+      color: var(--p-text) !important;
+      border-color: var(--p-border-strong) !important;
+    }
+
+    /* Hints, warnings and errors keep their meaning, in tokens that are readable on the dark sheet. */
+    & #patientPanelContent :is(.pp-scr-hint, .pp-egfr-hint, .pp-qtc-hint, .pp-match-count.has-matches) {
+      color: var(--p-success) !important;
+    }
+
+    & #patientPanelContent :is(.pp-age-hint, .pp-qtc-hint.qtc-borderline) {
+      color: var(--p-warning) !important;
+    }
+
+    & #patientPanelContent :is(.pp-qtc-hint.qtc-prolonged, .kidney-severe, .pp-validation) {
+      color: var(--p-danger) !important;
+    }
+
+    & #patientPanelContent .pp-live-preview.has-danger {
+      background: var(--p-danger-bg) !important;
+      border-color: color-mix(in srgb, var(--p-danger) 48%, transparent) !important;
+    }
+
+    & #patientPanelContent .pp-validation.pp-validation-info {
+      color: var(--p-info) !important;
+    }
+
+    & #patientPanelContent .pp-sex-btn.active {
+      background: var(--p-primary-soft) !important;
+      color: var(--p-primary) !important;
+    }
+
+    & #patientPanelContent .pp-checkbox-row:has(input:checked),
+    & .drug-stats-strip .stat-item.flagged .stat-value,
+    & .drug-stats-strip .stat-value.hi {
+      background: var(--p-danger-bg) !important;
+      color: var(--p-danger) !important;
+    }
   }
 }

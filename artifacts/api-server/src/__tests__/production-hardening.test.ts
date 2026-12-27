@@ -67,6 +67,15 @@ describe("production hardening HTTP behavior", () => {
     process.env = originalEnv;
   });
 
+  it.each([true, false])("reports admin key configuration consistently when enabled is %s", async (enabled) => {
+    if (!enabled) delete process.env.ADMIN_API_KEY;
+    const app = await loadApp();
+    const res = await request(app).get("/api/readyz");
+    const state = enabled ? "configured" : "not-configured";
+    expect(res.body.checks).toMatchObject({ writeEnabled: enabled, adminApiKey: state, source: state });
+    expect(res.text).not.toContain("test-secret");
+  });
+
   it.each(["pending", "retrying", "failed"] as const)(
     "returns 503 from readyz while bootstrap is %s",
     async (state) => {

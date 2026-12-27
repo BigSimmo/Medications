@@ -58,7 +58,7 @@ function buildHtml(): string {
 <title>How to add a drug — Clinical Drug Guide</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230f172a'/%3E%3Cpath d='M12 6v12M6 12h12' stroke='%2360a5fa' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="manifest" href="/api/static/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/api/static/app-icon.svg">
+<link rel="apple-touch-icon" href="/api/static/app-icon-192.png">
 <link rel="stylesheet" href="${cssHref}">
 </head>
 <body>

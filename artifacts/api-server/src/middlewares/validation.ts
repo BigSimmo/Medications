@@ -43,6 +43,9 @@ export function sendValidatedJson<T extends ZodTypeAny>(
 ): void {
   const parsed = schema.safeParse(payload);
   if (!parsed.success) {
+    res.set("Cache-Control", "no-store");
+    res.removeHeader("Surrogate-Key");
+    res.removeHeader("Cache-Tag");
     res.status(500).json({
       error: "Response validation failed",
       fields: validationFieldErrors(parsed.error),

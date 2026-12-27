@@ -38,7 +38,7 @@ function incrementCounter(target: Record<string, number>, key: string): void {
 
 // Normalise dynamic path segments to bound the number of metric keys.
 // Numeric segments and drug identifiers (numeric IDs or slugs) become :id so
-// the map stays bounded regardless of how many individual drugs are accessed.
+// counters aggregate requests for individual drugs.
 function normalizePath(p: string): string {
   return p
     .replace(/(\/api(?:\/v\d+)?\/drugs\/)(?!categories(?:\/|$))[^/]+(?=\/|$)/g, "$1:id")
@@ -46,7 +46,11 @@ function normalizePath(p: string): string {
 }
 
 function registerPathHit(req: Request): void {
-  incrementCounter(requestMetrics.responses.byPath, `${req.method} ${normalizePath(req.path)}`);
+  // Unknown slugs and unmatched routes can still have unbounded cardinality.
+  const paths = requestMetrics.responses.byPath;
+  const key = `${req.method} ${normalizePath(req.path)}`;
+  const overflow = key.length > 256 || (!Object.hasOwn(paths, key) && Object.keys(paths).length >= 255);
+  incrementCounter(paths, overflow ? "[other]" : key);
 }
 
 /**

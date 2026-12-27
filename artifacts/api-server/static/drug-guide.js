@@ -869,7 +869,26 @@ if (typeof document !== 'undefined') (() => {
     [C_GI, 'gi'],
     [C_ENDO, 'endo'],
   ]);
-  const accentClass = (accent) => `cg-accent-${ACCENT_TOKEN_BY_VALUE.get(String(accent || '').toLowerCase()) || 'default'}`;
+  let customAccentSheet;
+  const accentClass = (accent) => {
+    const value = String(accent || '').toLowerCase();
+    const token = ACCENT_TOKEN_BY_VALUE.get(value);
+    if (token) return `cg-accent-${token}`;
+    // Match the API's hex-only contract before constructing either a selector or a declaration.
+    if (!/^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/.test(value) || !('adoptedStyleSheets' in document)) {
+      return 'cg-accent-default';
+    }
+    if (!customAccentSheet) {
+      customAccentSheet = new CSSStyleSheet();
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, customAccentSheet];
+    }
+    const custom = `hex-${value.slice(1)}`;
+    customAccentSheet.insertRule(
+      `.cg-accent-${custom} { --accent: ${value}; --item-acc: ${value}; --fav-accent: ${value}; --sib-accent: ${value}; --accent-wash: color-mix(in srgb, ${value} 7%, transparent); }`
+    );
+    ACCENT_TOKEN_BY_VALUE.set(value, custom);
+    return `cg-accent-${custom}`;
+  };
   const withAccentClass = (className, accent) => `${className} ${accentClass(accent)}`;
 
   const SEC_CLS = {summary:"summary", risk:"risk", dose:"dose", form:"form", ind:"ind", contra:"contra", inter:"inter", mon:"mon", pearl:"pearl", evid:"evid", spec:"spec", sel:"sel", comp:"comp", safe:"safe", src:"src"};

@@ -23,6 +23,10 @@ describe("GET /api/converter-quickref — converter quick reference page", () =>
     const res = await request(app).get("/api/converter-quickref");
     expect(res.status).toBe(200);
     expect(res.headers["content-type"]).toMatch(/html/);
+    expect(res.text).toContain('rel="apple-touch-icon" href="/api/static/app-icon-192.png"');
+    const icon = await request(app).get("/api/static/app-icon-192.png");
+    expect(icon.status).toBe(200);
+    expect(icon.headers["content-type"]).toMatch(/^image\/png/);
   });
 
   it("includes the rendered converter content (intent phrases, output shape, mapping audit)", async () => {

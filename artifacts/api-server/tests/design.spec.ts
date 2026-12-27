@@ -2650,3 +2650,49 @@ test('compare bar and compare modal work on mobile and desktop layouts', async (
   await expect(page.locator('#compareView')).toHaveAttribute('aria-hidden', 'true');
   await expect(page.locator('#compareBar')).toHaveClass(/visible/);
 });
+
+test('dark surfaces and section shortcuts follow the active viewport', async ({ page }) => {
+  await loadDrug(page);
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
+  const small = (page.viewportSize()?.width ?? 1280) <= 768;
+  await expect(page.locator('#mobileClinicalDock')).toBeVisible({ visible: small });
+  await expect(page.locator('#sectionNav')).toBeVisible({ visible: !small });
+  const surface = await page.evaluate(() => {
+    const probe = document.createElement('div');
+    probe.style.background = 'var(--p-surface)';
+    document.body.append(probe);
+    const value = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return value;
+  });
+  for (const selector of ['#stickyHeader', '#stickyHeader .hero', '.drug-stats-strip']) {
+    await expect(page.locator(selector)).toHaveCSS('background-color', surface);
+  }
+  await page.locator('#patientBtn').click();
+  await expect(page.locator('#patientPanelContent .pp-body')).toHaveCSS('background-color', surface);
+  await expect.poll(() => page.locator('#patientPanelContent').evaluate(
+    el => el.getBoundingClientRect().right - window.innerWidth,
+  )).toBeLessThanOrEqual(1);
+});
+
+test('custom hex accents reach the rendered drug surfaces', async ({ page }) => {
+  await page.route('**/api/drugs/categories', async route => {
+    const response = await route.fetch();
+    const categories = await response.json();
+    for (const category of categories) {
+      for (const drug of category.drugs) {
+        if (drug.slug === 'acamprosate') drug.accent = '#AbC123';
+      }
+    }
+    await route.fulfill({ response, json: categories });
+  });
+  await page.route('**/api/drugs/acamprosate', async route => {
+    const response = await route.fetch();
+    await route.fulfill({ response, json: { ...await response.json(), accent: '#AbC123' } });
+  });
+  await loadDrug(page);
+  for (const selector of ['#stickyHeader', '#stickyHeader .hero', '.drug-stats-strip']) {
+    const actual = await page.locator(selector).evaluate(el => getComputedStyle(el).getPropertyValue('--accent').trim());
+    expect(actual).toBe('#abc123');
+  }
+});

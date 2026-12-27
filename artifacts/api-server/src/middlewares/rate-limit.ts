@@ -25,7 +25,7 @@ export function parseTrustProxy(value: string | undefined): boolean | number | s
 
   const normalized = trimmed.toLowerCase();
   if (["0", "false", "no", "off"].includes(normalized)) return false;
-  if (["1", "true", "yes", "on"].includes(normalized)) return true;
+  if (["true", "yes", "on"].includes(normalized)) return true;
 
   const numericValue = Number(trimmed);
   if (Number.isInteger(numericValue) && numericValue >= 0) return numericValue;
@@ -33,14 +33,14 @@ export function parseTrustProxy(value: string | undefined): boolean | number | s
   return trimmed;
 }
 
-function parsePositiveIntegerEnv(name: string, fallback: number): number {
+function parsePositiveIntegerEnv(name: string, fallback: number, max = Number.MAX_SAFE_INTEGER): number {
   const value = process.env[name]?.trim();
   if (!value) return fallback;
   const parsed = Number(value);
-  return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
+  return Number.isInteger(parsed) && parsed > 0 && parsed <= max ? parsed : fallback;
 }
 
-const rateLimitWindowMs = parsePositiveIntegerEnv("RATE_LIMIT_WINDOW_MS", 60 * 1000);
+const rateLimitWindowMs = parsePositiveIntegerEnv("RATE_LIMIT_WINDOW_MS", 60 * 1000, 2_147_483_647);
 const rateLimitMax = parsePositiveIntegerEnv("RATE_LIMIT_MAX", 120);
 
 /**

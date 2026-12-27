@@ -6,7 +6,7 @@ import { resolve } from "node:path";
 const require = createRequire(import.meta.url);
 const { LOCAL_DEV_CONFIG } = require("../../scripts/local-dev-config.cjs");
 const localApiPort = String(LOCAL_DEV_CONFIG.apiPort ?? 8080);
-const rootEnvPath = resolve("../../.env");
+const rootEnvPath = resolve(import.meta.dirname, "../../.env");
 
 function loadMissingLocalEnv(filePath) {
   if (!existsSync(filePath)) return;
@@ -35,6 +35,7 @@ const developmentEnv = Object.fromEntries(Object.entries({
 function run(command, args, extraEnv = {}) {
   const child = spawn(command, args, {
     env: { ...process.env, ...extraEnv },
+    cwd: import.meta.dirname,
     shell: false,
     windowsHide: true,
     stdio: "inherit",

@@ -9,7 +9,6 @@ const root = LOCAL_DEV_CONFIG.repoRoot;
 const localDir = path.join(root, ".local");
 const cachePath = path.join(localDir, "port-audit-cache.json");
 const cacheTtlMs = 10 * 60 * 1000;
-const hotCacheTtlMs = 5 * 60 * 1000;
 const failures = [];
 const warnings = [];
 let windowsPortOwnerCache = null;
@@ -158,28 +157,21 @@ function readFreshStaticAuditCache() {
   try {
     const cached = JSON.parse(fs.readFileSync(cachePath, "utf8"));
     if (cached.status !== "passed") return null;
-    if (Date.parse(cached.expiresAt) <= Date.now()) return null;
+    if (!(Date.parse(cached.expiresAt) > Date.now())) return null;
     return cached;
   } catch {
     return null;
   }
 }
 
-function isHotStaticAuditCache(cached) {
-  const auditScriptMtimeMs = Math.round(fs.statSync(__filename).mtimeMs);
-  return cached.auditScriptMtimeMs === auditScriptMtimeMs && Date.now() - Date.parse(cached.createdAt) <= hotCacheTtlMs;
-}
-
 function writeStaticAuditCache(key, cachedWarnings) {
   try {
     fs.mkdirSync(localDir, { recursive: true });
     const now = Date.now();
-    const auditScriptMtimeMs = Math.round(fs.statSync(__filename).mtimeMs);
     fs.writeFileSync(cachePath, `${JSON.stringify({
       status: "passed",
       key,
       warnings: cachedWarnings,
-      auditScriptMtimeMs,
       createdAt: new Date(now).toISOString(),
       expiresAt: new Date(now + cacheTtlMs).toISOString(),
     }, null, 2)}\n`);
@@ -584,8 +576,8 @@ async function main() {
   console.log(`[port-isolation] dev URL: ${LOCAL_DEV_CONFIG.devUrl}`);
   console.log(`[port-isolation] fixture/proof ports: ${LOCAL_DEV_CONFIG.requiredFreePorts.join(", ")}`);
   const freshCache = readFreshStaticAuditCache();
-  const cacheKey = freshCache && isHotStaticAuditCache(freshCache) ? null : staticAuditCacheKey();
-  const cached = freshCache && (cacheKey === null || freshCache.key === cacheKey) ? freshCache : null;
+  const cacheKey = staticAuditCacheKey();
+  const cached = freshCache && freshCache.key === cacheKey ? freshCache : null;
   if (cached) {
     console.log(`[port-isolation] static audit cache hit; live port ownership will still be checked.`);
     for (const message of cached.warnings ?? []) warn(message);

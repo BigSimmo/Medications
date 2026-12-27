@@ -9,11 +9,12 @@ import { drugs, drugStats, drugSections, drugQuick } from "@workspace/db/schema"
 
 import { patientMetadataSchema } from "../drug-schema.js";
 import { sourceReviewFromRows } from "../drug-source-review.js";
-import type { GetDrugResponse } from "../contracts/drugs.js";
+import { validDrugIdentifier, type GetDrugResponse } from "../contracts/drugs.js";
 
 type DrugResponseRow = GetDrugResponse["sections"][number]["rows"][number];
 
 export async function getDrugByIdentifier(identifier: string): Promise<GetDrugResponse | null> {
+  if (!validDrugIdentifier(identifier)) return null;
   const numericId = /^\d+$/.test(identifier) ? Number.parseInt(identifier, 10) : null;
 
   const [drug] = numericId === null

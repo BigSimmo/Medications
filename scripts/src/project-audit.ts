@@ -8,6 +8,7 @@
  */
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
+import { hasRemoteSyncGuard } from "./remote-sync-guard.js";
 import { validateIntakeCandidate } from "./intake-candidate.js";
 
 const ROOT = resolve(import.meta.dirname, "../..");
@@ -405,13 +406,7 @@ function auditMaintenanceScriptSafety(): void {
   }
   if (requireFile(syncRemote)) {
     const syncRemoteBody = text(syncRemote);
-    const guardDefinition = syncRemoteBody.indexOf("function Assert-DatabaseUrlAllowed");
-    const guardCall = syncRemoteBody.indexOf(
-      "Assert-DatabaseUrlAllowed",
-      guardDefinition + "function Assert-DatabaseUrlAllowed".length,
-    );
-    const schemaMigration = syncRemoteBody.indexOf("& $Node $Tsx $SchemaScript");
-    if (guardCall === -1 || schemaMigration === -1 || guardCall > schemaMigration) {
+    if (!hasRemoteSyncGuard(syncRemoteBody)) {
       fail(syncRemote, "Remote database sync must validate DATABASE_URL before running schema migrations.");
     }
   }

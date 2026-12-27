@@ -69,7 +69,9 @@ function buildDependencySummary(database: DependencyStatus, writeEnabled: boolea
       lastError: bootstrap.lastError,
     },
     writeEnabled,
-    source: isAdminApiKeyConfigured() ? "configured" : "not-configured",
+    adminApiKey: writeEnabled ? "configured" : "not-configured",
+    // Retain the legacy key for existing readiness consumers.
+    source: writeEnabled ? "configured" : "not-configured",
     timestamp: new Date().toISOString(),
   };
 }
@@ -99,7 +101,7 @@ router.get("/readyz", async (_req, res) => {
     ...payload,
     status: "degraded",
     checks: {
-      ...buildDependencySummary(database, isAdminApiKeyConfigured()),
+      ...payload.checks,
       reason: bootstrapReady
         ? "Database dependency is not healthy"
         : "Database bootstrap is not ready",
