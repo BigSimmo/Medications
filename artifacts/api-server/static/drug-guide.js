@@ -3300,6 +3300,9 @@ if (typeof document !== 'undefined') (() => {
     return 'Kidney Failure (G5)';
   };
 
+  // True exactly when getEgfrLabel returns "Severe CKD (G4)" or "Kidney Failure (G5)".
+  const isSevereKidneyResult = (v) => !(v >= 30);
+
   const getQtcLabel = (v) => {
     if (v >= 480) return { text: 'Prolonged ≥480 ms', cls: 'qtc-prolonged' };
     if (v >= 450) return { text: 'Borderline ≥450 ms', cls: 'qtc-borderline' };
@@ -3514,6 +3517,7 @@ if (typeof document !== 'undefined') (() => {
 
     const updateScrHint = () => {
       if (!ppScrHint) return;
+      ppScrHint.classList.remove('kidney-severe');
       const scr = ppScr?.value ? parseFloat(ppScr.value) : null;
       const wt = ppWeight?.value ? parseFloat(ppWeight.value) : null;
       const age = ppAge?.value ? parseFloat(ppAge.value) : null;
@@ -3522,6 +3526,7 @@ if (typeof document !== 'undefined') (() => {
         const crcl = calcCrCl(scr, wt, age, sex);
         if (crcl !== null) {
           ppScrHint.textContent = `CrCl ≈ ${crcl} mL/min — ${getEgfrLabel(crcl)}`;
+          ppScrHint.classList.toggle('kidney-severe', isSevereKidneyResult(crcl));
           return;
         }
       }
@@ -3530,12 +3535,19 @@ if (typeof document !== 'undefined') (() => {
 
     const syncMatchCount = () => updateMatchCountPill();
 
+    const updateEgfrHint = (raw) => {
+      if (!ppEgfrHint) return;
+      const value = raw !== '' ? parseFloat(raw) : null;
+      ppEgfrHint.textContent = value !== null ? getEgfrLabel(value) : '';
+      ppEgfrHint.classList.toggle('kidney-severe', value !== null && isSevereKidneyResult(value));
+    };
+
     const syncFields = () => {
       if (ppWeight) ppWeight.value = patientCtx.weight;
       if (ppEgfr) ppEgfr.value = patientCtx.egfr;
       if (ppPregnancy) ppPregnancy.value = patientCtx.pregnancy;
       if (ppHepatic) ppHepatic.value = patientCtx.hepatic;
-      if (ppEgfrHint) ppEgfrHint.textContent = patientCtx.egfr !== '' ? getEgfrLabel(parseFloat(patientCtx.egfr)) : '';
+      updateEgfrHint(patientCtx.egfr);
       if (ppAge) ppAge.value = patientCtx.age;
       if (ppAgeHint) ppAgeHint.textContent = patientCtx.age !== '' ? getAgeLabel(parseFloat(patientCtx.age)) : '';
       if (ppScr) ppScr.value = patientCtx.scr;
@@ -3599,7 +3611,7 @@ if (typeof document !== 'undefined') (() => {
 
     if (ppEgfr && ppEgfrHint) {
       ppEgfr.addEventListener('input', () => {
-        ppEgfrHint.textContent = ppEgfr.value ? getEgfrLabel(parseFloat(ppEgfr.value)) : '';
+        updateEgfrHint(ppEgfr.value);
         syncValidation();
       });
     }
