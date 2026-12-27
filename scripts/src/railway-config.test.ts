@@ -117,6 +117,15 @@ describe("railway.toml deployment configuration", () => {
   );
   const dockerfile = fs.readFileSync(path.join(repoRoot, "Dockerfile"), "utf8");
 
+  it("installs linked packages against the final build context", () => {
+    const build = dockerfile.split(/^FROM .* AS runtime/m)[0]!;
+    const install = build.indexOf("RUN pnpm install --frozen-lockfile");
+    expect(install).toBeGreaterThan(0);
+    expect(build.slice(0, install)).toMatch(/^COPY \. \.$/m);
+    expect(build.slice(install)).not.toMatch(/^(COPY|ADD)\s/im);
+    expect(build.indexOf("RUN pnpm exec tsc --build --force")).toBeGreaterThan(install);
+  });
+
   it("configures Dockerfile build and /api/readyz healthcheck", () => {
     expect(railwayToml.build?.builder).toBe("DOCKERFILE");
     expect(railwayToml.build?.dockerfilePath).toBe("Dockerfile");

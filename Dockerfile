@@ -8,28 +8,16 @@ WORKDIR /app
 ENV CI=true
 RUN corepack enable && corepack prepare pnpm@11.1.1 --activate
 
-# Manifests and lockfile first so the dependency layer is reused until one of
-# them changes. scripts/ensure-pnpm.mjs is the root preinstall hook.
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
-COPY scripts/ensure-pnpm.mjs scripts/ensure-pnpm.mjs
-COPY artifacts/api-server/package.json artifacts/api-server/package.json
-COPY lib/api-spec/package.json lib/api-spec/package.json
-COPY lib/api-client-react/package.json lib/api-client-react/package.json
-COPY lib/api-zod/package.json lib/api-zod/package.json
-COPY scripts/package.json scripts/package.json
-# lib/db is consumed through `file:` specifiers and has peer dependencies, so
-# pnpm installs it as an injected (hard-linked) copy taken at install time.
-# Its full source must be present before `pnpm install`; a package.json alone
-# would leave an empty copy that the API build then resolves.
-COPY lib/db lib/db
+# Install against the final workspace tree. A later COPY can replace the linked
+# package manifests with newer timestamps than pnpm's workspace state when
+# Docker reuses the install layer. Keep dependency verification enabled.
+COPY . .
 
 # Dependency build scripts run only for the packages approved in
 # pnpm-workspace.yaml (allowBuilds / onlyBuiltDependencies: esbuild, the only
 # dependency with an install script). strict-dep-builds fails the build if a
 # new dependency needs an unapproved build script instead of skipping it.
 RUN pnpm install --frozen-lockfile --config.strict-dep-builds=true
-
-COPY . .
 
 RUN pnpm exec tsc --build --force
 RUN pnpm run build:compile
