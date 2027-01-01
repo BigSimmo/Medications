@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Both stages use the same multi-arch digest of node:24-bookworm-slim so the
 # image cannot drift with the tag. Refresh it deliberately (tag + digest).
-FROM node:24-bookworm-slim@sha256:a5f4366e834695d5f363b920c104953a535d3a9864d1bdf74566a0ebe01daee5 AS build
+FROM node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS build
 
 WORKDIR /app
 
@@ -35,7 +35,7 @@ RUN pnpm exec tsc --build --force
 RUN pnpm run build:compile
 RUN pnpm prune --prod
 
-FROM node:24-bookworm-slim@sha256:a5f4366e834695d5f363b920c104953a535d3a9864d1bdf74566a0ebe01daee5 AS runtime
+FROM node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS runtime
 
 WORKDIR /app
 
